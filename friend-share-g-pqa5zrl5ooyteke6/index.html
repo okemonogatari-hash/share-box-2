@@ -61,6 +61,10 @@ button.primary[aria-pressed="true"]{background:var(--ink);border-color:var(--ink
 .trend-key{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted)}
 .trend-key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--up);vertical-align:-1px;margin-right:5px}
 .trend-key i.k-cost{background:#b9c6e6}
+.trend-key i.k-line{width:18px;height:0;border-radius:0;background:none;border-top:2px dashed var(--muted);vertical-align:middle}
+.planin{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}
+.field input.s{width:70px}
+#future .gain{fill:var(--up)}
 .grow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:2px 0 8px}
 .grow-amt{font-size:clamp(26px,4vw,38px);line-height:1.15;font-weight:500}
 .grow-txt{font-size:13.5px;color:var(--muted)}
@@ -224,6 +228,24 @@ footer{font-size:12.5px;color:var(--muted)}
   </div>
 
   <section class="panel">
+    <div class="panel-head">
+      <h2>この先、どう育っていくか</h2>
+      <span class="trend-key small"><span><i class="k-cost"></i>入れたお金</span><span><i class="k-val"></i>増えた分</span><span><i class="k-line"></i>好調／ひかえめ（利回り±2%）</span></span>
+    </div>
+    <div class="planin">
+      <label class="field">毎月の積立 <input id="pM" class="num" type="number" min="0" step="5000" inputmode="numeric"> 円</label>
+      <label class="field">想定の利回り 年 <input id="pR" class="num s" type="number" min="0" max="20" step="0.5" inputmode="decimal"> %</label>
+      <label class="field">いまの年齢 <input id="pA" class="num s" type="number" min="0" max="100" step="1" inputmode="numeric"> 歳</label>
+      <label class="field">何年先まで <input id="pY" class="num s" type="number" min="1" max="50" step="1" inputmode="numeric"> 年</label>
+      <label class="field">目標の資産 <input id="pG" class="num" type="number" min="0" step="1000000" inputmode="numeric"> 円</label>
+    </div>
+    <div class="grow"><span class="num grow-amt" id="fAmt">—</span><span class="grow-txt" id="fTxt"></span></div>
+    <svg id="future" viewBox="0 0 900 280" role="img" aria-label="この先の資産の見通しの棒グラフ" style="width:100%;height:auto;display:block"></svg>
+    <ul class="tips" id="miles" style="margin-top:10px"></ul>
+    <p class="small muted" style="margin-top:10px">いまの評価額から、毎月の積立と想定の利回りで複利計算した見通しです。利回りは将来を約束するものではなく、税金と物価の上昇は入っていません。家計まるごとの人生設計は、リベシティ公式の「支出管理・ライフプランツール」と並べて見るのがおすすめです。</p>
+  </section>
+
+  <section class="panel">
     <h2>いまの見どころ　<span class="muted small" style="font-weight:400">モックでは決まった規則で出しています（本番ではここをAIが文章にする想定）</span></h2>
     <ul class="tips" id="tips"></ul>
   </section>
@@ -328,7 +350,7 @@ footer{font-size:12.5px;color:var(--muted)}
       tr.querySelector('[data-o="w"]').textContent=pct(T?r.v/T*100:0);
     });
 
-    drawTrend(C);drawDonut(C);drawRebalance(C);drawDividend(C);drawTips(C);
+    drawTrend(C);drawFuture(C);drawDonut(C);drawRebalance(C);drawDividend(C);drawTips(C);
   }
 
   // 資産の推移：1〜11月はサンプルの記録、12月は今の合計
@@ -336,7 +358,9 @@ footer{font-size:12.5px;color:var(--muted)}
   var HC=[5410000,5600000,5790000,5980000,6170000,6360000,6550000,6740000,6930000,7120000,7320000];
   function drawTrend(C){
     var vals=HV.concat([C.total]),costs=HC.concat([C.cost]),N=vals.length;
-    var L=58,R=590,Tp=24,B=198,bw=30,mx=Math.max.apply(null,vals.concat(costs))*1.06;
+    var W=(($("trend").clientWidth||600)<440)?400:600;
+    $("trend").setAttribute("viewBox","0 0 "+W+" 230");
+    var L=W<600?50:58,R=W-10,Tp=24,B=198,bw=Math.min(30,(R-L)/N*0.7),mx=Math.max.apply(null,vals.concat(costs))*1.06;
     var step=mx>4e7?1e7:mx>2e7?5e6:mx>8e6?2e6:1e6;mx=Math.max(step,Math.ceil(mx/step)*step);
     function X(i){return L+(R-L)*(i+0.5)/N;} function Y(v){return B-(B-Tp)*v/mx;}
     var s="";
@@ -344,7 +368,7 @@ footer{font-size:12.5px;color:var(--muted)}
       s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="#dde3ee" stroke-width="1"></line>'+
          '<text x="'+(L-8)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#5d6883" font-family="DM Mono, monospace">'+Math.round(g/1e4).toLocaleString("ja-JP")+'万</text>';
     }
-    for(var i=0;i<N;i++){s+='<text x="'+X(i).toFixed(1)+'" y="'+(B+18)+'" text-anchor="middle" font-size="11" fill="#5d6883" font-family="DM Mono, monospace">'+(i+1)+'月</text>';}
+    for(var i=0;i<N;i++){if(W>=600||i%2===1)s+='<text x="'+X(i).toFixed(1)+'" y="'+(B+18)+'" text-anchor="middle" font-size="11" fill="#5d6883" font-family="DM Mono, monospace">'+(i+1)+'月</text>';}
     // 棒：下が入れたお金、上に増えた分（減っている月は、欠けた分を下げ色で）
     for(var j=0;j<N;j++){
       var v=vals[j],c=costs[j],lo=Math.min(v,c),d=v-c,x=X(j)-bw/2,last=j===N-1;
@@ -356,6 +380,60 @@ footer{font-size:12.5px;color:var(--muted)}
     var pl=C.total-C.cost;
     tween($("gAmt"),pl,syen);sign($("gAmt"),pl);
     $("gTxt").textContent="入れたお金 "+yen(C.cost)+" → いま "+yen(C.total)+"（"+spct(C.cost?pl/C.cost*100:0)+"）";
+  }
+
+  // この先の見通し：いまの評価額＋毎月の積立を、想定の利回りで複利計算（月ごと）
+  function defPlan(){return {monthly:50000,rate:4,age:40,years:20,goal:30000000};}
+  function man(v){return v>=1e8?(v/1e8).toFixed(2)+"億円":Math.round(v/1e4).toLocaleString("ja-JP")+"万円";}
+  function simulate(C,rate,yrs,m){
+    var rm=Math.pow(1+rate/100,1/12)-1,v=C.total,inv=C.cost,out=[{v:v,inv:inv}];
+    for(var y=1;y<=yrs;y++){for(var k=0;k<12;k++){v=v*(1+rm)+m;}inv+=m*12;out.push({v:v,inv:inv});}
+    return out;
+  }
+  function drawFuture(C){
+    var P=S.plan,yrs=Math.min(50,Math.max(1,Math.round(n(P.years))||1)),m=n(P.monthly),r=n(P.rate),age=Math.round(n(P.age));
+    var base=simulate(C,r,yrs,m),hi=simulate(C,r+2,yrs,m),lo=simulate(C,Math.max(-50,r-2),yrs,m),N=yrs+1;
+    var W=(($("future").clientWidth||900)<560)?480:900,H=W<900?300:280;
+    $("future").setAttribute("viewBox","0 0 "+W+" "+H);
+    var L=W<900?60:70,R=W-16,Tp=28,B=H-44,top=Math.max(hi[yrs].v,base[yrs].inv,1)*1.1;
+    var raw=top/5,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),step=mag;
+    [1,2,5,10].some(function(k){step=k*mag;return step>=raw;});
+    var mx=Math.ceil(top/step)*step,slot=(R-L)/N,bw=Math.min(34,slot*0.68);
+    function X(i){return L+slot*(i+0.5);} function Y(v){return B-(B-Tp)*v/mx;}
+    function when(i){return i===0?"いま":(age>0?(age+i)+"歳":i+"年後");}
+    var s="",g,i;
+    for(g=0;g<=mx+1;g+=step){
+      s+='<line x1="'+L+'" x2="'+R+'" y1="'+Y(g).toFixed(1)+'" y2="'+Y(g).toFixed(1)+'" stroke="#dde3ee" stroke-width="1"></line>'+
+         '<text x="'+(L-8)+'" y="'+(Y(g)+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#5d6883" font-family="DM Mono, monospace">'+(step>=1e8?(g/1e8)+"億":Math.round(g/1e4).toLocaleString("ja-JP")+"万")+'</text>';
+    }
+    var every=yrs<=12?1:yrs<=25?5:10;
+    for(i=0;i<N;i++){
+      var b=base[i],lowv=Math.min(b.v,b.inv),x=X(i)-bw/2;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+Y(lowv).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,B-Y(lowv)).toFixed(1)+'" fill="#b9c6e6"><title>'+when(i)+' 入れたお金 '+yen(b.inv)+'</title></rect>';
+      if(b.v>b.inv)s+='<rect class="gain" x="'+x.toFixed(1)+'" y="'+Y(b.v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(0,Y(b.inv)-Y(b.v)).toFixed(1)+'" fill-opacity="'+(i===yrs?1:0.72)+'"><title>'+when(i)+' 評価額 '+yen(b.v)+'（増えた分 '+syen(b.v-b.inv)+'）</title></rect>';
+      if(i===0||i===yrs||i%every===0&&yrs-i>=every*0.6)s+='<text x="'+X(i).toFixed(1)+'" y="'+(B+20)+'" text-anchor="middle" font-size="12" fill="#5d6883" font-family="DM Mono, monospace">'+when(i)+'</text>';
+    }
+    function line(arr){return arr.map(function(p,j){return X(j).toFixed(1)+","+Y(p.v).toFixed(1);}).join(" ");}
+    var lab=' font-size="12" fill="#5d6883" stroke="#ffffff" stroke-width="3.5" paint-order="stroke" font-family="Zen Kaku Gothic New, sans-serif" text-anchor="end"';
+    s+='<polyline points="'+line(hi)+'" fill="none" stroke="#5d6883" stroke-width="1.6" stroke-dasharray="5 4"></polyline>'+
+       '<polyline points="'+line(lo)+'" fill="none" stroke="#5d6883" stroke-width="1.6" stroke-dasharray="5 4"></polyline>'+
+       '<text x="'+(X(yrs)-bw/2-8).toFixed(1)+'" y="'+(Y(hi[yrs].v)+4).toFixed(1)+'"'+lab+'>好調なら '+man(hi[yrs].v)+'</text>';
+    $("future").innerHTML=s;
+
+    var end=base[yrs];
+    tween($("fAmt"),end.v,yen);
+    $("fTxt").textContent=yrs+"年後"+(age>0?"（"+(age+yrs)+"歳）":"")+"　入れたお金 "+yen(end.inv)+" ＋ 増えた分 "+syen(end.v-end.inv);
+    var ms=[],goal=n(P.goal),living=n(S.living),y0=C.total?C.div/C.total:0,hit;
+    function first(fn){for(var j=0;j<N;j++){if(fn(base[j]))return j;}return -1;}
+    function at(j){return j===0?"もう届いています":j+"年後"+(age>0?"（"+(age+j)+"歳）":"")+"に届きます";}
+    if(goal>0){hit=first(function(p){return p.v>=goal;});
+      ms.push({w:hit<0,t:"目標",s:hit>=0?"目標の "+man(goal)+" には、"+at(hit)+"。":"この条件だと、"+yrs+"年以内には目標の "+man(goal)+" に届きません。積立か年数を動かしてみてください。"});}
+    if(C.total>0){hit=first(function(p){return p.v>=C.total*2;});
+      if(hit>0)ms.push({w:false,t:"2倍",s:"いまの評価額の2倍（"+man(C.total*2)+"）になるのは、"+hit+"年後"+(age>0?"（"+(age+hit)+"歳）":"")+"。"});}
+    if(y0>0&&living>0){hit=first(function(p){return p.v*y0/12>=living;});
+      ms.push({w:false,t:"配当",s:hit>=0?"いまの配当利回りのままなら、配当が月の生活費に"+at(hit)+"。":yrs+"年後の配当は月 "+yen(end.v*y0/12)+"。生活費の "+pct(end.v*y0/12/living*100)+" まで育ちます。"});}
+    ms.push({w:false,t:"幅",s:yrs+"年後は、利回りが2%高ければ "+man(hi[yrs].v)+"、2%低くても "+man(lo[yrs].v)+"。点線がその幅です。"});
+    $("miles").innerHTML=ms.map(function(x){return '<li><span class="tag'+(x.w?" warn":"")+'">'+x.t+'</span><span>'+esc(x.s)+'</span></li>';}).join("");
   }
 
   function drawDonut(C){
@@ -466,6 +544,9 @@ footer{font-size:12.5px;color:var(--muted)}
   $("rb").addEventListener("input",function(e){var c=e.target.dataset.t;if(!c)return;S.targets[c]=n(e.target.value);update();save();});
   $("cash").addEventListener("input",function(e){S.cash=n(e.target.value);update();save();});
   $("living").addEventListener("input",function(e){S.living=n(e.target.value);update();save();});
+  [["pM","monthly"],["pR","rate"],["pA","age"],["pY","years"],["pG","goal"]].forEach(function(p){
+    $(p[0]).addEventListener("input",function(e){S.plan[p[1]]=n(e.target.value);update();save();});
+  });
 
   function setConv(c){S.conv=c;document.documentElement.setAttribute("data-conv",c);
     $("convJp").setAttribute("aria-pressed",c==="jp");$("convUs").setAttribute("aria-pressed",c==="us");}
@@ -498,10 +579,13 @@ footer{font-size:12.5px;color:var(--muted)}
 
   function boot(){
     setConv(S.conv||"jp");setMode(S.mode||"cls");
+    if(!S.plan)S.plan=defPlan();
+    $("pM").value=n(S.plan.monthly);$("pR").value=n(S.plan.rate);$("pA").value=n(S.plan.age);$("pY").value=n(S.plan.years);$("pG").value=n(S.plan.goal);
     $("cash").value=n(S.cash);$("living").value=n(S.living);
     renderRows();update();
   }
   boot();
+  var rz=null;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(update,150);});
 })();
 </script>
 </body>
