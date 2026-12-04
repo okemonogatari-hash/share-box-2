@@ -71,15 +71,15 @@ button.primary[aria-pressed="true"]{background:var(--ink);border-color:var(--ink
 #trend .gain{fill:var(--up)} #trend .loss{fill:var(--down)} #trend .gl{fill:var(--up)} #trend .gl.neg{fill:var(--down)}
 /* 保有表 */
 .tablebox{overflow-x:auto;margin:0 -6px}
-table{border-collapse:collapse;width:100%;min-width:760px}
+table{border-collapse:collapse;width:100%;min-width:860px}
 th{font-size:12px;color:var(--muted);font-weight:500;text-align:right;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,th:nth-child(2){text-align:left}
 td{padding:5px 6px;border-bottom:1px solid var(--soft);text-align:right;white-space:nowrap}
 td:first-child,td:nth-child(2){text-align:left}
 td input,td select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:6px;padding:5px 7px;width:100%}
 td input:hover,td select:hover{border-color:var(--line)}
-td input.n{font-family:var(--font-num);text-align:right;width:92px}
-td input.name{min-width:225px}
+td input.n{font-family:var(--font-num);text-align:right;width:76px}
+td input.name{min-width:190px}
 td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .namecell{display:flex;align-items:center}
 .del{border:0;background:transparent;color:var(--muted);padding:4px 8px;font-size:16px;line-height:1}
@@ -119,6 +119,8 @@ td .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right
 .divlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:13.5px}
 .divlist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--soft);padding-bottom:4px}
 
+.subh{font-size:13.5px;margin:18px 0 4px;letter-spacing:.03em}
+.divlist{margin-top:4px}
 /* ひとこと */
 .tips{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .tips li{display:flex;gap:10px;align-items:flex-start}
@@ -184,7 +186,7 @@ footer{font-size:12.5px;color:var(--muted)}
       <div class="tablebox">
         <table>
           <thead><tr>
-            <th>銘柄</th><th>資産クラス</th><th>数量</th><th>取得単価</th><th>現在値</th><th>1株配当/年</th>
+            <th>銘柄</th><th>資産クラス</th><th>数量</th><th>取得単価</th><th>現在値</th><th>1株配当/年</th><th title="例：6,12 または 毎月">配当月</th>
             <th>評価額</th><th>損益</th><th>比率</th><th></th>
           </tr></thead>
           <tbody id="rows"></tbody>
@@ -223,6 +225,10 @@ footer{font-size:12.5px;color:var(--muted)}
         <div class="meter" aria-hidden="true"><i id="covBar" style="width:0"></i></div>
       </div>
       <p class="small muted" id="covText"></p>
+      <h3 class="subh">何月に、いくら入るか（税引後の手取り）</h3>
+      <svg id="divcal" viewBox="0 0 560 160" role="img" aria-label="月ごとの配当の入金額の棒グラフ" style="width:100%;height:auto;display:block"></svg>
+      <p class="small muted" id="divNet"></p>
+      <h3 class="subh">どの銘柄から入るか（税引前・年）</h3>
       <ul class="divlist" id="divlist"></ul>
     </section>
   </div>
@@ -260,12 +266,12 @@ footer{font-size:12.5px;color:var(--muted)}
   var KEY="toushi-miharashi-v1";
   function sample(){return {
     holdings:[
-      {id:1,name:"さんぷる全世界株ファンド",cls:"海外株",qty:120,cost:21000,price:26400,div:0},
-      {id:2,name:"さんぷる米国高配当ETF",cls:"海外株",qty:60,cost:9800,price:11250,div:390},
-      {id:3,name:"あおぞら通信（架空）",cls:"日本株",qty:400,cost:3900,price:4480,div:150},
-      {id:4,name:"みなと商事（架空）",cls:"日本株",qty:100,cost:6200,price:5710,div:230},
-      {id:5,name:"こもれび銀行（架空）",cls:"日本株",qty:300,cost:1850,price:2340,div:95},
-      {id:6,name:"さんぷる国内債券ファンド",cls:"債券",qty:80,cost:10400,price:10150,div:110},
+      {id:1,name:"さんぷる全世界株",cls:"海外株",qty:120,cost:21000,price:26400,div:0},
+      {id:2,name:"さんぷる米国高配当ETF",cls:"海外株",qty:60,cost:9800,price:11250,div:390,mon:"3,6,9,12"},
+      {id:3,name:"あおぞら通信（架空）",cls:"日本株",qty:400,cost:3900,price:4480,div:150,mon:"6,12"},
+      {id:4,name:"みなと商事（架空）",cls:"日本株",qty:100,cost:6200,price:5710,div:230,mon:"3,9"},
+      {id:5,name:"こもれび銀行（架空）",cls:"日本株",qty:300,cost:1850,price:2340,div:95,mon:"6,12"},
+      {id:6,name:"さんぷる国内債券",cls:"債券",qty:80,cost:10400,price:10150,div:110,mon:"毎月"},
       {id:7,name:"さんぷる金ETF",cls:"金・REIT",qty:30,cost:28000,price:41200,div:0}
     ],
     targets:{"海外株":45,"日本株":30,"債券":15,"金・REIT":10},
@@ -310,6 +316,7 @@ footer{font-size:12.5px;color:var(--muted)}
         '<td><input class="n" id="c'+h.id+'" data-f="cost" type="number" min="0" step="10" inputmode="decimal" value="'+h.cost+'" aria-label="取得単価"></td>'+
         '<td><input class="n" id="p'+h.id+'" data-f="price" type="number" min="0" step="10" inputmode="decimal" value="'+h.price+'" aria-label="現在値"></td>'+
         '<td><input class="n" id="d'+h.id+'" data-f="div" type="number" min="0" step="1" inputmode="decimal" value="'+h.div+'" aria-label="1株あたり年間配当"></td>'+
+        '<td><input class="n" style="width:84px;font-size:13px" id="m'+h.id+'" data-f="mon" value="'+esc(h.mon||"")+'" placeholder="—" aria-label="配当が入る月（例：6,12 または 毎月）"></td>'+
         '<td class="num" data-o="val"></td><td class="num" data-o="pl"></td><td class="num" data-o="w"></td>'+
         '<td><button class="del" title="この銘柄を消す" aria-label="'+esc(h.name)+'を消す">×</button></td>';
       tb.appendChild(tr);
@@ -491,6 +498,12 @@ footer{font-size:12.5px;color:var(--muted)}
     else{note.className="note";note.textContent="少ないところから順に足して、目標に近づける配り方です。黒い縦線が目標、青い帯がいまの比率。";}
   }
 
+  var TAX=0.79685;
+  function parseMon(t){
+    t=String(t||"");if(t.indexOf("毎月")>=0)return [1,2,3,4,5,6,7,8,9,10,11,12];
+    var out=[];(t.match(/\d+/g)||[]).forEach(function(x){x=+x;if(x>=1&&x<=12&&out.indexOf(x)<0)out.push(x);});
+    return out.length?out:[6,12];
+  }
   function drawDividend(C){
     var living=n(S.living),m=C.div/12,cov=living?m/living*100:0;
     tween($("covPct"),cov,function(v){return pct(v);});
@@ -499,6 +512,19 @@ footer{font-size:12.5px;color:var(--muted)}
     if(living&&cov>=100)txt+="配当だけで生活費をまかなえています。";
     else if(living&&y>0)txt+="いまの利回り（"+pct(y*100,2)+"）のままなら、あと "+yen((living*12-C.div)/y)+" 分の買い増しで100%に届きます。";
     $("covText").textContent=txt+"（税引前の概算）";
+    // 入金カレンダー：配当月に等分して、税20.315%を引いた手取りで並べる
+    var mon=[0,0,0,0,0,0,0,0,0,0,0,0];
+    C.rows.forEach(function(r){if(r.d<=0)return;var ms=parseMon(r.h.mon);ms.forEach(function(k){mon[k-1]+=r.d/ms.length*TAX;});});
+    var mxm=Math.max.apply(null,mon.concat([1])),cs="",cL=6,cR=554,cB=128,cT=24,slot=(cR-cL)/12,best=0;
+    mon.forEach(function(v,k){if(v>mon[best])best=k;});
+    mon.forEach(function(v,k){
+      var x=cL+slot*k+slot*0.16,w=slot*0.68,hh=(cB-cT)*v/mxm;
+      cs+='<rect x="'+x.toFixed(1)+'" y="'+(cB-Math.max(hh,1.5)).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(hh,1.5).toFixed(1)+'" rx="2" fill="'+(v>0?"#2c4a9a":"#dde3ee")+'"'+(v>0&&k!==best?' fill-opacity="0.7"':'')+'><title>'+(k+1)+'月 '+yen(v)+'</title></rect>'+
+          '<text x="'+(x+w/2).toFixed(1)+'" y="'+(cB+17)+'" text-anchor="middle" font-size="12" fill="#5d6883" font-family="DM Mono, monospace">'+(k+1)+'月</text>';
+      if(v>0)cs+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(cB-hh-6).toFixed(1)+'" text-anchor="middle" font-size="11.5" fill="#16203a" font-family="DM Mono, monospace">'+(v>=10000?(v/1e4).toFixed(1)+"万":Math.round(v).toLocaleString("ja-JP"))+'</text>';
+    });
+    $("divcal").innerHTML=cs;
+    $("divNet").textContent=C.div>0?"手取りは年 "+yen(C.div*TAX)+"（税20.315%を引いた概算。新NISAの分は税金がかかりません）。いちばん多い月は "+(best+1)+"月の "+yen(mon[best])+"。表の「配当月」を書き換えると動きます。":"配当のある銘柄を入れると、何月にいくら入るかが出ます。";
     var list=C.rows.filter(function(r){return r.d>0;}).sort(function(a,b){return b.d-a.d;});
     $("divlist").innerHTML=list.length?list.map(function(r){
       return '<li><span>'+esc(r.h.name)+'</span><span class="num">'+yen(r.d)+'／年</span></li>';}).join(""):'<li><span class="muted">配当のある銘柄がまだありません</span><span></span></li>';
@@ -527,7 +553,7 @@ footer{font-size:12.5px;color:var(--muted)}
   $("rows").addEventListener("input",function(e){
     var f=e.target.dataset.f;if(!f)return;
     var id=+e.target.closest("tr").dataset.id,h=S.holdings.filter(function(x){return x.id===id;})[0];if(!h)return;
-    h[f]=(f==="name"||f==="cls")?e.target.value:n(e.target.value);
+    h[f]=(f==="name"||f==="cls"||f==="mon")?e.target.value:n(e.target.value);
     update();save();
   });
   $("rows").addEventListener("change",function(e){if(e.target.dataset.f==="cls"){update();save();}});
@@ -538,7 +564,7 @@ footer{font-size:12.5px;color:var(--muted)}
     renderRows();update();save();
   });
   $("btnAdd").addEventListener("click",function(){
-    var id=S.nextId++;S.holdings.push({id:id,name:"あたらしい銘柄",cls:"日本株",qty:100,cost:1000,price:1000,div:0});
+    var id=S.nextId++;S.holdings.push({id:id,name:"あたらしい銘柄",cls:"日本株",qty:100,cost:1000,price:1000,div:0,mon:""});
     renderRows();update();save();var el=$("nm"+id);if(el){el.focus();el.select();}
   });
   $("rb").addEventListener("input",function(e){var c=e.target.dataset.t;if(!c)return;S.targets[c]=n(e.target.value);update();save();});
