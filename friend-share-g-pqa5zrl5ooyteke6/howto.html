@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>投資見晴らしボードの作り方</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f5fa;--surface:#fff;--ink:#16203a;--muted:#5d6883;--line:#dde3ee;--soft:#eaeef6;--accent:#2c4a9a;--warn:#b26a00;--warn-bg:#fff4dc;
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--font-num:"DM Mono","SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.8;
+  padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:780px;margin:0 auto;display:grid;gap:20px}
+h1{font-size:clamp(22px,4.5vw,30px);line-height:1.4;margin:0;text-wrap:balance}
+h2{font-size:18px;margin:0 0 8px}
+p{margin:0 0 8px}
+a{color:var(--accent)}
+.lead{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--font-num);background:var(--accent);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:15px}
+.steps b{display:block}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+button,.btn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 18px;font-weight:700;text-decoration:none;display:inline-block}
+button.sub,.btn.sub{background:var(--surface);color:var(--accent)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+textarea{width:100%;font-family:var(--font-body);font-size:14px;line-height:1.7;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;resize:vertical}
+#prompt{height:420px}
+#src{height:160px;font-family:var(--font-num);font-size:12px}
+.done{font-size:14px;color:var(--accent);font-weight:700;min-height:1.6em}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+td.f{font-family:var(--font-num);font-size:13px}
+ul.plain{margin:0;padding-left:1.2em}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:12px 16px;font-size:14.5px}
+footer{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>投資見晴らしボードを、自分のPCで作る</h1>
+    <p class="lead">見本と同じ物が、頼み文を1回貼るだけで手元にできます。そのまま真似して、自分の銘柄に書き換えて使ってください。</p>
+    <div class="btnrow"><a class="btn sub" href="index.html">見本のダッシュボードを開く</a></div>
+  </header>
+
+  <section class="panel">
+    <h2>やることは3つ</h2>
+    <ol class="steps">
+      <li><div><b>下の頼み文をコピーする</b>「頼み文をコピー」を押すだけです。</div></li>
+      <li><div><b>自分のAIに貼って送る</b>Claude Code、Claude、ChatGPT、Gemini など、ファイルを作れるAIならどれでも。</div></li>
+      <li><div><b>できたHTMLを開いて、自分の数字に書き換える</b>白い枠の数字は画面の上でそのまま直せます。</div></li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>AIに貼る頼み文</h2>
+    <div class="btnrow"><button id="copyPrompt">頼み文をコピー</button></div>
+    <p class="done" id="donePrompt" role="status"></p>
+    <textarea id="prompt" readonly aria-label="AIに貼る頼み文">次のページと同じ「投資ポートフォリオのダッシュボード」を、わたしのPCで動く1枚のHTMLファイルとして作ってください。
+
+■お手本（ソースを読んで、そのまま土台にしてかまいません）
+https://okemonogatari-hash.github.io/share-box-2/friend-share-g-pqa5zrl5ooyteke6/index.html
+※このURLを開けない場合はそう言ってください。ページの中身（HTML）を貼って渡します。
+
+■作ってほしい物
+・1枚のHTML（CSSとJavaScriptも中に書く。サーバー不要で、ダブルクリックで開ける）
+・保有銘柄の表を画面の上で書き換えられる（銘柄名／資産クラス／数量／取得単価／現在値／1株あたり年間配当）。銘柄の追加と削除もできる
+・表を書き換えると、次の6つが全部つながって変わる
+　1. 上の4つの数字：評価額、含み損益（額と％）、年間配当、配当利回り
+　2. 「投資してから、どれだけ増えたか」：増えた額の大きい数字と、月ごとの棒グラフ（棒の下が入れたお金、上が増えた分）
+　3. 配分の円グラフ（資産クラス別／銘柄別を切り替え）
+　4. 目標の配分とのズレと、売らずに買い足しだけで目標に近づける金額
+　5. 配当が月の生活費の何％に届いているか
+　6. いまの見どころ（偏り／配分のズレ／含み損／稼ぎ頭／配当の偏り）
+・入れた数字はブラウザの中（localStorage）に保存して、開き直しても残る
+・「上げ＝赤／上げ＝緑」の切り替え
+・明るい配色。スマホの幅でも横にはみ出さない
+
+■計算
+・評価額＝数量×現在値　取得額＝数量×取得単価　含み損益＝評価額−取得額
+・年間配当＝数量×1株あたり年間配当　配当利回り＝年間配当÷評価額
+・買い足し案：（評価額の合計＋買い足し資金）×目標比率 から いまの額 を引き、足りないクラスにだけ、足りない額に比例して資金を配る
+・配当の届き具合＝（年間配当÷12）÷月の生活費
+
+■進め方
+1. まずお手本と同じ物を作り、サンプルの数字のままブラウザで開いて、動くことを確かめてから見せてください
+2. 動いたら、わたしの保有銘柄を聞いてください。証券会社のIDとパスワードは渡しません。数字は手で入れるか、証券会社から落としたCSVで渡します
+3. 最後に、ファイルの保存場所と開き方を教えてください</textarea>
+  </section>
+
+  <section class="panel">
+    <h2>AIがURLを開けなかった時</h2>
+    <p>見本の中身（HTML）をまるごとコピーして、頼み文のあとに貼ってください。1枚のファイルなので、これだけで同じ物が作れます。</p>
+    <div class="btnrow"><button id="copySrc" class="sub">見本の中身（HTML）をまるごとコピー</button></div>
+    <p class="done" id="doneSrc" role="status"></p>
+    <textarea id="src" readonly hidden aria-label="見本のHTML"></textarea>
+    <p class="lead" style="font-size:14px">AIを使わない場合は、見本のページで右クリック →「名前を付けてページを保存」でも、そのまま手元で動きます。</p>
+  </section>
+
+  <section class="panel">
+    <h2>中身のつくり</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>場所</th><th>出しているもの</th><th>計算</th></tr></thead>
+        <tbody>
+          <tr><td>上の4つの数字</td><td>評価額・含み損益・年間配当・利回り</td><td class="f">数量×現在値 ／ 評価額−取得額</td></tr>
+          <tr><td>どれだけ増えたか</td><td>増えた額と、月ごとの棒</td><td class="f">棒の下＝入れたお金、上＝評価額−入れたお金</td></tr>
+          <tr><td>配分</td><td>資産クラス別・銘柄別の円グラフ</td><td class="f">それぞれの評価額÷合計</td></tr>
+          <tr><td>目標に整える</td><td>ズレと買い足しの金額</td><td class="f">(合計＋資金)×目標％−いまの額</td></tr>
+          <tr><td>配当</td><td>生活費に届いている割合</td><td class="f">(年間配当÷12)÷月の生活費</td></tr>
+          <tr><td>見どころ</td><td>偏り・ズレ・含み損などの一言</td><td class="f">3割超え、5ポイント超えなどの決まり</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="font-size:14px;margin-top:10px">1〜11月の棒はサンプルの記録です。自分用にする時は、月に一度その日の「入れたお金」と「評価額」を書き足していくと、自分の棒グラフが育っていきます。</p>
+  </section>
+
+  <section class="panel">
+    <h2>できたあと、AIにこう頼むと育ちます</h2>
+    <ul class="plain">
+      <li>「証券会社から落としたCSVを読み込んで、保有表を自動で埋めて」</li>
+      <li>「毎月の評価額を記録して、棒グラフを自分の記録にして」</li>
+      <li>「新NISAの枠をあといくら使えるかも出して」</li>
+      <li>「米国株はドルで入れて、円に直して合計して」</li>
+      <li>「見どころを、もっと自分の言葉っぽい文章にして」</li>
+    </ul>
+  </section>
+
+  <p class="note">見本の銘柄と数字は架空のサンプルで、実際の株価とはつながっていません。売買をすすめるものではありません。証券会社のIDやパスワードは、AIにも他の人にも渡さないでください。</p>
+  <footer>このページと見本は、自由に真似して作り替えてかまいません。</footer>
+</div>
+<script>
+(function(){
+  function copy(text,ta,done,msg){
+    function ok(){done.textContent=msg;}
+    function fb(){ta.hidden=false;ta.focus();ta.select();done.textContent="自動でコピーできませんでした。選ばれている文字を、そのままコピーしてください。";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb);}else{fb();}
+  }
+  var p=document.getElementById("prompt");
+  document.getElementById("copyPrompt").addEventListener("click",function(){
+    copy(p.value,p,document.getElementById("donePrompt"),"コピーしました。AIの入力欄に貼って送ってください。");
+  });
+  var s=document.getElementById("src"),ds=document.getElementById("doneSrc"),cache="";
+  fetch("index.html").then(function(r){return r.ok?r.text():"";}).then(function(t){cache=t;s.value=t;}).catch(function(){});
+  document.getElementById("copySrc").addEventListener("click",function(){
+    if(!cache){ds.textContent="中身を読み込めませんでした。見本のページで右クリック →「ページのソースを表示」から全部コピーしてください。";return;}
+    copy(cache,s,ds,"コピーしました。頼み文のあとに貼って送ってください。");
+  });
+})();
+</script>
+</body>
+</html>
