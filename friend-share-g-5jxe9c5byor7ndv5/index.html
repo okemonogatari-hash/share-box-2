@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>【モック】12/14 AIブース座談会 第2回 スライド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--y:#F8D548;--ink:#2c2c2e;--sub:#6e6e73;--blue:#2A78DD}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#fff;overflow:hidden}
+  body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink)}
+  /* 1920×1080 の台紙を画面に合わせて縮める */
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+  .s{position:absolute;inset:0;background:#fff;overflow:hidden}
+  .js-ready .s{display:none}
+  .js-ready .s.on{display:block}
+  .yel{background:var(--y)}
+  .no{position:absolute;right:56px;bottom:40px;font-size:28px;font-weight:700;color:rgba(0,0,0,.3)}
+  .icon{border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 4px var(--ink);object-fit:cover;background:#fff}
+  /* 丸数字：文字の上下の余白の差をならして、まん中に見せる */
+  .num{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900;line-height:1;padding-bottom:.1em;flex:none}
+  .h{position:absolute;left:120px;top:64px;display:flex;align-items:center;gap:36px;font-size:84px;font-weight:900;line-height:1.2}
+  .h .num{width:110px;height:110px;font-size:64px;background:var(--ink);color:#fff}
+  .cat{position:absolute;bottom:0}
+
+  /* 1 表紙 */
+  #s1 .left{position:absolute;left:0;top:0;width:1100px;height:100%;padding:120px 0 0 120px;z-index:1}
+  #s1 .right{position:absolute;right:0;top:0;width:620px;height:100%;background:var(--y)}
+  #s1 .kicker{font-size:34px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+  #s1 .pill{display:inline-block;margin-top:28px;background:var(--ink);color:#fff;font-size:40px;font-weight:900;padding:10px 34px;border-radius:999px}
+  #s1 .theme{font-size:92px;font-weight:900;line-height:1.22;margin-top:34px}
+  #s1 .when{margin-top:40px;font-size:56px;font-weight:900}
+  #s1 .when span{font-size:40px;margin-left:6px}
+  #s1 .who{position:absolute;left:120px;top:770px;display:flex;align-items:flex-start;gap:30px;z-index:1}
+  #s1 .p{text-align:center}
+  #s1 .p img{width:130px;height:130px;border-width:6px;box-shadow:0 0 0 3px var(--ink)}
+  #s1 .p span{display:block;font-size:28px;font-weight:900;margin-top:10px;white-space:nowrap}
+  #s1 .p.mc{margin-left:24px;padding-left:44px;border-left:4px dashed #c7c7cc}
+  #s1 .p.mc i{display:block;font-style:normal;font-size:24px;font-weight:900;color:var(--sub);margin-top:2px}
+  /* みらいねこは白と黄色の境目をまたぐ */
+  #s1 .cover{position:absolute;right:20px;top:110px;width:820px;z-index:2}
+  #s1 .soon{position:absolute;right:110px;bottom:70px;z-index:3;display:flex;align-items:center;gap:20px;background:var(--ink);color:#fff;font-size:50px;font-weight:900;padding:20px 50px 22px 40px;border-radius:999px;box-shadow:0 10px 0 rgba(0,0,0,.18);animation:bob 2.4s ease-in-out infinite}
+  #s1 .soon b{width:30px;height:30px;border-radius:50%;background:#FF5A5F;animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.6);opacity:.4}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* 2 チャット */
+  #s2 .big{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:120px;font-weight:900;line-height:1.25}
+  #s2 .sub{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:54px;font-weight:700}
+  #s2 .chips{position:absolute;left:0;right:0;top:650px;display:flex;justify-content:center;gap:44px}
+  #s2 .chip{position:relative;background:#fff;border:5px solid var(--ink);border-radius:30px;padding:22px 54px;font-size:56px;font-weight:900}
+  /* 吹き出しのしっぽ：白い四角を45度回して、右と下だけ線を付ける（枠とつながって見える） */
+  #s2 .chip svg{position:absolute;left:50%;top:100%;width:44px;height:30px;margin:2px 0 0 -22px;overflow:visible}
+  #s2 .popl{left:-30px;width:440px}
+  #s2 .popr{right:-20px;width:400px}
+
+  /* 3 目次 */
+  #s3 ol{position:absolute;left:120px;top:300px;list-style:none}
+  #s3 li{display:flex;align-items:center;gap:44px;font-size:76px;font-weight:900;margin-bottom:64px}
+  #s3 li .num{width:130px;height:130px;background:var(--y);font-size:68px}
+  #s3 .cat{right:60px;width:440px}
+
+  /* 4 自己紹介 */
+  #s4 .row{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:70px}
+  #s4 .p{width:340px;text-align:center}
+  #s4 .p img{width:300px;height:300px}
+  #s4 .p b{display:block;font-size:60px;font-weight:900;margin-top:28px}
+  #s4 .p small{display:block;font-size:34px;font-weight:700;color:var(--sub);margin-top:8px}
+  #s4 .foot{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;align-items:center;gap:26px}
+  #s4 .foot .lab{font-size:42px;font-weight:900;margin-right:10px}
+  #s4 .foot span{display:flex;align-items:center;gap:16px;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:14px 40px 14px 16px;font-size:46px;font-weight:900}
+  #s4 .foot span .num{width:62px;height:62px;font-size:34px;background:var(--ink);color:#fff}
+
+  /* 5・6 本題 */
+  .topic .h{font-size:88px}
+  .topic .q{position:absolute;left:120px;top:400px}
+  .topic .q p{width:fit-content;font-size:56px;font-weight:900;line-height:1.4;padding:32px 52px;background:#fff;border:5px solid var(--ink);border-radius:30px;margin-bottom:40px}
+  .topic .q p b{color:var(--blue);margin-right:22px}
+  .topic .cat{right:110px;width:440px}
+
+  /* 7 お知らせ */
+  #s7 .h{top:56px}
+  #s7 .box{position:absolute;top:210px;width:820px;height:730px;background:#fff;border:5px solid var(--ink);border-radius:40px;padding:52px 60px}
+  #s7 .b1{left:100px} #s7 .b2{right:100px}
+  #s7 .lab{display:inline-block;background:var(--ink);color:#fff;font-size:34px;font-weight:900;padding:8px 28px;border-radius:999px}
+  #s7 .date{font-size:44px;font-weight:700;color:var(--sub);margin-top:34px}
+  #s7 .theme2{font-size:62px;font-weight:900;line-height:1.3;margin:10px 0 34px}
+  #s7 .row{display:flex;gap:22px}
+  #s7 .row div{width:118px;text-align:center;font-size:26px;font-weight:900;white-space:nowrap}
+  #s7 .row img{width:104px;height:104px;border-width:5px;box-shadow:0 0 0 3px var(--ink);margin-bottom:8px}
+  #s7 .hash{font-size:80px;font-weight:900;color:var(--blue);margin:34px 0 0;word-break:break-all}
+  #s7 .b2 p{font-size:38px;font-weight:700;line-height:1.55;margin-top:40px;padding-top:36px;border-top:4px dashed #d2d2d7;width:420px}
+  #s7 .b2 img{position:absolute;right:20px;bottom:20px;width:300px}
+  #s7 .thanks{position:absolute;left:0;right:0;bottom:28px;text-align:center;font-size:58px;font-weight:900}
+
+  /* ── 12/14 モックで足した分 ── */
+  .mock{position:fixed;left:12px;top:10px;z-index:9;background:#FF5A5F;color:#fff;font:900 14px/1 "Noto Sans JP",sans-serif;padding:7px 12px;border-radius:999px}
+  #s1 .theme{font-size:84px}
+  /* 資質ってなに？ */
+  #sA .lead{position:absolute;left:120px;top:250px;font-size:60px;font-weight:900;line-height:1.5}
+  #sA .lead em{font-style:normal;background:linear-gradient(transparent 62%,var(--y) 62%)}
+  #sA .cards{position:absolute;left:120px;top:560px;display:flex;gap:36px}
+  #sA .cards div{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:30px 44px;font-size:44px;font-weight:900;line-height:1.4}
+  #sA .cards small{display:block;font-size:30px;font-weight:700;color:var(--sub);margin-top:6px}
+  #sA .cat{right:60px;width:400px}
+  /* 自己紹介＋資質 */
+  #s4 .row{top:250px;gap:50px}
+  #s4 .p img{width:240px;height:240px}
+  #s4 .p b{font-size:54px;margin-top:20px}
+  #s4 .tags{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+  .tag{display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:6px 26px;font-size:32px;font-weight:900;white-space:nowrap}
+  #s4 .foot{bottom:60px}
+  /* ペアの回 */
+  .pair{position:absolute;left:120px;top:230px;display:flex;align-items:center;gap:36px}
+  .pair .who{display:flex;align-items:center;gap:22px;background:var(--y);border-radius:999px;padding:14px 44px 14px 14px}
+  .pair .who img{width:120px;height:120px;border-width:5px;box-shadow:0 0 0 3px var(--ink)}
+  .pair .who b{display:block;font-size:42px;font-weight:900;line-height:1.2}
+  .pair .who small{display:block;font-size:30px;font-weight:700}
+  .pair .x{font-size:64px;font-weight:900;color:var(--sub)}
+  .topic .q.low{top:460px}
+  .topic .q.low p{font-size:52px;padding:28px 48px;margin-bottom:32px}
+  .topic .cat.sm{width:360px;right:70px}
+  /* みんなへ */
+  #sM .big{position:absolute;left:0;right:0;top:230px;text-align:center;font-size:96px;font-weight:900;line-height:1.3}
+  #sM .ab{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:60px}
+  #sM .ab div{width:640px;background:#fff;border:5px solid var(--ink);border-radius:36px;padding:36px 20px;text-align:center;font-size:54px;font-weight:900;line-height:1.35}
+  #sM .ab div i{display:block;font-style:normal;font-size:40px;color:var(--blue)}
+  #sM .sub{position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:46px;font-weight:700}
+  #s7 .theme2{font-size:54px}
+  #s3 .cat{width:320px;right:40px}
+  /* テーマ別トーク */
+  .theme .tno{position:absolute;left:120px;top:226px;background:var(--y);font-size:40px;font-weight:900;padding:6px 34px;border-radius:999px}
+  .theme .q.one{top:320px}
+  .theme .q.one p{font-size:64px;margin:0}
+  .theme .ab{position:absolute;left:120px;top:640px;display:flex;gap:40px}
+  .theme .ab div{width:620px;background:var(--y);border-radius:30px;padding:26px 20px 30px;text-align:center;font-size:50px;font-weight:900;line-height:1.35}
+  .theme .ab i{display:block;font-style:normal;font-size:40px;color:var(--blue)}
+  .theme .ask{position:absolute;left:120px;top:920px;font-size:44px;font-weight:900}
+  .theme .memo{position:absolute;left:120px;top:990px;font-size:30px;font-weight:700;color:var(--sub)}
+  .theme .cat.sm{width:380px;right:50px}
+  /* 問い＋資質で見ると */
+  .theme .q.one{top:250px}
+  .theme .q.one p{font-size:72px}
+  .theme .ab{top:620px}
+  .theme .ab div{font-size:52px}
+  .theme .ask{top:930px}
+  .sv .box{position:absolute;top:220px;width:780px;height:640px;background:#fff;border:5px solid var(--ink);border-radius:40px;padding:44px 50px}
+  .sv .b1{left:110px} .sv .b2{right:110px}
+  .sv .x{position:absolute;left:0;right:0;top:480px;text-align:center;font-size:90px;font-weight:900}
+  .sv .lab{display:inline-block;background:var(--ink);color:#fff;font-size:32px;font-weight:900;padding:6px 26px;border-radius:999px}
+  .sv .t{font-size:60px;font-weight:900;line-height:1.3;margin-top:22px;color:var(--blue)}
+  .sv .box p{font-size:38px;font-weight:700;line-height:1.5;margin-top:14px}
+  .sv .ppl{position:absolute;left:50px;bottom:36px;display:flex;gap:30px}
+  .sv .ppl div{text-align:center;width:190px}
+  .sv .ppl img{width:130px;height:130px;border-width:5px;box-shadow:0 0 0 3px var(--ink)}
+  .sv .ppl b{display:block;font-size:30px;font-weight:900;margin-top:6px;white-space:nowrap}
+  .sv .ppl small{display:block;font-size:24px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .sv .foot2{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:52px;font-weight:900}
+  #sE .big{position:absolute;left:120px;top:230px;font-size:130px;font-weight:900}
+  #sE .sub{position:absolute;left:120px;top:480px;font-size:60px;font-weight:700;line-height:1.6}
+  #sE .sub em{font-style:normal;font-weight:900;background:linear-gradient(transparent 62%,var(--y) 62%)}
+  #sE .cat{right:80px;width:440px}
+  #s7 .names{display:flex;gap:16px;flex-wrap:wrap}
+  #s7 .mcn{font-size:34px;font-weight:700;color:var(--sub);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="mock">モック（中身はこれから直します）</div>
+<div id="stage">
+
+  <!-- 1 表紙 -->
+  <section class="s on" id="s1">
+    <div class="left">
+      <div class="kicker">お金の勉強フェス2027 ｜ AIブース</div>
+      <div class="pill">AIブース座談会 第2回</div>
+      <div class="theme">資質で見る、<br>自分に合った<br>AIとの付き合い方</div>
+      <div class="when">12/14（月）21:00<span>〜21:30</span></div>
+      <div class="who" style="top:800px">
+        <div class="p"><img class="icon" src="img/15.jpg" alt=""><span>くまさん</span></div>
+        <div class="p"><img class="icon" src="img/04.jpg" alt=""><span>かずまるさん</span></div>
+        <div class="p"><img class="icon" src="img/01.jpg" alt=""><span>なるさん</span></div>
+        <div class="p"><img class="icon" src="img/13.jpg" alt=""><span>ますまるさん</span></div>
+        <div class="p mc"><img class="icon" src="img/16.jpg" alt=""><span>おけもん</span><i>MC</i></div>
+      </div>
+    </div>
+    <div class="right"></div>
+    <img class="cover" src="img/neko_cover.png" alt="みらいねこ">
+    <div class="soon"><b></b>まもなく始まります</div>
+  </section>
+
+  <!-- 2 チャットのお願い（第1回と同じ） -->
+  <section class="s yel" id="s2">
+    <div class="big">チャットで<br>どんどん話しかけてね！</div>
+    <div class="sub">質問や感想、ツッコミ大歓迎です！</div>
+    <div class="chips">
+      <div class="chip">質問</div><div class="chip">感想</div><div class="chip">ツッコミ</div>
+    </div>
+    <img class="cat popl" src="img/neko_pop_left.png" alt="">
+    <img class="cat popr" src="img/neko_pop_right.png" alt="">
+    <div class="no">2</div>
+  </section>
+
+  <!-- 3 目次 -->
+  <section class="s" id="s3">
+    <div class="h">今日のお話</div>
+    <ol>
+      <li><span class="num">1</span>自己紹介と、わたしの資質</li>
+      <li><span class="num">2</span>旅行の決め方、どうしてる？</li>
+      <li><span class="num">3</span>AIは友だち？ それとも道具？</li>
+    </ol>
+    <img class="cat" src="img/neko_hello.png" alt="">
+    <div class="no">3</div>
+  </section>
+
+  <!-- 4 資質ってなに？ -->
+  <section class="s" id="sA">
+    <div class="h">「資質」ってなに？</div>
+    <div class="lead">がんばらなくても、<br><em>つい自然にやってしまうこと</em>。</div>
+    <div class="cards">
+      <div>34種類ある<small>ストレングスファインダーの診断</small></div>
+      <div>良い・悪いはない<small>あるのは「違い」だけ</small></div>
+      <div>AIの使い方にも出る<small>今日はここを見ます</small></div>
+    </div>
+    <div class="no">4</div>
+  </section>
+
+  <!-- 5 自己紹介＋資質 -->
+  <section class="s yel" id="s4">
+    <div class="h"><span class="num">1</span>自己紹介と、わたしの資質</div>
+    <div class="row">
+      <div class="p"><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><div class="tags"><span class="tag">収集心</span><span class="tag">親密性</span><span class="tag">着想</span></div></div>
+      <div class="p"><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">公平性</span><span class="tag">規律性</span></div></div>
+      <div class="p"><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">コミュニケーション</span><span class="tag">競争性</span></div></div>
+      <div class="p"><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><div class="tags"><span class="tag">最上志向</span><span class="tag">親密性</span><span class="tag">ポジティブ</span></div></div>
+    </div>
+    <div class="foot"><em class="lab" style="font-style:normal">1人ずつ</em><span><i class="num" style="font-style:normal">1</i>お名前</span><span><i class="num" style="font-style:normal">2</i>ふだんやっていること</span><span><i class="num" style="font-style:normal">3</i>資質「あるある」</span></div>
+    <div class="no">5</div>
+  </section>
+
+  <!-- 問い1 -->
+  <section class="s topic theme" id="t1">
+    <div class="h"><span class="num">2</span>旅行の決め方</div>
+    <div class="q one"><p><b>Q</b>旅行に行くとき、<br>どうやって決めてる？</p></div>
+    <div class="ab"><div><i>A</i>ぜんぶ決めてから<br>出発する</div><div><i>B</i>行ってから<br>その場で決める</div></div>
+    <div class="ask">みんなはどっち？　チャットで教えてね！</div>
+    <img class="cat sm" src="img/neko_think.png" alt="">
+    <div class="no">6</div>
+  </section>
+
+  <!-- 問い1 資質で見ると -->
+  <section class="s yel sv" id="v1">
+    <div class="h">資質で見ると…</div>
+    <div class="box b1"><span class="lab">Aっぽい資質</span><div class="t">規律性・目標志向</div><p>段取りやゴールが決まっていると、<br>安心して楽しめる。</p><div class="ppl"><div><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><small>規律性 3番目</small></div><div><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><small>目標志向 6番目</small></div></div></div>
+    <div class="x">×</div>
+    <div class="box b2"><span class="lab">Bっぽい資質</span><div class="t">適応性・着想</div><p>その場の流れやひらめきで、<br>動くのが楽しい。</p><div class="ppl"><div><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><small>適応性 5番目</small></div><div><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><small>着想 3番目</small></div></div></div>
+    <div class="foot2">ほんとにそうなのか、4人に聞いてみよう！</div>
+    <div class="no">7</div>
+  </section>
+
+  <!-- 問い2 -->
+  <section class="s topic theme" id="t2">
+    <div class="h"><span class="num">3</span>AIとの距離感</div>
+    <div class="q one"><p><b>Q</b>AIとは、<br>どんなふうに付き合いたい？</p></div>
+    <div class="ab"><div><i>A</i>友だちみたいに<br>話しかけたい</div><div><i>B</i>道具として、やることを<br>やってくれたらいい</div></div>
+    <div class="ask">みんなはどっち？　チャットで教えてね！</div>
+    <img class="cat sm" src="img/neko_work.png" alt="">
+    <div class="no">8</div>
+  </section>
+
+  <!-- 問い2 資質で見ると -->
+  <section class="s yel sv" id="v2">
+    <div class="h">資質で見ると…</div>
+    <div class="box b1"><span class="lab">Aっぽい？</span><div class="t">親密性が、上のほう</div><p>少ない相手と、<br>深くじっくり付き合いたい。</p><div class="ppl"><div><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><small>2番目</small></div><div><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><small>2番目</small></div><div><img class="icon" src="img/16.jpg" alt=""><b>おけもん</b><small>4番目</small></div></div></div>
+    <div class="x">×</div>
+    <div class="box b2"><span class="lab">Bっぽい？</span><div class="t">親密性が、まんなか〜下</div><p>相手との近さよりも、<br>ほかのことが先にくる。</p><div class="ppl"><div><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><small>17番目</small></div><div><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><small>26番目</small></div></div></div>
+    <div class="foot2">AIにも「親密性」は出る？　答え合わせしてみよう！</div>
+    <div class="no">9</div>
+  </section>
+
+  <!-- 10 まとめ -->
+  <section class="s" id="sE">
+    <div class="big">違うから、おもしろい。</div>
+    <div class="sub">旅行の決め方が人それぞれなように、<br>AIとの付き合い方も、<em>自分に合うやり方でOK！</em></div>
+    <img class="cat" src="img/neko_hello.png" alt="">
+    <div class="no">10</div>
+  </section>
+
+  <!-- 10 お知らせ -->
+  <section class="s yel" id="s7">
+    <div class="h">お知らせ</div>
+    <div class="box b1">
+      <span class="lab">次回の座談会</span>
+      <div class="date">12/21（月）21:00〜21:30</div>
+      <div class="theme2">はじめまして！<br>わたしとAIの出会い<br>〜ガチ勢になったきっかけ</div>
+      <div class="names"><span class="tag">助手</span><span class="tag">ゆな</span><span class="tag">きたしょー</span></div>
+      <div class="mcn">MC：ますまる</div>
+    </div>
+    <div class="box b2">
+      <span class="lab">今日の感想、つぶやいてね！</span>
+      <div class="hash">#AIブース座談会</div>
+      <p>交流チャットでは、<br>メンバーの自己紹介が<br>毎日つづいています！</p>
+      <img src="img/neko_thanks.png" alt="">
+    </div>
+    <div class="thanks">ありがとうございました！</div>
+    <div class="no">11</div>
+  </section>
+
+</div>
+<script>
+  document.documentElement.classList.add("js-ready");
+  const S=[...document.querySelectorAll(".s")]; let i=0;
+  const stage=document.getElementById("stage");
+  function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+  function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle("on",j===i));history.replaceState(null,"","#"+(i+1))}
+  addEventListener("resize",fit);fit();
+  addEventListener("keydown",e=>{
+    if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();go(i+1)}
+    if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(e.key)){e.preventDefault();go(i-1)}
+    if(e.key==="f")document.documentElement.requestFullscreen?.();
+  });
+  addEventListener("click",e=>go(e.clientX<innerWidth/4?i-1:i+1));
+  const h=parseInt(location.hash.slice(1));if(h)go(h-1);
+</script>
+</body>
+</html>
