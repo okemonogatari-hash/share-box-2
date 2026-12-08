@@ -172,21 +172,21 @@
   #sE .sub{position:absolute;left:120px;top:480px;font-size:60px;font-weight:700;line-height:1.6}
   #sE .sub em{font-style:normal;font-weight:900;background:linear-gradient(transparent 62%,var(--y) 62%)}
   #sE .cat{right:80px;width:440px}
-  #sN{background:var(--ink);color:#fff}
-  #sN .yokoku{position:absolute;left:120px;top:90px;background:var(--y);color:var(--ink);font-size:52px;font-weight:900;padding:12px 44px;border-radius:999px}
-  #sN .who{position:absolute;left:120px;top:250px;width:300px;height:300px;border:10px solid #fff;border-radius:50%;object-fit:cover}
-  #sN .nanto{position:absolute;left:480px;top:250px;font-size:92px;font-weight:900}
-  #sN .nanto em{font-style:normal;color:var(--y)}
-  #sN .mcbig{position:absolute;left:480px;top:380px;font-size:170px;font-weight:900;color:var(--y);line-height:1.1}
-  #sN .info{position:absolute;left:120px;top:640px;right:520px}
-  #sN .info .date{font-size:50px;font-weight:900}
-  #sN .info .th{font-size:44px;font-weight:700;margin:14px 0 26px;line-height:1.4}
+  #sN .yokoku{position:absolute;left:120px;top:70px;background:var(--ink);color:#fff;font-size:46px;font-weight:900;padding:10px 40px;border-radius:999px}
+  #sN .card{position:absolute;left:100px;top:180px;width:1340px;height:600px;background:#fff;border:5px solid var(--ink);border-radius:40px}
+  #sN .who{position:absolute;left:56px;top:50px;width:200px;height:200px;border:6px solid var(--ink);border-radius:50%;object-fit:cover}
+  #sN .nanto{position:absolute;left:300px;top:62px;font-size:72px;font-weight:900;white-space:nowrap}
+  #sN .nanto em{font-style:normal;color:var(--blue)}
+  #sN .kin{position:absolute;left:300px;top:172px;font-size:44px;font-weight:700;color:var(--sub)}
+  #sN .info{position:absolute;left:56px;right:56px;top:300px;padding-top:30px;border-top:4px dashed #d2d2d7}
+  #sN .info .date{font-size:44px;font-weight:900}
+  #sN .info .th{font-size:38px;font-weight:700;margin:10px 0 22px;line-height:1.4}
   #sN .names{display:flex;gap:16px;align-items:center}
-  #sN .lab2{font-size:32px;font-weight:700;color:#c7c7cc;margin-right:8px}
-  #sN .tag{background:#fff;color:var(--ink)}
-  #sN .soon{position:absolute;left:120px;bottom:60px;font-size:64px;font-weight:900;color:var(--y);letter-spacing:.04em}
-  #sN .cat{position:absolute;right:60px;bottom:0;width:420px}
-  #sN .no{color:#8e8e93}
+  #sN .lab2{font-size:30px;font-weight:700;color:var(--sub);margin-right:8px}
+  #sN .cta{position:absolute;left:120px;top:820px;font-size:78px;font-weight:900;line-height:1.2}
+  #sN .cta small{display:block;font-size:38px;font-weight:700;margin-top:16px}
+  #sN .cat{position:absolute;right:70px;bottom:0;width:360px}
+  #sN .no{z-index:2}
   #s7 .names{display:flex;gap:16px;flex-wrap:wrap}
   #s7 .mcn{font-size:34px;font-weight:700;color:var(--sub);margin-top:22px}
 </style>
@@ -332,18 +332,20 @@
   </section>
 
   <!-- 12 次回予告 -->
-  <section class="s" id="sN">
+  <section class="s yel" id="sN">
     <div class="yokoku">次回予告</div>
-    <img class="icon who" src="img/13.jpg" alt="">
-    <div class="nanto">なんと、<em>ますまるさん</em>が…</div>
-    <div class="mcbig">MCに！？</div>
-    <div class="info">
-      <div class="date">12/21（月）21:00〜21:30</div>
-      <div class="th">はじめまして！わたしとAIの出会い 〜ガチ勢になったきっかけ</div>
-      <div class="names"><span class="lab2">ゲスト</span><span class="tag">助手</span><span class="tag">ゆな</span><span class="tag">きたしょー</span></div>
+    <div class="card">
+      <img class="icon who" src="img/13.jpg" alt="">
+      <div class="nanto">次回のMCは、<em>ますまるさん</em>！</div>
+      <div class="kin">ちょっぴり緊張しているみたい…</div>
+      <div class="info">
+        <div class="date">12/21（月）21:00〜21:30</div>
+        <div class="th">はじめまして！わたしとAIの出会い 〜ガチ勢になったきっかけ</div>
+        <div class="names"><span class="lab2">ゲスト</span><span class="tag">助手</span><span class="tag">ゆな</span><span class="tag">きたしょー</span></div>
+      </div>
     </div>
-    <div class="soon">Coming soon…</div>
-    <img class="cat" src="img/neko_pop_right.png" alt="">
+    <div class="cta">みんなで応援しに来てね！<small>聞くだけでも、チャットで「がんばれ〜」のひとことでも大歓迎</small></div>
+    <img class="cat" src="img/neko_hello.png" alt="">
     <div class="no">12</div>
   </section>
 
