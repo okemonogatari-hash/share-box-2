@@ -168,6 +168,21 @@
   #sE .sub{position:absolute;left:120px;top:480px;font-size:60px;font-weight:700;line-height:1.6}
   #sE .sub em{font-style:normal;font-weight:900;background:linear-gradient(transparent 62%,var(--y) 62%)}
   #sE .cat{right:80px;width:440px}
+  #sN{background:var(--ink);color:#fff}
+  #sN .yokoku{position:absolute;left:120px;top:90px;background:var(--y);color:var(--ink);font-size:52px;font-weight:900;padding:12px 44px;border-radius:999px}
+  #sN .who{position:absolute;left:120px;top:250px;width:300px;height:300px;border:10px solid #fff;border-radius:50%;object-fit:cover}
+  #sN .nanto{position:absolute;left:480px;top:250px;font-size:92px;font-weight:900}
+  #sN .nanto em{font-style:normal;color:var(--y)}
+  #sN .mcbig{position:absolute;left:480px;top:380px;font-size:170px;font-weight:900;color:var(--y);line-height:1.1}
+  #sN .info{position:absolute;left:120px;top:640px;right:520px}
+  #sN .info .date{font-size:50px;font-weight:900}
+  #sN .info .th{font-size:44px;font-weight:700;margin:14px 0 26px;line-height:1.4}
+  #sN .names{display:flex;gap:16px;align-items:center}
+  #sN .lab2{font-size:32px;font-weight:700;color:#c7c7cc;margin-right:8px}
+  #sN .tag{background:#fff;color:var(--ink)}
+  #sN .soon{position:absolute;left:120px;bottom:60px;font-size:64px;font-weight:900;color:var(--y);letter-spacing:.04em}
+  #sN .cat{position:absolute;right:60px;bottom:0;width:420px}
+  #sN .no{color:#8e8e93}
   #s7 .names{display:flex;gap:16px;flex-wrap:wrap}
   #s7 .mcn{font-size:34px;font-weight:700;color:var(--sub);margin-top:22px}
 </style>
@@ -295,24 +310,37 @@
     <div class="no">10</div>
   </section>
 
-  <!-- 10 お知らせ -->
+  <!-- 11 お知らせ -->
   <section class="s yel" id="s7">
     <div class="h">お知らせ</div>
     <div class="box b1">
-      <span class="lab">次回の座談会</span>
-      <div class="date">12/21（月）21:00〜21:30</div>
-      <div class="theme2">はじめまして！<br>わたしとAIの出会い<br>〜ガチ勢になったきっかけ</div>
-      <div class="names"><span class="tag">助手</span><span class="tag">ゆな</span><span class="tag">きたしょー</span></div>
-      <div class="mcn">MC：ますまる</div>
+      <span class="lab">交流チャットにも来てね！</span>
+      <div class="theme2">メンバーの自己紹介が<br>毎日つづいています</div>
+      <div class="mcn">リンクは、このあとチャット欄に貼ります</div>
     </div>
     <div class="box b2">
       <span class="lab">今日の感想、つぶやいてね！</span>
       <div class="hash">#AIブース座談会</div>
-      <p>交流チャットでは、<br>メンバーの自己紹介が<br>毎日つづいています！</p>
       <img src="img/neko_thanks.png" alt="">
     </div>
     <div class="thanks">ありがとうございました！</div>
     <div class="no">11</div>
+  </section>
+
+  <!-- 12 次回予告 -->
+  <section class="s" id="sN">
+    <div class="yokoku">次回予告</div>
+    <img class="icon who" src="img/13.jpg" alt="">
+    <div class="nanto">なんと、<em>ますまるさん</em>が…</div>
+    <div class="mcbig">MCに！？</div>
+    <div class="info">
+      <div class="date">12/21（月）21:00〜21:30</div>
+      <div class="th">はじめまして！わたしとAIの出会い 〜ガチ勢になったきっかけ</div>
+      <div class="names"><span class="lab2">ゲスト</span><span class="tag">助手</span><span class="tag">ゆな</span><span class="tag">きたしょー</span></div>
+    </div>
+    <div class="soon">Coming soon…</div>
+    <img class="cat" src="img/neko_pop_right.png" alt="">
+    <div class="no">12</div>
   </section>
 
 </div>
