@@ -320,7 +320,7 @@ main section{scroll-margin-top:44px}
 .nums li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 2px 8px;text-align:center;font-size:12.5px;color:var(--ink);line-height:1.35}
 .nums b{display:block;font-size:25px;color:var(--red);line-height:1.15;font-feature-settings:"tnum"}
 .nums b small{font-size:13px;margin-left:1px;color:var(--ink)}
-/* 席の案（2セット） */
+/* 席の案（3回） */
 .rt{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
 .rt button{font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--wood);background:#fff7e3;color:var(--ink);border-radius:99px;padding:6px 16px;cursor:pointer;white-space:nowrap}
 .rt button[aria-selected=true]{background:var(--wood);color:#fff6e2}
@@ -662,14 +662,14 @@ main section{scroll-margin-top:44px}
     at(bt(20),function(){fx(0);show("mgBg-ka",bok()+'<div class="mgKt mgkIn"><div class="mgT1 mgMaru">♪ 本日のリクエスト</div><div class="mgT2 mgMin mgKo">スナック両子</div><div class="mgT3 mgKo">唄　大阪のみんな（'+D.n+'人）<br>作詞　主催の4人</div><div class="mgDots"><i style="animation-delay:'+(B).toFixed(2)+'s">●</i><i style="animation-delay:'+(2*B).toFixed(2)+'s">●</i><i style="animation-delay:'+(3*B).toFixed(2)+'s">●</i><i style="animation-delay:'+(4*B-.05).toFixed(2)+'s">●</i></div></div>');});
     at(bt(24),function(){show("mgBg-ka",bok()+'<div class="mgKbar mgMaru">♪ スナック両子<br>唄：'+D.n+'人</div><div class="mgLy" style="bottom:calc(var(--u)*30)">'+kl("飲んで　食べて　話して",8.2,4*B-.1,0)+kl("今年を　楽しく　締めくくろ♪",7,4*B-.1,4*B)+'</div>');});
     at(bt(30),function(){var k=S.querySelector(".mgLy");if(k){k.style.transition="transform 1s cubic-bezier(.6,0,1,.6)";k.style.transform="scale(1.25)";}});
-    // ── 16.2秒：サビ頭。ミラーボールが降りてくる「1セット目」 ──
-    at(bt(32),function(){buildFx();fx(1);show("mgBg-nt",'<div class="mgBall"></div><div class="mgSet"><div class="mgS2 mgMaru mgkUp">9卓 × 5人</div><div class="mgS1 mgMaru mgNeon mgkSlam" style="animation-delay:.08s">1セット目</div><span class="mgKari">席の案（仮）</span></div>');flash();shake();confetti(40,80);});
+    // ── 16.2秒：サビ頭。ミラーボールが降りてくる「1回目」 ──
+    at(bt(32),function(){buildFx();fx(1);show("mgBg-nt",'<div class="mgBall"></div><div class="mgSet"><div class="mgS2 mgMaru mgkUp">9卓 × 5人</div><div class="mgS1 mgMaru mgNeon mgkSlam" style="animation-delay:.08s">1回目</div><span class="mgKari">席の案（仮）</span></div>');flash();shake();confetti(40,80);});
     // ── 17.2秒〜：A〜I卓の点呼（2拍ずつ・45人全員） ──
     var tb=["mgBg-pk","mgBg-nt","mgBg-rd","mgBg-nt","mgBg-gd","mgBg-nt","mgBg-pk","mgBg-rd","mgBg-nt"];
     D.r1.forEach(function(g,i){at(bt(34+2*i),function(){var bg=tb[i],dark=bg!=="mgBg-gd";
       var fs=g.map(function(m,k){var a=k*2.4+i;return '<div class="mgRf" style="--i:'+k+';--fx:'+(Math.cos(a)*60*u).toFixed(0)+'px;--fy:'+(Math.sin(a)*90*u).toFixed(0)+'px">'+fc(m,"",isHost(m[0])?"mgHostR":"")+(isHost(m[0])?'<span class="mgRib">主催</span>':'')+tag(m[1])+'</div>';}).join("");
       var pr="";for(var k=0;k<9;k++)pr+='<i class="'+(k===i?"mgCur":"")+'"></i>';
-      show(bg,'<div class="mgRcBg mgMin" style="'+(dark?"":"-webkit-text-stroke-color:rgba(43,30,25,.35)")+'">'+LET[i]+'</div><div class="mgRc'+(i%2?" mgL":"")+'"><div class="mgRcH"><div class="mgTk mgMaru '+(dark?"mgNeon":"")+'" style="'+(dark?"":"color:#2b1e19")+'">'+LET[i]+'卓</div></div><div class="mgRcF">'+fs+'</div><div class="mgProg">'+pr+'</div><span class="mgSetC">1セット目・席の案（仮）</span></div>');
+      show(bg,'<div class="mgRcBg mgMin" style="'+(dark?"":"-webkit-text-stroke-color:rgba(43,30,25,.35)")+'">'+LET[i]+'</div><div class="mgRc'+(i%2?" mgL":"")+'"><div class="mgRcH"><div class="mgTk mgMaru '+(dark?"mgNeon":"")+'" style="'+(dark?"":"color:#2b1e19")+'">'+LET[i]+'卓</div></div><div class="mgRcF">'+fs+'</div><div class="mgProg">'+pr+'</div><span class="mgSetC">1回目・席の案（仮）</span></div>');
       fx(i%3!==2);shake();});});
     // ── 26.2秒：9卓が並ぶ → 27.2秒「席がえ！」→ 顔がいっせいに入れ替わる ──
     at(bt(52),function(){fx(0);
@@ -682,10 +682,10 @@ main section{scroll-margin-top:44px}
       D.r2.forEach(function(g,ti){g.forEach(function(m,k){map2[m[0]]=seatXY(ti,k);});});
       var fh="",n=0;D.r1.forEach(function(g){g.forEach(function(m){var a=map1[m[0]],b=map2[m[0]]||a,j=(rnd()*2-1)*20*u;
         fh+='<div class="mgSw" style="--x1:'+(a[0]-fsz/2).toFixed(1)+'px;--y1:'+(a[1]-fsz/2).toFixed(1)+'px;--x2:'+(b[0]-fsz/2).toFixed(1)+'px;--y2:'+(b[1]-fsz/2).toFixed(1)+'px;--xm:'+((a[0]+b[0])/2-fsz/2+j).toFixed(1)+'px;--ym:'+((a[1]+b[1])/2-fsz/2-12*u).toFixed(1)+'px;--dl:'+((n%9)*.025).toFixed(3)+'s">'+fc(m,"width:"+fsz.toFixed(1)+"px;height:"+fsz.toFixed(1)+"px",isHost(m[0])?"mgHostR":"")+'</div>';n++;});});
-      show("mgBg-nt",'<div id="mgPs" style="position:absolute;inset:0"><div class="mgGrid mgkUp">'+cells+fh+'</div></div><div class="mgGh" id="mgGh"><b class="mgMaru mgNeonY mgkSlam">1セット目</b><span class="mgKari">ピンクの輪＝主催・席の案（仮）</span></div>');});
+      show("mgBg-nt",'<div id="mgPs" style="position:absolute;inset:0"><div class="mgGrid mgkUp">'+cells+fh+'</div></div><div class="mgGh" id="mgGh"><b class="mgMaru mgNeonY mgkSlam">1回目</b><span class="mgKari">ピンクの輪＝主催・席の案（仮）</span></div>');});
     at(bt(54),function(){add('<div class="mgBang mgMaru">席がえ！</div>');flash();shake();buildFx();fx(1);});
     at(bt(55),function(){S.querySelectorAll(".mgSw").forEach(function(e){e.classList.add("mgGo");});});
-    at(bt(57),function(){var g=document.getElementById("mgGh");if(g)g.innerHTML='<b class="mgMaru mgNeon mgkSlam">2セット目</b><span class="mgKari">主催の4人は、毎回べつの卓へ</span>';shake();confetti(30,80);
+    at(bt(57),function(){var g=document.getElementById("mgGh");if(g)g.innerHTML='<b class="mgMaru mgNeon mgkSlam">2回目</b><span class="mgKari">主催の4人は、毎回べつの卓へ</span>';shake();confetti(30,80);
       var ps=document.getElementById("mgPs");if(ps)ps.classList.add("mgPush");});
     // ── 30.2秒：主催のことば（カラオケの字幕で） ──
     at(bt(60),function(){fx(0);var hs=D.hosts.map(function(m,i){return fc(m,"animation-delay:"+(i*.12).toFixed(2)+"s",'mgHostR');}).join("");
@@ -752,13 +752,13 @@ main section{scroll-margin-top:44px}
     <div class="backbar"><b>スナック両子</b></div>
     <ul class="mama"><li><a href="#p-TVLUqeYF2nR2gp36uUmJNJkV6aw1" data-id="TVLUqeYF2nR2gp36uUmJNJkV6aw1"><span class="fc ic-TVLUqeYF"></span>たいさん</a></li><li><a href="#p-4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-id="4rqpDmdILdN9Q6hA5zBWC6nUVPh1"><span class="fc ic-4rqpDmdI"></span>のおらさん</a></li><li><a href="#p-rFqSH91UR4RninwejYXmD9S64HJ2" data-id="rFqSH91UR4RninwejYXmD9S64HJ2"><span class="fc ic-rFqSH91U"></span>とらまめさん</a></li><li><a href="#p-bsiQxYzfrSXq4NNlOl7IGn35YO13" data-id="bsiQxYzfrSXq4NNlOl7IGn35YO13"><span class="fc ic-bsiQxYzf"></span>おけもんさん</a></li></ul>
     <p class="counter">主催の4人は、べつべつの卓へ</p>
-    <div class="rt" role="tablist" aria-label="何セット目の席を見るか"><button type="button" role="tab" aria-selected="true" data-r="1">1セット目</button><button type="button" role="tab" aria-selected="false" data-r="2">2セット目</button></div>
-    <p class="rt-cap">席の案（仮）です。9卓・2セットで、いろんな人と話せる分け方にしています。</p>
-    <ul class="tables" id="tables"><li class="tb"><b>A卓</b><div class="seats"><a class="fc hostf ic-TVLUqeYF" data-id="TVLUqeYF2nR2gp36uUmJNJkV6aw1" data-name="たいさん" data-lead="このアイコンを見かけたら、ぜひ声をかけてください！" data-t1="0" data-t2="1" href="#p-TVLUqeYF2nR2gp36uUmJNJkV6aw1" aria-label="たいさんのことばへ" title="たいさん"></a><a class="fc ic-Wv1C84Nq" data-id="Wv1C84Nqd8Va99LfH4iIcIkRwRL2" data-name="ゆずさん" data-lead="私も早く与える側になって周りの人たちを幸せにしたいです" data-t1="0" data-t2="4" href="#p-Wv1C84Nqd8Va99LfH4iIcIkRwRL2" aria-label="ゆずさんのことばへ" title="ゆずさん"></a><a class="fc ic-yXtxo7of" data-id="yXtxo7of87YB3gQ21CwXIi5ilsw1" data-name="しまうま１３さん" data-lead="海外の本物のコインを使って、アクセサリーを制作・販売しています。" data-t1="0" data-t2="0" href="#p-yXtxo7of87YB3gQ21CwXIi5ilsw1" aria-label="しまうま１３さんのことばへ" title="しまうま１３さん"></a><a class="fc ic-IWNVoais" data-id="IWNVoaisFGTWLCL1cmdexMbNbrB2" data-name="よしさん" data-lead="人生、後悔のないように新しいことにチャレンジしていきたいです！" data-t1="0" data-t2="2" href="#p-IWNVoaisFGTWLCL1cmdexMbNbrB2" aria-label="よしさんのことばへ" title="よしさん"></a><a class="fc ic-kjzrOKJd" data-id="kjzrOKJdoYUwXVd4bt2q8scnCxg1" data-name="はづきさん" data-lead="「頑張らないと回らない毎日」を少しずつイージーモードにする方法を考えています" data-t1="0" data-t2="3" href="#p-kjzrOKJdoYUwXVd4bt2q8scnCxg1" aria-label="はづきさんのことばへ" title="はづきさん"></a></div></li><li class="tb"><b>B卓</b><div class="seats"><a class="fc ic-KbHZEZQG" data-id="KbHZEZQG5SaVEsHUuhSUSLGpaxz2" data-name="はるくさん" data-lead="旅先でよく台風に遭遇します" data-t1="1" data-t2="3" href="#p-KbHZEZQG5SaVEsHUuhSUSLGpaxz2" aria-label="はるくさんのことばへ" title="はるくさん"></a><a class="fc ic-5sekD2Vb" data-id="5sekD2VbONaWeno666bSWjRRIGU2" data-name="ナンディさん" data-lead="旅しながら暮らしていきたいです。" data-t1="1" data-t2="5" href="#p-5sekD2VbONaWeno666bSWjRRIGU2" aria-label="ナンディさんのことばへ" title="ナンディさん"></a><a class="fc ic-cdXXK3oJ" data-id="cdXXK3oJlkRKWCKmoHDZonfxqPt1" data-name="いりーさん" data-lead="いつでも気軽に声をかけてくださーい" data-t1="1" data-t2="1" href="#p-cdXXK3oJlkRKWCKmoHDZonfxqPt1" aria-label="いりーさんのことばへ" title="いりーさん"></a><a class="fc ic-4JgqEVBh" data-id="4JgqEVBhJbefiXpaCtbJR7JkGQF2" data-name="れいさん" data-lead="1クリック減らすために、めちゃくちゃ試行錯誤します。" data-t1="1" data-t2="4" href="#p-4JgqEVBhJbefiXpaCtbJR7JkGQF2" aria-label="れいさんのことばへ" title="れいさん"></a><a class="fc ic-SjauvUxQ" data-id="SjauvUxQXfS2iBinznqAcW5IJb62" data-name="だぁーさん" data-lead="頼まれごとは試されごと" data-t1="1" data-t2="2" href="#p-SjauvUxQXfS2iBinznqAcW5IJb62" aria-label="だぁーさんのことばへ" title="だぁーさん"></a></div></li><li class="tb"><b>C卓</b><div class="seats"><a class="fc hostf ic-4rqpDmdI" data-id="4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-name="のおらさん" data-lead="色んな事に興味があるので、どこでもすぐ行きます！" data-t1="2" data-t2="3" href="#p-4rqpDmdILdN9Q6hA5zBWC6nUVPh1" aria-label="のおらさんのことばへ" title="のおらさん"></a><a class="fc ic-9ZlPK8Sl" data-id="9ZlPK8Sl3NXlsGudJRiBqzftQek1" data-name="まこさん" data-lead="人と話すこと自体は好きです！" data-t1="2" data-t2="2" href="#p-9ZlPK8Sl3NXlsGudJRiBqzftQek1" aria-label="まこさんのことばへ" title="まこさん"></a><a class="fc ic-ANsKWzWS" data-id="ANsKWzWSksaTGen6y5BD035gGlh2" data-name="ダンライさん" data-lead="「人と会うのは楽しい！」と再確認しました。" data-t1="2" data-t2="4" href="#p-ANsKWzWSksaTGen6y5BD035gGlh2" aria-label="ダンライさんのことばへ" title="ダンライさん"></a><a class="fc ic-G0PjWDu0" data-id="G0PjWDu0bOeHXioRfe4wErdCWQ43" data-name="ミナトさん" data-lead="業務の仕組み化や効率化を考えるのが好きです" data-t1="2" data-t2="6" href="#p-G0PjWDu0bOeHXioRfe4wErdCWQ43" aria-label="ミナトさんのことばへ" title="ミナトさん"></a><a class="fc ic-VgkYmQVf" data-id="VgkYmQVf2DdEjXJqY7Esdde7Tqx1" data-name="イシケンさん" data-lead="難しいことほど、はまってしまう好奇心" data-t1="2" data-t2="5" href="#p-VgkYmQVf2DdEjXJqY7Esdde7Tqx1" aria-label="イシケンさんのことばへ" title="イシケンさん"></a></div></li><li class="tb"><b>D卓</b><div class="seats"><a class="fc ic-gcRWmlJG" data-id="gcRWmlJGVaSr6CovafflW4cVheE2" data-name="アーツさん" data-lead="今日が一番若い日です" data-t1="3" data-t2="3" href="#p-gcRWmlJGVaSr6CovafflW4cVheE2" aria-label="アーツさんのことばへ" title="アーツさん"></a><a class="fc ic-UMyMV7l3" data-id="UMyMV7l3glYG7iWLNXtoO3JVUaA3" data-name="ミックさん" data-lead="人と人を繋いで輪を広げていく。" data-t1="3" data-t2="5" href="#p-UMyMV7l3glYG7iWLNXtoO3JVUaA3" aria-label="ミックさんのことばへ" title="ミックさん"></a><a class="fc ic-moET8qCF" data-id="moET8qCFQ5W528CAzNjrXGDQg033" data-name="あおいさん" data-lead="好きなことを仕事にできるのって幸せだなと思います。" data-t1="3" data-t2="4" href="#p-moET8qCFQ5W528CAzNjrXGDQg033" aria-label="あおいさんのことばへ" title="あおいさん"></a><a class="fc ic-5zJj3k1Z" data-id="5zJj3k1Z9JV8XBUWtGX1PbeRVI42" data-name="やずもりさん" data-lead="リベシティではROMりがちですが、今年はもっと行動していこうと思っています！" data-t1="3" data-t2="7" href="#p-5zJj3k1Z9JV8XBUWtGX1PbeRVI42" aria-label="やずもりさんのことばへ" title="やずもりさん"></a><a class="fc ic-wrTYQhmC" data-id="wrTYQhmC91ObxD5tqs2cEhG3q9B2" data-name="いっしーさん" data-lead="何歳になってもいろんなことに挑戦していきたいと思っています" data-t1="3" data-t2="6" href="#p-wrTYQhmC91ObxD5tqs2cEhG3q9B2" aria-label="いっしーさんのことばへ" title="いっしーさん"></a></div></li><li class="tb"><b>E卓</b><div class="seats"><a class="fc hostf ic-rFqSH91U" data-id="rFqSH91UR4RninwejYXmD9S64HJ2" data-name="とらまめさん" data-lead="毎日楽しく過ごすをモットーに稼ぐ力を強化中" data-t1="4" data-t2="5" href="#p-rFqSH91UR4RninwejYXmD9S64HJ2" aria-label="とらまめさんのことばへ" title="とらまめさん"></a><a class="fc ic-s95ZTR2m" data-id="s95ZTR2mZuWKg2WSF6kjgyj6tw62" data-name="いちごちゃん" data-lead="生きているだけでみんな偉い！(ぐっじょぶ！)" data-t1="4" data-t2="6" href="#p-s95ZTR2mZuWKg2WSF6kjgyj6tw62" aria-label="いちごちゃんのことばへ" title="いちごちゃん"></a><a class="fc ic-PRT5Nkl8" data-id="PRT5Nkl8TEPxshVfmYEWnWy0sc33" data-name="ドリーさん" data-lead="趣味は、寺社巡り・講談を聞くことです。" data-t1="4" data-t2="4" href="#p-PRT5Nkl8TEPxshVfmYEWnWy0sc33" aria-label="ドリーさんのことばへ" title="ドリーさん"></a><a class="fc ic-RnVAuXAw" data-id="RnVAuXAwKpf1CkhDYkKvX4JpP563" data-name="ぶっちさん" data-lead="リベシティで一生付き合える仲間ができると嬉しいな。" data-t1="4" data-t2="8" href="#p-RnVAuXAwKpf1CkhDYkKvX4JpP563" aria-label="ぶっちさんのことばへ" title="ぶっちさん"></a><a class="fc ic-kRoitfUs" data-id="kRoitfUs33ZHEyiTXOIeer48AK42" data-name="まぁみんさん" data-lead="いろんな方と交流しながら、少しずつできることを増やしていきたいと思っています" data-t1="4" data-t2="7" href="#p-kRoitfUs33ZHEyiTXOIeer48AK42" aria-label="まぁみんさんのことばへ" title="まぁみんさん"></a></div></li><li class="tb"><b>F卓</b><div class="seats"><a class="fc ic-KacxFkeW" data-id="KacxFkeWjscLAyWgoY19EVtqlgy2" data-name="マイミーンさん" data-lead="2026年はリベのオフ会に色々参加して行きたいです" data-t1="5" data-t2="7" href="#p-KacxFkeWjscLAyWgoY19EVtqlgy2" aria-label="マイミーンさんのことばへ" title="マイミーンさん"></a><a class="fc ic-KRoiVKqB" data-id="KRoiVKqBfMdumdAVjrxecO650KO2" data-name="タッカーさん" data-lead="白米とコーヒーがないと元気が出ない" data-t1="5" data-t2="5" href="#p-KRoiVKqBfMdumdAVjrxecO650KO2" aria-label="タッカーさんのことばへ" title="タッカーさん"></a><a class="fc ic-7pna6WqR" data-id="7pna6WqRbfMVG9TBYs6qhThe5cq2" data-name="よしりんさん" data-lead="フォロー数は出逢えた人の数だから。" data-t1="5" data-t2="8" href="#p-7pna6WqRbfMVG9TBYs6qhThe5cq2" aria-label="よしりんさんのことばへ" title="よしりんさん"></a><a class="fc ic-3trH7b0M" data-id="3trH7b0M4QOLvOyYA5A2zPGNmOA3" data-name="モアさん" data-lead="AIでアートと音楽をつくり、MVにして世界へ届けています。" data-t1="5" data-t2="6" href="#p-3trH7b0M4QOLvOyYA5A2zPGNmOA3" aria-label="モアさんのことばへ" title="モアさん"></a><a class="fc ic-w0Ub4776" data-id="w0Ub4776PeetDUdJn2BFuEfxvkk1" data-name="マルさん" data-lead="オフィスへはもちろんオフ会にもほぼスーツ姿で参加する元保険屋マル" data-t1="5" data-t2="0" href="#p-w0Ub4776PeetDUdJn2BFuEfxvkk1" aria-label="マルさんのことばへ" title="マルさん"></a></div></li><li class="tb"><b>G卓</b><div class="seats"><a class="fc hostf ic-bsiQxYzf" data-id="bsiQxYzfrSXq4NNlOl7IGn35YO13" data-name="おけもんさん" data-lead="「え、これ楽しいやん！」って感じてもらえるオフ会を Claude Code/Codex系だけでも46回開催してます" data-t1="6" data-t2="7" href="#p-bsiQxYzfrSXq4NNlOl7IGn35YO13" aria-label="おけもんさんのことばへ" title="おけもんさん"></a><a class="fc ic-JRSt7NWV" data-id="JRSt7NWVywVYT3y3oj8c8XmJ9BE3" data-name="リリコさん" data-lead="やらなくて後悔するよりも、やって後悔したい" data-t1="6" data-t2="6" href="#p-JRSt7NWVywVYT3y3oj8c8XmJ9BE3" aria-label="リリコさんのことばへ" title="リリコさん"></a><a class="fc ic-0WIUXtfW" data-id="0WIUXtfWoHPpejZSiGlXoVfEgbj1" data-name="Ayaさん" data-lead="そんな事をしていたら、オフ会女王と命名されました" data-t1="6" data-t2="8" href="#p-0WIUXtfWoHPpejZSiGlXoVfEgbj1" aria-label="Ayaさんのことばへ" title="Ayaさん"></a><a class="fc ic-WcdUyhFf" data-id="WcdUyhFfl4RN1HUokn0RL8ZIght1" data-name="ゆうすけさん" data-lead="（サウナ→水風呂→外気浴）×３セット＝最高！！" data-t1="6" data-t2="1" href="#p-WcdUyhFfl4RN1HUokn0RL8ZIght1" aria-label="ゆうすけさんのことばへ" title="ゆうすけさん"></a><a class="fc ic-AWUZEcqC" data-id="AWUZEcqCf8OWdPTeCYsEyDrfsUC2" data-name="Nekoさん" data-lead="猫とおいしいものを食べることがいちばんの幸せです。" data-t1="6" data-t2="0" href="#p-AWUZEcqCf8OWdPTeCYsEyDrfsUC2" aria-label="Nekoさんのことばへ" title="Nekoさん"></a></div></li><li class="tb"><b>H卓</b><div class="seats"><a class="fc ic-quTL22Zq" data-id="quTL22Zqr7fE5nOcDlhPRUwpDW73" data-name="マキさん" data-lead="好きな時間：いろいろな人と話して、新しい発見がある時間" data-t1="7" data-t2="0" href="#p-quTL22Zqr7fE5nOcDlhPRUwpDW73" aria-label="マキさんのことばへ" title="マキさん"></a><a class="fc ic-LSytG2b9" data-id="LSytG2b92NW8fZvPgHc8yKCfQyX2" data-name="ひろなおさん" data-lead="ちょっと面倒な仕事を、ちょっとラクにする" data-t1="7" data-t2="7" href="#p-LSytG2b92NW8fZvPgHc8yKCfQyX2" aria-label="ひろなおさんのことばへ" title="ひろなおさん"></a><a class="fc ic-ChYt1GPc" data-id="ChYt1GPcTdMwy3lxq6qsb7BESLq1" data-name="あやさん" data-lead="生成系のAIとエージェント型で何か作ってみるのが好きです" data-t1="7" data-t2="2" href="#p-ChYt1GPcTdMwy3lxq6qsb7BESLq1" aria-label="あやさんのことばへ" title="あやさん"></a><a class="fc ic-l36Jkjgn" data-id="l36JkjgndhPkRuDja6ALLyineiY2" data-name="さくらさん" data-lead="色んな話を参考に前進していきたいです。" data-t1="7" data-t2="8" href="#p-l36JkjgndhPkRuDja6ALLyineiY2" aria-label="さくらさんのことばへ" title="さくらさん"></a><a class="fc ic-lAm3Szbf" data-id="lAm3SzbfyMdnfNfu0Iwso8PYlR92" data-name="ちゅーたさん" data-lead="何にも縛られず自由な人生にしていきたい" data-t1="7" data-t2="1" href="#p-lAm3SzbfyMdnfNfu0Iwso8PYlR92" aria-label="ちゅーたさんのことばへ" title="ちゅーたさん"></a></div></li><li class="tb"><b>I卓</b><div class="seats"><a class="fc ic-a17fHhAV" data-id="a17fHhAV53UaFCbrHdoH1wytwDt2" data-name="hiroさん" data-lead="好きなときに好きなことができる自由を手に入れたいと思い、リベに入りました。" data-t1="8" data-t2="1" href="#p-a17fHhAV53UaFCbrHdoH1wytwDt2" aria-label="hiroさんのことばへ" title="hiroさん"></a><a class="fc ic-VT9QRkwO" data-id="VT9QRkwOvtZmo8c42D9mt6PonJo2" data-name="おめなさん" data-lead="「おめな」という名前は、地元の方言で驚いた時に使う感嘆詞なんです" data-t1="8" data-t2="8" href="#p-VT9QRkwOvtZmo8c42D9mt6PonJo2" aria-label="おめなさんのことばへ" title="おめなさん"></a><a class="fc ic-1TaYzieV" data-id="1TaYzieV12VQbpSROftjV3iSLOE2" data-name="ゆうちゃん" data-lead="社会課題解決ビジネスに取り組み世の中を良くしたい" data-t1="8" data-t2="3" href="#p-1TaYzieV12VQbpSROftjV3iSLOE2" aria-label="ゆうちゃんのことばへ" title="ゆうちゃん"></a><a class="fc ic-tyqsqvIT" data-id="tyqsqvITW5hWP5tKiBFp0sNFtO53" data-name="ちなさん" data-lead="蟻のように働き、キリギリスのように遊ぶ" data-t1="8" data-t2="0" href="#p-tyqsqvITW5hWP5tKiBFp0sNFtO53" aria-label="ちなさんのことばへ" title="ちなさん"></a><a class="fc ic-dvmE70Sv" data-id="dvmE70Sv3SXbF3HPTtorIZ6uv1q2" data-name="ココちゃん" data-lead="サルサのアツいリズムに心躍る、ラテン音楽Loverで、無類のワイン好き" data-t1="8" data-t2="2" href="#p-dvmE70Sv3SXbF3HPTtorIZ6uv1q2" aria-label="ココちゃんのことばへ" title="ココちゃん"></a></div></li></ul>
+    <div class="rt" role="tablist" aria-label="何回目の席を見るか"><button type="button" role="tab" aria-selected="true" data-r="1">1回目</button><button type="button" role="tab" aria-selected="false" data-r="2">2回目</button><button type="button" role="tab" aria-selected="false" data-r="3">3回目</button></div>
+    <p class="rt-cap">席の案（仮）です。9卓・3回の席がえで、同じ人とは1度だけ同じ卓になる分け方にしています。</p>
+    <ul class="tables" id="tables"><li class="tb"><b>A卓</b><div class="seats"><a class="fc hostf ic-TVLUqeYF" data-id="TVLUqeYF2nR2gp36uUmJNJkV6aw1" data-name="たいさん" data-lead="このアイコンを見かけたら、ぜひ声をかけてください！" data-t1="0" data-t2="1" data-t3="2" href="#p-TVLUqeYF2nR2gp36uUmJNJkV6aw1" aria-label="たいさんのことばへ" title="たいさん"></a><a class="fc ic-Wv1C84Nq" data-id="Wv1C84Nqd8Va99LfH4iIcIkRwRL2" data-name="ゆずさん" data-lead="私も早く与える側になって周りの人たちを幸せにしたいです" data-t1="0" data-t2="4" data-t3="8" href="#p-Wv1C84Nqd8Va99LfH4iIcIkRwRL2" aria-label="ゆずさんのことばへ" title="ゆずさん"></a><a class="fc ic-yXtxo7of" data-id="yXtxo7of87YB3gQ21CwXIi5ilsw1" data-name="しまうま１３さん" data-lead="海外の本物のコインを使って、アクセサリーを制作・販売しています。" data-t1="0" data-t2="0" data-t3="0" href="#p-yXtxo7of87YB3gQ21CwXIi5ilsw1" aria-label="しまうま１３さんのことばへ" title="しまうま１３さん"></a><a class="fc ic-IWNVoais" data-id="IWNVoaisFGTWLCL1cmdexMbNbrB2" data-name="よしさん" data-lead="人生、後悔のないように新しいことにチャレンジしていきたいです！" data-t1="0" data-t2="2" data-t3="4" href="#p-IWNVoaisFGTWLCL1cmdexMbNbrB2" aria-label="よしさんのことばへ" title="よしさん"></a><a class="fc ic-kjzrOKJd" data-id="kjzrOKJdoYUwXVd4bt2q8scnCxg1" data-name="はづきさん" data-lead="「頑張らないと回らない毎日」を少しずつイージーモードにする方法を考えています" data-t1="0" data-t2="3" data-t3="6" href="#p-kjzrOKJdoYUwXVd4bt2q8scnCxg1" aria-label="はづきさんのことばへ" title="はづきさん"></a></div></li><li class="tb"><b>B卓</b><div class="seats"><a class="fc ic-KbHZEZQG" data-id="KbHZEZQG5SaVEsHUuhSUSLGpaxz2" data-name="はるくさん" data-lead="旅先でよく台風に遭遇します" data-t1="1" data-t2="3" data-t3="5" href="#p-KbHZEZQG5SaVEsHUuhSUSLGpaxz2" aria-label="はるくさんのことばへ" title="はるくさん"></a><a class="fc ic-5sekD2Vb" data-id="5sekD2VbONaWeno666bSWjRRIGU2" data-name="ナンディさん" data-lead="旅しながら暮らしていきたいです。" data-t1="1" data-t2="5" data-t3="0" href="#p-5sekD2VbONaWeno666bSWjRRIGU2" aria-label="ナンディさんのことばへ" title="ナンディさん"></a><a class="fc ic-cdXXK3oJ" data-id="cdXXK3oJlkRKWCKmoHDZonfxqPt1" data-name="いりーさん" data-lead="いつでも気軽に声をかけてくださーい" data-t1="1" data-t2="1" data-t3="1" href="#p-cdXXK3oJlkRKWCKmoHDZonfxqPt1" aria-label="いりーさんのことばへ" title="いりーさん"></a><a class="fc ic-4JgqEVBh" data-id="4JgqEVBhJbefiXpaCtbJR7JkGQF2" data-name="れいさん" data-lead="1クリック減らすために、めちゃくちゃ試行錯誤します。" data-t1="1" data-t2="4" data-t3="7" href="#p-4JgqEVBhJbefiXpaCtbJR7JkGQF2" aria-label="れいさんのことばへ" title="れいさん"></a><a class="fc ic-SjauvUxQ" data-id="SjauvUxQXfS2iBinznqAcW5IJb62" data-name="だぁーさん" data-lead="頼まれごとは試されごと" data-t1="1" data-t2="2" data-t3="3" href="#p-SjauvUxQXfS2iBinznqAcW5IJb62" aria-label="だぁーさんのことばへ" title="だぁーさん"></a></div></li><li class="tb"><b>C卓</b><div class="seats"><a class="fc hostf ic-4rqpDmdI" data-id="4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-name="のおらさん" data-lead="色んな事に興味があるので、どこでもすぐ行きます！" data-t1="2" data-t2="3" data-t3="4" href="#p-4rqpDmdILdN9Q6hA5zBWC6nUVPh1" aria-label="のおらさんのことばへ" title="のおらさん"></a><a class="fc ic-9ZlPK8Sl" data-id="9ZlPK8Sl3NXlsGudJRiBqzftQek1" data-name="まこさん" data-lead="人と話すこと自体は好きです！" data-t1="2" data-t2="2" data-t3="2" href="#p-9ZlPK8Sl3NXlsGudJRiBqzftQek1" aria-label="まこさんのことばへ" title="まこさん"></a><a class="fc ic-ANsKWzWS" data-id="ANsKWzWSksaTGen6y5BD035gGlh2" data-name="ダンライさん" data-lead="「人と会うのは楽しい！」と再確認しました。" data-t1="2" data-t2="4" data-t3="6" href="#p-ANsKWzWSksaTGen6y5BD035gGlh2" aria-label="ダンライさんのことばへ" title="ダンライさん"></a><a class="fc ic-G0PjWDu0" data-id="G0PjWDu0bOeHXioRfe4wErdCWQ43" data-name="ミナトさん" data-lead="業務の仕組み化や効率化を考えるのが好きです" data-t1="2" data-t2="6" data-t3="1" href="#p-G0PjWDu0bOeHXioRfe4wErdCWQ43" aria-label="ミナトさんのことばへ" title="ミナトさん"></a><a class="fc ic-VgkYmQVf" data-id="VgkYmQVf2DdEjXJqY7Esdde7Tqx1" data-name="イシケンさん" data-lead="難しいことほど、はまってしまう好奇心" data-t1="2" data-t2="5" data-t3="8" href="#p-VgkYmQVf2DdEjXJqY7Esdde7Tqx1" aria-label="イシケンさんのことばへ" title="イシケンさん"></a></div></li><li class="tb"><b>D卓</b><div class="seats"><a class="fc ic-gcRWmlJG" data-id="gcRWmlJGVaSr6CovafflW4cVheE2" data-name="アーツさん" data-lead="今日が一番若い日です" data-t1="3" data-t2="3" data-t3="3" href="#p-gcRWmlJGVaSr6CovafflW4cVheE2" aria-label="アーツさんのことばへ" title="アーツさん"></a><a class="fc ic-UMyMV7l3" data-id="UMyMV7l3glYG7iWLNXtoO3JVUaA3" data-name="ミックさん" data-lead="人と人を繋いで輪を広げていく。" data-t1="3" data-t2="5" data-t3="7" href="#p-UMyMV7l3glYG7iWLNXtoO3JVUaA3" aria-label="ミックさんのことばへ" title="ミックさん"></a><a class="fc ic-moET8qCF" data-id="moET8qCFQ5W528CAzNjrXGDQg033" data-name="あおいさん" data-lead="好きなことを仕事にできるのって幸せだなと思います。" data-t1="3" data-t2="4" data-t3="5" href="#p-moET8qCFQ5W528CAzNjrXGDQg033" aria-label="あおいさんのことばへ" title="あおいさん"></a><a class="fc ic-5zJj3k1Z" data-id="5zJj3k1Z9JV8XBUWtGX1PbeRVI42" data-name="やずもりさん" data-lead="リベシティではROMりがちですが、今年はもっと行動していこうと思っています！" data-t1="3" data-t2="7" data-t3="2" href="#p-5zJj3k1Z9JV8XBUWtGX1PbeRVI42" aria-label="やずもりさんのことばへ" title="やずもりさん"></a><a class="fc ic-wrTYQhmC" data-id="wrTYQhmC91ObxD5tqs2cEhG3q9B2" data-name="いっしーさん" data-lead="何歳になってもいろんなことに挑戦していきたいと思っています" data-t1="3" data-t2="6" data-t3="0" href="#p-wrTYQhmC91ObxD5tqs2cEhG3q9B2" aria-label="いっしーさんのことばへ" title="いっしーさん"></a></div></li><li class="tb"><b>E卓</b><div class="seats"><a class="fc hostf ic-rFqSH91U" data-id="rFqSH91UR4RninwejYXmD9S64HJ2" data-name="とらまめさん" data-lead="毎日楽しく過ごすをモットーに稼ぐ力を強化中" data-t1="4" data-t2="5" data-t3="6" href="#p-rFqSH91UR4RninwejYXmD9S64HJ2" aria-label="とらまめさんのことばへ" title="とらまめさん"></a><a class="fc ic-s95ZTR2m" data-id="s95ZTR2mZuWKg2WSF6kjgyj6tw62" data-name="いちごちゃん" data-lead="生きているだけでみんな偉い！(ぐっじょぶ！)" data-t1="4" data-t2="6" data-t3="8" href="#p-s95ZTR2mZuWKg2WSF6kjgyj6tw62" aria-label="いちごちゃんのことばへ" title="いちごちゃん"></a><a class="fc ic-PRT5Nkl8" data-id="PRT5Nkl8TEPxshVfmYEWnWy0sc33" data-name="ドリーさん" data-lead="趣味は、寺社巡り・講談を聞くことです。" data-t1="4" data-t2="4" data-t3="4" href="#p-PRT5Nkl8TEPxshVfmYEWnWy0sc33" aria-label="ドリーさんのことばへ" title="ドリーさん"></a><a class="fc ic-RnVAuXAw" data-id="RnVAuXAwKpf1CkhDYkKvX4JpP563" data-name="ぶっちさん" data-lead="リベシティで一生付き合える仲間ができると嬉しいな。" data-t1="4" data-t2="8" data-t3="3" href="#p-RnVAuXAwKpf1CkhDYkKvX4JpP563" aria-label="ぶっちさんのことばへ" title="ぶっちさん"></a><a class="fc ic-kRoitfUs" data-id="kRoitfUs33ZHEyiTXOIeer48AK42" data-name="まぁみんさん" data-lead="いろんな方と交流しながら、少しずつできることを増やしていきたいと思っています" data-t1="4" data-t2="7" data-t3="1" href="#p-kRoitfUs33ZHEyiTXOIeer48AK42" aria-label="まぁみんさんのことばへ" title="まぁみんさん"></a></div></li><li class="tb"><b>F卓</b><div class="seats"><a class="fc ic-KacxFkeW" data-id="KacxFkeWjscLAyWgoY19EVtqlgy2" data-name="マイミーンさん" data-lead="2026年はリベのオフ会に色々参加して行きたいです" data-t1="5" data-t2="7" data-t3="0" href="#p-KacxFkeWjscLAyWgoY19EVtqlgy2" aria-label="マイミーンさんのことばへ" title="マイミーンさん"></a><a class="fc ic-KRoiVKqB" data-id="KRoiVKqBfMdumdAVjrxecO650KO2" data-name="タッカーさん" data-lead="白米とコーヒーがないと元気が出ない" data-t1="5" data-t2="5" data-t3="5" href="#p-KRoiVKqBfMdumdAVjrxecO650KO2" aria-label="タッカーさんのことばへ" title="タッカーさん"></a><a class="fc ic-7pna6WqR" data-id="7pna6WqRbfMVG9TBYs6qhThe5cq2" data-name="よしりんさん" data-lead="フォロー数は出逢えた人の数だから。" data-t1="5" data-t2="8" data-t3="2" href="#p-7pna6WqRbfMVG9TBYs6qhThe5cq2" aria-label="よしりんさんのことばへ" title="よしりんさん"></a><a class="fc ic-3trH7b0M" data-id="3trH7b0M4QOLvOyYA5A2zPGNmOA3" data-name="モアさん" data-lead="AIでアートと音楽をつくり、MVにして世界へ届けています。" data-t1="5" data-t2="6" data-t3="7" href="#p-3trH7b0M4QOLvOyYA5A2zPGNmOA3" aria-label="モアさんのことばへ" title="モアさん"></a><a class="fc ic-w0Ub4776" data-id="w0Ub4776PeetDUdJn2BFuEfxvkk1" data-name="マルさん" data-lead="オフィスへはもちろんオフ会にもほぼスーツ姿で参加する元保険屋マル" data-t1="5" data-t2="0" data-t3="4" href="#p-w0Ub4776PeetDUdJn2BFuEfxvkk1" aria-label="マルさんのことばへ" title="マルさん"></a></div></li><li class="tb"><b>G卓</b><div class="seats"><a class="fc hostf ic-bsiQxYzf" data-id="bsiQxYzfrSXq4NNlOl7IGn35YO13" data-name="おけもんさん" data-lead="「え、これ楽しいやん！」って感じてもらえるオフ会を Claude Code/Codex系だけでも46回開催してます" data-t1="6" data-t2="7" data-t3="8" href="#p-bsiQxYzfrSXq4NNlOl7IGn35YO13" aria-label="おけもんさんのことばへ" title="おけもんさん"></a><a class="fc ic-JRSt7NWV" data-id="JRSt7NWVywVYT3y3oj8c8XmJ9BE3" data-name="リリコさん" data-lead="やらなくて後悔するよりも、やって後悔したい" data-t1="6" data-t2="6" data-t3="6" href="#p-JRSt7NWVywVYT3y3oj8c8XmJ9BE3" aria-label="リリコさんのことばへ" title="リリコさん"></a><a class="fc ic-0WIUXtfW" data-id="0WIUXtfWoHPpejZSiGlXoVfEgbj1" data-name="Ayaさん" data-lead="そんな事をしていたら、オフ会女王と命名されました" data-t1="6" data-t2="8" data-t3="1" href="#p-0WIUXtfWoHPpejZSiGlXoVfEgbj1" aria-label="Ayaさんのことばへ" title="Ayaさん"></a><a class="fc ic-WcdUyhFf" data-id="WcdUyhFfl4RN1HUokn0RL8ZIght1" data-name="ゆうすけさん" data-lead="（サウナ→水風呂→外気浴）×３セット＝最高！！" data-t1="6" data-t2="1" data-t3="5" href="#p-WcdUyhFfl4RN1HUokn0RL8ZIght1" aria-label="ゆうすけさんのことばへ" title="ゆうすけさん"></a><a class="fc ic-AWUZEcqC" data-id="AWUZEcqCf8OWdPTeCYsEyDrfsUC2" data-name="Nekoさん" data-lead="猫とおいしいものを食べることがいちばんの幸せです。" data-t1="6" data-t2="0" data-t3="3" href="#p-AWUZEcqCf8OWdPTeCYsEyDrfsUC2" aria-label="Nekoさんのことばへ" title="Nekoさん"></a></div></li><li class="tb"><b>H卓</b><div class="seats"><a class="fc ic-quTL22Zq" data-id="quTL22Zqr7fE5nOcDlhPRUwpDW73" data-name="マキさん" data-lead="好きな時間：いろいろな人と話して、新しい発見がある時間" data-t1="7" data-t2="0" data-t3="2" href="#p-quTL22Zqr7fE5nOcDlhPRUwpDW73" aria-label="マキさんのことばへ" title="マキさん"></a><a class="fc ic-LSytG2b9" data-id="LSytG2b92NW8fZvPgHc8yKCfQyX2" data-name="ひろなおさん" data-lead="ちょっと面倒な仕事を、ちょっとラクにする" data-t1="7" data-t2="7" data-t3="7" href="#p-LSytG2b92NW8fZvPgHc8yKCfQyX2" aria-label="ひろなおさんのことばへ" title="ひろなおさん"></a><a class="fc ic-ChYt1GPc" data-id="ChYt1GPcTdMwy3lxq6qsb7BESLq1" data-name="あやさん" data-lead="生成系のAIとエージェント型で何か作ってみるのが好きです" data-t1="7" data-t2="2" data-t3="6" href="#p-ChYt1GPcTdMwy3lxq6qsb7BESLq1" aria-label="あやさんのことばへ" title="あやさん"></a><a class="fc ic-l36Jkjgn" data-id="l36JkjgndhPkRuDja6ALLyineiY2" data-name="さくらさん" data-lead="色んな話を参考に前進していきたいです。" data-t1="7" data-t2="8" data-t3="0" href="#p-l36JkjgndhPkRuDja6ALLyineiY2" aria-label="さくらさんのことばへ" title="さくらさん"></a><a class="fc ic-lAm3Szbf" data-id="lAm3SzbfyMdnfNfu0Iwso8PYlR92" data-name="ちゅーたさん" data-lead="何にも縛られず自由な人生にしていきたい" data-t1="7" data-t2="1" data-t3="4" href="#p-lAm3SzbfyMdnfNfu0Iwso8PYlR92" aria-label="ちゅーたさんのことばへ" title="ちゅーたさん"></a></div></li><li class="tb"><b>I卓</b><div class="seats"><a class="fc ic-a17fHhAV" data-id="a17fHhAV53UaFCbrHdoH1wytwDt2" data-name="hiroさん" data-lead="好きなときに好きなことができる自由を手に入れたいと思い、リベに入りました。" data-t1="8" data-t2="1" data-t3="3" href="#p-a17fHhAV53UaFCbrHdoH1wytwDt2" aria-label="hiroさんのことばへ" title="hiroさん"></a><a class="fc ic-VT9QRkwO" data-id="VT9QRkwOvtZmo8c42D9mt6PonJo2" data-name="おめなさん" data-lead="「おめな」という名前は、地元の方言で驚いた時に使う感嘆詞なんです" data-t1="8" data-t2="8" data-t3="8" href="#p-VT9QRkwOvtZmo8c42D9mt6PonJo2" aria-label="おめなさんのことばへ" title="おめなさん"></a><a class="fc ic-1TaYzieV" data-id="1TaYzieV12VQbpSROftjV3iSLOE2" data-name="ゆうちゃん" data-lead="社会課題解決ビジネスに取り組み世の中を良くしたい" data-t1="8" data-t2="3" data-t3="7" href="#p-1TaYzieV12VQbpSROftjV3iSLOE2" aria-label="ゆうちゃんのことばへ" title="ゆうちゃん"></a><a class="fc ic-tyqsqvIT" data-id="tyqsqvITW5hWP5tKiBFp0sNFtO53" data-name="ちなさん" data-lead="蟻のように働き、キリギリスのように遊ぶ" data-t1="8" data-t2="0" data-t3="1" href="#p-tyqsqvITW5hWP5tKiBFp0sNFtO53" aria-label="ちなさんのことばへ" title="ちなさん"></a><a class="fc ic-dvmE70Sv" data-id="dvmE70Sv3SXbF3HPTtorIZ6uv1q2" data-name="ココちゃん" data-lead="サルサのアツいリズムに心躍る、ラテン音楽Loverで、無類のワイン好き" data-t1="8" data-t2="2" data-t3="5" href="#p-dvmE70Sv3SXbF3HPTtorIZ6uv1q2" aria-label="ココちゃんのことばへ" title="ココちゃん"></a></div></li></ul>
     <p class="pop" id="pop" aria-hidden="true"></p>
   </div>
   <p class="scene-cap">夏の7月につづいて、年末にもう一度。大阪チャットのみんなが、ふらっと集まる夜です。<br>吹き出しは、ご本人がプロフィールに書いた一言です。顔を押すと、その人のことばへ。金色のふちは主催の4人です。席は、主催からの発表が出たら、そのとおりに直します。「話してみたい」をつけた人は、あなたのスマホの中でだけ光ります。</p>
-  <ul class="nums"><li><b>45<small>人</small></b>今夜の顔ぶれ</li><li><b>4<small>人</small></b>主催がサポート</li><li><b>2<small>セット</small></b>席がえ（案）</li><li><b>2<small>時間</small></b>18:00〜20:00</li></ul>
+  <ul class="nums"><li><b>45<small>人</small></b>今夜の顔ぶれ</li><li><b>4<small>人</small></b>主催がサポート</li><li><b>3<small>回</small></b>グループトーク</li><li><b>2<small>時間</small></b>18:00〜20:00</li></ul>
 </div></section>
 
 <section class="welcome" id="inside"><div class="in">
@@ -778,7 +778,7 @@ main section{scroll-margin-top:44px}
   <div class="board">
     <h3>お品書き</h3>
     <span class="kari">タイムスケジュール（仮）</span>
-    <ol class="flow"><li><time>18:00</time><i></i><span>着席＆始まりの挨拶🍻</span></li><li class="gt"><time>18:10</time><i></i><span>1セット目｜グループトーク</span></li><li><time>18:55</time><i></i><span>席がえ🔄</span></li><li class="gt"><time>19:00</time><i></i><span>2セット目｜グループトーク</span></li><li><time>19:50</time><i></i><span>終わりの挨拶＆片付け</span></li><li><time>20:00</time><i></i><span>解散予定👋🏻</span></li></ol>
+    <ol class="flow"><li><time>18:00</time><i></i><span>挨拶＆注意事項🍻</span></li><li class="gt"><time>18:10</time><i></i><span>1回目｜グループトーク（30分）</span></li><li class="gt"><time>18:45</time><i></i><span>2回目｜グループトーク（30分）</span></li><li class="gt"><time>19:20</time><i></i><span>3回目｜グループトーク（30分）</span></li><li><time>19:50</time><i></i><span>終わりの挨拶＆片付け</span></li><li><time>20:00</time><i></i><span>解散👋🏻</span></li></ol>
     <ul class="fnote"><li>内容・時間は変更する可能性があります</li><li>席は「席の案（仮）」のとおり。変わったらこのページも直します</li></ul>
   </div>
   <p class="fw">「初心者さんも、何度も参加されている方もごちゃ混ぜにすることで、普段なかなか話す機会のない方との新しい出会いや交流につながればと思っています」</p>
@@ -816,7 +816,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/TVLUqeYF2nR2gp36uUmJNJkV6aw1" target="_blank" rel="noopener">たい</a><span class="san">さん</span><span class="sub">堀江の鍼灸師</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="たいさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪・堀江で完全予約制の鍼灸整骨院を営み、訪問鍼灸もしています。AIを使った仕組みづくりを自分のお店で試しています。</dd><dt>好き</dt><dd>純喫茶や美味しいコーヒーのお店を探すのが好きで、読書とスポーツ観戦も楽しんでいます。</dd></dl><p class="talk"><small>ご本人から</small>「おすすめのお店があれば、ぜひ教えてください！」</p><ul class="chips"><li>鍼灸</li><li>AI共有オフ会</li><li>喫茶店巡り</li><li>スポーツ観戦</li><li>滋賀</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>A卓</b> ／ 2セット目 <b>B卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>A卓</b> ／ 2回目 <b>B卓</b> ／ 3回目 <b>C卓</b></p>
 </li>
 <li class="card host" id="p-4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-id="4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-host data-tags="グルメ・お酒|旅|音楽・カラオケ" data-s="のおら💖エステに行かない美肌法コーチ のおら エステサロン経営 エステ チロルチョコ カフェめぐり カラオケ 夜行バス グルメ・お酒 旅 音楽・カラオケ"><span class="ribbon">主催・大阪チャット管理人</span>
 <p class="lead">「色んな事に興味があるので、どこでもすぐ行きます！」</p>
@@ -824,7 +824,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/4rqpDmdILdN9Q6hA5zBWC6nUVPh1" target="_blank" rel="noopener">のおら</a><span class="san">さん</span><span class="sub">エステサロン経営</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="のおらさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>エステサロンを経営していて、エステのサロンの立ち上げを応援する仕事をしています。毎月お肌の講習も開催しています。</dd><dt>好き</dt><dd>オシャレなカフェめぐりが趣味で、チロルチョコが大好きです。最近は1人カラオケにもハマっています。</dd></dl><p class="talk"><small>ご本人から</small>「人見知りなので、大勢の方がいる時は緊張してるので、話しかけてもらえると嬉しいです」</p><ul class="chips"><li>エステ</li><li>チロルチョコ</li><li>カフェめぐり</li><li>カラオケ</li><li>夜行バス</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>C卓</b> ／ 2セット目 <b>D卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>C卓</b> ／ 2回目 <b>D卓</b> ／ 3回目 <b>E卓</b></p>
 </li>
 <li class="card host" id="p-rFqSH91UR4RninwejYXmD9S64HJ2" data-id="rFqSH91UR4RninwejYXmD9S64HJ2" data-host data-tags="グルメ・お酒|Web制作・デザイン|スポーツ・からだ|音楽・カラオケ" data-s="とらまめ🌿 とらまめ web制作フリーランス コーディング お菓子作り 料理 ソフトテニス 大阪チャット管理人 グルメ・お酒 web制作・デザイン スポーツ・からだ 音楽・カラオケ"><span class="ribbon">主催・大阪チャット管理人</span>
 <p class="lead">「毎日楽しく過ごすをモットーに稼ぐ力を強化中」</p>
@@ -832,7 +832,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/rFqSH91UR4RninwejYXmD9S64HJ2" target="_blank" rel="noopener">とらまめ</a><span class="san">さん</span><span class="sub">Web制作フリーランス</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="とらまめさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>ドラッグストアで管理栄養士として働いたあと、Web制作の道へ進みました。現在はWeb制作フリーランスとして、HP構築やWordPressの運用・修正をしています。</dd><dt>好き</dt><dd>コーディング、読書、音楽鑑賞、料理、お菓子作り、気の合う仲間とわいわいすることが好きです。</dd></dl><ul class="chips"><li>コーディング</li><li>お菓子作り</li><li>料理</li><li>ソフトテニス</li><li>大阪チャット管理人</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>E卓</b> ／ 2セット目 <b>F卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>E卓</b> ／ 2回目 <b>F卓</b> ／ 3回目 <b>G卓</b></p>
 </li>
 <li class="card host" id="p-bsiQxYzfrSXq4NNlOl7IGn35YO13" data-id="bsiQxYzfrSXq4NNlOl7IGn35YO13" data-host data-tags="AI|ストレングスファインダー|グルメ・お酒|猫・どうぶつ|オフ会好き" data-s="おけもん🦫aiを難しいから楽しいに🦜 おけもん aiとストファイのコーチ ストレングスファインダー claude code オフ会 妄想の映像化 カピバラ ai ストレングスファインダー グルメ・お酒 猫・どうぶつ オフ会好き"><span class="ribbon">主催・大阪チャット管理人</span>
 <p class="lead">「「え、これ楽しいやん！」って感じてもらえるオフ会を Claude Code/Codex系だけでも46回開催してます」</p>
@@ -840,7 +840,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/bsiQxYzfrSXq4NNlOl7IGn35YO13" target="_blank" rel="noopener">おけもん</a><span class="san">さん</span><span class="sub">AIとストファイのコーチ</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="おけもんさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>ストレングスファインダーのコーチングと、AI（Claude Code）の導入支援をしています。</dd><dt>好き</dt><dd>妄想の映像化、ガジェット、カフェ巡り、ツーリング、バンジージャンプが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「見かけたら気軽に声かけてください〜」</p><ul class="chips"><li>ストレングスファインダー</li><li>Claude Code</li><li>オフ会</li><li>妄想の映像化</li><li>カピバラ</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>G卓</b> ／ 2セット目 <b>H卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>G卓</b> ／ 2回目 <b>H卓</b> ／ 3回目 <b>I卓</b></p>
 </li>
 <li class="card" id="p-a17fHhAV53UaFCbrHdoH1wytwDt2" data-id="a17fHhAV53UaFCbrHdoH1wytwDt2" data-tags="グルメ・お酒|動画・発信|物販・ハンドメイド|スポーツ・からだ" data-s="hiro hiro せどり・youtube発信 せどり youtube サウナ ラーメン 格闘技観戦 グルメ・お酒 動画・発信 物販・ハンドメイド スポーツ・からだ">
 <p class="lead">「好きなときに好きなことができる自由を手に入れたいと思い、リベに入りました。」</p>
@@ -848,7 +848,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/a17fHhAV53UaFCbrHdoH1wytwDt2" target="_blank" rel="noopener">hiro</a><span class="san">さん</span><span class="sub">せどり・YouTube発信</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="hiroさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>せどりでコツコツ実績を積みながら、YouTubeで作業用・勉強用のBGM動画を作っています。</dd><dt>好き</dt><dd>サウナ、ラーメン、格闘技観戦が趣味です。</dd></dl><p class="talk"><small>ご本人から</small>「色んな方と話して、友人も作って知識や知恵も得られればいいなと思っています。」</p><ul class="chips"><li>せどり</li><li>YouTube</li><li>サウナ</li><li>ラーメン</li><li>格闘技観戦</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>I卓</b> ／ 2セット目 <b>B卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>I卓</b> ／ 2回目 <b>B卓</b> ／ 3回目 <b>D卓</b></p>
 </li>
 <li class="card" id="p-Wv1C84Nqd8Va99LfH4iIcIkRwRL2" data-id="Wv1C84Nqd8Va99LfH4iIcIkRwRL2" data-tags="AI|グルメ・お酒|動画・発信|スポーツ・からだ" data-s="ゆず@なんば開業ネイリスト ゆず なんばのネイルサロン経営 ネイル 紅茶 ヨガ claude code 業務委託 ai グルメ・お酒 動画・発信 スポーツ・からだ">
 <p class="lead">「私も早く与える側になって周りの人たちを幸せにしたいです」</p>
@@ -856,7 +856,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/Wv1C84Nqd8Va99LfH4iIcIkRwRL2" target="_blank" rel="noopener">ゆず</a><span class="san">さん</span><span class="sub">なんばのネイルサロン経営</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ゆずさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>ネイルサロンを営んでいます。ネイリスト検定1級やジェルネイル検定上級などを取得し、画像・動画編集やSNSの運用代行もしています。</dd><dt>好き</dt><dd>ネイル、読書、紅茶、美味しいお店開拓、ジムが好きで、毎日朝晩にヨガをしています。</dd></dl><p class="talk"><small>ご本人から</small>「既に人を雇われている先ゆく先輩を探しています！！お話お伺いできると嬉しいです」</p><ul class="chips"><li>ネイル</li><li>紅茶</li><li>ヨガ</li><li>Claude Code</li><li>業務委託</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>A卓</b> ／ 2セット目 <b>E卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>A卓</b> ／ 2回目 <b>E卓</b> ／ 3回目 <b>I卓</b></p>
 </li>
 <li class="card" id="p-9ZlPK8Sl3NXlsGudJRiBqzftQek1" data-id="9ZlPK8Sl3NXlsGudJRiBqzftQek1" data-tags="グルメ・お酒|投資・お金|スポーツ・からだ|音楽・カラオケ|猫・どうぶつ" data-s="まこ@簿記3級勉強中 まこ 簿記3級勉強中 バドミントン 猫カフェ niziu 食べ歩き 簿記3級 グルメ・お酒 投資・お金 スポーツ・からだ 音楽・カラオケ 猫・どうぶつ">
 <p class="lead">「人と話すこと自体は好きです！」</p>
@@ -864,7 +864,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/9ZlPK8Sl3NXlsGudJRiBqzftQek1" target="_blank" rel="noopener">まこ</a><span class="san">さん</span><span class="sub">簿記3級勉強中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="まこさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>簿記3級を勉強中の社会人です。</dd><dt>好き</dt><dd>バドミントン、カフェ巡り、食べ歩き、猫、NiziUを聴くことが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「たくさんのオフ会で交流して色々な人と仲良くしたいです。」</p><ul class="chips"><li>バドミントン</li><li>猫カフェ</li><li>NiziU</li><li>食べ歩き</li><li>簿記3級</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>C卓</b> ／ 2セット目 <b>C卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>C卓</b> ／ 2回目 <b>C卓</b> ／ 3回目 <b>C卓</b></p>
 </li>
 <li class="card" id="p-KbHZEZQG5SaVEsHUuhSUSLGpaxz2" data-id="KbHZEZQG5SaVEsHUuhSUSLGpaxz2" data-tags="ストレングスファインダー|旅|動画・発信|音楽・カラオケ" data-s="はるく@広報&amp;取材ライター はるく 広報・取材ライター 一人旅 沖縄 打楽器 三線 ストレングスファインダー ストレングスファインダー 旅 動画・発信 音楽・カラオケ">
 <p class="lead">「旅先でよく台風に遭遇します」</p>
@@ -872,7 +872,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/KbHZEZQG5SaVEsHUuhSUSLGpaxz2" target="_blank" rel="noopener">はるく</a><span class="san">さん</span><span class="sub">広報・取材ライター</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="はるくさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>フリーランスのライター・広報として、人物取材やインタビュー記事、観光協会案件のショート動画作成をしています。導入事例インタビューの仕事も増やしていきたいと思っています。</dd><dt>好き</dt><dd>一人旅（国内中心・沖縄は30回以上）と音楽（打楽器・沖縄三線）が好きです。</dd></dl><p class="talk"><small>ご本人から</small>「お話するの大好きです〜旅好き&amp;音楽好きです〜」</p><ul class="chips"><li>一人旅</li><li>沖縄</li><li>打楽器</li><li>三線</li><li>ストレングスファインダー</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>B卓</b> ／ 2セット目 <b>D卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>B卓</b> ／ 2回目 <b>D卓</b> ／ 3回目 <b>F卓</b></p>
 </li>
 <li class="card" id="p-JRSt7NWVywVYT3y3oj8c8XmJ9BE3" data-id="JRSt7NWVywVYT3y3oj8c8XmJ9BE3" data-tags="Web制作・デザイン|動画・発信|物販・ハンドメイド|スポーツ・からだ" data-s="リリコ@グラフィックデザイン＆推し活服 リリコ デザイナー・ハンドメイド作家 ハンドメイド ぬい服 バドミントン デザイン premiere pro web制作・デザイン 動画・発信 物販・ハンドメイド スポーツ・からだ">
 <p class="lead">「やらなくて後悔するよりも、やって後悔したい」</p>
@@ -880,7 +880,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/JRSt7NWVywVYT3y3oj8c8XmJ9BE3" target="_blank" rel="noopener">リリコ</a><span class="san">さん</span><span class="sub">デザイナー・ハンドメイド作家</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="リリコさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>企業のインハウスデザイナーとして働きながら、ハンドメイド作家としてminneやメルカリでドール服・ぬい服を販売しています。</dd><dt>好き</dt><dd>ハンドメイド（ぬい服製作）、デザイン、バドミントンが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「バドミントンオフ会に参加するのが楽しみ」</p><ul class="chips"><li>ハンドメイド</li><li>ぬい服</li><li>バドミントン</li><li>デザイン</li><li>Premiere Pro</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>G卓</b> ／ 2セット目 <b>G卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>G卓</b> ／ 2回目 <b>G卓</b> ／ 3回目 <b>G卓</b></p>
 </li>
 <li class="card" id="p-gcRWmlJGVaSr6CovafflW4cVheE2" data-id="gcRWmlJGVaSr6CovafflW4cVheE2" data-tags="スポーツ・からだ|音楽・カラオケ|猫・どうぶつ" data-s="アーツ@aka療法(出張ok) アーツ 整骨院・aka療法 aka療法 整骨院 出張施術 音楽鑑賞 猫 スポーツ・からだ 音楽・カラオケ 猫・どうぶつ">
 <p class="lead">「今日が一番若い日です」</p>
@@ -888,7 +888,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/gcRWmlJGVaSr6CovafflW4cVheE2" target="_blank" rel="noopener">アーツ</a><span class="san">さん</span><span class="sub">整骨院・AKA療法</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="アーツさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪府内で整骨院を開業し、AKA療法を用いた腰痛の施術に力を入れています。出張施術にも対応しています。</dd><dt>好き</dt><dd>音楽鑑賞や読書が好きで、猫も好きです。</dd></dl><p class="talk"><small>ご本人から</small>「腰痛で悩んでおられる方、是非一度ご相談下さい。」</p><ul class="chips"><li>AKA療法</li><li>整骨院</li><li>出張施術</li><li>音楽鑑賞</li><li>猫</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>D卓</b> ／ 2セット目 <b>D卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>D卓</b> ／ 2回目 <b>D卓</b> ／ 3回目 <b>D卓</b></p>
 </li>
 <li class="card" id="p-yXtxo7of87YB3gQ21CwXIi5ilsw1" data-id="yXtxo7of87YB3gQ21CwXIi5ilsw1" data-tags="AI|グルメ・お酒|旅|スポーツ・からだ" data-s="しまうま１３＠コインアクセサリー作家 しまうま１３ コインアクセサリー作家 コインリング カヤック キャンプ 塊根植物 クラフトビール ai グルメ・お酒 旅 スポーツ・からだ">
 <p class="lead">「海外の本物のコインを使って、アクセサリーを制作・販売しています。」</p>
@@ -896,7 +896,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/yXtxo7of87YB3gQ21CwXIi5ilsw1" target="_blank" rel="noopener">しまうま１３</a><span class="san">さん</span><span class="sub">コインアクセサリー作家</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="しまうま１３さんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>海外の本物のコインを加工したコインリングなどのアクセサリーを制作・販売しています。2026年に屋号を立てて開業し、今はAIも勉強中です。</dd><dt>好き</dt><dd>カヤック、SUP、キャンプ、焚き火、燻製、クラフトビール、塊根植物などが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「梅田オフィスにも週一回程度居てます。見かけたら気軽に声をかけてください！」</p><ul class="chips"><li>コインリング</li><li>カヤック</li><li>キャンプ</li><li>塊根植物</li><li>クラフトビール</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>A卓</b> ／ 2セット目 <b>A卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>A卓</b> ／ 2回目 <b>A卓</b> ／ 3回目 <b>A卓</b></p>
 </li>
 <li class="card" id="p-s95ZTR2mZuWKg2WSF6kjgyj6tw62" data-id="s95ZTR2mZuWKg2WSF6kjgyj6tw62" data-tags="AI|音楽・カラオケ|オフ会好き" data-s="いちごちゃん🍓オフ会主催×ai＠大阪 いちごちゃん 梅田でai初心者向けオフ会 オフ会 claude code 推し活 女性アイドル ちいかわ ai 音楽・カラオケ オフ会好き">
 <p class="lead">「生きているだけでみんな偉い！(ぐっじょぶ！)」</p>
@@ -904,7 +904,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/s95ZTR2mZuWKg2WSF6kjgyj6tw62" target="_blank" rel="noopener">いちごちゃん</a><span class="san"></span><span class="sub">梅田でAI初心者向けオフ会</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="いちごちゃんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪(梅田)オフィスで初心者向けの強化月間オフ会を主催しています。Claude CodeやCodexなどAIの導入サポートや、ノウハウ図書館の記事執筆もしています。</dd><dt>好き</dt><dd>推し活が好きで、女性アイドルチャットの管理人をしています。ちいかわやポッチャマも好きです。</dd></dl><p class="talk"><small>ご本人から</small>「当日参加OKですのでお声かけください！」</p><ul class="chips"><li>オフ会</li><li>Claude Code</li><li>推し活</li><li>女性アイドル</li><li>ちいかわ</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>E卓</b> ／ 2セット目 <b>G卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>E卓</b> ／ 2回目 <b>G卓</b> ／ 3回目 <b>I卓</b></p>
 </li>
 <li class="card" id="p-PRT5Nkl8TEPxshVfmYEWnWy0sc33" data-id="PRT5Nkl8TEPxshVfmYEWnWy0sc33" data-tags="投資・お金" data-s="ドリー@家計管理：時間を整える ドリー 家計管理・産業カウンセラー 寺社巡り 講談 切絵 歴史 産業カウンセラー 投資・お金">
 <p class="lead">「趣味は、寺社巡り・講談を聞くことです。」</p>
@@ -912,7 +912,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/PRT5Nkl8TEPxshVfmYEWnWy0sc33" target="_blank" rel="noopener">ドリー</a><span class="san">さん</span><span class="sub">家計管理・産業カウンセラー</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ドリーさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>2023年にリベシティに参加し、毎日両学長のライブで学んでいます。産業カウンセラーの資格を活かして人と接することができればと思っています。</dd><dt>好き</dt><dd>寺社巡りと講談を聞くことが趣味で、切絵も無心になって集中できるので好きです。歴史にもちょっと詳しいです。</dd></dl><ul class="chips"><li>寺社巡り</li><li>講談</li><li>切絵</li><li>歴史</li><li>産業カウンセラー</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>E卓</b> ／ 2セット目 <b>E卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>E卓</b> ／ 2回目 <b>E卓</b> ／ 3回目 <b>E卓</b></p>
 </li>
 <li class="card" id="p-5sekD2VbONaWeno666bSWjRRIGU2" data-id="5sekD2VbONaWeno666bSWjRRIGU2" data-tags="グルメ・お酒|旅|物販・ハンドメイド|投資・お金" data-s="ナンディ@グルテンフリー継続中 ナンディ グルテンフリー継続中 旅 リゾバ メルカリ note 高配当株 グルメ・お酒 旅 物販・ハンドメイド 投資・お金">
 <p class="lead">「旅しながら暮らしていきたいです。」</p>
@@ -920,7 +920,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/5sekD2VbONaWeno666bSWjRRIGU2" target="_blank" rel="noopener">ナンディ</a><span class="san">さん</span><span class="sub">グルテンフリー継続中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ナンディさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>楽しみながら稼げるようになりたいと思っていて、メルカリやnoteを始めたところです。高配当株にも興味があります。</dd><dt>好き</dt><dd>食べること、飲むこと、料理が好きで、限られた食材で作ることが好きです。</dd></dl><ul class="chips"><li>旅</li><li>リゾバ</li><li>メルカリ</li><li>note</li><li>高配当株</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>B卓</b> ／ 2セット目 <b>F卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>B卓</b> ／ 2回目 <b>F卓</b> ／ 3回目 <b>A卓</b></p>
 </li>
 <li class="card" id="p-0WIUXtfWoHPpejZSiGlXoVfEgbj1" data-id="0WIUXtfWoHPpejZSiGlXoVfEgbj1" data-tags="グルメ・お酒|旅|スポーツ・からだ|オフ会好き" data-s="aya @カフェライダー🏍 aya 英会話スクール経営・オフ会女王 オフ会 英会話スクール カフェ巡り バイク 旅行 グルメ・お酒 旅 スポーツ・からだ オフ会好き">
 <p class="lead">「そんな事をしていたら、オフ会女王と命名されました」</p>
@@ -928,7 +928,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/0WIUXtfWoHPpejZSiGlXoVfEgbj1" target="_blank" rel="noopener">Aya</a><span class="san">さん</span><span class="sub">英会話スクール経営・オフ会女王</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="Ayaさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>外国人講師たちと英会話スクールを3校運営する個人事業主です。オフ会の開催と参加がライフワークになっています。</dd><dt>好き</dt><dd>カフェ巡り、旅行、ヨガ、バイク、ドライブ、温泉が好きで、美味しいものを食べることが大好きです。</dd></dl><p class="talk"><small>ご本人から</small>「何かワクワクする様な事がありましたらお声かけください」</p><ul class="chips"><li>オフ会</li><li>英会話スクール</li><li>カフェ巡り</li><li>バイク</li><li>旅行</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>G卓</b> ／ 2セット目 <b>I卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>G卓</b> ／ 2回目 <b>I卓</b> ／ 3回目 <b>B卓</b></p>
 </li>
 <li class="card" id="p-KacxFkeWjscLAyWgoY19EVtqlgy2" data-id="KacxFkeWjscLAyWgoY19EVtqlgy2" data-tags="AI|グルメ・お酒|スポーツ・からだ|音楽・カラオケ" data-s="マイミーン@dh マイミーン 歯科衛生士 歯科衛生士 ホットヨガ グルメ 料理 aiで音楽作り ai グルメ・お酒 スポーツ・からだ 音楽・カラオケ">
 <p class="lead">「2026年はリベのオフ会に色々参加して行きたいです」</p>
@@ -936,7 +936,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/KacxFkeWjscLAyWgoY19EVtqlgy2" target="_blank" rel="noopener">マイミーン</a><span class="san">さん</span><span class="sub">歯科衛生士</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="マイミーンさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪生まれ大阪育ちで、普段は歯科衛生士をしています。日本歯周病認定歯科衛生士などの資格を持っています。</dd><dt>好き</dt><dd>ホットヨガ、グルメ、料理が好きで、これからはAIで音楽作りをやりたいと思っています。</dd></dl><ul class="chips"><li>歯科衛生士</li><li>ホットヨガ</li><li>グルメ</li><li>料理</li><li>AIで音楽作り</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>F卓</b> ／ 2セット目 <b>H卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>F卓</b> ／ 2回目 <b>H卓</b> ／ 3回目 <b>A卓</b></p>
 </li>
 <li class="card" id="p-quTL22Zqr7fE5nOcDlhPRUwpDW73" data-id="quTL22Zqr7fE5nOcDlhPRUwpDW73" data-tags="旅|動画・発信" data-s="マキ＠webマーケ/アパレル マキ webマーケ・アパレル 一人旅 カナダ インスタ運用 ミュージカル サーカス 旅 動画・発信">
 <p class="lead">「好きな時間：いろいろな人と話して、新しい発見がある時間」</p>
@@ -944,7 +944,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/quTL22Zqr7fE5nOcDlhPRUwpDW73" target="_blank" rel="noopener">マキ</a><span class="san">さん</span><span class="sub">Webマーケ・アパレル</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="マキさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪のアパレルメーカーでWebマーケティングを担当し、Instagram運用代行やリール動画の制作・編集もしています。</dd><dt>好き</dt><dd>一人旅、ミュージカル・映画鑑賞、サーカス鑑賞が好きです。カナダでオーロラや犬ぞりも体験しました。</dd></dl><p class="talk"><small>ご本人から</small>「お気軽に話しかけてください」</p><ul class="chips"><li>一人旅</li><li>カナダ</li><li>インスタ運用</li><li>ミュージカル</li><li>サーカス</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>H卓</b> ／ 2セット目 <b>A卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>H卓</b> ／ 2回目 <b>A卓</b> ／ 3回目 <b>C卓</b></p>
 </li>
 <li class="card" id="p-LSytG2b92NW8fZvPgHc8yKCfQyX2" data-id="LSytG2b92NW8fZvPgHc8yKCfQyX2" data-tags="AI|スポーツ・からだ|オフ会好き" data-s="ひろなお🤖aiがんばるシニアの伴走者 ひろなお シニアのためのaiオフ会主催 aiオフ会 阪神ファン ゴルフ 日記 梅田オフィス ai スポーツ・からだ オフ会好き">
 <p class="lead">「ちょっと面倒な仕事を、ちょっとラクにする」</p>
@@ -952,7 +952,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/LSytG2b92NW8fZvPgHc8yKCfQyX2" target="_blank" rel="noopener">ひろなお</a><span class="san">さん</span><span class="sub">シニアのためのAIオフ会主催</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ひろなおさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>経理・社内SEの経験を活かしながら、AIを使った業務改善に取り組んでいます。梅田オフィスで『シニアのためのAIオフ会』も開催しています。</dd><dt>好き</dt><dd>生まれた時から阪神ファンで、野球観戦とゴルフが趣味です。2023年6月から毎日日記も書いています。</dd></dl><p class="talk"><small>ご本人から</small>「リベシティでは、マジメに面白いことをやれる人とつながれたらうれしいです。」</p><ul class="chips"><li>AIオフ会</li><li>阪神ファン</li><li>ゴルフ</li><li>日記</li><li>梅田オフィス</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>H卓</b> ／ 2セット目 <b>H卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>H卓</b> ／ 2回目 <b>H卓</b> ／ 3回目 <b>H卓</b></p>
 </li>
 <li class="card" id="p-IWNVoaisFGTWLCL1cmdexMbNbrB2" data-id="IWNVoaisFGTWLCL1cmdexMbNbrB2" data-tags="オフ会好き" data-s="よし@セキュリティー対策強化中！ よし 居酒屋オフ会を開催 居酒屋オフ会 飲み会 お寿司 グレイティストショーマン 梅田 オフ会好き">
 <p class="lead">「人生、後悔のないように新しいことにチャレンジしていきたいです！」</p>
@@ -960,7 +960,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/IWNVoaisFGTWLCL1cmdexMbNbrB2" target="_blank" rel="noopener">よし</a><span class="san">さん</span><span class="sub">居酒屋オフ会を開催</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="よしさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>リベでお金の勉強をしています。ライブのある居酒屋でのオフ会を開催し、リベ仲間と梅田近辺でもよく飲み会を開いています。</dd><dt>好き</dt><dd>お寿司が好きで、映画『グレイティストショーマン』も好きです。</dd></dl><p class="talk"><small>ご本人から</small>「リベ仲間で梅田近辺でよく飲み会を開いています！興味がある方は是非！」</p><ul class="chips"><li>居酒屋オフ会</li><li>飲み会</li><li>お寿司</li><li>グレイティストショーマン</li><li>梅田</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>A卓</b> ／ 2セット目 <b>C卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>A卓</b> ／ 2回目 <b>C卓</b> ／ 3回目 <b>E卓</b></p>
 </li>
 <li class="card" id="p-VT9QRkwOvtZmo8c42D9mt6PonJo2" data-id="VT9QRkwOvtZmo8c42D9mt6PonJo2" data-tags="旅" data-s="おめな@宿題リストにコツコツチャレンジ！ おめな 経理・韓日の翻訳通訳 日本ドラマ 旅行 博物館 テコンドー 通訳 旅">
 <p class="lead">「「おめな」という名前は、地元の方言で驚いた時に使う感嘆詞なんです」</p>
@@ -968,7 +968,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/VT9QRkwOvtZmo8c42D9mt6PonJo2" target="_blank" rel="noopener">おめな</a><span class="san">さん</span><span class="sub">経理・韓日の翻訳通訳</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="おめなさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>経理・財務の仕事をしています。韓国語がネイティブで日本語はビジネスレベル、通訳や翻訳のボランティア経験もあります。</dd><dt>好き</dt><dd>食べること、いろんな人とおしゃべりすること、旅行が好きです。日本ドラマは300本以上観ています。</dd></dl><ul class="chips"><li>日本ドラマ</li><li>旅行</li><li>博物館</li><li>テコンドー</li><li>通訳</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>I卓</b> ／ 2セット目 <b>I卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>I卓</b> ／ 2回目 <b>I卓</b> ／ 3回目 <b>I卓</b></p>
 </li>
 <li class="card" id="p-cdXXK3oJlkRKWCKmoHDZonfxqPt1" data-id="cdXXK3oJlkRKWCKmoHDZonfxqPt1" data-tags="グルメ・お酒|スポーツ・からだ|オフ会好き" data-s="いりー いりー カタン部・マリンスポーツの管理人 カタン マリンスポーツ アニメ 世界史 トレーニング グルメ・お酒 スポーツ・からだ オフ会好き">
 <p class="lead">「いつでも気軽に声をかけてくださーい」</p>
@@ -976,7 +976,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/cdXXK3oJlkRKWCKmoHDZonfxqPt1" target="_blank" rel="noopener">いりー</a><span class="san">さん</span><span class="sub">カタン部・マリンスポーツの管理人</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="いりーさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>関西カタン部、和歌山カタン部、大阪マリンスポーツチャットの管理人をしています。オフ会は主催51回、参加61回です。</dd><dt>好き</dt><dd>お酒、たべること、アニメ、漫画、映画、海外ドラマ、ゲーム、世界史、スポーツ観戦、トレーニングが好きです。</dd></dl><ul class="chips"><li>カタン</li><li>マリンスポーツ</li><li>アニメ</li><li>世界史</li><li>トレーニング</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>B卓</b> ／ 2セット目 <b>B卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>B卓</b> ／ 2回目 <b>B卓</b> ／ 3回目 <b>B卓</b></p>
 </li>
 <li class="card" id="p-UMyMV7l3glYG7iWLNXtoO3JVUaA3" data-id="UMyMV7l3glYG7iWLNXtoO3JVUaA3" data-tags="物販・ハンドメイド|スポーツ・からだ|音楽・カラオケ|オフ会好き" data-s="ミック📦amazonせどり ミック せどり・電気工事士 せどり 海の校舎 マラソン ボランティア dj 物販・ハンドメイド スポーツ・からだ 音楽・カラオケ オフ会好き">
 <p class="lead">「人と人を繋いで輪を広げていく。」</p>
@@ -984,7 +984,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/UMyMV7l3glYG7iWLNXtoO3JVUaA3" target="_blank" rel="noopener">ミック</a><span class="san">さん</span><span class="sub">せどり・電気工事士</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ミックさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>副業で店舗せどり・電脳せどりをしながら、岡山県笠岡市の『海の校舎』などでオフ会を開いています。本業は電気工事などの技術職です。</dd><dt>好き</dt><dd>音楽（ギター・DJ）、マラソン、街のゴミ拾いボランティアが好きです。</dd></dl><ul class="chips"><li>せどり</li><li>海の校舎</li><li>マラソン</li><li>ボランティア</li><li>DJ</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>D卓</b> ／ 2セット目 <b>F卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>D卓</b> ／ 2回目 <b>F卓</b> ／ 3回目 <b>H卓</b></p>
 </li>
 <li class="card" id="p-ChYt1GPcTdMwy3lxq6qsb7BESLq1" data-id="ChYt1GPcTdMwy3lxq6qsb7BESLq1" data-tags="AI|動画・発信|オフ会好き" data-s="あや＠midjourney使い🪄/ae🔰 あや midjourney・動画制作勉強中 midjourney canva claude code オリジナル名札 リベ活スターターオフ会 ai 動画・発信 オフ会好き">
 <p class="lead">「生成系のAIとエージェント型で何か作ってみるのが好きです」</p>
@@ -992,7 +992,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/ChYt1GPcTdMwy3lxq6qsb7BESLq1" target="_blank" rel="noopener">あや</a><span class="san">さん</span><span class="sub">Midjourney・動画制作勉強中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="あやさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>After Effectsを勉強しながら動画制作の案件受注を目指しています。MidjourneyやClaude Code/Codexでアプリを作り、オフ会も主催しています。</dd><dt>好き</dt><dd>生成系のAIで何か作ってみることや、オリジナル名札づくり、謎解きゲームづくりが好きです。</dd></dl><ul class="chips"><li>Midjourney</li><li>Canva</li><li>Claude Code</li><li>オリジナル名札</li><li>リベ活スターターオフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>H卓</b> ／ 2セット目 <b>C卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>H卓</b> ／ 2回目 <b>C卓</b> ／ 3回目 <b>G卓</b></p>
 </li>
 <li class="card" id="p-1TaYzieV12VQbpSROftjV3iSLOE2" data-id="1TaYzieV12VQbpSROftjV3iSLOE2" data-tags="グルメ・お酒|旅|スポーツ・からだ|オフ会好き" data-s="ゆうちゃん ゆうちゃん kindle出版・転職相談 kindle出版 転職相談 旅行 サッカー 朝活英会話 グルメ・お酒 旅 スポーツ・からだ オフ会好き">
 <p class="lead">「社会課題解決ビジネスに取り組み世の中を良くしたい」</p>
@@ -1000,7 +1000,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/1TaYzieV12VQbpSROftjV3iSLOE2" target="_blank" rel="noopener">ゆうちゃん</a><span class="san"></span><span class="sub">Kindle出版・転職相談</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ゆうちゃんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>Kindle出版をしていて、オフ会やoviceで転職相談にも乗っています。朝活英会話にも参加しています。</dd><dt>好き</dt><dd>バックパッカーから何でも旅行が大好きで、最近は自転車で関西から富山まで旅をしました。美味しい物を食べるのも好きです。</dd></dl><ul class="chips"><li>Kindle出版</li><li>転職相談</li><li>旅行</li><li>サッカー</li><li>朝活英会話</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>I卓</b> ／ 2セット目 <b>D卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>I卓</b> ／ 2回目 <b>D卓</b> ／ 3回目 <b>H卓</b></p>
 </li>
 <li class="card" id="p-KRoiVKqBfMdumdAVjrxecO650KO2" data-id="KRoiVKqBfMdumdAVjrxecO650KO2" data-tags="グルメ・お酒|旅|投資・お金|スポーツ・からだ|猫・どうぶつ|オフ会好き" data-s="タッカー タッカー 設備メンテナンス・副業挑戦中 高配当株 ランニング 料理 犬 オフ会 グルメ・お酒 旅 投資・お金 スポーツ・からだ 猫・どうぶつ オフ会好き">
 <p class="lead">「白米とコーヒーがないと元気が出ない」</p>
@@ -1008,7 +1008,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/KRoiVKqBfMdumdAVjrxecO650KO2" target="_blank" rel="noopener">タッカー</a><span class="san">さん</span><span class="sub">設備メンテナンス・副業挑戦中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="タッカーさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>長く食品メーカーで勤務し、今は設備メンテナンスをしています。副業や投資に興味があり、新たな副業に挑戦しています。</dd><dt>好き</dt><dd>料理、ランニング、国内旅行が好きで、とにかく犬が好きです。企業分析も自分でしています。</dd></dl><ul class="chips"><li>高配当株</li><li>ランニング</li><li>料理</li><li>犬</li><li>オフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>F卓</b> ／ 2セット目 <b>F卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>F卓</b> ／ 2回目 <b>F卓</b> ／ 3回目 <b>F卓</b></p>
 </li>
 <li class="card" id="p-7pna6WqRbfMVG9TBYs6qhThe5cq2" data-id="7pna6WqRbfMVG9TBYs6qhThe5cq2" data-tags="グルメ・お酒|オフ会好き" data-s="よしりん よしりん 総務・法務 赤ワイン 観葉植物 神社 占い スピリチュアル グルメ・お酒 オフ会好き">
 <p class="lead">「フォロー数は出逢えた人の数だから。」</p>
@@ -1016,7 +1016,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/7pna6WqRbfMVG9TBYs6qhThe5cq2" target="_blank" rel="noopener">よしりん</a><span class="san">さん</span><span class="sub">総務・法務</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="よしりんさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>総務・法務の仕事をしています。オフ会にたくさん参加して、たくさんの人と会いたいと思っています。</dd><dt>好き</dt><dd>赤ワインとチーズ、観葉植物を育てること、神社の参拝、読書が好きです。占いやスピリチュアルも大好きです。</dd></dl><ul class="chips"><li>赤ワイン</li><li>観葉植物</li><li>神社</li><li>占い</li><li>スピリチュアル</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>F卓</b> ／ 2セット目 <b>I卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>F卓</b> ／ 2回目 <b>I卓</b> ／ 3回目 <b>C卓</b></p>
 </li>
 <li class="card" id="p-kjzrOKJdoYUwXVd4bt2q8scnCxg1" data-id="kjzrOKJdoYUwXVd4bt2q8scnCxg1" data-tags="AI|音楽・カラオケ|オフ会好き" data-s="はづき@わくわくプロデューサー はづき 神戸オフィスでオフ会主催 行動設計 ai 神戸オフィス アロマ カラオケ ai 音楽・カラオケ オフ会好き">
 <p class="lead">「「頑張らないと回らない毎日」を少しずつイージーモードにする方法を考えています」</p>
@@ -1024,7 +1024,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/kjzrOKJdoYUwXVd4bt2q8scnCxg1" target="_blank" rel="noopener">はづき</a><span class="san">さん</span><span class="sub">神戸オフィスでオフ会主催</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="はづきさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>AI・仕組み化・行動設計を使いながら、仕事と暮らしの「面倒くさい」を減らす方法を考えています。2025年9月から神戸オフィスを中心にオフ会を開催しています。</dd><dt>好き</dt><dd>アロマ、カラオケ、AIで遊ぶこと、早朝お散歩、ボンボンドロップシールを愛でることが好きです。</dd></dl><ul class="chips"><li>行動設計</li><li>AI</li><li>神戸オフィス</li><li>アロマ</li><li>カラオケ</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>A卓</b> ／ 2セット目 <b>D卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>A卓</b> ／ 2回目 <b>D卓</b> ／ 3回目 <b>G卓</b></p>
 </li>
 <li class="card" id="p-4JgqEVBhJbefiXpaCtbJR7JkGQF2" data-id="4JgqEVBhJbefiXpaCtbJR7JkGQF2" data-tags="AI|物販・ハンドメイド|スポーツ・からだ|猫・どうぶつ" data-s="れい@aiに仕事を任せる仕組み作り れい aiで業務の自動化・アプリ制作 ai 自動化 アプリ 筋トレ ねこ ai 物販・ハンドメイド スポーツ・からだ 猫・どうぶつ">
 <p class="lead">「1クリック減らすために、めちゃくちゃ試行錯誤します。」</p>
@@ -1032,7 +1032,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/4JgqEVBhJbefiXpaCtbJR7JkGQF2" target="_blank" rel="noopener">れい</a><span class="san">さん</span><span class="sub">AIで業務の自動化・アプリ制作</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="れいさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>AIを使って、自社の業務に合った価格改定アプリや業務自動化の仕組みを制作・運用しています。物販の事業もしています。</dd><dt>好き</dt><dd>筋トレ、美容、ルーチン作業が好きで、好きな動物はねこです。好きな場所は梅田オフィスの端のほうです。</dd></dl><ul class="chips"><li>AI</li><li>自動化</li><li>アプリ</li><li>筋トレ</li><li>ねこ</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>B卓</b> ／ 2セット目 <b>E卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>B卓</b> ／ 2回目 <b>E卓</b> ／ 3回目 <b>H卓</b></p>
 </li>
 <li class="card" id="p-moET8qCFQ5W528CAzNjrXGDQg033" data-id="moET8qCFQ5W528CAzNjrXGDQg033" data-tags="グルメ・お酒|物販・ハンドメイド|音楽・カラオケ" data-s="あおい＠ライオンちゃん服制作 あおい 布小物ハンドメイド ハンドメイド ライオンちゃん カラオケ スイーツ じゃがいも料理 グルメ・お酒 物販・ハンドメイド 音楽・カラオケ">
 <p class="lead">「好きなことを仕事にできるのって幸せだなと思います。」</p>
@@ -1040,7 +1040,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/moET8qCFQ5W528CAzNjrXGDQg033" target="_blank" rel="noopener">あおい</a><span class="san">さん</span><span class="sub">布小物ハンドメイド</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="あおいさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>前職は縫製の仕事をしていて、今は副業でシュシュやライオンちゃんのワンピースなど布小物のハンドメイドをしています。丁寧な制作を心がけています。</dd><dt>好き</dt><dd>カラオケが好きで、よく1人で京橋あたりに行っています。甘いものやじゃがいも料理も好きです。</dd></dl><ul class="chips"><li>ハンドメイド</li><li>ライオンちゃん</li><li>カラオケ</li><li>スイーツ</li><li>じゃがいも料理</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>D卓</b> ／ 2セット目 <b>E卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>D卓</b> ／ 2回目 <b>E卓</b> ／ 3回目 <b>F卓</b></p>
 </li>
 <li class="card" id="p-5zJj3k1Z9JV8XBUWtGX1PbeRVI42" data-id="5zJj3k1Z9JV8XBUWtGX1PbeRVI42" data-tags="旅|動画・発信" data-s="やずもり@dtpと動画 やずもり dtpオペレーター dtp 動画編集 vtuber 船釣り 旅 動画・発信">
 <p class="lead">「リベシティではROMりがちですが、今年はもっと行動していこうと思っています！」</p>
@@ -1048,7 +1048,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/5zJj3k1Z9JV8XBUWtGX1PbeRVI42" target="_blank" rel="noopener">やずもり</a><span class="san">さん</span><span class="sub">DTPオペレーター</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="やずもりさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>DTPオペレーターとして、Illustrator・InDesign・Photoshopで制作中です。動画編集（Premier等）も勉強中です。</dd><dt>好き</dt><dd>ゲーム・漫画・映画・アニメが好きで、散歩、ソロで小旅行、船釣りも楽しんでいます。</dd></dl><ul class="chips"><li>DTP</li><li>動画編集</li><li>Vtuber</li><li>船釣り</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>D卓</b> ／ 2セット目 <b>H卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>D卓</b> ／ 2回目 <b>H卓</b> ／ 3回目 <b>C卓</b></p>
 </li>
 <li class="card" id="p-3trH7b0M4QOLvOyYA5A2zPGNmOA3" data-id="3trH7b0M4QOLvOyYA5A2zPGNmOA3" data-tags="AI|旅|動画・発信|音楽・カラオケ" data-s="モア＠ai画像アーティスト モア aiアーティスト・ai講師 ai画像 ai音楽 mv ピラティス ai 旅 動画・発信 音楽・カラオケ">
 <p class="lead">「AIでアートと音楽をつくり、MVにして世界へ届けています。」</p>
@@ -1056,7 +1056,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/3trH7b0M4QOLvOyYA5A2zPGNmOA3" target="_blank" rel="noopener">モア</a><span class="san">さん</span><span class="sub">AIアーティスト・AI講師</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="モアさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>AI画像とAI音楽のMVを作り、YouTubeで海外の方に向けて発信しています。全国のリベオフィスでAI勉強会を開催しています。</dd><dt>好き</dt><dd>温泉が好きで、月に2回ほど出かけます。ピラティスにもハマっています。</dd></dl><p class="talk"><small>ご本人から</small>「勉強会や図書館のコメントで声をかけていただくのは、大歓迎です」</p><ul class="chips"><li>AI画像</li><li>AI音楽</li><li>MV</li><li>ピラティス</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>F卓</b> ／ 2セット目 <b>G卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>F卓</b> ／ 2回目 <b>G卓</b> ／ 3回目 <b>H卓</b></p>
 </li>
 <li class="card" id="p-RnVAuXAwKpf1CkhDYkKvX4JpP563" data-id="RnVAuXAwKpf1CkhDYkKvX4JpP563" data-tags="AI|グルメ・お酒|旅|スポーツ・からだ|オフ会好き" data-s="ぶっち ぶっち webマーケ・aiを勉強中 旅行 卓球 スノボード お酒 オフ会 ai グルメ・お酒 旅 スポーツ・からだ オフ会好き">
 <p class="lead">「リベシティで一生付き合える仲間ができると嬉しいな。」</p>
@@ -1064,7 +1064,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/RnVAuXAwKpf1CkhDYkKvX4JpP563" target="_blank" rel="noopener">ぶっち</a><span class="san">さん</span><span class="sub">Webマーケ・AIを勉強中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ぶっちさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>2026年8月にリベシティへ再入会し、WebマーケティングやAIを勉強していきたいと思っています。副業にも挑戦したいと考えています。</dd><dt>好き</dt><dd>旅行、体を動かすこと、お酒、美味しいものが好きです。卓球・テニス・バドミントン、スノボードも好きです。</dd></dl><p class="talk"><small>ご本人から</small>「今後は積極的にオフ会などにも参加してみたいなと思っています」</p><ul class="chips"><li>旅行</li><li>卓球</li><li>スノボード</li><li>お酒</li><li>オフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>E卓</b> ／ 2セット目 <b>I卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>E卓</b> ／ 2回目 <b>I卓</b> ／ 3回目 <b>D卓</b></p>
 </li>
 <li class="card" id="p-l36JkjgndhPkRuDja6ALLyineiY2" data-id="l36JkjgndhPkRuDja6ALLyineiY2" data-tags="旅|物販・ハンドメイド|音楽・カラオケ" data-s="さくら さくら 経理・営業事務 旅行 読書 カラオケ メルカリ 副業 旅 物販・ハンドメイド 音楽・カラオケ">
 <p class="lead">「色んな話を参考に前進していきたいです。」</p>
@@ -1072,7 +1072,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/l36JkjgndhPkRuDja6ALLyineiY2" target="_blank" rel="noopener">さくら</a><span class="san">さん</span><span class="sub">経理・営業事務</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="さくらさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>経理・営業事務の仕事をしていて、副業として収入につながるものを一つずつ挑戦していきたいと考えています。メルカリで出品もしています。</dd><dt>好き</dt><dd>旅行、読書、カラオケ、体を動かすことが大好きです。</dd></dl><ul class="chips"><li>旅行</li><li>読書</li><li>カラオケ</li><li>メルカリ</li><li>副業</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>H卓</b> ／ 2セット目 <b>I卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>H卓</b> ／ 2回目 <b>I卓</b> ／ 3回目 <b>A卓</b></p>
 </li>
 <li class="card" id="p-tyqsqvITW5hWP5tKiBFp0sNFtO53" data-id="tyqsqvITW5hWP5tKiBFp0sNFtO53" data-tags="グルメ・お酒|旅|スポーツ・からだ" data-s="ちな@ゴルフ⛳️旅行✈️大好き ちな 旅行・ゴルフ好き 旅行 ゴルフ ピックルボール 温泉 リベオフィス全国制覇 グルメ・お酒 旅 スポーツ・からだ">
 <p class="lead">「蟻のように働き、キリギリスのように遊ぶ」</p>
@@ -1080,7 +1080,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/tyqsqvITW5hWP5tKiBFp0sNFtO53" target="_blank" rel="noopener">ちな</a><span class="san">さん</span><span class="sub">旅行・ゴルフ好き</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ちなさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>旅行の企画が特技で、リベ旅・友旅・一人旅を楽しんでいます。新しい夢はリベオフィス全国制覇です。</dd><dt>好き</dt><dd>旅行、ゴルフ、バドミントン、温泉、食べ歩きが大好きです。海鮮、焼肉、お寿司など美味しいものが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「全国にリベ友を作りたいです」</p><ul class="chips"><li>旅行</li><li>ゴルフ</li><li>ピックルボール</li><li>温泉</li><li>リベオフィス全国制覇</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>I卓</b> ／ 2セット目 <b>A卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>I卓</b> ／ 2回目 <b>A卓</b> ／ 3回目 <b>B卓</b></p>
 </li>
 <li class="card" id="p-ANsKWzWSksaTGen6y5BD035gGlh2" data-id="ANsKWzWSksaTGen6y5BD035gGlh2" data-tags="ストレングスファインダー|投資・お金|オフ会好き" data-s="ダンライ@1/24（日）英検親子受験🔥🔥 ダンライ リベ活に奮闘中 新nisa オルカン ミニマリスト ストレングスファインダー オフ会 ストレングスファインダー 投資・お金 オフ会好き">
 <p class="lead">「「人と会うのは楽しい！」と再確認しました。」</p>
@@ -1088,7 +1088,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/ANsKWzWSksaTGen6y5BD035gGlh2" target="_blank" rel="noopener">ダンライ</a><span class="san">さん</span><span class="sub">リベ活に奮闘中</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ダンライさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>新NISAの枠をオルカンで埋めている最中です。オフ会に参加して、皆さまと積極的に交流していきたいと考えています。</dd><dt>好き</dt><dd>ミニマリストもどきで、余分に買わないように意識しています。ストレングスファインダーの上位は未来志向と最上志向です。</dd></dl><p class="talk"><small>ご本人から</small>「積極的に皆さまと交流していきたいです」</p><ul class="chips"><li>新NISA</li><li>オルカン</li><li>ミニマリスト</li><li>ストレングスファインダー</li><li>オフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>C卓</b> ／ 2セット目 <b>E卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>C卓</b> ／ 2回目 <b>E卓</b> ／ 3回目 <b>G卓</b></p>
 </li>
 <li class="card" id="p-G0PjWDu0bOeHXioRfe4wErdCWQ43" data-id="G0PjWDu0bOeHXioRfe4wErdCWQ43" data-tags="AI|動画・発信|物販・ハンドメイド" data-s="ミナト@本業:経理と副業:せどらー ミナト 経理・せどり・オンライン秘書 せどり chatgpt オンライン秘書 バンド acropolis ai 動画・発信 物販・ハンドメイド">
 <p class="lead">「業務の仕組み化や効率化を考えるのが好きです」</p>
@@ -1096,7 +1096,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/G0PjWDu0bOeHXioRfe4wErdCWQ43" target="_blank" rel="noopener">ミナト</a><span class="san">さん</span><span class="sub">経理・せどり・オンライン秘書</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ミナトさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>本業は経理で、副業では中古せどりとオンライン秘書をしています。管理台帳の作成や業務の仕組み化・効率化にChatGPTを活用しています。</dd><dt>好き</dt><dd>昔やっていたバンドの曲をAIでリメイクして、YouTubeのチャンネル「Acropolis」にアップしています。</dd></dl><p class="talk"><small>ご本人から</small>「よかったら聴いてみてください」</p><ul class="chips"><li>せどり</li><li>ChatGPT</li><li>オンライン秘書</li><li>バンド</li><li>Acropolis</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>C卓</b> ／ 2セット目 <b>G卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>C卓</b> ／ 2回目 <b>G卓</b> ／ 3回目 <b>B卓</b></p>
 </li>
 <li class="card" id="p-dvmE70Sv3SXbF3HPTtorIZ6uv1q2" data-id="dvmE70Sv3SXbF3HPTtorIZ6uv1q2" data-tags="ストレングスファインダー|グルメ・お酒|音楽・カラオケ" data-s="ロゼワインココちゃん ココちゃん 貿易業務・ワイン好き サルサ ワイン ラテン音楽 貿易 ストレングスファインダー ストレングスファインダー グルメ・お酒 音楽・カラオケ">
 <p class="lead">「サルサのアツいリズムに心躍る、ラテン音楽Loverで、無類のワイン好き」</p>
@@ -1104,7 +1104,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/dvmE70Sv3SXbF3HPTtorIZ6uv1q2" target="_blank" rel="noopener">ココちゃん</a><span class="san"></span><span class="sub">貿易業務・ワイン好き</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ココちゃんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>エブリデイ・ワインデイ チャットの副管理人で、輸出の貿易業務に長年従事しています。</dd><dt>好き</dt><dd>キューバンサルサ歴20数年で、ラテン音楽と無類のワイン好きです。年に数回、ライブにも行きます。</dd></dl><p class="talk"><small>ご本人から</small>「見かけより穏やかなタイプですので気兼ねなくお声がけください」</p><ul class="chips"><li>サルサ</li><li>ワイン</li><li>ラテン音楽</li><li>貿易</li><li>ストレングスファインダー</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>I卓</b> ／ 2セット目 <b>C卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>I卓</b> ／ 2回目 <b>C卓</b> ／ 3回目 <b>F卓</b></p>
 </li>
 <li class="card" id="p-wrTYQhmC91ObxD5tqs2cEhG3q9B2" data-id="wrTYQhmC91ObxD5tqs2cEhG3q9B2" data-tags="旅|動画・発信|スポーツ・からだ" data-s="いっしー@映像撮影・制作 いっしー 映像撮影・制作 映像撮影 照明 旅行 登山 アフタヌーンティー 旅 動画・発信 スポーツ・からだ">
 <p class="lead">「何歳になってもいろんなことに挑戦していきたいと思っています」</p>
@@ -1112,7 +1112,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/wrTYQhmC91ObxD5tqs2cEhG3q9B2" target="_blank" rel="noopener">いっしー</a><span class="san">さん</span><span class="sub">映像撮影・制作</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="いっしーさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>映像の撮影から編集までを行い、商品撮影やインタビュー、SNS・不動産・店舗紹介動画などを手がけています。最近は特に照明が面白いです。</dd><dt>好き</dt><dd>旅行（海外19か国・バイクで全都道府県）、登山、バイク、自転車、観劇、アンティーク、アフタヌーンティーが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「一眼での動画撮影をしている、または興味がある方はぜひお話ししましょう」</p><ul class="chips"><li>映像撮影</li><li>照明</li><li>旅行</li><li>登山</li><li>アフタヌーンティー</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>D卓</b> ／ 2セット目 <b>G卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>D卓</b> ／ 2回目 <b>G卓</b> ／ 3回目 <b>A卓</b></p>
 </li>
 <li class="card" id="p-lAm3SzbfyMdnfNfu0Iwso8PYlR92" data-id="lAm3SzbfyMdnfNfu0Iwso8PYlR92" data-tags="Web制作・デザイン|スポーツ・からだ" data-s="ちゅーた ちゅーた ecサイト運営 ecサイト web制作 ダイビング サッカー 阿蘇 web制作・デザイン スポーツ・からだ">
 <p class="lead">「何にも縛られず自由な人生にしていきたい」</p>
@@ -1120,7 +1120,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/lAm3SzbfyMdnfNfu0Iwso8PYlR92" target="_blank" rel="noopener">ちゅーた</a><span class="san">さん</span><span class="sub">ECサイト運営</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ちゅーたさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>2016年からECサイトの運営・販売業務をしている会社員です。デイトラでWeb制作も学んでいます。</dd><dt>好き</dt><dd>サッカーやソフトボールなどを不定期にやっていて、やったことのないスポーツにも挑戦したいです。熊本の阿蘇が好きです。</dd></dl><ul class="chips"><li>ECサイト</li><li>WEB制作</li><li>ダイビング</li><li>サッカー</li><li>阿蘇</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>H卓</b> ／ 2セット目 <b>B卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>H卓</b> ／ 2回目 <b>B卓</b> ／ 3回目 <b>E卓</b></p>
 </li>
 <li class="card" id="p-SjauvUxQXfS2iBinznqAcW5IJb62" data-id="SjauvUxQXfS2iBinznqAcW5IJb62" data-tags="グルメ・お酒|動画・発信|物販・ハンドメイド" data-s="だぁーさん＠賃貸保証 だぁーさん 不動産賃貸保証の営業 せどり ポイ活 高配当 スイーツ ボランティア グルメ・お酒 動画・発信 物販・ハンドメイド">
 <p class="lead">「頼まれごとは試されごと」</p>
@@ -1128,7 +1128,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/SjauvUxQXfS2iBinznqAcW5IJb62" target="_blank" rel="noopener">だぁーさん</a><span class="san"></span><span class="sub">不動産賃貸保証の営業</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="だぁーさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>不動産賃貸保証の営業をしています。副業はメルカリでのせどりで、ポイ活からブログの収益化にチャレンジしたいと考えています。</dd><dt>好き</dt><dd>スイーツが好きで、パンケーキなど甘いものを食べ歩きしています。ボランティア活動も月1〜2日しています。</dd></dl><p class="talk"><small>ご本人から</small>「良い銘柄や高配当など情報交換しましょう」</p><ul class="chips"><li>せどり</li><li>ポイ活</li><li>高配当</li><li>スイーツ</li><li>ボランティア</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>B卓</b> ／ 2セット目 <b>C卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>B卓</b> ／ 2回目 <b>C卓</b> ／ 3回目 <b>D卓</b></p>
 </li>
 <li class="card" id="p-WcdUyhFfl4RN1HUokn0RL8ZIght1" data-id="WcdUyhFfl4RN1HUokn0RL8ZIght1" data-tags="スポーツ・からだ|オフ会好き" data-s="ゆうすけ@建築設計 ゆうすけ 建築設計士 スノーボード サウナ 読書 一級建築士 オフ会 スポーツ・からだ オフ会好き">
 <p class="lead">「（サウナ→水風呂→外気浴）×３セット＝最高！！」</p>
@@ -1136,7 +1136,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/WcdUyhFfl4RN1HUokn0RL8ZIght1" target="_blank" rel="noopener">ゆうすけ</a><span class="san">さん</span><span class="sub">建築設計士</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="ゆうすけさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>大阪府在住の建築設計士で、4月から大阪の建設コンサルタントで働いています。</dd><dt>好き</dt><dd>スノーボード（スノボ歴8年のフリーライド）、サウナ、読書、散歩が好きです。</dd></dl><ul class="chips"><li>スノーボード</li><li>サウナ</li><li>読書</li><li>一級建築士</li><li>オフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>G卓</b> ／ 2セット目 <b>B卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>G卓</b> ／ 2回目 <b>B卓</b> ／ 3回目 <b>F卓</b></p>
 </li>
 <li class="card" id="p-w0Ub4776PeetDUdJn2BFuEfxvkk1" data-id="w0Ub4776PeetDUdJn2BFuEfxvkk1" data-tags="音楽・カラオケ|オフ会好き" data-s="元保険屋マル@業界裏話をする損保コンサル マル 損保の相談・元保険屋 損害保険 スーツ カラオケ ボーリング オフ会 音楽・カラオケ オフ会好き">
 <p class="lead">「オフィスへはもちろんオフ会にもほぼスーツ姿で参加する元保険屋マル」</p>
@@ -1144,7 +1144,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/w0Ub4776PeetDUdJn2BFuEfxvkk1" target="_blank" rel="noopener">マル</a><span class="san">さん</span><span class="sub">損保の相談・元保険屋</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="マルさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>保険会社に約3年、代理店に約7年勤務した経験を生かして、損害保険の相談を聞いています。「損害保険アレこれ相談チャット」も立ち上げています。</dd><dt>好き</dt><dd>ボーリング、カラオケ、映画鑑賞が好きで、やしきたかじんや松山千春をよく歌います。</dd></dl><p class="talk"><small>ご本人から</small>「損害保険のことでご相談あればお気軽に参加ください」</p><ul class="chips"><li>損害保険</li><li>スーツ</li><li>カラオケ</li><li>ボーリング</li><li>オフ会</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>F卓</b> ／ 2セット目 <b>A卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>F卓</b> ／ 2回目 <b>A卓</b> ／ 3回目 <b>E卓</b></p>
 </li>
 <li class="card" id="p-kRoitfUs33ZHEyiTXOIeer48AK42" data-id="kRoitfUs33ZHEyiTXOIeer48AK42" data-tags="投資・お金" data-s="まぁみん🐰@mimi楽天room🔰 まぁみん 家計管理・fp3級 fp3級 adobe stock macbook 家計管理 投資・お金">
 <p class="lead">「いろんな方と交流しながら、少しずつできることを増やしていきたいと思っています」</p>
@@ -1152,7 +1152,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/kRoitfUs33ZHEyiTXOIeer48AK42" target="_blank" rel="noopener">まぁみん</a><span class="san">さん</span><span class="sub">家計管理・FP3級</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="まぁみんさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>家計管理の見直しから始め、パソコンや副業にも挑戦しています。2026年9月にFP3級に合格し、Adobe Stockにも挑戦しています。</dd><dt>好き</dt><dd>好きな言葉は「今日が人生で一番若い日」です。やってみたいことを、少しずつ行動に移すことを大切にしています。</dd></dl><p class="talk"><small>ご本人から</small>「いろいろ教えていただけると嬉しいです」</p><ul class="chips"><li>FP3級</li><li>Adobe Stock</li><li>MacBook</li><li>家計管理</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>E卓</b> ／ 2セット目 <b>H卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>E卓</b> ／ 2回目 <b>H卓</b> ／ 3回目 <b>B卓</b></p>
 </li>
 <li class="card" id="p-VgkYmQVf2DdEjXJqY7Esdde7Tqx1" data-id="VgkYmQVf2DdEjXJqY7Esdde7Tqx1" data-tags="AI|グルメ・お酒" data-s="イシケン＠12/19新宿オフィス イシケン it業界15年・資料作成ai 恐竜 アカペラ コーヒー ボルダリング ナノブロック ai グルメ・お酒">
 <p class="lead">「難しいことほど、はまってしまう好奇心」</p>
@@ -1160,7 +1160,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/VgkYmQVf2DdEjXJqY7Esdde7Tqx1" target="_blank" rel="noopener">イシケン</a><span class="san">さん</span><span class="sub">IT業界15年・資料作成AI</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="イシケンさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>IT業界に15年います。副業で資料作成AIを創っています。</dd><dt>好き</dt><dd>マンガ、読書、ボイパ、ナノブロック、仮面ライダー、恐竜、アカペラ、コーヒー、ボルダリングが好きです。</dd></dl><ul class="chips"><li>恐竜</li><li>アカペラ</li><li>コーヒー</li><li>ボルダリング</li><li>ナノブロック</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>C卓</b> ／ 2セット目 <b>F卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>C卓</b> ／ 2回目 <b>F卓</b> ／ 3回目 <b>I卓</b></p>
 </li>
 <li class="card" id="p-AWUZEcqCf8OWdPTeCYsEyDrfsUC2" data-id="AWUZEcqCf8OWdPTeCYsEyDrfsUC2" data-tags="AI|グルメ・お酒|音楽・カラオケ|猫・どうぶつ" data-s="neko＠aiイラスト&amp;韓国語独学 neko ai画像生成・韓国語独学 ai画像生成 韓国語 猫 ポケモンgo 脱出ゲーム ai グルメ・お酒 音楽・カラオケ 猫・どうぶつ">
 <p class="lead">「猫とおいしいものを食べることがいちばんの幸せです。」</p>
@@ -1168,7 +1168,7 @@ main section{scroll-margin-top:44px}
 <p class="nm"><a href="https://libecity.com/user_profile/AWUZEcqCf8OWdPTeCYsEyDrfsUC2" target="_blank" rel="noopener">Neko</a><span class="san">さん</span><span class="sub">AI画像生成・韓国語独学</span></p>
 <button type="button" class="heart" aria-pressed="false" aria-label="Nekoさんと話してみたい"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>話して<br>みたい</button></div>
 <dl class="about"><dt>いま</dt><dd>AI画像生成をしていて、2027年からオリジナルスタンプ・名刺・アイコンなどのスキルマーケットを始める予定です。韓国語を独学で勉強しています。</dd><dt>好き</dt><dd>猫が大好きで、お出かけ、お酒、ボウリング、脱出ゲームや謎解き、ポケモンGO、ジャズが好きです。</dd></dl><p class="talk"><small>ご本人から</small>「お声がけいただけますとしっぽ振って喜びます」</p><ul class="chips"><li>AI画像生成</li><li>韓国語</li><li>猫</li><li>ポケモンGO</li><li>脱出ゲーム</li></ul>
-<p class="seat">席の案（仮）：1セット目 <b>G卓</b> ／ 2セット目 <b>A卓</b></p>
+<p class="seat">席の案（仮）：1回目 <b>G卓</b> ／ 2回目 <b>A卓</b> ／ 3回目 <b>D卓</b></p>
 </li>
   </ul>
   <p class="empty-msg" id="noHit" hidden>見つかりませんでした。別のことばか、タグでさがしてみてください。</p>
@@ -1194,7 +1194,7 @@ main section{scroll-margin-top:44px}
     <li>会の内容は、会のチャットの概要欄（2026/11/01 編集の版を 12/8 に読みました）。最新のお知らせは、会のチャットが正です。</li>
     <li>みなさんのことばは、リベシティのプロフィール（2026年12月8日に読みました）からです。載せているのは、お仕事や取り組み・好きなこと・交流へのひとことです。</li>
     <li>載せ方を直したい・載せないでほしい、という方は、おけもんまで気軽にお知らせください。すぐ直します。</li>
-    <li>組み合わせや席は、このページでは決めていません。主催からのお知らせをお待ちください。</li>
+    <li>席は「案（仮）」です。当日までに変わることがあります。変わったらこのページも直します。</li>
   </ul>
   <a class="btn" href="https://libecity.com/room_list?room_id=4dmEP5R5GhYuzpxuANms" target="_blank" rel="noopener">会のチャットへ</a>
   <p class="bye">12.12（土）18:00、<br>四ツ橋オフィスで。</p>
@@ -1253,7 +1253,7 @@ main section{scroll-margin-top:44px}
   scene.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-id]');if(!a)return;clearFind();only(false);
     var card=document.getElementById('p-'+a.getAttribute('data-id'));if(card){card.classList.remove('hit');void card.offsetWidth;card.classList.add('hit')}});
   $('#navLike').addEventListener('click',function(){only(true)});
-  // 席がえ（1セット目 ⇄ 2セット目。顔が卓から卓へ動く）
+  // 席がえ（1回目・2回目・3回目。顔が卓から卓へ動く）
   var rtabs=$$('.rt button'),seats=$$('.seats',scene),flyers=$$('.seats .fc',scene);
   function goRound(r){var still2=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,was=flyers.map(function(a){return a.getBoundingClientRect()});
     flyers.forEach(function(a){a.classList.remove('fly');a.style.transform='';seats[+a.getAttribute('data-t'+r)].appendChild(a)});
