@@ -50,6 +50,8 @@ button.copy:active{transform:translateY(1px)}
 figure{margin:18px 0}figure img{border-radius:20px}
 .toc ol{margin:6px 0 0;padding-left:1.4em}.toc a{color:#2f6f95;text-decoration:none;font-weight:700}.toc li{margin:3px 0}h2,figure{scroll-margin-top:16px}
 .vg{font-weight:800;color:#b0634f;margin:14px 0 2px}
+.totoc{position:fixed;right:14px;bottom:16px;background:#f3a6a0;color:#fff;font-weight:800;border-radius:999px;padding:10px 16px;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:15px;z-index:9}
+@media print{.totoc{display:none}}
 footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 @media print{.copy{display:none}.ai pre{max-height:none}}
 </style>
@@ -67,7 +69,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 
 <main class="wrap">
 
-<nav class="toc card"><b>もくじ</b>
+<nav id="toc" class="toc card"><b>📖 もくじ</b>（押すとその場所へ飛べます）
 <ol>
 <li><a href="#what">ビジョンボードってなに？（図解）</a></li>
 <li><a href="#base">今日のベース：書いて・貼って・感じる（Daikiさん）</a></li>
@@ -282,5 +284,6 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 参考：望月俊孝さん「宝地図」（動画は上のYouTube）・ゆるっとジャーナリング会<br>
 今日のあなたの1枚が、1年後の「やっぱり叶ったね」になりますように🌈
 </footer>
+<a class="totoc" href="#toc">📖 もくじ</a>
 </body>
 </html>
