@@ -48,6 +48,8 @@ ul.check li::before{content:"✦";position:absolute;left:6px;color:var(--gold)}
 button.copy{appearance:none;border:0;background:#7d63d6;color:#fff;font-weight:800;font-size:16px;border-radius:999px;padding:10px 22px;cursor:pointer;margin-top:10px}
 button.copy:active{transform:translateY(1px)}
 figure{margin:18px 0}figure img{border-radius:20px}
+.toc ol{margin:6px 0 0;padding-left:1.4em}.toc a{color:#2f6f95;text-decoration:none;font-weight:700}.toc li{margin:3px 0}h2,figure{scroll-margin-top:16px}
+.vg{font-weight:800;color:#b0634f;margin:14px 0 2px}
 footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 @media print{.copy{display:none}.ai pre{max-height:none}}
 </style>
@@ -65,11 +67,25 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 
 <main class="wrap">
 
+<nav class="toc card"><b>もくじ</b>
+<ol>
+<li><a href="#what">ビジョンボードってなに？（図解）</a></li>
+<li><a href="#flow">今日の流れ</a></li>
+<li><a href="#takara">宝地図とは・なぜ叶いやすくなるの？・コツ7つ</a></li>
+<li><a href="#videos">参考動画・記事</a></li>
+<li><a href="#steps">作り方4ステップ（図解）</a></li>
+<li><a href="#step1">① 内観ジャーナリング</a></li>
+<li><a href="#step2">② 写真集め＆ボード作り</a></li>
+<li><a href="#step3">③ シェア</a></li>
+<li><a href="#step4">④ 仕上げ</a></li>
+<li><a href="#ai">🤖 あなたのAIと一緒に作る（コピーして貼る文）</a></li>
+</ol></nav>
+
 <div class="motto">「叶う夢だから、心に宿る」<small>宝地図の生みの親・望月俊孝さんの言葉。心が動いた夢は、もう叶う側にいる。</small></div>
 
-<figure><img src="img/zukai_what.jpg" alt="図解：ビジョンボードってなに？ 叶えたい未来を写真と言葉で1枚に。毎日目に入る所に飾って眺める。別名・宝地図"></figure>
+<figure id="what"><img src="img/zukai_what.jpg" alt="図解：ビジョンボードってなに？ 叶えたい未来を写真と言葉で1枚に。毎日目に入る所に飾って眺める。別名・宝地図"></figure>
 
-<h2><span class="no">🗺</span>今日の流れ</h2>
+<h2 id="flow"><span class="no">🗺</span>今日の流れ</h2>
 <div class="card">
 <ol class="timeline">
   <li><span class="t">10:00</span><div><b>チェックイン</b><br>お名前と「最近ワクワクしたこと」を1つ。</div></li>
@@ -85,7 +101,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 
 <figure><img src="img/journey.jpg" alt="ノート、写真集め、見せ合い、完成した宝の地図、の4つの場面がつながった道"></figure>
 
-<h2><span class="no">💎</span>宝地図ってなに？</h2>
+<h2 id="takara"><span class="no">💎</span>宝地図ってなに？</h2>
 <div class="card">
 <p>望月俊孝さんが広めた、夢を<b>写真と言葉で1枚に貼って、毎日眺める</b>方法。望月さんいわく、夢が叶わないいちばんの理由は<b>「忘れちゃうから」</b>。お正月に立てた目標も、5日にはもう危ない（笑）。だから<b>毎日目に入る1枚</b>にしておく。望月さん自身、白い紙に貼った小さな夢は1年で8割くらい叶っていったそうです。</p>
 <p>もう1つの理由は、<b>脳は「気になっている物」を勝手に見つけ出す</b>こと。望月さんが時計の写真を貼ったら、デパートでも街でも時計ばかり目に入るようになって、ふらっと入ったお店で素敵な時計に出会えたんだとか。ボードを眺めるほど、<b>夢につながるチャンスに気づきやすくなる</b>。そしてワクワクする写真は、次の一歩を自然に連れてきてくれます。</p>
@@ -103,20 +119,34 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 <p class="note">迷ったら、この2つ：<b>「これを見ると、私はワクワクする？」</b>／<b>夢の配分は「叶うのが当たり前の夢8割、ちょっと頑張る夢2割」</b></p>
 </div>
 
-<h2><span class="no">▶</span>見ておくと楽しい動画</h2>
+<h2 id="videos"><span class="no">▶</span>参考動画・記事</h2>
 <div class="card video">
-  <div>🎬 <b>【9割かなう】ビジョンボードはこう作る！魔法の宝地図｜望月俊孝先生</b>（15分・櫻庭露樹のコラボチャンネル）<br><a href="https://www.youtube.com/watch?v=bsXHPQDEq_Y" target="_blank" rel="noopener">https://www.youtube.com/watch?v=bsXHPQDEq_Y</a><br><span class="note">宝地図が生まれた話。時計の写真を貼ったら、気づけば時計に目が行くようになって…のくだりが今日の核心。</span></div>
+<div class="vg">💎 宝地図の本家・望月俊孝さん</div>
+  <div>🎬 <b>【9割かなう】ビジョンボードはこう作る！魔法の宝地図｜望月俊孝先生</b>（15分・櫻庭露樹のコラボチャンネル）<br><a href="https://www.youtube.com/watch?v=bsXHPQDEq_Y" target="_blank" rel="noopener">https://www.youtube.com/watch?v=bsXHPQDEq_Y</a><br><span class="note">いちばんのおすすめ。宝地図が生まれた話と、時計の写真を貼ったら時計ばかり目に入るようになった話。</span></div>
   <hr style="border:0;border-top:1px dashed var(--line)">
   <div>🎬 <b>【永久保存版！】『今すぐ夢がみつかり、叶う「宝地図」完全版』をご紹介</b>（14分・夢をかなえる宝地図 ～望月俊孝～）<br><a href="https://www.youtube.com/watch?v=GrFTHEf9sec" target="_blank" rel="noopener">https://www.youtube.com/watch?v=GrFTHEf9sec</a><br><span class="note">ご本人のチャンネル。本の中身を、ご本人の声で。</span></div>
   <hr style="border:0;border-top:1px dashed var(--line)">
-  <div>🎬 <b>"見るだけで9割かなう！ 魔法の宝地図" をご紹介します！</b>（20分・ハッピー研究所）<br><a href="https://www.youtube.com/watch?v=rlztWGut3tQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=rlztWGut3tQ</a><br><span class="note">本の要点をまとめて聞ける。帰り道のお供に。</span></div>
+  <div>🎬 <b>【15分でわかる】見るだけで9割かなう!魔法の宝地図【夢を持ち続けるコツ】</b>（12分・クロマッキー大学）<br><a href="https://www.youtube.com/watch?v=0EMyfro0p7A" target="_blank" rel="noopener">https://www.youtube.com/watch?v=0EMyfro0p7A</a><br><span class="note">本の要点をアニメで。サクッと全体をつかみたい人に。</span></div>
+<div class="vg">📓 ジャーナリング×ビジョンボード</div>
+  <div>🎬 <b>夢を叶える方法（ビジョンボード×ジャーナリング活用術）</b>（8分・Daikiさん。/菊地大樹）<br><a href="https://www.youtube.com/watch?v=-1wJljRbu1Q" target="_blank" rel="noopener">https://www.youtube.com/watch?v=-1wJljRbu1Q</a><br><span class="note">今日の会の形（書いてから貼る）にいちばん近い。短いので、帰りの電車でも。</span></div>
+<div class="vg">🌸 引き寄せ界隈の人たち</div>
+  <div>🎬 <b>【朗報】「もう頑張らない」が転機!! 望む未来を引き寄せるお話</b>（37分・浅見帆帆子 HOHOKO CLUB）<br><a href="https://www.youtube.com/watch?v=ZZykFWMfnhE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ZZykFWMfnhE</a><br><span class="note">帆帆子さん。がんばって叶えるより、ゆるめて受け取る側の話。ボードを眺める時の心持ちに。</span></div>
   <hr style="border:0;border-top:1px dashed var(--line)">
-  <div>📚 <b>リベの仲間の記事：「私なんて」を「私らしく！」に変える魔法。脳科学×AIで夢を叶える『ビジョンボード』の作り方</b>（タガルさん・ノウハウ図書館）<br><a href="https://library.libecity.com/articles/01KE0R5QEY5B86YWA4Q0Q4BQ2R" target="_blank" rel="noopener">https://library.libecity.com/articles/01KE0R5QEY5B86YWA4Q0Q4BQ2R</a><br><span class="note">AIと一緒に作る流れ。完成したら待ち受けにして朝と夜に眺める。</span></div>
+  <div>🎬 <b>【1週間で1.7億回見られた投稿】1日で人生を再構築する「アンチビジョン」とは？｜ダン・コー</b>（43分・Paranoia_パラノイア【有益】）<br><a href="https://www.youtube.com/watch?v=CsEYaIz-PtE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=CsEYaIz-PtE</a><br><span class="note">パラノイアさん。「なりたくない未来」から逆に見る方法。ビジョンボードの裏面として使える。</span></div>
+  <hr style="border:0;border-top:1px dashed var(--line)">
+  <div>🎬 <b>【海外で話題沸騰!!】脳が勝手に夢を実現してしまう最強ツールとは？</b>（24分・内田博史【金持ちの習慣】）<br><a href="https://www.youtube.com/watch?v=rf-kOjMr8QU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=rf-kOjMr8QU</a><br><span class="note">「脳が勝手に」の仕組み側から。</span></div>
+<div class="vg">✂️ 作り方の実演（Canva・手帳）</div>
+  <div>🎬 <b>【Canvaで簡単】理想のシニアライフ・ビジョンボードの作り方</b>（16分・50代からのCanvaチャンネル）<br><a href="https://www.youtube.com/watch?v=eXxvzETL_Nw" target="_blank" rel="noopener">https://www.youtube.com/watch?v=eXxvzETL_Nw</a><br><span class="note">Canvaで作りたい人に。画面を見ながらそのまま真似できる。</span></div>
+  <hr style="border:0;border-top:1px dashed var(--line)">
+  <div>🎬 <b>【簡単3ステップ】夢を引き寄せるビジョンボードの作り方｜初心者さんにおすすめ</b>（9分・クリームソーダと手帳のある暮らし）<br><a href="https://www.youtube.com/watch?v=qwdo1ln0twM" target="_blank" rel="noopener">https://www.youtube.com/watch?v=qwdo1ln0twM</a><br><span class="note">紙で作りたい人に。</span></div>
+<div class="vg">📚 リベの仲間の記事</div>
+  <div>📚 <b>「私なんて」を「私らしく！」に変える魔法。脳科学×AIで夢を叶える『ビジョンボード』の作り方</b>（タガルさん・ノウハウ図書館）<br><a href="https://library.libecity.com/articles/01KE0R5QEY5B86YWA4Q0Q4BQ2R" target="_blank" rel="noopener">https://library.libecity.com/articles/01KE0R5QEY5B86YWA4Q0Q4BQ2R</a><br><span class="note">AIと一緒に作る流れ。完成したら待ち受けにして朝と夜に眺める。</span></div>
+</div>
 </div>
 
-<figure><img src="img/zukai_steps.jpg" alt="図解：ビジョンボードの作り方4ステップ。書く・集める・貼る・眺める"></figure>
+<figure id="steps"><img src="img/zukai_steps.jpg" alt="図解：ビジョンボードの作り方4ステップ。書く・集める・貼る・眺める"></figure>
 
-<h2><span class="no">1</span>内観ジャーナリング</h2>
+<h2 id="step1"><span class="no">1</span>内観ジャーナリング</h2>
 <div class="card step">
 <p>まずは写真より先に、<b>言葉</b>で。上手に書かなくて大丈夫。思いついた順に、箇条書きでどんどん。</p>
 <div class="q">1年後の12月9日。どんな1日を過ごしていたら「最高！」？ 朝起きてから寝るまで書いてみる</div>
@@ -126,7 +156,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 <p class="note">手が止まったら：「子どもの頃、好きだったことは？」「最近、人をうらやましいなと思った瞬間は？」（うらやましい＝本当はやりたいことのサイン）</p>
 </div>
 
-<h2><span class="no">2</span>写真集め＆ボード作り</h2>
+<h2 id="step2"><span class="no">2</span>写真集め＆ボード作り</h2>
 <div class="card step s2">
 <p>書いた言葉を、写真に変えていきます。<b>真ん中には自分の笑顔の写真</b>。まわりに夢の写真を、心が動いた順に。</p>
 <p><b>写真の探し方</b></p>
@@ -142,7 +172,7 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 
 <figure><img src="img/treasure.jpg" alt="宝の地図のようなビジョンボード。点線の道が小さな夢の窓をつないで、真ん中に金色のハート"></figure>
 
-<h2><span class="no">3</span>シェア</h2>
+<h2 id="step3"><span class="no">3</span>シェア</h2>
 <div class="card step s3">
 <p>見せられる範囲で、1人5分くらい。話す人は「なんでこの写真を選んだか」を1つだけでOK。</p>
 <p><b>聞く人は、未来インタビューで1つ質問してね</b></p>
@@ -151,14 +181,14 @@ footer{text-align:center;color:var(--sub);font-size:14px;padding:40px 20px 60px}
 <div class="q">叶えたあなたから、今日のあなたに一言いうなら？</div>
 </div>
 
-<h2><span class="no">4</span>仕上げ</h2>
+<h2 id="step4"><span class="no">4</span>仕上げ</h2>
 <div class="card step s4">
 <p>目を閉じて、ボードの真ん中の自分になってみる。どんな音が聞こえて、どんな気持ち？ その気持ちを、<b>もう叶った言い方</b>で一言、ボードの下に書きます。</p>
 <div class="q">例：「2027年、大好きな人たちと海の見える部屋で笑っています。ありがとう！」</div>
 <p>できたら <b>スマホの待ち受け</b> に。1か月後、チャットで「叶ったよ報告」をしましょう🌈</p>
 </div>
 
-<h2><span class="no">🤖</span>あなたのAIと一緒に作る</h2>
+<h2 id="ai"><span class="no">🤖</span>あなたのAIと一緒に作る</h2>
 <div class="card ai">
 <p>ChatGPT・Gemini・Claude など、ふだん使っているAIに、下の文をまるごと貼るか、<b>このページのURLを渡して「この流れで一緒にビジョンボードを作って」</b>と言ってください。AIが1ステップずつ質問してくれて、写真の検索ことばや、ボードの一言まで一緒に考えてくれます。</p>
 <pre id="aiprompt">あなたは、私のビジョンボード（宝地図）作りの伴走者です。明るく、やさしく、ワクワクする言葉で、1回に1つずつ質問してください。私が答えたら、次に進んでください。全体で90分くらいです。
