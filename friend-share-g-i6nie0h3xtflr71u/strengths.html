@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>あこさんの強みプロファイル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Kiwi+Maru:wght@500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* あこさんの色：ひまわりの黄、宵の藍紫、紫紅（宝塚と京都の宵）、カーディガンのベージュ */
+:root{
+  color-scheme: light;
+  --bg:#FFFAEE;
+  --paper:#ffffff;
+  --ink:#2E2A4F;
+  --sub:#5D5A78;
+  --line:#EFDDB6;
+  --mint:#F2A81D;
+  --mint-deep:#9A4373;
+  --mint-soft:#FFF2CF;
+  --cherry:#B04A7E;
+  --cherry-soft:#F8E1EC;
+  --cream:#FFF6E3;
+  --sun:#ffd24d;
+  --sun-soft:#fff5d3;
+  --rel:#5b8fd9; --rel-soft:#e8f0fc; --rel-ink:#2f5c9e;
+  --inf:#ef8a4c; --inf-soft:#fdeee2; --inf-ink:#a5501c;
+  --str:#4fae7d; --str-soft:#e5f4ec; --str-ink:#2a7350;
+  --exe:#a07cd0; --exe-soft:#f2ecfa; --exe-ink:#6a4a97;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+  --hand:"Kiwi Maru","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.9;letter-spacing:.02em;
+  background-image:radial-gradient(#F5E6C2 1.5px,transparent 1.6px);background-size:26px 26px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.4}
+h2{font-size:clamp(24px,4.2vw,33px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+.eyebrow{font-family:var(--display);font-size:14px;letter-spacing:.1em;color:var(--mint-deep);font-weight:900;display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--cherry);box-shadow:8px -6px 0 -2px var(--cherry)}
+.lead{color:#5D5A78;max-width:42em}
+section{display:flex;flex-direction:column;gap:22px}
+a{color:var(--mint-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.chara{filter:drop-shadow(0 8px 10px rgba(120,80,20,.16))}
+@media (prefers-reduced-motion:no-preference){
+  .bob{animation:bob 3.2s ease-in-out infinite}
+  .bob.d2{animation-delay:-1.1s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+}
+
+/* ヒーロー */
+.hero{position:relative;background:var(--paper);border-radius:36px;padding:34px 34px 30px;display:grid;grid-template-columns:1.3fr .9fr;gap:24px;align-items:center;border:3px solid var(--mint-soft);overflow:hidden}
+.hero::after{content:"";position:absolute;right:-110px;bottom:-150px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,var(--paper) 52%,#ffd6de 52%,#ffd6de 58%,#ffe9b8 58%,#ffe9b8 64%,#FFE7A8 64%,#FFE7A8 70%,#d6e7fb 70%,#d6e7fb 76%,transparent 76%);z-index:0}
+.hero > *{position:relative;z-index:1;min-width:0}
+.hero .intro{display:flex;flex-direction:column;gap:18px}
+.name{display:flex;align-items:center;gap:12px}
+.name img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid var(--paper);box-shadow:0 0 0 3px var(--mint)}
+.name b{font-family:var(--display);font-size:18px;line-height:1.3}
+.name span{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.hero h1{font-size:clamp(30px,5.6vw,50px);font-weight:900;letter-spacing:.01em}
+.hero h1 .mark{display:inline-block;background:linear-gradient(transparent 60%,var(--sun-soft) 60%);color:var(--mint-deep)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--cream);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.hero-art{display:flex;justify-content:center;align-items:flex-end;gap:0}
+.hero-art img{width:min(220px,62%)}
+.hero-art img.sub{width:min(130px,36%);margin-left:-26px}
+
+/* 上位 */
+.top10{background:var(--paper);border-radius:28px;padding:22px 24px;border:2px dashed var(--line);display:flex;flex-direction:column;gap:14px}
+.top10-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px}
+.top10-head h3{font-size:18px}
+.rank3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rank3 li,.rest li{display:flex;align-items:center;gap:8px;font-weight:700;border-radius:14px;min-width:0}
+.rank3 li{font-size:18px;padding:12px 14px}
+.rank3 .n{font-family:var(--display);font-size:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+ol,ul{list-style:none;margin:0;padding:0}
+.rest{display:flex;flex-wrap:wrap;gap:8px}
+.rest li{font-size:15px;padding:6px 12px}
+.rest li .dot{width:10px;height:10px;border-radius:50%}
+.d-str{background:var(--str-soft);color:var(--str-ink)} .d-str .n,.d-str .dot{background:var(--str)}
+.d-exe{background:var(--exe-soft);color:var(--exe-ink)} .d-exe .n,.d-exe .dot{background:var(--exe)}
+.d-inf{background:var(--inf-soft);color:var(--inf-ink)} .d-inf .n,.d-inf .dot{background:var(--inf)}
+.small{font-size:13px;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+/* こんな人 */
+.who{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:var(--paper);border-radius:30px;padding:22px 26px;border:2px solid var(--line)}
+.who img{width:140px;justify-self:center}
+.who ul{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px}
+.who li{background:var(--cream);border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.7;min-width:0}
+.who li b{display:block;font-family:var(--display);font-size:13px;color:var(--mint-deep)}
+
+/* ひと目で */
+.balance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dom{background:var(--paper);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;border:2px solid var(--line)}
+.dom .nm{font-weight:700;font-size:15px}
+.dom .count{font-family:var(--display);font-size:32px;font-variant-numeric:tabular-nums;line-height:1;font-weight:900}
+.dom .count small{font-size:14px;color:var(--sub);margin-left:4px;font-weight:500}
+.dots{display:flex;gap:4px;flex-wrap:wrap;min-height:14px}
+.dots i{width:14px;height:14px;border-radius:50%}
+.dom.str .count{color:var(--str)} .dom.str .dots i{background:var(--str)}
+.dom.exe .count{color:var(--exe)} .dom.exe .dots i{background:var(--exe)}
+.dom.inf .count{color:var(--inf)} .dom.inf .dots i{background:var(--inf)}
+.dom.rel .count{color:var(--rel)} .dom.rel .dots i{background:transparent;border:2px dashed var(--rel)}
+.dom .note{font-size:14.5px;color:var(--sub);line-height:1.6}
+.insight{background:var(--mint-deep);color:#fff;border-radius:30px;padding:26px 28px 0;display:grid;grid-template-columns:1fr 170px;gap:10px 22px;align-items:end;overflow:hidden}
+.insight .txt{display:flex;flex-direction:column;gap:12px;padding-bottom:26px}
+.insight .big{font-family:var(--display);font-size:clamp(23px,3.6vw,30px);font-weight:900;line-height:1.45}
+.insight p{color:#fff}
+.bubble{position:relative;background:var(--paper);color:var(--ink);border-radius:20px;padding:12px 16px;font-family:var(--hand);font-size:16px;line-height:1.7}
+.bubble::after{content:"";position:absolute;right:-10px;bottom:16px;border:10px solid transparent;border-left-color:var(--paper);border-right:0}
+.insight img{width:160px;align-self:end}
+.quote{font-family:var(--hand);color:var(--cherry)}
+.quote::before{content:"「"} .quote::after{content:"」"}
+.insight .quote{color:var(--mint-deep)}
+
+/* 特集 */
+.feature{background:var(--paper);border:3px solid var(--mint);border-radius:36px;padding:30px;display:flex;flex-direction:column;gap:22px}
+.feature-top{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center}
+.feature-top > div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.feature-top img{width:140px;justify-self:center}
+.badge{align-self:flex-start;font-family:var(--display);font-weight:900;font-size:15px;background:var(--sun);color:#5c4300;border-radius:999px;padding:4px 14px}
+.eyes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.eye{background:var(--mint-soft);border-radius:26px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.eye .top{display:flex;align-items:flex-end;gap:10px}
+.eye .top img{height:110px;width:auto;flex:none}
+.eye .k{font-family:var(--display);font-weight:900;color:var(--mint-deep);font-size:14px;letter-spacing:.06em}
+.eye h3{font-size:19px}
+.eye .story{font-size:16px;line-height:1.9}
+.eye .then{font-size:14.5px;background:var(--paper);border-radius:14px;padding:10px 12px;font-weight:500}
+.mirror{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:18px;padding:14px 18px;font-size:15px;color:var(--sub)}
+.mirror b{color:var(--ink)}
+
+/* 流れ */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step{background:var(--paper);border-radius:26px;padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;min-width:0;border:2px solid var(--line)}
+.step .art{height:170px;display:flex;justify-content:center;align-items:flex-end;background:var(--cream);border-radius:18px;padding-top:8px}
+.step .art img{height:158px;width:auto}
+.step .head{display:flex;align-items:center;gap:8px}
+.step .num{font-family:var(--display);font-weight:900;width:30px;height:30px;border-radius:50%;background:var(--mint-deep);color:#fff;display:grid;place-items:center;flex:none;font-size:15px}
+.step .lab{font-family:var(--display);font-weight:900;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.7}
+.c-str{background:var(--str-soft);color:var(--str-ink)}
+.c-exe{background:var(--exe-soft);color:var(--exe-ink)}
+.c-inf{background:var(--inf-soft);color:var(--inf-ink)}
+.step p{font-size:15.5px;line-height:1.85}
+.step .say{font-size:14.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:8px}
+.share{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;background:var(--cherry-soft);border-radius:26px;padding:18px 24px}
+.share img{width:110px}
+.share h3{font-size:19px;margin-bottom:6px}
+.share p{font-size:15px}
+
+/* カード */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.tcard{background:var(--paper);border-radius:28px;padding:20px 22px;display:grid;grid-template-columns:120px 1fr;gap:4px 20px;min-width:0;border:2px solid var(--line)}
+.tcard .pic{grid-row:1 / span 2;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:20px;padding:10px 6px;align-self:start;height:200px}
+.tcard .pic img{max-height:180px;width:auto;max-width:100%}
+.tcard header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.tcard .rank{font-family:var(--display);font-weight:900;font-size:13px;color:#fff;min-width:30px;height:30px;border-radius:999px;padding:0 8px;display:grid;place-items:center;flex:none}
+.tcard h3{font-size:21px}
+.tcard .img{font-size:14.5px;color:var(--sub);width:100%;line-height:1.6}
+.tcard dl{margin:8px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.85;min-width:0}
+.tcard dt{font-weight:700;color:var(--cherry);font-size:13.5px;line-height:1.4}
+.tcard dd{margin:0 0 4px;min-width:0}
+.tcard.str .rank{background:var(--str)} .tcard.exe .rank{background:var(--exe)} .tcard.inf .rank{background:var(--inf)}
+.tcard.star{border:3px solid var(--sun);background:linear-gradient(var(--paper),var(--sun-soft))}
+
+/* 並べると */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cside{background:var(--paper);border-radius:28px;padding:20px 22px;border:2px solid var(--line);display:grid;grid-template-columns:76px 1fr;gap:6px 16px;align-items:center}
+.cside img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;grid-row:1 / span 2}
+.cside h3{font-size:18px}
+.cside .fuel{font-family:var(--display);font-weight:900;font-size:20px;color:var(--mint-deep)}
+.cside.m .fuel{color:#d4587a}
+.cside p.d{grid-column:1 / -1;font-size:15px;color:var(--sub)}
+.bars{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 2em;gap:8px;align-items:center;font-size:13px}
+.bar span.t{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar span.t i{display:block;height:100%;border-radius:999px}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+
+/* 気をつけどころ */
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.care > div{background:var(--paper);border-radius:26px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.care .art{display:flex;justify-content:center;height:120px;align-items:flex-end}
+.care .art img{height:115px;width:auto}
+.care h3{font-size:17px}
+.care p{font-size:15.5px;line-height:1.85}
+.care .fix{color:var(--mint-deep);font-weight:700;background:var(--mint-soft);border-radius:12px;padding:8px 12px}
+
+/* あなたの番 */
+.work{background:var(--sun-soft);border-radius:36px;padding:30px;display:grid;grid-template-columns:1fr 150px;gap:18px 20px;align-items:start}
+.work .body{display:flex;flex-direction:column;gap:18px;min-width:0}
+.work > img{width:140px;align-self:end}
+.work ol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:q}
+.work li{background:var(--paper);border-radius:22px;padding:16px 18px;counter-increment:q;display:flex;flex-direction:column;gap:6px;min-width:0}
+.work li::before{content:"問い " counter(q);font-family:var(--display);font-weight:900;color:#a77a00;font-size:14px}
+.work li b{font-family:var(--display);font-size:17px;line-height:1.55}
+.work li span{font-size:14px;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--mint-deep);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;box-shadow:0 4px 0 #7A3660}
+.btn.alt{background:var(--paper);color:var(--mint-deep);box-shadow:0 4px 0 var(--line)}
+.btn:hover{transform:translateY(1px)}
+footer{font-size:13px;color:var(--sub);display:grid;grid-template-columns:70px 1fr;gap:6px 16px;align-items:center;background:var(--paper);border-radius:24px;padding:16px 20px}
+footer img{width:64px;grid-row:1 / span 2}
+footer p{min-width:0}
+
+@media (max-width:960px){
+  .cards,.care,.eyes,.work ol,.compare{grid-template-columns:1fr}
+  .balance{grid-template-columns:1fr 1fr}
+  .who ul{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:24px 20px}
+  .hero-art img{width:170px}
+  .insight{grid-template-columns:1fr 110px;padding:22px 20px 0}
+  .insight img{width:110px}
+  .bubble::after{display:none}
+  .feature,.work{padding:22px 18px}
+  .feature-top{grid-template-columns:1fr 90px}
+  .feature-top img{width:88px}
+  .work{grid-template-columns:1fr}
+  .work > img{display:none}
+  .who{grid-template-columns:1fr;padding:20px}
+  .who img{width:110px}
+  .rank3{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .tcard{grid-template-columns:84px 1fr;gap:4px 14px;padding:18px 16px}
+  .tcard .pic{height:150px}
+  .tcard .pic img{max-height:134px}
+  .insight{grid-template-columns:1fr}
+  .insight img{display:none}
+  .share{grid-template-columns:1fr}
+  .share img{width:90px}
+}
+
+/* あこさん用の足し：人間関係構築力の色と、マップへの入口 */
+.d-rel{background:var(--rel-soft);color:var(--rel-ink)} .d-rel .n,.d-rel .dot{background:var(--rel)}
+.c-rel{background:var(--rel-soft);color:var(--rel-ink)}
+.tcard.rel .rank{background:var(--rel)} .tcard.str .rank{background:var(--str)}
+.dom.rel .count{color:var(--rel)} .dom.rel .dots i{background:var(--rel)}
+.dom.zero .dots i{background:var(--line)}
+.tomap{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--paper);border:3px solid var(--sun);border-radius:28px;padding:18px 22px;color:var(--ink);text-decoration:none;box-shadow:0 6px 0 var(--sun-soft)}
+.tomap img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.tomap b{font-family:var(--display);font-size:21px;display:block}
+.backlink{font-family:var(--display);font-weight:700}
+@media(min-width:1100px){.flow{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:560px){.tomap{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="backlink"><a href="./">← 2027 らしんばんマップへ</a></p>
+
+  <header class="hero">
+    <div class="intro">
+      <div class="name">
+        <img src="sf/icon.webp" alt="あこさんのアイコン" width="64" height="64">
+        <p><b>あこさん<span>AI×映像でつなぐ人🌻</span></b></p>
+      </div>
+      <p class="eyebrow">ストレングスファインダー上位10資質</p>
+      <h1>あこさんは、<br>強みを<span class="mark">どこで光らせてる？</span></h1>
+      <p class="lead">資質の名前は、言葉だけだとピンときにくいもの。あこさんの上位資質の組み合わせと、これまでの場面から、強みがどんなふうに働いていそうかを見立てました。答え合わせは、ぜひご本人と。</p>
+      <div class="tags"><span class="tag">🎬 AI×映像</span><span class="tag">🎨 デザイン</span><span class="tag">🌏 中国語</span><span class="tag">🌸 宝塚</span><span class="tag">🚃 旅</span></div>
+    </div>
+    <div class="hero-art">
+      <img class="chara bob" src="sf/master.webp" alt="金の羅針盤を持つあこさんのイラスト">
+      <img class="chara sub bob d2" src="sf/film.webp" alt="ビデオカメラを構えるあこさんのイラスト">
+    </div>
+  </header>
+
+  <section aria-labelledby="s-top" class="top10">
+    <div class="top10-head">
+      <h3 id="s-top">あこさんの上位資質</h3>
+      <div class="legend">
+        <span><i style="background:var(--rel)"></i>人間関係構築力</span>
+        <span><i style="background:var(--inf)"></i>影響力</span>
+        <span><i style="background:var(--str)"></i>戦略的思考力</span>
+      </div>
+    </div>
+    <ol class="rank3">
+      <li class="d-rel"><span class="n">1</span>親密性</li>
+      <li class="d-rel"><span class="n">2</span>調和性</li>
+      <li class="d-rel"><span class="n">3</span>個別化</li>
+    </ol>
+    <ul class="rest" aria-label="4位から10位の資質">
+      <li class="d-str"><span class="dot"></span>学習欲<small style="margin-left:4px">4位</small></li>
+      <li class="d-inf"><span class="dot"></span>最上志向<small style="margin-left:4px">5位</small></li>
+      <li class="d-rel"><span class="dot"></span>共感性<small style="margin-left:4px">6位</small></li>
+      <li class="d-inf"><span class="dot"></span>活発性<small style="margin-left:4px">7位</small></li>
+      <li class="d-inf"><span class="dot"></span>社交性<small style="margin-left:4px">8位</small></li>
+      <li class="d-rel"><span class="dot"></span>ポジティブ<small style="margin-left:4px">9位</small></li>
+      <li class="d-rel"><span class="dot"></span>適応性<small style="margin-left:4px">10位</small></li>
+    </ul>
+    <p class="small">クリフトンストレングス34の結果（2026年6月）の上位10です。</p>
+  </section>
+
+  <section aria-labelledby="s-who">
+    <p class="eyebrow">あこさんって、こんな人</p>
+    <h2 id="s-who">いま手に持っているもの</h2>
+    <div class="who">
+      <img class="chara" src="sf/film.webp" alt="ビデオカメラを構えるあこさん">
+      <ul>
+        <li><b>えいぞう</b>After Effects・Premiere Proを学びながら、映像の仕事にも挑戦中。AI×映像がテーマ。</li>
+        <li><b>デザイン</b>Illustrator・Photoshop・Canva。多言語のPOPやチラシを作った実績もある。</li>
+        <li><b>ことば</b>中国語は日常会話レベル。外国の人と話すのが好き。</li>
+        <li><b>たび</b>現地の人と交わる旅が好き。旅の記録も映像にしたい人。</li>
+        <li><b>すき</b>宝塚歌劇。観劇の時間そのものが、ずっと続いている熱中。</li>
+        <li><b>ば</b>2026年6月、心斎橋の焼き鳥の会をおけもんと共同主催。6人の、深く話せる夜。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-balance">
+    <p class="eyebrow">まず、ひと目で</p>
+    <h2 id="s-balance">上位10のうち6つが「人とつながる力」</h2>
+    <div class="balance">
+      <div class="dom rel"><span class="nm">人間関係構築力</span><span class="count">6</span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="note">親密性・調和性・個別化・共感性・ポジティブ・適応性</span></div>
+      <div class="dom inf"><span class="nm">影響力</span><span class="count">3</span><div class="dots"><i></i><i></i><i></i></div><span class="note">最上志向・活発性・社交性</span></div>
+      <div class="dom str"><span class="nm">戦略的思考力</span><span class="count">1</span><div class="dots"><i></i></div><span class="note">学習欲</span></div>
+      <div class="dom exe zero"><span class="nm">実行力</span><span class="count">0</span><div class="dots"><i></i></div><span class="note">上位10の中には無し</span></div>
+    </div>
+    <div class="insight">
+      <div class="txt">
+        <p class="big">エンジンは「人とのあいだ」。</p>
+        <p>出会って、打ち解けて、深くつながる。上位の資質の半分以上が、人と人のあいだで働く力です。この並びから見立てると、あこさんは一人で黙々とより、誰かと一緒の時に、いちばん自然に力が出るタイプだと考えられます。</p>
+        <p class="bubble"><span class="quote">楽しいは、人と人のあいだで生まれる</span></p>
+      </div>
+      <img class="chara" src="sf/positivity.webp" alt="ひまわりの花束を抱えて笑うあこさん">
+    </div>
+  </section>
+
+  <section aria-labelledby="s-feature">
+    <div class="feature">
+      <div class="feature-top">
+        <div>
+          <span class="badge">★ 今日のいちばん　社交性 × 親密性</span>
+          <h2 id="s-feature">気軽に声をかけて、合う人とは深く長く</h2>
+          <p class="lead">社交性は、初めての人ともすぐ打ち解ける資質。親密性は、限られた人と深くつながる資質。ふつうは反対向きに見えるこの2つを、あこさんは両方持っています。だから入口は広く、つながりは深い。3つの場面に出ていそうです。</p>
+        </div>
+        <img class="chara bob" src="sf/woo.webp" alt="手を振って声をかけるあこさん">
+      </div>
+      <div class="eyes">
+        <article class="eye">
+          <div class="top"><img class="chara" src="sf/woo.webp" alt=""><div><span class="k">場面 その1</span><h3>旅先で、声をかける</h3></div></div>
+          <p class="story">現地の人と話す旅、中国語での日常会話。知らない人に話しかけることが、あこさんには楽しい入口です。</p>
+          <p class="then">世界のどこでも、友だちのきっかけを作れる。</p>
+        </article>
+        <article class="eye">
+          <div class="top"><img class="chara" src="sf/relator.webp" alt=""><div><span class="k">場面 その2</span><h3>少人数で、深く話す</h3></div></div>
+          <p class="story">6人の焼き鳥の会を、おけもんと共同主催。大勢でワイワイより、本音が話せる距離の場で、あこさんの良さがいちばん出ます。</p>
+          <p class="then">「また会いたい」が自然に生まれる場を作れる。</p>
+        </article>
+        <article class="eye">
+          <div class="top"><img class="chara" src="sf/film.webp" alt=""><div><span class="k">場面 その3</span><h3>その人だけの1本を作る</h3></div></div>
+          <p class="story">個別化と最上志向が、映像とデザインに重なります。一人ひとりの違いを見て、その人らしさが一番光る形に仕上げる。</p>
+          <p class="then">つながった人の「らしさ」を、作品にして返せる。</p>
+        </article>
+      </div>
+      <div class="mirror">
+        <span aria-hidden="true">🪞</span>
+        <p><b>実行力は、上位10に0個。</b>「計画どおり、決めたとおり、毎日きっちり」の空気では、温度が上がりにくいということ。逆に、人とつながる・新しいことに触れる・今を楽しむ場を選ぶだけで、力は自然と戻ってきます。無理して燃やさなくていい場所、と読んでみてください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-flow">
+    <p class="eyebrow">資質のリレーで見ると</p>
+    <h2 id="s-flow">出会いから作品まで、資質がバトンをつなぐ</h2>
+    <p class="lead">あこさんの上位資質を並べると、人と出会ってから、その人のために何かを作るまでの道のりに、そのまま当てはまります。</p>
+    <div class="flow">
+      <div class="step">
+        <div class="art"><img class="chara" src="sf/activator.webp" alt="駆け出すあこさん"></div>
+        <div class="head"><span class="num">1</span><span class="lab">出会う</span></div>
+        <div class="chips"><span class="chip c-inf">活発性</span><span class="chip c-inf">社交性</span></div>
+        <p>まず動く。行ってみる、話しかけてみる。新しい場所と新しい人が、いちばんのスイッチ。</p>
+        <p class="say">一歩目が軽いから、出会いの数が多い。</p>
+      </div>
+      <div class="step">
+        <div class="art"><img class="chara" src="sf/positivity.webp" alt="ひまわりを抱えて笑うあこさん"></div>
+        <div class="head"><span class="num">2</span><span class="lab">打ち解ける</span></div>
+        <div class="chips"><span class="chip c-rel">ポジティブ</span><span class="chip c-rel">共感性</span></div>
+        <p>明るさで場をあたため、相手の気持ちをすっと受けとる。初対面の緊張が、いつの間にかほどけている。</p>
+        <p class="say">あこさんが楽しいと、相手も楽しい。</p>
+      </div>
+      <div class="step">
+        <div class="art"><img class="chara" src="sf/relator.webp" alt="マグカップを持って話を聞くあこさん"></div>
+        <div class="head"><span class="num">3</span><span class="lab">深める</span></div>
+        <div class="chips"><span class="chip c-rel">親密性</span><span class="chip c-rel">個別化</span></div>
+        <p>合う人とは、ゆっくり本音で。その人だけの良さや、違いを見つけていく。</p>
+        <p class="say">「あなたはこういう人だよね」が言える関係へ。</p>
+      </div>
+      <div class="step">
+        <div class="art"><img class="chara" src="sf/harmony.webp" alt="クッションを近づけるあこさん"></div>
+        <div class="head"><span class="num">4</span><span class="lab">整える</span></div>
+        <div class="chips"><span class="chip c-rel">調和性</span><span class="chip c-rel">適応性</span></div>
+        <p>みんなが心地よくいられるように、流れに合わせて場を整える。予定が変わっても、その場で楽しみ方を見つける。</p>
+        <p class="say">ぶつからずに、いい方へ流れていく。</p>
+      </div>
+      <div class="step">
+        <div class="art"><img class="chara" src="sf/maxim.webp" alt="金の星を磨くあこさん"></div>
+        <div class="head"><span class="num">5</span><span class="lab">磨いて届ける</span></div>
+        <div class="chips"><span class="chip c-str">学習欲</span><span class="chip c-inf">最上志向</span></div>
+        <p>新しい技を学んで、作品をもう一段磨く。AI×映像は、そのいちばん新しい道具。</p>
+        <p class="say">出会った人のために、最高の1本を。</p>
+      </div>
+    </div>
+    <a class="tomap" href="./">
+      <img src="months/m07.jpg" alt="七夕に金の種をまくあこさん">
+      <span><b>2027年は、この強みが咲く年</b>金の羅針盤座の「開運の年」。本のカギの言葉「正しいより楽しい」は、ポジティブと同じ向き。12か月の地図はこちら →</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="s-cards">
+    <p class="eyebrow">資質を、1枚ずつ</p>
+    <h2 id="s-cards">資質のイメージと、あこさんの姿</h2>
+    <div class="cards">
+      <article class="tcard rel star">
+        <div class="pic"><img class="chara" src="sf/relator.webp" alt="マグカップを持って話を聞くあこさん" loading="lazy"></div>
+        <header><span class="rank">1</span><h3>親密性</h3><p class="img">限られた人と、深く長くつながるのが好き</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>6人の焼き鳥の会のような、本音で話せる少人数の場で、自然とほどける。一度つながった人との縁を、長く大事にする。</dd>
+        <dt>まわりに届くギフト</dt><dd>「あこさんになら話せる」と思える、安心の居場所。</dd></dl>
+      </article>
+      <article class="tcard rel star">
+        <div class="pic"><img class="chara" src="sf/harmony.webp" alt="2つのクッションをそっと近づけるあこさん" loading="lazy"></div>
+        <header><span class="rank">2</span><h3>調和性</h3><p class="img">ぶつかるより、みんなが納得できる道を探す</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>場に引っかかっている人がいると、すぐ気づく。「みんないい感じだね」と言える空気が、いちばん心地いい。</dd>
+        <dt>まわりに届くギフト</dt><dd>会話の角がとれて、場がやわらかくなる。</dd></dl>
+      </article>
+      <article class="tcard rel star">
+        <div class="pic"><img class="chara" src="sf/individ.webp" alt="虫めがねで宝石を見比べるあこさん" loading="lazy"></div>
+        <header><span class="rank">3</span><h3>個別化</h3><p class="img">一人ひとりの違いに興味がわく</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>外国の人と話すのが好き。現地の人と交わる旅。違いに触れることそのものが、楽しい。</dd>
+        <dt>まわりに届くギフト</dt><dd>「あなたはこういう人だよね」と、その人だけの良さを見つけてくれる。</dd></dl>
+      </article>
+      <article class="tcard str">
+        <div class="pic"><img class="chara" src="sf/learner.webp" alt="本を読みながら歩くあこさん" loading="lazy"></div>
+        <header><span class="rank">4</span><h3>学習欲</h3><p class="img">学ぶこと、上達していく道のりそのものが好き</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>中国語、Illustrator・Photoshop・Canva、そしてAe・Prの映像。入口をいくつも開けて、学び続けている。</dd>
+        <dt>まわりに届くギフト</dt><dd>「それ面白そう、私もやってみたい」が、まわりにうつる。</dd></dl>
+      </article>
+      <article class="tcard inf">
+        <div class="pic"><img class="chara" src="sf/maxim.webp" alt="金の星を布で磨くあこさん" loading="lazy"></div>
+        <header><span class="rank">5</span><h3>最上志向</h3><p class="img">「良い」を「最高」まで磨きたい</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>「もっと良くなるんちゃう？」の発見モードの時に、いちばん目が輝く。作品の仕上げにこだわる。</dd>
+        <dt>まわりに届くギフト</dt><dd>その人の良い所を見つけて、もう一段光らせてくれる。</dd></dl>
+      </article>
+      <article class="tcard rel">
+        <div class="pic"><img class="chara" src="sf/empathy.webp" alt="しゃがんで手を差し出すあこさん" loading="lazy"></div>
+        <header><span class="rank">6</span><h3>共感性</h3><p class="img">人の気持ちを、自分のことのように感じとる</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>相手の小さな変化にすぐ気づく、高感度のアンテナ。感情を大事にする場で、のびのびできる。</dd>
+        <dt>まわりに届くギフト</dt><dd>言葉にしていない気持ちまで、ちゃんと受けとってもらえる。</dd></dl>
+      </article>
+      <article class="tcard inf">
+        <div class="pic"><img class="chara" src="sf/activator.webp" alt="元気に駆け出すあこさん" loading="lazy"></div>
+        <header><span class="rank">7</span><h3>活発性</h3><p class="img">話すより、まず動いてみたい</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>長い準備より「とりあえずやってみよう」。旅も学びも、まず一歩目を踏み出してから考える。</dd>
+        <dt>まわりに届くギフト</dt><dd>止まっていた話が、あこさんのひと言で動き出す。</dd></dl>
+      </article>
+      <article class="tcard inf">
+        <div class="pic"><img class="chara" src="sf/woo.webp" alt="手を振って声をかけるあこさん" loading="lazy"></div>
+        <header><span class="rank">8</span><h3>社交性</h3><p class="img">初めての人とも、すぐ打ち解ける</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>知らない人に話しかけるのが楽しい。旅先でも、オフ会でも、新しい出会いがスイッチ。</dd>
+        <dt>まわりに届くギフト</dt><dd>人と人をつないで、輪を広げてくれる。</dd></dl>
+      </article>
+      <article class="tcard rel">
+        <div class="pic"><img class="chara" src="sf/positivity.webp" alt="ひまわりの花束を抱えて笑うあこさん" loading="lazy"></div>
+        <header><span class="rank">9</span><h3>ポジティブ</h3><p class="img">明るさで、まわりを元気にする</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>笑える・前向きな空気の中が好き。あこさんが楽しいと、その楽しさがまわりにうつる。</dd>
+        <dt>まわりに届くギフト</dt><dd>いるだけで、場の温度がふわっと上がる。</dd></dl>
+      </article>
+      <article class="tcard rel">
+        <div class="pic"><img class="chara" src="sf/adapt.webp" alt="傘をくるっと回して軽やかに歩くあこさん" loading="lazy"></div>
+        <header><span class="rank">10</span><h3>適応性</h3><p class="img">「今ここ」の流れに乗るのが得意</p></header>
+        <dl><dt>あこさんではこう出る</dt><dd>決めすぎない旅、ゆるい流れの場で力が出る。予定が変わっても、その場で楽しみ方を見つける。</dd>
+        <dt>まわりに届くギフト</dt><dd>急な変更にも「大丈夫、なんとかなるよ」と笑ってくれる。</dd></dl>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-care">
+    <p class="eyebrow">強みの、裏側も</p>
+    <h2 id="s-care">この組み合わせで、気をつけたいところ</h2>
+    <p class="lead">ここは資質の組み合わせから見た、一般的な傾向です。当てはまるかどうかは、ご本人に聞いてみてください。</p>
+    <div class="care">
+      <div>
+        <div class="art"><img class="chara" src="sf/empathy.webp" alt="しゃがんで手を差し出すあこさん"></div>
+        <h3>人の気持ちを、全部引きとってしまう</h3>
+        <p>共感性と調和性が高い人は、まわりの感情を受けとりすぎて、自分の温度まで下がりやすい傾向があります。</p>
+        <p class="fix">「気づいた」と「引きとる」は別。疲れた日は、そっと距離をとっていい。</p>
+      </div>
+      <div>
+        <div class="art"><img class="chara" src="sf/harmony.webp" alt="クッションを近づけるあこさん"></div>
+        <h3>「迷惑かも」と一歩引く</h3>
+        <p>相手のことが先に見えるぶん、自分の「やりたい」を後回しにしやすい組み合わせです。</p>
+        <p class="fix">ポジティブがある人は、自分の楽しいが相手の楽しいを連れてくる。遠慮より、まず楽しむ。</p>
+      </div>
+      <div>
+        <div class="art"><img class="chara" src="sf/adapt.webp" alt="傘を回して歩くあこさん"></div>
+        <h3>決めすぎた予定で、しんどくなる</h3>
+        <p>適応性と活発性が高い人は、細かく決まった計画や長い準備が続くと、温度が下がりやすい傾向があります。</p>
+        <p class="fix">大事な所だけ決めて、あとは流れに任せる余白を残す。</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="small">ストレングスファインダー（クリフトンストレングス）の資質名はGallupのもの。資質の説明は一般的な意味を言いかえ、あこさんの場面は2026年6月のプロフィールと、これまでの会の記録から見立てたものです。絵はChatGPTで作成。<a href="./">← 2027 らしんばんマップへ</a></p>
+
+</div>
+</body>
+</html>
