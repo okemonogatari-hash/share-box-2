@@ -44,6 +44,12 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 @media(max-width:560px){.tosf{grid-template-columns:1fr;justify-items:center;text-align:center}.tosf img{height:76px}}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .pair{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:8px}
+.pair{grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:center}
+.pair .tx{display:grid;gap:8px;min-width:0}
+.pair .pic{background:radial-gradient(circle at 50% 60%,#FFF2CF 0 62%,transparent 63%);display:flex;justify-content:center;align-items:flex-end;height:170px}
+.pair .pic img{max-height:170px;max-width:118px;width:auto;height:auto;transition:transform .3s}
+.pair:hover .pic img{transform:translateY(-4px) rotate(-2deg)}
+@media(max-width:560px){.pair{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:14px}.pair .pic{height:132px}.pair .pic img{max-height:132px;max-width:86px}}
 .pair .bk{font-size:13px;color:var(--sub)}
 .pair .bk b{display:inline-block;background:var(--gold);color:#fff;border-radius:99px;font-size:12px;padding:1px 9px;margin-right:6px}
 .pair .sf b{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:1px 9px;margin-right:6px}
@@ -107,6 +113,29 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 .src{font-size:13px;color:var(--sub)}
 @media(max-width:900px){.top{grid-template-columns:1fr}.heroimg{max-width:340px;margin:0 auto;width:100%}.stars{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}.pairs{grid-template-columns:1fr}}
 @media(max-width:560px){.months{grid-template-columns:1fr}.needles{grid-template-columns:1fr}}
+
+/* BRUSH-2026-12-11 立ち絵とアイコン */
+.needle{display:flex;flex-direction:column}
+.needle .nc{order:9;align-self:flex-end;height:92px;width:auto;margin:2px -4px -8px 0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.06))}
+.count div{display:flex;align-items:center;gap:6px}
+.count .ic{font-size:20px}
+h2 .ic{display:inline-block;margin-right:.25em;transform:translateY(-.05em)}
+.agree p{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center}
+.agree p img{width:96px;height:110px;object-fit:contain}
+.agree{grid-template-columns:1fr!important}
+.agree p span{display:block}
+.card{text-align:left}
+.card .art{height:150px;display:flex;justify-content:center;align-items:flex-end;margin:-4px 0 8px;background:radial-gradient(ellipse at 50% 85%,var(--gold2) 0 42%,transparent 43%)}
+.card .art img{max-height:150px;max-width:100%;width:auto}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center;max-width:960px}
+.letter .art img{width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.letter h2{grid-column:1/-1}
+.src .wrap,.wrap.src{display:flex;gap:14px;align-items:center}
+.src img{width:64px;height:auto;flex:none}
+.peek{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.peek h2{margin-bottom:0}
+.peek img{height:78px;width:auto}
+@media(max-width:700px){.letter .wrap{grid-template-columns:1fr}.letter .art{max-width:200px;margin:0 auto;order:9}}
+@media(max-width:560px){.needle .nc{height:80px}.agree p{grid-template-columns:minmax(0,1fr) 76px}.agree p img{width:76px;height:90px}.card .art{height:120px}.card .art img{max-height:120px}}
 </style>
 
 <section class="band hero">
@@ -115,13 +144,13 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
    <h1><small>🌻 あこさんの ゲッターズ × 四柱推命</small>2027 <span class="nw">らしんばんマップ</span></h1>
    <p class="lead">金の羅針盤を胸に、黒猫といっしょに。12年に1度の山頂の年を、月ごとに旅する地図です。行き先はいつも「人と深くつながれて、自然と楽しくなる場所」。</p>
    <div class="needles">
-    <div class="needle"><span>五星三心（金の羅針盤座・命数5）</span><b>開運の年</b><span>12年に1度の山頂。次は2039年</span></div>
-    <div class="needle"><span>四柱推命（戊辰・山の人）</span><b>絶好調の時期 ◎◎</b><span>2026飛躍 → 2027絶好調 → 2028頂点の、まんなか</span></div>
+    <div class="needle"><img class="nc" src="sf/positivity.webp" alt="ひまわりの花束を抱えて笑うあこさん"><span>五星三心（金の羅針盤座・命数5）</span><b>開運の年</b><span>12年に1度の山頂。次は2039年</span></div>
+    <div class="needle"><img class="nc" src="sf/sancho.webp" alt="山のてっぺんで旗を掲げるあこさん"><span>四柱推命（戊辰・山の人）</span><b>絶好調の時期 ◎◎</b><span>2026飛躍 → 2027絶好調 → 2028頂点の、まんなか</span></div>
    </div>
    <div class="count">
-    <div><span class="num" id="c1">--</span>日で2027</div>
-    <div><span class="num" id="c2">--</span>日で4月「解放」</div>
-    <div><span class="num" id="c3">--</span>日で七夕の種まき</div>
+    <div><span class="num" id="c1">--</span>日で2027<span class="ic" aria-hidden="true">🎍</span></div>
+    <div><span class="num" id="c2">--</span>日で4月「解放」<span class="ic" aria-hidden="true">🎤</span></div>
+    <div><span class="num" id="c3">--</span>日で七夕の種まき<span class="ic" aria-hidden="true">🎋</span></div>
    </div>
   </div>
   <div class="heroimg"><img src="ako_tachie.jpg" alt="金の羅針盤を胸に持ち、足もとに黒猫を連れたあこさん"><div class="cap">金の羅針盤と、旅の相棒の黒猫</div></div>
@@ -130,16 +159,16 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 
 <section class="band">
  <div class="wrap">
-  <h2>金の羅針盤座 × あこさんの強み</h2>
+  <h2><span class="ic" aria-hidden="true">🌻</span>金の羅針盤座 × あこさんの強み</h2>
   <p class="note">ゲッターズの本に書かれた「金の羅針盤座」の性格と、あこさんのストレングスファインダーTOP10を並べたら、同じことを言っている所がいくつもありました。</p>
   <div class="tags"><span>礼儀正しい星</span><span>品格のある星</span><span>発想力がある星</span><span>真面目な星</span><span>情にもろい星</span><span>美的センス抜群</span></div>
   <div class="pairs">
-   <div class="pair"><div class="bk"><b>本</b>誰と組むか、持つ人しだいで針の力が変わる</div><div class="sf"><b>SF</b>親密性 1位</div><h3>少人数で、深く。</h3><p>羅針盤は、持つ人の手の上で北を指す道具。本音で話せる仲間と組んだ時に、あこさんの針はいちばんよく回ります。</p></div>
-   <div class="pair"><div class="bk"><b>本</b>カギは「正しい」より「楽しい」</div><div class="sf"><b>SF</b>ポジティブ・調和性</div><h3>「みんないい感じだね」が北。</h3><p>正論より、場がふわっと明るくなる方を選ぶ。それがそのまま、金の羅針盤座の運気アップの言葉と同じ向きです。</p></div>
-   <div class="pair"><div class="bk"><b>本</b>好きなこと探しをサボらなければ道が開く</div><div class="sf"><b>SF</b>学習欲・活発性</div><h3>新しい入口を、とりあえず開ける。</h3><p>映像、AI、中国語、Canva。学んでいる時間そのものが燃料。「やってみよう」の一歩目で、もう道が見えてきます。</p></div>
-   <div class="pair"><div class="bk"><b>本</b>美的センスは抜群。企画やクリエイティブな仕事に縁</div><div class="sf"><b>SF</b>最上志向・個別化</div><h3>その人だけの一本を撮る人。</h3><p>「もっと良くなるんちゃう？」の発見モードと、一人ひとりの違いを見る目。AI×映像で、誰かのための作品をつくる時に光ります。</p></div>
-   <div class="pair"><div class="bk"><b>本</b>裏の顔は情にもろい。頑張る人を急に応援したくなる</div><div class="sf"><b>SF</b>共感性・社交性</div><h3>声をかけて、応援して、つなぐ。</h3><p>初対面でも気軽に話しかけて、合う人とは深く長く。応援したい人の隣に、いつの間にかいる人です。</p></div>
-   <div class="pair"><div class="bk"><b>本</b>「まあいいか」と口に出すと運気アップ</div><div class="sf"><b>SF</b>適応性</div><h3>決めすぎない旅が、いちばん楽しい。</h3><p>今この瞬間の流れに乗れる人。予定どおりにいかない日も「まあいいか」で、次の景色へ。</p></div>
+   <div class="pair"><div class="pic"><img src="sf/relator.webp" alt="マグカップを持って話を聞くあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>誰と組むか、持つ人しだいで針の力が変わる</div><div class="sf"><b>SF</b>親密性 1位</div><h3>少人数で、深く。</h3><p>羅針盤は、持つ人の手の上で北を指す道具。本音で話せる仲間と組んだ時に、あこさんの針はいちばんよく回ります。</p></div></div>
+   <div class="pair"><div class="pic"><img src="sf/positivity.webp" alt="ひまわりの花束を抱えて笑うあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>カギは「正しい」より「楽しい」</div><div class="sf"><b>SF</b>ポジティブ・調和性</div><h3>「みんないい感じだね」が北。</h3><p>正論より、場がふわっと明るくなる方を選ぶ。それがそのまま、金の羅針盤座の運気アップの言葉と同じ向きです。</p></div></div>
+   <div class="pair"><div class="pic"><img src="sf/learner.webp" alt="本を読みながら歩くあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>好きなこと探しをサボらなければ道が開く</div><div class="sf"><b>SF</b>学習欲・活発性</div><h3>新しい入口を、とりあえず開ける。</h3><p>映像、AI、中国語、Canva。学んでいる時間そのものが燃料。「やってみよう」の一歩目で、もう道が見えてきます。</p></div></div>
+   <div class="pair"><div class="pic"><img src="sf/film.webp" alt="ビデオカメラを構えるあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>美的センスは抜群。企画やクリエイティブな仕事に縁</div><div class="sf"><b>SF</b>最上志向・個別化</div><h3>その人だけの一本を撮る人。</h3><p>「もっと良くなるんちゃう？」の発見モードと、一人ひとりの違いを見る目。AI×映像で、誰かのための作品をつくる時に光ります。</p></div></div>
+   <div class="pair"><div class="pic"><img src="sf/woo.webp" alt="手を振って声をかけるあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>裏の顔は情にもろい。頑張る人を急に応援したくなる</div><div class="sf"><b>SF</b>共感性・社交性</div><h3>声をかけて、応援して、つなぐ。</h3><p>初対面でも気軽に話しかけて、合う人とは深く長く。応援したい人の隣に、いつの間にかいる人です。</p></div></div>
+   <div class="pair"><div class="pic"><img src="sf/adapt.webp" alt="傘を回して軽やかに歩くあこさん" loading="lazy"></div><div class="tx"><div class="bk"><b>本</b>「まあいいか」と口に出すと運気アップ</div><div class="sf"><b>SF</b>適応性</div><h3>決めすぎない旅が、いちばん楽しい。</h3><p>今この瞬間の流れに乗れる人。予定どおりにいかない日も「まあいいか」で、次の景色へ。</p></div></div>
   </div>
   <div class="key"><b>2027年の合言葉：「楽しい方の針に、ついていく」</b><p>開運の年は、本人が楽しいと感じる方を選ぶほど、人も運も味方につく1年。金の羅針盤は、もうあこさんの手の中にあります。</p></div>
   <a class="tosf" href="strengths.html"><span class="row"><img src="sf/relator.webp" alt=""><img src="sf/woo.webp" alt=""><img src="sf/positivity.webp" alt=""></span><span><b>10の資質を、1枚ずつ立ち絵で →</b>親密性から適応性まで。あこさんの強みが、どんな場面で光っているかのページへ。</span></a>
@@ -148,7 +177,7 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>12か月の山道</h2>
+  <div class="peek"><h2><span class="ic" aria-hidden="true">🗺️</span>12か月の山道</h2><img src="sf/film.webp" alt="ビデオカメラを構えるあこさん" loading="lazy"></div>
   <p class="note">道の高さはゲッターズの月の運気。金のふちと札は、四柱推命でも強い月。絵を押すと、その月のカードへ飛ぶよ。</p>
   <div class="mapbox"><div class="map" id="map"><svg id="road" viewBox="0 0 1180 520" preserveAspectRatio="none"></svg></div></div>
   <div class="legend"><span><i style="background:var(--gold)"></i>両方そろって強い月</span><span><i style="background:#fff;border:2px solid var(--line)"></i>上り坂の月</span><span><i style="background:#D8D4EE"></i>ひと休みの月（9〜11月）</span></div>
@@ -157,32 +186,32 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>9年の地図で見ると、針はぴったり同じ</h2>
+  <h2><span class="ic" aria-hidden="true">🧭</span>9年の地図で見ると、針はぴったり同じ</h2>
   <p class="note">二つの占いは計算の仕方がまるで違うのに、山の位置も、休む谷の位置もそろってる。</p>
   <div class="scroll" style="overflow-x:auto"><div class="years" id="years"></div></div>
   <div class="agree">
-   <p><b>山頂は2026〜2028。</b>四柱推命は◎◎が3年続き、ゲッターズは幸運→開運→ブレーキ。真ん中の2027年が、どちらでもてっぺん。</p>
-   <p class="r"><b>谷も同じ2029〜2031。</b>天中殺の3年と、ゲッターズの乱気・裏運気・整理が重なる。だから2027年に始めることは、谷の間も楽しく続けられる形で。</p>
-   <p class="f"><b>おけもんとも、同じ地図。</b>あこさんとおけもんは、二人とも金の羅針盤座で、天中殺も同じ戌亥。山を登る年も、休む年も、いっしょです。</p>
+   <p><span><b>山頂は2026〜2028。</b>四柱推命は◎◎が3年続き、ゲッターズは幸運→開運→ブレーキ。真ん中の2027年が、どちらでもてっぺん。</span><img src="sf/activator.webp" alt="元気に駆け出すあこさん" loading="lazy"></p>
+   <p class="r"><span><b>谷も同じ2029〜2031。</b>天中殺の3年と、ゲッターズの乱気・裏運気・整理が重なる。だから2027年に始めることは、谷の間も楽しく続けられる形で。</span><img src="sf/hammock.webp" alt="ハンモックで黒猫とひと休みするあこさん" loading="lazy"></p>
+   <p class="f"><span><b>おけもんとも、同じ地図。</b>あこさんとおけもんは、二人とも金の羅針盤座で、天中殺も同じ戌亥。山を登る年も、休む年も、いっしょです。</span><img src="sf/futari.webp" alt="カピバラと宝の地図をのぞくあこさん" loading="lazy"></p>
   </div>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>2027年の星「丁未（ひのと・ひつじ）」</h2>
+  <h2><span class="ic" aria-hidden="true">⭐</span>2027年の星「丁未（ひのと・ひつじ）」</h2>
   <p class="note">山の人（戊）のあこさんに、2027年の干支が運んでくるもの。</p>
   <div class="stars">
-   <div class="card"><div class="k">丁 ＝ 正印</div><h3>学びと、応援</h3><p>火が山をあたためるように、まわりから助けや知恵が流れこむ星。学んだことに名前がつき、応援してくれる人が増える年。</p></div>
-   <div class="card"><div class="k">未 ＝ 劫財</div><h3>仲間と組む</h3><p>肩を並べる仲間の星。一人で頑張るより、気の合う人と組んだ時に力が倍になる。親密性1位のあこさんにぴったり。</p></div>
-   <div class="card"><div class="k">未 が そろう</div><h3>生まれ月と同じ「未」</h3><p>2027年の未は、あこさんの生まれ月の柱と同じ。自分の根っこにある夏のあたたかさが、まるごと帰ってくる年。</p></div>
+   <div class="card"><div class="art"><img src="sf/learner.webp" alt="本を読みながら歩くあこさん" loading="lazy"></div><div class="k">丁 ＝ 正印</div><h3>学びと、応援</h3><p>火が山をあたためるように、まわりから助けや知恵が流れこむ星。学んだことに名前がつき、応援してくれる人が増える年。</p></div>
+   <div class="card"><div class="art"><img src="sf/harmony.webp" alt="クッションを近づけるあこさん" loading="lazy"></div><div class="k">未 ＝ 劫財</div><h3>仲間と組む</h3><p>肩を並べる仲間の星。一人で頑張るより、気の合う人と組んだ時に力が倍になる。親密性1位のあこさんにぴったり。</p></div>
+   <div class="card"><div class="art"><img src="sf/hitsuji.webp" alt="子ひつじを抱っこするあこさん" loading="lazy"></div><div class="k">未 が そろう</div><h3>生まれ月と同じ「未」</h3><p>2027年の未は、あこさんの生まれ月の柱と同じ。自分の根っこにある夏のあたたかさが、まるごと帰ってくる年。</p></div>
   </div>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>月ごとのカード</h2>
+  <h2><span class="ic" aria-hidden="true">📅</span>月ごとのカード</h2>
   <p class="note">四柱推命の月は「節入り」の日から切り替わる（日付は目安）。ゲッターズの月は暦どおり。</p>
   <div class="months" id="months"></div>
  </div>
@@ -190,16 +219,20 @@ h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
 
 <section class="band letter">
  <div class="wrap">
-  <h2>2027年12月31日、京都で</h2>
+  <h2><span class="ic" aria-hidden="true">✉️</span>2027年12月31日、京都で</h2>
+  <div class="tx">
   <p>雪のちらつく夜、こたつで黒猫をひざにのせて、あこさんは1年分の映像を見返してる。4月のスポットライト、七夕に決めたこと、6月の焼き鳥屋さんで大笑いした夜。</p>
   <p>秋はちゃんと温泉でゆるんで、本を読んで、いらない荷物を手放した。だから今、体がかるい。画面の中の自分が、ずっと楽しそうに笑ってる。</p>
   <p>「来年も、この針についていこ」。羅針盤の針は、もう2028年の頂点を指しています。</p>
   <p style="text-align:right">— おけもんより 🌻</p>
+  </div>
+  <div class="art"><img src="sf/kotatsu.webp" alt="こたつで黒猫をなでながらパソコンを見るあこさん" loading="lazy"></div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap src">
+  <img src="sf/adapt.webp" alt="" loading="lazy">
   <p>出典：ゲッターズ飯田『五星三心占い2027 金の羅針盤座』（朝日新聞出版）の見開きから要約（金の羅針盤座は命数1〜10で、月ごとの運気は同じ座の人に共通）。年ごとの運気名は本の12年の並び（開運の年＝2027）から並べた目安。四柱推命は生年月日から出した日柱（戊辰）・天中殺（戌亥）と、2027年の年・月の干支から読んだ目安で、鑑定書ではありません。ストレングスファインダーの資質名はGallupの結果から。絵はChatGPTで作成。占いは道しるべ。決めるのは、楽しい方を選ぶあこさん。</p>
  </div>
 </section>
