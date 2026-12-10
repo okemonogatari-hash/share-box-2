@@ -40,6 +40,15 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 .tip{font-size:14px;color:var(--sub);background:#F4F1E6;border-radius:12px;padding:10px 12px;margin-top:10px}
 .tip b{color:var(--ink)}
 .mark{background:linear-gradient(transparent 60%,var(--gold2) 60%);font-weight:700}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;background:var(--paper);border:2px solid var(--gold);border-radius:20px;padding:16px}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.form input,.form select{font:16px "M PLUS Rounded 1c",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#FFFDF7;color:var(--ink);min-height:46px;width:100%}
+.form input:focus,.form select:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
+.miss{background:#FFD3C9;color:#B0301A;border-radius:6px;padding:0 4px;font-weight:700}
+.fill{background:#E3F2DA;border-radius:6px;padding:0 3px}
+.ask{background:var(--gold2);border-radius:6px;padding:0 3px}
+.warn{display:none;margin-top:8px;color:#B0301A;font-weight:700;font-size:14px}
+.warn.on{display:block}
 .end{background:var(--ink);color:#fff;text-align:center}
 .end h2{color:var(--gold2)}
 .small{font-size:13px;color:var(--sub)}
@@ -73,16 +82,33 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
  </div>
 </section>
 
+<section class="band" style="padding-top:0" id="me">
+ <div class="wrap">
+  <h2>まず、自分の情報を入れてください</h2>
+  <p>ここに入れた内容が、下のプロンプト全部に自動で入ります。入れた内容はこの端末の中だけに残り、どこにも送られません。</p>
+  <div class="form">
+   <label>生年月日<input id="f-birth" type="date" min="1920-01-01" max="2026-12-31"></label>
+   <label>生まれた時間（分からなければ空でOK）<input id="f-time" type="time"></label>
+   <label>性別（書きたくなければ空でOK）<select id="f-sex"><option value="">選ばない</option><option>女性</option><option>男性</option><option>その他</option></select></label>
+   <label>ゲッターズのタイプ<select id="f-type"><option value="">選んでください</option><option>金の羅針盤座</option><option>銀の羅針盤座</option><option>金のインディアン座</option><option>銀のインディアン座</option><option>金の鳳凰座</option><option>銀の鳳凰座</option><option>金の時計座</option><option>銀の時計座</option><option>金のカメレオン座</option><option>銀のカメレオン座</option><option>金のイルカ座</option><option>銀のイルカ座</option></select></label>
+   <label>命数（本や公式サイトで出る数字）<input id="f-num" type="text" inputmode="numeric" placeholder="例：9"></label>
+   <label>絵の主人公<input id="f-chara" type="text" placeholder="例：まるいカピバラ／添付した私のアイコンの子"></label>
+   <label>絵の相棒<input id="f-buddy" type="text" placeholder="例：小さな緑のインコ"></label>
+  </div>
+  <p class="tip"><b>タイプと命数が分からない時は：</b>ゲッターズ飯田さんの公式サイトや公式アプリに生年月日を入れると出てきます。本の写真は、自分のタイプの本を撮ってください。</p>
+ </div>
+</section>
+
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>作り方は5ステップ</h2>
-  <p>同じ会話の中で、上から順に送ってください。【　】のところだけ自分の内容に書きかえます。</p>
+  <p>同じ会話の中で、上から順に送ってください。上の欄に入れた内容は、もう入っています。<span class="mark">黄色の【　】</span>は、自分で考えて書きかえるところです。</p>
 
   <div class="step">
    <h3><span class="n">1</span>四柱推命を読んでもらう</h3>
    <p>まずは自分の命式と、これからの運気の流れを出してもらいます。</p>
    <div class="pbox"><pre>あなたは四柱推命にくわしい、やさしい鑑定士です。
-私の生年月日は【1990年1月1日】、生まれた時間は【分からない／午前8時ごろ】、性別は【女性】です。
+私の生年月日は{birth}、生まれた時間は{time}{sex}
 次のことを、むずかしい言葉にはかんたんな説明をつけて教えてください。
 1. 命式（年柱・月柱・日柱）と、日干が自然界の何にたとえられるか
 2. 天中殺の種類
@@ -94,7 +120,8 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
   <div class="step">
    <h3><span class="n">2</span>ゲッターズの運気を整理してもらう</h3>
    <p>本の写真（年と月の運気のページ）を一緒に貼って送ります。</p>
-   <div class="pbox"><pre>添付したのは、ゲッターズ飯田さんの『五星三心占い2027』の、私のタイプ【金の羅針盤座・命数9】のページの写真です。
+   <div class="pbox"><pre>添付したのは、ゲッターズ飯田さんの『五星三心占い2027』の、私のタイプ「{type}・命数{num}」のページの写真です。
+写真に別のタイプや別の命数のページが写っていても、それは使わず、私のタイプのところだけを読んでください。
 写真に書かれている内容だけを使って、次を表にまとめてください。写真に無いことは「本に記載なし」と書いてください。
 1. 2027年はどんな年か（年の運気の名前と、大事なポイント）
 2. 1月〜12月の、それぞれの月の運気の名前と記号、過ごし方を1〜2行で
@@ -118,7 +145,7 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
    <h3><span class="n">4</span>12か月分の絵を描いてもらう（ChatGPT）</h3>
    <p>3か月ずつ、4回に分けて頼みます。<span class="mark">同じ会話で続けて頼むと、絵のタッチとキャラがそろいます。</span>主役のキャラの画像があれば、1回目に添付してください。</p>
    <div class="pbox"><pre>これから「2027 らしんばんマップ」の12か月分の絵を、3枚ずつ作ってもらいます。
-主人公は【添付した画像のキャラ／まるいカピバラ】、相棒は【小さな緑のインコ】です。
+主人公は{chara}、相棒は{buddy}です。
 絵柄：やわらかい太めの線、あたたかい色、かわいくて楽しい雰囲気。正方形。
 絵の中に文字・数字・ロゴは一切入れないでください。
 1枚ずつ別々の画像として、3枚作ってください（1枚にまとめないで）。
@@ -157,12 +184,51 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 </section>
 
 <script>
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
- const t=b.parentElement.querySelector('pre').innerText;
- try{await navigator.clipboard.writeText(t)}catch(e){
-  const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
- b.textContent='コピーしました';b.classList.add('ok');setTimeout(()=>{b.textContent='コピー';b.classList.remove('ok')},1800)
-}));
+{
+const F=["birth","time","sex","type","num","chara","buddy"];
+const el=k=>document.getElementById("f-"+k);
+let saved={};try{saved=JSON.parse(localStorage.getItem("rashin-me")||"{}")}catch(e){}
+F.forEach(k=>{if(saved[k])el(k).value=saved[k]});
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pres=[...document.querySelectorAll(".pbox pre")];
+pres.forEach(p=>p.dataset.t=p.textContent);
+function val(k){
+ const v=el(k).value.trim();
+ if(k==="birth"){if(!v)return null;const [y,m,d]=v.split("-");return `${+y}年${+m}月${+d}日`}
+ if(k==="time")return v?{t:v.replace(":","時")+"分ごろ"}:{t:"分からない"};
+ if(k==="sex")return v?{t:`、性別は${v}です。`}:{t:"です。"};
+ if(k==="chara")return v||null;
+ if(k==="buddy")return v||null;
+ return v||null;
+}
+const label={birth:"生年月日",type:"タイプ",num:"命数",chara:"主人公",buddy:"相棒"};
+function render(){
+ const o={};F.forEach(k=>{o[k]=el(k).value.trim()});
+ try{localStorage.setItem("rashin-me",JSON.stringify(o))}catch(e){}
+ pres.forEach(p=>{
+  let miss=0;
+  let h=esc(p.dataset.t).replace(/【[^】]*】/g,m=>`<span class="ask">${m}</span>`);
+  h=h.replace(/\{(\w+)\}/g,(m,k)=>{const v=val(k);
+   if(v&&typeof v==="object")return v.t;
+   if(v)return `<span class="fill">${esc(v)}</span>`;
+   miss++;return `<span class="miss">【上の欄に${label[k]}を入れてね】</span>`});
+  p.innerHTML=h;p.dataset.miss=miss;
+ });
+}
+F.forEach(k=>el(k).addEventListener("input",render));
+render();
+document.querySelectorAll(".copy").forEach(b=>{
+ const w=document.createElement("div");w.className="warn";b.parentElement.after(w);
+ b.addEventListener("click",async()=>{
+  const p=b.parentElement.querySelector("pre");
+  if(+p.dataset.miss){w.textContent="上の欄にまだ入っていない所があります（赤い印）。入れてからコピーしてね。";w.classList.add("on");document.getElementById("me").scrollIntoView({behavior:"smooth"});return}
+  w.classList.remove("on");
+  const t=p.innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+  b.textContent="コピーしました";b.classList.add("ok");setTimeout(()=>{b.textContent="コピー";b.classList.remove("ok")},1800)
+ });
+});
+}
 </script>
 </body>
 </html>
