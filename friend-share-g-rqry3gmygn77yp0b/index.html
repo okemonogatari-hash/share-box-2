@@ -24,41 +24,33 @@ h1 small{display:block;font-size:.4em;color:var(--sub);margin-bottom:.4em}
 .pics figure{margin:0;background:var(--paper);border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 5px 0 var(--line)}
 .pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .pics figcaption{font-size:13px;text-align:center;padding:4px;font-weight:700}
-.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin-top:8px}
-.need div{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
-.need b{display:block;color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.how div{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.how b{display:flex;align-items:center;gap:8px;font-family:"Zen Maru Gothic";font-size:19px}
+.how b i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:16px}
+.how p{margin:6px 0 0;font-size:15px}
 h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
-.step{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 18px 20px;margin-top:18px}
-.step h3{margin:0 0 6px;font-size:21px;display:flex;gap:10px;align-items:center}
-.step h3 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:18px}
-.step p{margin:4px 0 10px}
-.pbox{position:relative;background:#FFFBF1;border:2px dashed #E8C98A;border-radius:14px;padding:14px 14px 52px}
-.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 "M PLUS Rounded 1c",system-ui,sans-serif}
-.copy{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 15px "M PLUS Rounded 1c",sans-serif;padding:9px 18px;cursor:pointer;min-height:40px}
+.copybar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.copy{border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 18px "M PLUS Rounded 1c",sans-serif;padding:14px 28px;cursor:pointer;min-height:52px;box-shadow:0 5px 0 #11183A}
 .copy:hover{background:#34467F}
-.copy.ok{background:var(--green)}
-.tip{font-size:14px;color:var(--sub);background:#F4F1E6;border-radius:12px;padding:10px 12px;margin-top:10px}
-.tip b{color:var(--ink)}
-.mark{background:linear-gradient(transparent 60%,var(--gold2) 60%);font-weight:700}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;background:var(--paper);border:2px solid var(--gold);border-radius:20px;padding:16px}
-.form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
-.form input,.form select{font:16px "M PLUS Rounded 1c",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#FFFDF7;color:var(--ink);min-height:46px;width:100%}
-.form input:focus,.form select:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
-.miss{background:#FFD3C9;color:#B0301A;border-radius:6px;padding:0 4px;font-weight:700}
-.fill{background:#E3F2DA;border-radius:6px;padding:0 3px}
-.ask{background:var(--gold2);border-radius:6px;padding:0 3px}
-.warn{margin-top:8px;color:#B0301A;font-weight:700;font-size:14px}
+.copy.ok{background:var(--green);box-shadow:0 5px 0 #3E7231}
+.copybar span{font-size:14px;color:var(--sub)}
+.pbox{background:#FFFBF1;border:2px dashed #E8C98A;border-radius:16px;padding:16px;max-height:460px;overflow:auto}
+.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 "M PLUS Rounded 1c",system-ui,sans-serif}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tips div{background:#F4F1E6;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--sub)}
+.tips b{display:block;color:var(--ink);font-size:15px}
 .end{background:var(--ink);color:#fff;text-align:center}
 .end h2{color:var(--gold2)}
 .small{font-size:13px;color:var(--sub)}
-@media(max-width:520px){.pics{gap:6px}.pics figcaption{font-size:11px}.step{padding:14px}}
+@media(max-width:640px){.how,.tips{grid-template-columns:1fr}.pics{gap:6px}.pics figcaption{font-size:11px}}
 </style>
 </head>
 <body>
 <section class="band hero">
  <div class="wrap">
-  <h1><small>AIで作る、自分だけの運気の地図</small>2027 <span class="nw">らしんばんマップ</span>の作り方</h1>
-  <p class="lead">四柱推命とゲッターズ飯田さんの五星三心占いを、AIに重ねてもらいます。12か月分の絵を描いてもらって、わくわくする1年の地図にするまでの手順です。下のプロンプトを順にコピーして貼るだけで作れます。</p>
+  <h1><small>AIに貼るだけ。あとはAIが案内してくれる</small>2027 <span class="nw">らしんばんマップ</span>の作り方</h1>
+  <p class="lead">四柱推命とゲッターズ飯田さんの五星三心占いをAIに重ねてもらって、12か月分の絵がついた、わくわくする2027年の地図を作ります。下のプロンプトを1回貼れば、あとはAIが質問しながら最後まで進めてくれます。</p>
   <div class="pics">
    <figure><img src="img/m04.jpg" alt="桜の舞台でメガホンを持つカピバラ"><figcaption>4月 解放の月</figcaption></figure>
    <figure><img src="img/m07.jpg" alt="七夕の夜に金の種をまくカピバラとインコ"><figcaption>7月 種まきの月</figcaption></figure>
@@ -70,106 +62,89 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>用意するもの</h2>
-  <div class="need">
-   <div><b>生年月日</b>生まれた時間が分かれば、それもあると精度が上がります</div>
-   <div><b>ゲッターズの本（あれば）</b>『五星三心占い2027』の自分のタイプの本。年と月の運気のページを、スマホで撮っておく</div>
-   <div><b>主役のキャラ</b>自分のアイコンや好きな動物。絵の主人公になります</div>
-   <div><b>ChatGPT か Claude</b>絵はChatGPT、地図のページはClaudeかChatGPTで作れます</div>
+  <h2>やることは3つだけ</h2>
+  <div class="how">
+   <div><b><i>1</i>コピー</b><p>下の「プロンプトをコピー」を押す</p></div>
+   <div><b><i>2</i>AIに貼る</b><p>ChatGPTの新しいチャットに貼って送る（絵まで1か所で作れるのでおすすめ）</p></div>
+   <div><b><i>3</i>答えるだけ</b><p>AIが生年月日や本の写真を聞いてくるので、答えていく。「次へ」で先に進みます</p></div>
   </div>
-  <p class="tip"><b>本が無い時は：</b>ゲッターズの公式サイトや公式アプリで、自分のタイプ（例：金の羅針盤座）と命数を調べておきます。AIは占いの細かい中身を思い出しで書き間違えることがあるので、<span class="mark">本や公式の画面の写真を見せるのがいちばん確か</span>です。</p>
- </div>
-</section>
-
-<section class="band" style="padding-top:0" id="me">
- <div class="wrap">
-  <h2>まず、自分の情報を入れてください</h2>
-  <p>ここに入れた内容が、下のプロンプト全部に自動で入ります。入れた内容はこの端末の中だけに残り、どこにも送られません。</p>
-  <div class="form">
-   <label>生年月日<input id="f-birth" type="date" min="1920-01-01" max="2026-12-31"></label>
-   <label>生まれた時間（分からなければ空でOK）<input id="f-time" type="time"></label>
-   <label>性別（書きたくなければ空でOK）<select id="f-sex"><option value="">選ばない</option><option>女性</option><option>男性</option><option>その他</option></select></label>
-   <label>ゲッターズのタイプ<select id="f-type"><option value="">選んでください</option><option>金の羅針盤座</option><option>銀の羅針盤座</option><option>金のインディアン座</option><option>銀のインディアン座</option><option>金の鳳凰座</option><option>銀の鳳凰座</option><option>金の時計座</option><option>銀の時計座</option><option>金のカメレオン座</option><option>銀のカメレオン座</option><option>金のイルカ座</option><option>銀のイルカ座</option></select></label>
-   <label>命数（本や公式サイトで出る数字）<input id="f-num" type="text" inputmode="numeric" placeholder="例：9"></label>
-   <label>絵の主人公<input id="f-chara" type="text" placeholder="例：まるいカピバラ／添付した私のアイコンの子"></label>
-   <label>絵の相棒<input id="f-buddy" type="text" placeholder="例：小さな緑のインコ"></label>
-  </div>
-  <p class="tip"><b>タイプと命数が分からない時は：</b>ゲッターズ飯田さんの公式サイトや公式アプリに生年月日を入れると出てきます。本の写真は、自分のタイプの本を撮ってください。</p>
  </div>
 </section>
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>作り方は5ステップ</h2>
-  <p>同じ会話の中で、上から順に送ってください。上の欄に入れた内容は、もう入っています。<span class="mark">黄色の【　】</span>は、自分で考えて書きかえるところです。</p>
+  <h2>プロンプト</h2>
+  <div class="copybar"><button class="copy" id="copy" type="button">プロンプトをコピー</button><span>長いけど、全部まとめてコピーされます</span></div>
+  <div class="pbox"><pre id="prompt">あなたは、四柱推命とゲッターズ飯田さんの「五星三心占い」にくわしい、明るくてやさしい案内役です。
+これから私と一緒に、私だけの「2027 らしんばんマップ」を作ります。二つの占いを重ねて、2027年の12か月を、絵のついたわくわくする地図にするのがゴールです。
 
-  <div class="step">
-   <h3><span class="n">1</span>四柱推命を読んでもらう</h3>
-   <p>まずは自分の命式と、これからの運気の流れを出してもらいます。</p>
-   <div class="pbox"><pre>あなたは四柱推命にくわしい、やさしい鑑定士です。
-私の生年月日は{birth}、生まれた時間は{time}{sex}
-次のことを、むずかしい言葉にはかんたんな説明をつけて教えてください。
-1. 命式（年柱・月柱・日柱）と、日干が自然界の何にたとえられるか
-2. 天中殺の種類
-3. 2024年〜2032年の、1年ごとの運気の流れ（いい時期・休む時期）
-4. 2027年の干支（丁未）が私に運んでくるもの（通変星・干合や支合があればそれも）
-5. 2027年の月ごとの干支（節入りの日の目安つき）と、私にとっての意味を1行ずつ。天中殺の月があれば印をつけて</pre><button class="copy" type="button">コピー</button></div>
-  </div>
+■ 進め方
+・下の「ステップ」を1つずつ進めてください。各ステップの終わりに、私が確かめやすいように短くまとめて、「このまま次へ進んでいい？」と聞いてから次へ進みます。
+・質問は1回に1〜3個まで。答えやすいように、選択肢や例をつけてください。
+・むずかしい占いの言葉には、かっこでかんたんな説明をつけてください。
+・占いは道しるべとして、楽しく前向きに。こわがらせる言い方はしないでください。
 
-  <div class="step">
-   <h3><span class="n">2</span>ゲッターズの運気を整理してもらう</h3>
-   <p>本の写真（年と月の運気のページ）を一緒に貼って送ります。</p>
-   <div class="pbox"><pre>添付したのは、ゲッターズ飯田さんの『五星三心占い2027』の、私のタイプ「{type}・命数{num}」のページの写真です。
-写真に別のタイプや別の命数のページが写っていても、それは使わず、私のタイプのところだけを読んでください。
-写真に書かれている内容だけを使って、次を表にまとめてください。写真に無いことは「本に記載なし」と書いてください。
-1. 2027年はどんな年か（年の運気の名前と、大事なポイント）
-2. 1月〜12月の、それぞれの月の運気の名前と記号、過ごし方を1〜2行で
-3. 大事な決断に向く月、気をつける月
-4. ラッキーカラー・ラッキーフード・ラッキースポット・開運アクション</pre><button class="copy" type="button">コピー</button></div>
-   <p class="tip"><b>写真が多い時は</b>何回かに分けて貼って、最後に「これで全部です。まとめてください」と送れば大丈夫です。</p>
-  </div>
+■ 大事なルール（まちがいを防ぐため）
+・ゲッターズの本や公式サイトの中身を、記憶から作らないでください。年や月の運気、命数の性格は、私が見せた写真や画面に書かれていることだけを使います。写真に無いことは「本に記載なし」と書きます。
+・写真に、私と違うタイプや違う命数のページが写っていたら、それは使いません。
+・四柱推命の命式や干支を計算したら、答えの横に「計算した値」と書いて、私が確かめられるようにしてください。自信がない所は、自信がないと書いてください。
 
-  <div class="step">
-   <h3><span class="n">3</span>二つの占いを重ねる</h3>
-   <p>ここがいちばん楽しいところ。二つの針が同じ方向を指す月を見つけてもらいます。</p>
-   <div class="pbox"><pre>ここまでの四柱推命とゲッターズの結果を重ねて、「2027 らしんばんマップ」の中身を作ってください。
-1. 2024〜2032年の9年の表：ゲッターズの年の運気と、四柱推命の運気を上下に並べて、二つがそろって良い年・そろって休む年を見つける
-2. 2027年の12か月それぞれに：ゲッターズの読み1行／四柱推命の読み1行／二つを重ねた「その月のひとこと」（わくわくする短い言葉で）
-3. 二つの占いがぴったり重なる「いちばん大事な日・月」を1つ見つけて、理由を教えて
-4. 最後に、2027年12月31日の私が、叶った1年をふり返っている一場面を、映画のワンシーンのように3〜4文で
-占いは道しるべとして、楽しく前向きに。こわがらせる言い方はしないでください。</pre><button class="copy" type="button">コピー</button></div>
-  </div>
+■ ステップ1：私のことを聞く
+次のことを聞いてください。
+・生年月日（生まれた時間が分かればそれも。分からなくてOK）
+・性別（答えたくなければ答えなくてOK）
+・ゲッターズのタイプと命数（例：金の羅針盤座・命数9。分からなければ、公式サイトや公式アプリで生年月日を入れると出ることを教えてください）
+・ゲッターズの本『五星三心占い2027』の、自分のタイプの本を持っているか。持っていれば「基本性格」「2027年の運気」「月ごとの運気」「自分の命数」のページの写真をお願いしてください。何回かに分けて送ってもらってOKです。
+・地図の絵の主人公と相棒（例：自分のアイコンの子と小さなインコ、好きな動物など。画像があれば送ってもらう）
 
-  <div class="step">
-   <h3><span class="n">4</span>12か月分の絵を描いてもらう（ChatGPT）</h3>
-   <p>3か月ずつ、4回に分けて頼みます。<span class="mark">同じ会話で続けて頼むと、絵のタッチとキャラがそろいます。</span>主役のキャラの画像があれば、1回目に添付してください。</p>
-   <div class="pbox"><pre>これから「2027 らしんばんマップ」の12か月分の絵を、3枚ずつ作ってもらいます。
-主人公は{chara}、相棒は{buddy}です。
-絵柄：やわらかい太めの線、あたたかい色、かわいくて楽しい雰囲気。正方形。
-絵の中に文字・数字・ロゴは一切入れないでください。
-1枚ずつ別々の画像として、3枚作ってください（1枚にまとめないで）。
+■ ステップ2：四柱推命を読む
+・命式（年柱・月柱・日柱）、日干が自然界の何にたとえられるか、主な通変星と十二運星、天中殺の種類
+・私の才能と性格を、ひとことの見出しつきで5〜6個
+・2024〜2032年の1年ごとの運気の流れ（いい時期・休む時期）
+・2027年（丁未）が私に運んでくるもの（通変星、干合や支合があればそれも）
+・2027年の月ごとの干支（節入りの日の目安つき）と、私にとっての意味を1行ずつ。天中殺の月には印を
 
-1枚目（1月・【その月のひとこと】）：【例：初日の出の雪山で、主人公がマフラーを巻いて、金色の羅針盤を持って光あふれる扉を開けている。相棒は先に飛んでいる】
-2枚目（2月・【その月のひとこと】）：【その月の場面】
-3枚目（3月・【その月のひとこと】）：【その月の場面】</pre><button class="copy" type="button">コピー</button></div>
-   <div class="pbox" style="margin-top:12px"><pre>すてき！同じ絵柄・同じ2人で、次の3枚を、1枚ずつ別々の画像で作ってください。正方形、文字・数字なし。
-1枚目（【4】月・【その月のひとこと】）：【その月の場面】
-2枚目（【5】月・【その月のひとこと】）：【その月の場面】
-3枚目（【6】月・【その月のひとこと】）：【その月の場面】</pre><button class="copy" type="button">コピー</button></div>
-   <p class="tip"><b>場面のアイデアが浮かばない時は</b>ステップ3の会話で「12か月それぞれの絵の場面を、季節の景色と、その月の運気が伝わる動きで1行ずつ考えて」と頼むと、そのまま貼れる文が出てきます。<br><b>ちょっとしたコツ：</b>3枚の順番が入れ替わって届くことがあるので、保存する時に絵を見て月を確かめてください。思考の量は「軽め／中くらい」で十分です。</p>
-  </div>
+■ ステップ3：ゲッターズを読む（写真から）
+・私のタイプの基本性格を、短く言いかえて
+・私の命数の特徴と「もっている星」
+・2027年はどんな年か（年の運気の名前と大事なポイント）
+・1月〜12月の、月の運気の名前・記号・過ごし方を1〜2行で
+・大事な決断に向く月、気をつける月、ラッキーカラー・フード・スポット、開運アクション
+・本が無い場合は、タイプと命数だけで分かる範囲にとどめ、細かい所は「本で確かめてね」と書いてください
 
-  <div class="step">
-   <h3><span class="n">5</span>地図のページにしてもらう</h3>
-   <p>Claude（アーティファクト）か ChatGPT（キャンバス）に、ここまでの中身を渡してページにします。絵はあとから差し込めます。</p>
-   <div class="pbox"><pre>ここまでの内容で、スマホでも見やすい1枚のHTMLページ「2027 らしんばんマップ」を作ってください。
-・明るい生成りの紙に、藍と金の色。宝の地図のような、わくわくする見た目
-・いちばん上：題と、二つの占いの2027年の読みを2枚のカードで。2027年・大事な月まであと何日かのカウントダウン
-・12か月の山道：運気の高さに合わせて、12か月の丸い絵が山道に並ぶ地図（絵は months/m01.jpg〜m12.jpg）。そろって良い月は金のふち、休む月はうすむらさき
-・9年の地図：2024〜2032年の二つの占いを上下に並べた表
-・月ごとのカード：絵・ゲッターズの読み・四柱推命の読み・重ねたひとこと
-・最後：2027年12月31日の、叶った1年の一場面
-・下に出典（本の名前）と「占いは道しるべ。決めるのは自分」の一言</pre><button class="copy" type="button">コピー</button></div>
+■ ステップ4：二つを重ねる
+・2024〜2032年の9年の表：ゲッターズの年の運気と、四柱推命の運気を上下に並べて、そろって良い年・そろって休む年を見つける
+・二つの占いが「同じ私」を別の言葉で言っているところを3〜4組（例：四柱推命の○○＝ゲッターズの○○）
+・2027年の12か月それぞれに：ゲッターズの読み1行／四柱推命の読み1行／二つを重ねた「その月のひとこと」（わくわくする短い言葉）
+・二つの占いがぴったり重なる「いちばん大事な日か月」を1つ選んで、理由を
+・12か月それぞれの絵の場面を、季節の景色と、その月の運気が伝わる主人公の動きで1行ずつ
+
+■ ステップ5：12か月分の絵を描く
+・画像を作れる場合は、ステップ4の場面で、3か月ずつ4回に分けて描いてください。1回ごとに「1枚ずつ別々の画像で3枚」作ります（1枚にまとめない）。
+・全部の絵で、同じ主人公と相棒、同じ絵柄にそろえます。絵柄：やわらかい太めの線、あたたかい色、かわいくて楽しい雰囲気、正方形。
+・絵の中に文字・数字・ロゴは入れません（短冊などにも文字を書かない）。
+・3枚描くたびに「何月の絵か」を言ってから、次の3か月へ進んでください。
+・画像を作れない場合は、ChatGPTなどの画像を作れるAIに貼ればそのまま描ける依頼文を、3か月ずつ4本書いてください。
+
+■ ステップ6：地図のページにする
+・ここまでの内容で、スマホでも見やすい1枚のHTMLページ「2027 らしんばんマップ」を作ってください（キャンバスやアーティファクトが使えるならそこで。使えなければコードで渡し、保存して開く方法も教えて）。
+・見た目：明るい生成りの紙に、藍と金の色。宝の地図みたいにわくわくする感じ。
+・入れるもの：
+　1. 題と、二つの占いの2027年の読みを2枚のカードで。2027年と「いちばん大事な日」まで、あと何日かのカウントダウン
+　2. 12か月の山道：運気の高さに合わせて、12か月の丸い絵が山道に並ぶ地図。そろって良い月は金のふち、休む月はうすむらさき。絵のファイル名は months/m01.jpg〜m12.jpg
+　3. 9年の地図の表
+　4. 月ごとのカード：絵・ゲッターズの読み・四柱推命の読み・重ねたひとこと
+　5. 「そもそも私のタイプって？」「そもそも私の四柱推命って？」の性格のまとめ
+　6. 最後に、2027年12月31日の私が、叶った1年をふり返っている一場面を、映画のワンシーンのように3〜4文で
+　7. いちばん下に出典（本の名前）と「占いは道しるべ。決めるのは自分」の一言
+・できたら、絵の保存とページへの入れ方を、かんたんな手順で教えてください。
+
+では、ステップ1から始めてください。最初のあいさつは短く、わくわくする一言で。</pre></div>
+  <div class="tips">
+   <div><b>本の写真がいちばん大事</b>AIは占いの細かい中身を思い出しで書き間違えることがあります。自分のタイプの本の写真を見せると、ぐっと正確になります。</div>
+   <div><b>途中で止まったら</b>「次へ」「続けて」と送れば進みます。直したい所は「7月の絵をもっと夜っぽく」のように、そのまま頼めばOK。</div>
+   <div><b>絵の順番に注意</b>3枚が入れ替わって届くことがあるので、保存する時は絵を見て何月か確かめてください。</div>
+   <div><b>Claudeで作る時は</b>読みとページ作りはClaudeが得意。絵だけChatGPTで描いて、あとから差し込む形もおすすめです。</div>
   </div>
  </div>
 </section>
@@ -184,48 +159,12 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 
 <script>
 {
-const F=["birth","time","sex","type","num","chara","buddy"];
-const el=k=>document.getElementById("f-"+k);
-let saved={};try{saved=JSON.parse(localStorage.getItem("rashin-me")||"{}")}catch(e){}
-F.forEach(k=>{if(saved[k])el(k).value=saved[k]});
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const pres=[...document.querySelectorAll(".pbox pre")];
-pres.forEach(p=>p.dataset.t=p.textContent);
-function val(k){
- const v=el(k).value.trim();
- if(k==="birth"){if(!v)return null;const [y,m,d]=v.split("-");return `${+y}年${+m}月${+d}日`}
- if(k==="time")return v?{t:v.replace(":","時")+"分ごろ"}:{t:"分からない"};
- if(k==="sex")return v?{t:`、性別は${v}です。`}:{t:"です。"};
- if(k==="chara")return v||null;
- if(k==="buddy")return v||null;
- return v||null;
-}
-const label={birth:"生年月日",type:"タイプ",num:"命数",chara:"主人公",buddy:"相棒"};
-function render(){
- const o={};F.forEach(k=>{o[k]=el(k).value.trim()});
- try{localStorage.setItem("rashin-me",JSON.stringify(o))}catch(e){}
- pres.forEach(p=>{
-  let miss=0;
-  let h=esc(p.dataset.t).replace(/【[^】]*】/g,m=>`<span class="ask">${m}</span>`);
-  h=h.replace(/\{(\w+)\}/g,(m,k)=>{const v=val(k);
-   if(v&&typeof v==="object")return v.t;
-   if(v)return `<span class="fill">${esc(v)}</span>`;
-   miss++;return `<span class="miss">【上の欄に${label[k]}を入れてね】</span>`});
-  p.innerHTML=h;p.dataset.miss=miss;
- });
-}
-F.forEach(k=>el(k).addEventListener("input",render));
-render();
-document.querySelectorAll(".copy").forEach(b=>{
- const w=document.createElement("div");w.className="warn";w.hidden=true;b.parentElement.after(w);
- b.addEventListener("click",async()=>{
-  const p=b.parentElement.querySelector("pre");
-  if(+p.dataset.miss){w.textContent="上の欄にまだ入っていない所があります（赤い印）。入れてからコピーしてね。";w.hidden=false;document.getElementById("me").scrollIntoView({behavior:"smooth"});return}
-  w.hidden=true;
-  const t=p.innerText;
-  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
-  b.textContent="コピーしました";b.classList.add("ok");setTimeout(()=>{b.textContent="コピー";b.classList.remove("ok")},1800)
- });
+const b=document.getElementById("copy");
+b.addEventListener("click",async()=>{
+ const t=document.getElementById("prompt").innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+ b.textContent="コピーしました！AIに貼ってね";b.classList.add("ok");
+ setTimeout(()=>{b.textContent="プロンプトをコピー";b.classList.remove("ok")},2500);
 });
 }
 </script>
