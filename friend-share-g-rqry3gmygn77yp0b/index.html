@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>2027 らしんばんマップの作り方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF8EA;--paper:#fff;--ink:#23305E;--sub:#5A5F7E;--gold:#E3A21A;--gold2:#FFE4A0;--red:#E8593C;--green:#5E9F4C;--line:#EADBB8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;line-height:1.25;letter-spacing:-.01em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.hero{background:radial-gradient(circle at 90% 0,#FFE9B0 0,transparent 50%),linear-gradient(#FFF1CF,var(--bg))}
+h1{font-size:clamp(32px,6vw,52px);font-weight:900;margin:0 0 .4em}
+h1 small{display:block;font-size:.4em;color:var(--sub);margin-bottom:.4em}
+.nw{white-space:nowrap}
+.lead{font-size:17px;margin:0 0 20px}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pics figure{margin:0;background:var(--paper);border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 5px 0 var(--line)}
+.pics img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pics figcaption{font-size:13px;text-align:center;padding:4px;font-weight:700}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin-top:8px}
+.need div{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.need b{display:block;color:var(--red)}
+h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
+.step{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 18px 20px;margin-top:18px}
+.step h3{margin:0 0 6px;font-size:21px;display:flex;gap:10px;align-items:center}
+.step h3 .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:18px}
+.step p{margin:4px 0 10px}
+.pbox{position:relative;background:#FFFBF1;border:2px dashed #E8C98A;border-radius:14px;padding:14px 14px 52px}
+.pbox pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 "M PLUS Rounded 1c",system-ui,sans-serif}
+.copy{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 15px "M PLUS Rounded 1c",sans-serif;padding:9px 18px;cursor:pointer;min-height:40px}
+.copy:hover{background:#34467F}
+.copy.ok{background:var(--green)}
+.tip{font-size:14px;color:var(--sub);background:#F4F1E6;border-radius:12px;padding:10px 12px;margin-top:10px}
+.tip b{color:var(--ink)}
+.mark{background:linear-gradient(transparent 60%,var(--gold2) 60%);font-weight:700}
+.end{background:var(--ink);color:#fff;text-align:center}
+.end h2{color:var(--gold2)}
+.small{font-size:13px;color:var(--sub)}
+@media(max-width:520px){.pics{gap:6px}.pics figcaption{font-size:11px}.step{padding:14px}}
+</style>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <h1><small>AIで作る、自分だけの運気の地図</small>2027 <span class="nw">らしんばんマップ</span>の作り方</h1>
+  <p class="lead">四柱推命とゲッターズ飯田さんの五星三心占いを、AIに重ねてもらいます。12か月分の絵を描いてもらって、わくわくする1年の地図にするまでの手順です。下のプロンプトを順にコピーして貼るだけで作れます。</p>
+  <div class="pics">
+   <figure><img src="img/m04.jpg" alt="桜の舞台でメガホンを持つカピバラ"><figcaption>4月 解放の月</figcaption></figure>
+   <figure><img src="img/m07.jpg" alt="七夕の夜に金の種をまくカピバラとインコ"><figcaption>7月 種まきの月</figcaption></figure>
+   <figure><img src="img/m10.jpg" alt="紅葉の宿でくつろぐカピバラ"><figcaption>10月 ひと休みの月</figcaption></figure>
+  </div>
+  <p class="small">↑ できあがりの例（絵はChatGPTで作成）</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>用意するもの</h2>
+  <div class="need">
+   <div><b>生年月日</b>生まれた時間が分かれば、それもあると精度が上がります</div>
+   <div><b>ゲッターズの本（あれば）</b>『五星三心占い2027』の自分のタイプの本。年と月の運気のページを、スマホで撮っておく</div>
+   <div><b>主役のキャラ</b>自分のアイコンや好きな動物。絵の主人公になります</div>
+   <div><b>ChatGPT か Claude</b>絵はChatGPT、地図のページはClaudeかChatGPTで作れます</div>
+  </div>
+  <p class="tip"><b>本が無い時は：</b>ゲッターズの公式サイトや公式アプリで、自分のタイプ（例：金の羅針盤座）と命数を調べておきます。AIは占いの細かい中身を思い出しで書き間違えることがあるので、<span class="mark">本や公式の画面の写真を見せるのがいちばん確か</span>です。</p>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>作り方は5ステップ</h2>
+  <p>同じ会話の中で、上から順に送ってください。【　】のところだけ自分の内容に書きかえます。</p>
+
+  <div class="step">
+   <h3><span class="n">1</span>四柱推命を読んでもらう</h3>
+   <p>まずは自分の命式と、これからの運気の流れを出してもらいます。</p>
+   <div class="pbox"><pre>あなたは四柱推命にくわしい、やさしい鑑定士です。
+私の生年月日は【1990年1月1日】、生まれた時間は【分からない／午前8時ごろ】、性別は【女性】です。
+次のことを、むずかしい言葉にはかんたんな説明をつけて教えてください。
+1. 命式（年柱・月柱・日柱）と、日干が自然界の何にたとえられるか
+2. 天中殺の種類
+3. 2024年〜2032年の、1年ごとの運気の流れ（いい時期・休む時期）
+4. 2027年の干支（丁未）が私に運んでくるもの（通変星・干合や支合があればそれも）
+5. 2027年の月ごとの干支（節入りの日の目安つき）と、私にとっての意味を1行ずつ。天中殺の月があれば印をつけて</pre><button class="copy" type="button">コピー</button></div>
+  </div>
+
+  <div class="step">
+   <h3><span class="n">2</span>ゲッターズの運気を整理してもらう</h3>
+   <p>本の写真（年と月の運気のページ）を一緒に貼って送ります。</p>
+   <div class="pbox"><pre>添付したのは、ゲッターズ飯田さんの『五星三心占い2027』の、私のタイプ【金の羅針盤座・命数9】のページの写真です。
+写真に書かれている内容だけを使って、次を表にまとめてください。写真に無いことは「本に記載なし」と書いてください。
+1. 2027年はどんな年か（年の運気の名前と、大事なポイント）
+2. 1月〜12月の、それぞれの月の運気の名前と記号、過ごし方を1〜2行で
+3. 大事な決断に向く月、気をつける月
+4. ラッキーカラー・ラッキーフード・ラッキースポット・開運アクション</pre><button class="copy" type="button">コピー</button></div>
+   <p class="tip"><b>写真が多い時は</b>何回かに分けて貼って、最後に「これで全部です。まとめてください」と送れば大丈夫です。</p>
+  </div>
+
+  <div class="step">
+   <h3><span class="n">3</span>二つの占いを重ねる</h3>
+   <p>ここがいちばん楽しいところ。二つの針が同じ方向を指す月を見つけてもらいます。</p>
+   <div class="pbox"><pre>ここまでの四柱推命とゲッターズの結果を重ねて、「2027 らしんばんマップ」の中身を作ってください。
+1. 2024〜2032年の9年の表：ゲッターズの年の運気と、四柱推命の運気を上下に並べて、二つがそろって良い年・そろって休む年を見つける
+2. 2027年の12か月それぞれに：ゲッターズの読み1行／四柱推命の読み1行／二つを重ねた「その月のひとこと」（わくわくする短い言葉で）
+3. 二つの占いがぴったり重なる「いちばん大事な日・月」を1つ見つけて、理由を教えて
+4. 最後に、2027年12月31日の私が、叶った1年をふり返っている一場面を、映画のワンシーンのように3〜4文で
+占いは道しるべとして、楽しく前向きに。こわがらせる言い方はしないでください。</pre><button class="copy" type="button">コピー</button></div>
+  </div>
+
+  <div class="step">
+   <h3><span class="n">4</span>12か月分の絵を描いてもらう（ChatGPT）</h3>
+   <p>3か月ずつ、4回に分けて頼みます。<span class="mark">同じ会話で続けて頼むと、絵のタッチとキャラがそろいます。</span>主役のキャラの画像があれば、1回目に添付してください。</p>
+   <div class="pbox"><pre>これから「2027 らしんばんマップ」の12か月分の絵を、3枚ずつ作ってもらいます。
+主人公は【添付した画像のキャラ／まるいカピバラ】、相棒は【小さな緑のインコ】です。
+絵柄：やわらかい太めの線、あたたかい色、かわいくて楽しい雰囲気。正方形。
+絵の中に文字・数字・ロゴは一切入れないでください。
+1枚ずつ別々の画像として、3枚作ってください（1枚にまとめないで）。
+
+1枚目（1月・【その月のひとこと】）：【例：初日の出の雪山で、主人公がマフラーを巻いて、金色の羅針盤を持って光あふれる扉を開けている。相棒は先に飛んでいる】
+2枚目（2月・【その月のひとこと】）：【その月の場面】
+3枚目（3月・【その月のひとこと】）：【その月の場面】</pre><button class="copy" type="button">コピー</button></div>
+   <div class="pbox" style="margin-top:12px"><pre>すてき！同じ絵柄・同じ2人で、次の3枚を、1枚ずつ別々の画像で作ってください。正方形、文字・数字なし。
+1枚目（【4】月・【その月のひとこと】）：【その月の場面】
+2枚目（【5】月・【その月のひとこと】）：【その月の場面】
+3枚目（【6】月・【その月のひとこと】）：【その月の場面】</pre><button class="copy" type="button">コピー</button></div>
+   <p class="tip"><b>場面のアイデアが浮かばない時は</b>ステップ3の会話で「12か月それぞれの絵の場面を、季節の景色と、その月の運気が伝わる動きで1行ずつ考えて」と頼むと、そのまま貼れる文が出てきます。<br><b>ちょっとしたコツ：</b>3枚の順番が入れ替わって届くことがあるので、保存する時に絵を見て月を確かめてください。思考の量は「軽め／中くらい」で十分です。</p>
+  </div>
+
+  <div class="step">
+   <h3><span class="n">5</span>地図のページにしてもらう</h3>
+   <p>Claude（アーティファクト）か ChatGPT（キャンバス）に、ここまでの中身を渡してページにします。絵はあとから差し込めます。</p>
+   <div class="pbox"><pre>ここまでの内容で、スマホでも見やすい1枚のHTMLページ「2027 らしんばんマップ」を作ってください。
+・明るい生成りの紙に、藍と金の色。宝の地図のような、わくわくする見た目
+・いちばん上：題と、二つの占いの2027年の読みを2枚のカードで。2027年・大事な月まであと何日かのカウントダウン
+・12か月の山道：運気の高さに合わせて、12か月の丸い絵が山道に並ぶ地図（絵は months/m01.jpg〜m12.jpg）。そろって良い月は金のふち、休む月はうすむらさき
+・9年の地図：2024〜2032年の二つの占いを上下に並べた表
+・月ごとのカード：絵・ゲッターズの読み・四柱推命の読み・重ねたひとこと
+・最後：2027年12月31日の、叶った1年の一場面
+・下に出典（本の名前）と「占いは道しるべ。決めるのは自分」の一言</pre><button class="copy" type="button">コピー</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band end">
+ <div class="wrap">
+  <h2>できたら、見せあいっこしよう</h2>
+  <p>同じ占いでも、絵も言葉も人それぞれ。2027年の「種まきの月」に何を植えるか、ぜひ教えてください。</p>
+  <p class="small" style="color:#C9CDE6">出典：ゲッターズ飯田『五星三心占い2027』（朝日新聞出版）。本の内容は、自分で買った本の写真をAIに読ませて使ってください。占いは道しるべ。決めるのは、楽しいで選ぶあなたです。</p>
+ </div>
+</section>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.parentElement.querySelector('pre').innerText;
+ try{await navigator.clipboard.writeText(t)}catch(e){
+  const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+ b.textContent='コピーしました';b.classList.add('ok');setTimeout(()=>{b.textContent='コピー';b.classList.remove('ok')},1800)
+}));
+</script>
+</body>
+</html>
