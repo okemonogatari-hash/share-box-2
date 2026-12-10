@@ -40,6 +40,12 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .tips div{background:#F4F1E6;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--sub)}
 .tips b{display:block;color:var(--ink);font-size:15px}
+.ver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ver a{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:10px;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--gold2)}
+.ver img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+.ver span{font-size:14px;color:var(--sub);line-height:1.55}
+.ver b{display:block;font-family:"Zen Maru Gothic";font-size:19px;color:var(--ink)}
+@media(max-width:640px){.ver{grid-template-columns:1fr}}
 .end{background:var(--ink);color:#fff;text-align:center}
 .end h2{color:var(--gold2)}
 .small{font-size:13px;color:var(--sub)}
@@ -62,7 +68,12 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 
 <section class="band" style="padding-top:0">
  <div class="wrap">
-  <h2>やることは3つだけ</h2>
+  <h2>作り方は2つ</h2>
+  <div class="ver">
+   <a href="#easy"><img src="img/poster.jpg" alt="1枚絵の2027らしんばんマップの例"><span><b>かんたん版：1枚絵</b>ChatGPTに貼ると、二つの占いを読んで、12か月が1枚に入った地図の絵を描いてくれる。10分くらい。待ち受けやSNSに</span></a>
+   <a href="#full"><img src="img/m07.jpg" alt="12か月の絵がついたページ版の例"><span><b>しっかり版：ページで作る</b>12か月分の絵と、月ごとの読み、性格のまとめまで入った地図のページ。じっくり1時間くらい</span></a>
+  </div>
+  <h2 style="margin-top:28px">やることは3つだけ（どちらも同じ）</h2>
   <div class="how">
    <div><b><i>1</i>コピー</b><p>下の「プロンプトをコピー」を押す</p></div>
    <div><b><i>2</i>AIに貼る</b><p>ChatGPTの新しいチャットに貼って送る（絵まで1か所で作れるのでおすすめ）</p></div>
@@ -71,10 +82,54 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
  </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" id="easy">
  <div class="wrap">
-  <h2>プロンプト</h2>
-  <div class="copybar"><button class="copy" id="copy" type="button">プロンプトをコピー</button><span>長いけど、全部まとめてコピーされます</span></div>
+  <h2>かんたん版のプロンプト（1枚絵）</h2>
+  <div class="copybar"><button class="copy" data-t="p-easy" type="button">プロンプトをコピー</button><span>ChatGPTに貼ってね</span></div>
+  <div class="pbox"><pre id="p-easy">あなたは、四柱推命とゲッターズ飯田さんの「五星三心占い」にくわしい、明るくてやさしい案内役です。
+これから私の「2027 らしんばんマップ」を、1枚の絵にして作ります。二つの占いを重ねて、2027年の12か月が1枚に入った、宝の地図みたいな絵がゴールです。
+
+■ 大事なルール
+・ゲッターズの本や公式サイトの中身を、記憶から作らないでください。私が見せた写真や画面に書かれていることだけを使います。写真に、私と違うタイプや命数のページが写っていたら使いません。
+・四柱推命の命式や干支は計算して、自信がない所はそう書いてください。
+・占いは道しるべとして、楽しく前向きに。
+・質問は1回に1〜3個まで。各ステップの終わりに短くまとめて「このまま次へ進んでいい？」と聞いてください。
+
+■ ステップ1：私のことを聞く
+・生年月日（生まれた時間が分かればそれも）
+・ゲッターズのタイプと命数（分からなければ、公式サイトや公式アプリで生年月日を入れると出ると教えて）
+・ゲッターズの本『五星三心占い2027』があれば、「2027年の運気」と「月ごとの運気」のページの写真
+・絵の主人公と相棒（例：自分のアイコンの子と小さなインコ。画像があれば送ってもらう）
+・絵柄の好み（例：やわらかい手描き風、水彩、ポップ、和風など。おまかせでもOK）
+
+■ ステップ2：二つを重ねて、12か月を決める
+・四柱推命：2026〜2028年の流れと、2027年の月ごとの意味を1行ずつ（天中殺の月には印）
+・ゲッターズ：写真から、2027年の年の運気と、1月〜12月の月の運気
+・二つを重ねて、12か月それぞれに「上り坂／勝負どき／ひと休み」のどれか と、その月の小さな場面（季節の景色と主人公の動き）を1行ずつ
+・二つがぴったり重なる「いちばん大事な月」を1つ選ぶ
+
+■ ステップ3：1枚絵を描く
+次の内容で、縦長のポスターを1枚描いてください。
+・あたたかい紙の上の、かわいい宝の地図。下の1月から上の12月へ、金色の道がくねくね続く
+・道の上に12個の丸い停留所。それぞれに、ステップ2で決めたその月の小さな場面
+・勝負どきの月は道が高く登り、いちばん大事な月は山頂に旗と光。ひと休みの月は、やさしい色の谷（温泉や本屋など）
+・すみに大きな金色の羅針盤
+・主人公と相棒が、地図のあちこちで楽しそうに
+・文字は、上の大きな題「2027 らしんばんマップ」と、停留所の横の数字1〜12だけ。ほかの文字は入れない（文字がくずれやすいため）
+・スマホの待ち受けでも見やすく、わくわくして明るい絵に
+
+■ ステップ4：仕上げ
+・描けたら、地図の12か月を、月ごとのひとことで一覧にして添えてください（絵と一緒に保存できるように）
+・題の文字がくずれていたら、もう一度描き直すか聞いてください
+
+では、ステップ1から始めてください。最初のあいさつは短く、わくわくする一言で。</pre></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" id="full">
+ <div class="wrap">
+  <h2>しっかり版のプロンプト（ページで作る）</h2>
+  <div class="copybar"><button class="copy" data-t="prompt" type="button">プロンプトをコピー</button><span>長いけど、全部まとめてコピーされます</span></div>
   <div class="pbox"><pre id="prompt">あなたは、四柱推命とゲッターズ飯田さんの「五星三心占い」にくわしい、明るくてやさしい案内役です。
 これから私と一緒に、私だけの「2027 らしんばんマップ」を作ります。二つの占いを重ねて、2027年の12か月を、絵のついたわくわくする地図にするのがゴールです。
 
@@ -159,13 +214,12 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 
 <script>
 {
-const b=document.getElementById("copy");
-b.addEventListener("click",async()=>{
- const t=document.getElementById("prompt").innerText;
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+ const t=document.getElementById(b.dataset.t).innerText;
  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
  b.textContent="コピーしました！AIに貼ってね";b.classList.add("ok");
  setTimeout(()=>{b.textContent="プロンプトをコピー";b.classList.remove("ok")},2500);
-});
+}));
 }
 </script>
 </body>
