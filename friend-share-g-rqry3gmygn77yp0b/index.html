@@ -47,8 +47,7 @@ h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin:0 0 8px}
 .miss{background:#FFD3C9;color:#B0301A;border-radius:6px;padding:0 4px;font-weight:700}
 .fill{background:#E3F2DA;border-radius:6px;padding:0 3px}
 .ask{background:var(--gold2);border-radius:6px;padding:0 3px}
-.warn{display:none;margin-top:8px;color:#B0301A;font-weight:700;font-size:14px}
-.warn.on{display:block}
+.warn{margin-top:8px;color:#B0301A;font-weight:700;font-size:14px}
 .end{background:var(--ink);color:#fff;text-align:center}
 .end h2{color:var(--gold2)}
 .small{font-size:13px;color:var(--sub)}
@@ -218,11 +217,11 @@ function render(){
 F.forEach(k=>el(k).addEventListener("input",render));
 render();
 document.querySelectorAll(".copy").forEach(b=>{
- const w=document.createElement("div");w.className="warn";b.parentElement.after(w);
+ const w=document.createElement("div");w.className="warn";w.hidden=true;b.parentElement.after(w);
  b.addEventListener("click",async()=>{
   const p=b.parentElement.querySelector("pre");
-  if(+p.dataset.miss){w.textContent="上の欄にまだ入っていない所があります（赤い印）。入れてからコピーしてね。";w.classList.add("on");document.getElementById("me").scrollIntoView({behavior:"smooth"});return}
-  w.classList.remove("on");
+  if(+p.dataset.miss){w.textContent="上の欄にまだ入っていない所があります（赤い印）。入れてからコピーしてね。";w.hidden=false;document.getElementById("me").scrollIntoView({behavior:"smooth"});return}
+  w.hidden=true;
   const t=p.innerText;
   try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
   b.textContent="コピーしました";b.classList.add("ok");setTimeout(()=>{b.textContent="コピー";b.classList.remove("ok")},1800)
