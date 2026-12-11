@@ -207,8 +207,15 @@ section{padding:54px 0}
 /* ── 話のタネ ── */
 .tane{background:#f4e7cf}
 .coasters{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.coasters li{width:138px;height:138px;border-radius:50%;background:var(--card);border:2px dashed var(--red);display:grid;place-items:center;text-align:center;padding:16px;font-family:var(--min);font-weight:700;font-size:15.5px;line-height:1.5}
+.coasters li{width:138px;height:138px}
 .coasters li:nth-child(2){transform:rotate(3deg)}.coasters li:nth-child(3){transform:rotate(-3deg)}
+.cst{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
+.cst .f,.cst .b{position:absolute;inset:0;border-radius:50%;background:var(--card);border:2px dashed var(--red);display:grid;place-items:center;text-align:center;padding:12px;font-family:var(--min);font-weight:700;font-size:15px;line-height:1.5;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .65s cubic-bezier(.4,1.4,.5,1)}
+.cst .b{transform:rotateY(180deg);background:#fff0f5;border-color:var(--neon)}
+.cst.flip .f{transform:rotateY(-180deg)}.cst.flip .b{transform:rotateY(0)}
+.cst:active{scale:.96}
+.cst-cap{margin:12px 0 0;text-align:center;font-size:13px;color:var(--sub)}
 .memo{display:block;margin:24px auto 0;max-width:560px}
 .memo label{display:block;font-weight:700;font-size:14.5px}
 .memo textarea{display:block;width:100%;margin-top:6px;min-height:84px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
@@ -345,6 +352,66 @@ main section{scroll-margin-top:44px}
 .card .seat{font-size:12.5px;color:var(--ink);margin:8px 0 0}.card .seat b{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.js-ready .seats .fc{animation:none}.seats .fc.fly{transition:none}}
 @media (prefers-reduced-motion:reduce){.js-ready .floor li,.js-ready .mama li{animation:none}.pop.in{animation:none;opacity:1}}
+/* ── 遊び心（12/11）：看板・ちょうちん・ミラーボール・みくじ・乾杯 ── */
+.sign{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .3s,box-shadow .3s;user-select:none;-webkit-user-select:none}
+.sign.c1{--neon:#3fe3ff;box-shadow:0 0 12px #3fe3ff99,inset 0 0 12px #3fe3ff55}
+.sign.c2{--neon:#ffc93f;box-shadow:0 0 12px #ffc93f99,inset 0 0 12px #ffc93f55}
+.sign.c3{--neon:#b98bff;box-shadow:0 0 12px #b98bff99,inset 0 0 12px #b98bff55}
+.sign.zap h1{animation:zap .42s steps(1)}
+@keyframes zap{0%{opacity:.15}30%{opacity:1}55%{opacity:.35}80%{opacity:1}}
+.lantern{cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.lantern.swing{animation:swing 1.8s cubic-bezier(.3,.6,.4,1)}
+@keyframes swing{0%{transform:rotate(0)}15%{transform:rotate(26deg)}35%{transform:rotate(-18deg)}55%{transform:rotate(11deg)}75%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
+/* ミラーボール */
+.scene>:not(.pop):not(.lights):not(.mball){position:relative;z-index:1}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 0,#3d2352 0,#22142f 55%,#170e24 100%);opacity:0;transition:opacity .7s;pointer-events:none}
+.scene.party::before{opacity:1}
+.scene.party .rt-cap{color:#f3e6ff}
+.scene.party .seats .fc,.scene.party .mama li{animation-duration:.9s!important}
+.scene.party .tb{background:#fff7e326;border-color:#ff5c9d88}
+.scene.party .tb>b{background:var(--neon)}
+.mb-sw{position:absolute;right:8px;top:15px;z-index:3;font:inherit;font-size:12.5px;font-weight:700;color:#fff6e2;background:#1a1230;border:1.5px solid #ffd27a;border-radius:99px;padding:3px 9px;cursor:pointer;white-space:nowrap;box-shadow:0 0 10px #ffd27a66}
+.mb-sw[aria-pressed=true]{background:var(--lamp);color:#3a2500}
+.mball{position:absolute;left:clamp(10px,6%,40px);top:-70px;z-index:3;width:34px;height:34px;border-radius:50%;pointer-events:none;transition:top .9s cubic-bezier(.3,1.5,.5,1);
+  background:linear-gradient(45deg,#fff8 25%,transparent 25% 75%,#fff8 75%) 0 0/8px 8px,linear-gradient(45deg,#fff8 25%,transparent 25% 75%,#fff8 75%) 4px 4px/8px 8px,radial-gradient(circle at 35% 30%,#fff,#b9c4d6 45%,#5c6478);box-shadow:0 0 18px #fff9}
+.mball::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:70px;background:#ffffffaa}
+.scene.party .mball{top:12px;animation:ballspin 1.2s linear infinite}
+@keyframes ballspin{to{background-position:8px 0,12px 4px,0 0}}
+.lights{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .7s;mix-blend-mode:screen}
+.scene.party .lights{opacity:1}
+.lights i{position:absolute;left:calc(clamp(10px,6%,40px) + 17px);top:29px;width:1400px;height:1400px;margin:-700px 0 0 -700px;animation:lspin 16s linear infinite;
+  background-image:radial-gradient(circle,#ff5c9d 0 3px,transparent 4px),radial-gradient(circle,#3fe3ff 0 2.5px,transparent 3.5px),radial-gradient(circle,#ffd27a 0 3px,transparent 4px),radial-gradient(circle,#fff 0 2px,transparent 3px);
+  background-size:97px 89px,71px 113px,131px 67px,53px 59px;background-position:0 0,30px 20px,60px 40px,10px 50px}
+.lights i+i{animation-direction:reverse;animation-duration:23s;opacity:.7}
+@keyframes lspin{to{transform:rotate(360deg)}}
+/* みくじ */
+.mikuji{max-width:560px;margin:30px auto 0;padding:20px 16px 18px;background:var(--night);color:#fff;border-radius:16px;text-align:center;box-shadow:0 10px 24px -12px #1a1230aa}
+.mk-h{margin:0;font-family:var(--maru);font-weight:800;font-size:17px;color:var(--lamp);letter-spacing:.08em}
+.mk-s{margin:2px 0 12px;font-size:13px;color:#e6d8f3;line-height:1.6}
+.shaker{font:inherit;font-family:var(--maru);font-weight:800;font-size:16px;color:#3a2500;background:var(--lamp);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;box-shadow:0 4px 0 #b8862b;display:inline-flex;align-items:center;gap:6px}
+.shaker:active{transform:translateY(3px);box-shadow:0 1px 0 #b8862b}
+.shaker .sk{display:inline-block;font-size:22px;line-height:1}
+.shaker.go .sk{animation:shake .9s}
+@keyframes shake{0%,100%{transform:none}10%,50%,90%{transform:translate(-4px,-3px) rotate(-22deg)}30%,70%{transform:translate(4px,2px) rotate(22deg)}}
+.mk-out{margin:14px 0 0;min-height:1em}
+.mk-out:empty{display:none}
+.mk-out b{display:block;font-family:var(--min);font-size:clamp(22px,6vw,28px);color:#fff;text-shadow:0 0 10px var(--neon)}
+.mk-out span{display:block;margin-top:4px;font-size:14.5px;line-height:1.7;color:#f3e6ff}
+.mk-out.in{animation:mkin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes mkin{from{opacity:0;transform:scale(.85)}}
+/* 乾杯 */
+.cheers{position:relative;display:block;margin:18px auto 0;font:inherit;font-family:var(--maru);font-weight:800;font-size:17px;color:#3a2500;background:var(--lamp);border:0;border-radius:99px;padding:11px 26px;cursor:pointer;box-shadow:0 4px 0 #b8862b,0 0 24px #ffd27a66}
+.cheers:active{transform:translateY(3px);box-shadow:0 1px 0 #b8862b}
+.cheers .g{display:inline-block;transition:transform .15s}
+.cheers.clink .g.l{animation:clinkL .5s}.cheers.clink .g.r{animation:clinkR .5s}
+@keyframes clinkL{40%{transform:translateX(5px) rotate(18deg)}}
+@keyframes clinkR{40%{transform:translateX(-5px) rotate(-18deg)}}
+.cheers-n{margin:8px 0 0;text-align:center;font-size:13px;color:#d9cbe8;min-height:1.4em}
+.toys{margin:18px 0 0;text-align:center;font-size:12.5px;color:#b9a9cc}
+.fx{position:fixed;z-index:20;pointer-events:none;font-size:26px;line-height:1;will-change:transform,opacity}
+.toast{position:fixed;left:50%;bottom:70px;z-index:21;transform:translate(-50%,20px);opacity:0;background:var(--night);color:#fff;border:1.5px solid var(--neon);box-shadow:0 0 16px #ff5c9d88;border-radius:99px;padding:9px 18px;font-size:14.5px;font-weight:700;white-space:nowrap;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.scene.party .seats .fc,.scene.party .mama li{animation:none!important}.lights i{animation:none}}
 @media (max-width:350px){.mama{gap:2px;margin-inline:-8px}.mama li{width:70px}.mama a{letter-spacing:-.05em}.mama .fc{width:54px;height:54px}.nav a{padding:11px 8px;font-size:13px}}
 </style>
 </head>
@@ -353,7 +420,7 @@ main section{scroll-margin-top:44px}
 
 <header class="front" id="front">
   <p class="hostline">大阪チャット管理人主催</p>
-  <div class="sign">
+  <div class="sign" id="sign" title="さわると、ネオンの色が変わります">
     <span class="k">年末忘年会</span>
     <h1>スナック<span class="fl">両</span>子</h1>
     <span class="w">in 四ツ橋オフィス</span>
@@ -757,7 +824,8 @@ main section{scroll-margin-top:44px}
   <p class="sec-k">いらっしゃいませ</p>
   <h2 class="sec-h">扉の向こうは、<br>もう、にぎやかです。</h2>
   <div class="scene" id="scene">
-    <div class="backbar"><b>スナック両子</b></div>
+    <div class="backbar"><b>スナック両子</b><button type="button" class="mb-sw" id="mbSw" aria-pressed="false">🪩 消灯</button></div>
+    <div class="mball" aria-hidden="true"></div><div class="lights" aria-hidden="true"><i></i><i></i></div>
     <ul class="mama"><li><a href="#p-TVLUqeYF2nR2gp36uUmJNJkV6aw1" data-id="TVLUqeYF2nR2gp36uUmJNJkV6aw1"><span class="fc ic-TVLUqeYF"></span>たいさん</a></li><li><a href="#p-4rqpDmdILdN9Q6hA5zBWC6nUVPh1" data-id="4rqpDmdILdN9Q6hA5zBWC6nUVPh1"><span class="fc ic-4rqpDmdI"></span>のおらさん</a></li><li><a href="#p-rFqSH91UR4RninwejYXmD9S64HJ2" data-id="rFqSH91UR4RninwejYXmD9S64HJ2"><span class="fc ic-rFqSH91U"></span>とらまめさん</a></li><li><a href="#p-bsiQxYzfrSXq4NNlOl7IGn35YO13" data-id="bsiQxYzfrSXq4NNlOl7IGn35YO13"><span class="fc ic-bsiQxYzf"></span>おけもんさん</a></li></ul>
     <p class="counter">主催の4人は、べつべつの卓へ</p>
     <div class="rt" role="tablist" aria-label="何回目の席を見るか"><button type="button" role="tab" aria-selected="true" data-r="1">1回目</button><button type="button" role="tab" aria-selected="false" data-r="2">2回目</button><button type="button" role="tab" aria-selected="false" data-r="3">3回目</button></div>
@@ -1251,7 +1319,11 @@ main section{scroll-margin-top:44px}
   <p class="sec-k">おまけ</p>
   <h2 class="sec-h">最初のひとことに、<br>困ったら。</h2>
   <p class="lede">「今年1年を振り返りながら」の夜なので、こんな話のタネを3つ置いておきます。使っても、使わなくても。</p>
-  <ul class="coasters"><li>今年いちばん<br>笑ったことは？</li><li>今年<br>はじめたことは？</li><li>来年<br>やってみたい<br>ことは？</li></ul>
+  <ul class="coasters" id="coasters" aria-live="polite"><li><button type="button" class="cst"><span class="f">今年いちばん<br>笑ったことは？</span><span class="b"></span></button></li><li><button type="button" class="cst"><span class="f">今年<br>はじめたことは？</span><span class="b"></span></button></li><li><button type="button" class="cst"><span class="f">来年<br>やってみたい<br>ことは？</span><span class="b"></span></button></li></ul>
+  <p class="cst-cap">コースターを押すと、裏返って別の話のタネが出てきます。</p>
+  <div class="mikuji"><p class="mk-h">🛒 今夜の一杯みくじ</p><p class="mk-s">のみものは持ちよりの会です。スーパーで何を買っていくか、迷ったら。</p>
+    <button type="button" class="shaker" id="shake"><span class="sk" aria-hidden="true">🍸</span>シェイカーを振る</button>
+    <p class="mk-out" id="mkOut" aria-live="polite"></p></div>
   <div class="memo"><label for="memo">わたしの「今年のひとこと」メモ</label>
   <textarea id="memo" placeholder="例）今年はじめて、オフ会に来ました。"></textarea>
   <small>このスマホにだけ残ります。どこにも送られません。</small></div>
@@ -1270,6 +1342,9 @@ main section{scroll-margin-top:44px}
   </ul>
   <a class="btn" href="https://libecity.com/room_list?room_id=4dmEP5R5GhYuzpxuANms" target="_blank" rel="noopener">会のチャットへ</a>
   <p class="bye">12.12（土）18:00、<br>四ツ橋オフィスで。</p>
+  <button type="button" class="cheers" id="cheers"><span class="g l" aria-hidden="true">🍺</span> ひと足先に、かんぱい <span class="g r" aria-hidden="true">🍺</span></button>
+  <p class="cheers-n" id="cheersN" aria-live="polite"></p>
+  <p class="toys">看板・ちょうちん・コースターは、さわれます。ほかにも、かくし味がひとつ。</p>
 </div></footer>
 <button type="button" class="top" id="top">↑ 上へ</button>
 
@@ -1353,6 +1428,42 @@ main section{scroll-margin-top:44px}
   // 上へ
   var top=$('#top');function onS(){top.classList.toggle('show',window.scrollY>Math.max(700,window.innerHeight*1.2))}
   window.addEventListener('scroll',onS,{passive:true});onS();top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  // ── 遊び心（12/11）──
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var tt=$('#toastEl')||document.body.appendChild(Object.assign(document.createElement('p'),{className:'toast',id:'toastEl'})),tw=0;
+  function toast(t){tt.textContent=t;tt.classList.add('show');clearTimeout(tw);tw=setTimeout(function(){tt.classList.remove('show')},2600)}
+  function burst(el,list,n){if(calm)return;var r=el.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2;
+    for(var i=0;i<n;i++)(function(i){var s=document.createElement('span');s.className='fx';s.textContent=list[i%list.length];s.style.left=x0-13+'px';s.style.top=y0-13+'px';document.body.appendChild(s);
+      var a=-Math.PI/2+(Math.random()-.5)*Math.PI*.95,d=90+Math.random()*130,dx=Math.cos(a)*d,dy=Math.sin(a)*d-30;
+      var an=s.animate([{transform:'translate(0,0) scale(.4) rotate(0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(1.1) rotate('+(dx>0?40:-40)+'deg)',opacity:1,offset:.6},{transform:'translate('+dx*1.2+'px,'+(dy+120)+'px) scale(.9)',opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'});
+      an.onfinish=function(){s.remove()}})(i)}
+  var ac=null;function clink(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;
+    [[2637,0],[3520,.05],[2093,.09]].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f[0];g.gain.setValueAtTime(0,t+f[1]);g.gain.linearRampToValueAtTime(.12,t+f[1]+.005);g.gain.exponentialRampToValueAtTime(.0001,t+f[1]+.7);o.connect(g);g.connect(ac.destination);o.start(t+f[1]);o.stop(t+f[1]+.75)})}catch(e){}}
+  // 看板：さわるとネオンの色が変わる。7回で常連さん
+  var sign=$('#sign'),sc=0,taps=0;
+  sign.addEventListener('click',function(){sign.classList.remove('c'+sc,'zap');sc=(sc+1)%4;if(sc)sign.classList.add('c'+sc);void sign.offsetWidth;sign.classList.add('zap');
+    if(++taps===7){toast('常連さん、いらっしゃい🍶 いつもの席へどうぞ');burst(sign,['✨','🍶','💖'],14)}});
+  // ちょうちん：さわると、ぶらーん
+  $$('.lantern').forEach(function(l){l.addEventListener('click',function(){l.classList.remove('swing');void l.offsetWidth;l.classList.add('swing')})});
+  // ミラーボール
+  var mb=$('#mbSw');mb.addEventListener('click',function(){var on=!scene.classList.contains('party');scene.classList.toggle('party',on);mb.setAttribute('aria-pressed',on?'true':'false');mb.textContent=on?'💡 点灯':'🪩 消灯';
+    if(on)toast('カラオケタイム🎤 みんな、ゆれてます')});
+  // コースター：押すと裏返って、別の話のタネ
+  var Q=['今年いちばん<br>通ったお店は？','今年<br>買ってよかった<br>ものは？','今年いちばん<br>おいしかった<br>ものは？','今年の自分に<br>漢字1文字<br>つけるなら？','今年いちばん<br>聴いた曲は？','今年いちばん<br>遠くへ行った<br>場所は？','リベで今年<br>うれしかった<br>ことは？','カラオケの<br>十八番は？','最近<br>ハマってる<br>ことは？','今年、時間を<br>忘れてやった<br>ことは？','今年<br>手放せた<br>ことは？','来年の今ごろ<br>何してたい？','来年<br>行ってみたい<br>場所は？','今年いちばんの<br>オフ会の<br>思い出は？','今年の<br>推しアプリは？','今年<br>がんばったこと<br>1つ！','年末年始は<br>どう過ごす？','今年<br>ほめられた<br>ことは？','来年<br>始めたい<br>ことは？','今年の自分に<br>ひとこと<br>言うなら？'],qi2=Q.length;
+  function nextQ(){if(qi2>=Q.length){for(var i=Q.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=Q[i];Q[i]=Q[k];Q[k]=t}qi2=0}return Q[qi2++]}
+  $$('.cst').forEach(function(b){b.addEventListener('click',function(){var fl=b.classList.contains('flip');$(fl?'.f':'.b',b).innerHTML=nextQ();b.classList.toggle('flip',!fl)})});
+  // 一杯みくじ（持ちよりの会なので、スーパーで買っていく一杯）
+  var MK=[['缶ビール','まずは乾杯の音頭。となりの人と、いっしょに。'],['ハイボール','さっぱりと。最初の「はじめまして」を自分から1回。'],['ウーロン茶','今夜は聞き上手の日。相手の「今年いちばん」を引き出して。'],['レモンサワー','すっぱい失敗談ほど、盛り上がる夜です。'],['ジンジャーエール','ピリッとひとこと。来年やりたいことを、口に出してみて。'],['梅酒','ゆっくり、じっくり。ひとりと深く話す夜。'],['カルピス','やさしい甘さ。今年がんばっただれかを、ほめてみて。'],['カップの日本酒','あったまる話をどうぞ。今年うれしかったこと。'],['コーラ','はじけるように。席がえのたび、名前を3人おぼえて帰る。'],['あったかいお茶','ほっとひと息。初参加さんに声をかける係、どうですか。'],['ノンアルビール','気分はいっしょ。乾杯の声は、いちばん大きく。'],['みんなでつまめるお菓子','のみものに加えて、ひと袋。「どうぞ」から話がはじまります。'],['ママのおまかせ','🎉 大当たり。今夜いちばん話したい人に、先に「話してみたい♡」を。']];
+  var sh=$('#shake'),mo=$('#mkOut'),last=-1;sh.addEventListener('click',function(){sh.classList.remove('go');void sh.offsetWidth;sh.classList.add('go');sh.disabled=true;mo.classList.remove('in');mo.textContent='';
+    setTimeout(function(){var i;do{i=Math.floor(Math.random()*MK.length)}while(i===last);last=i;var b=document.createElement('b'),s=document.createElement('span');b.textContent=MK[i][0];s.textContent=MK[i][1];mo.appendChild(b);mo.appendChild(s);void mo.offsetWidth;mo.classList.add('in');
+      sh.disabled=false;sh.lastChild.textContent='もう一回振る';if(i===MK.length-1)burst(mo,['🎉','✨','🍸'],16)},calm?0:900)});
+  // 乾杯：カチン。何回押したかは、このスマホにだけ
+  var ch=$('#cheers'),cn=+(load('k')||0),cN=$('#cheersN');function cpaint(){cN.textContent=cn?'ひと足先の乾杯、'+cn+'回目🍻':''}cpaint();
+  ch.addEventListener('click',function(){cn++;save('k',String(cn));cpaint();ch.classList.remove('clink');void ch.offsetWidth;ch.classList.add('clink');clink();burst(ch,['🍺','🥂','🍶','🧃','🫧','🫧'],cn%10===0?28:12);
+    if(cn%10===0)toast('乾杯'+cn+'回！ 当日の声は、たぶんいちばん大きい人です');});
+  // かくし味：さがす窓に「かんぱい」
+  qi.addEventListener('input',function(){if(/^(かんぱい|乾杯|カンパイ)[!！]*$/.test(qi.value.trim())){clink();burst(qi,['🍺','🥂','🍶','🎉'],16);toast('かくし味、見つけましたね🍻')}});
 })();
 </script>
 </body>
