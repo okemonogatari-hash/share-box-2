@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>5人の才能マップ｜12/11 梅田AIリアルオフ会</title>
+<style>
+:root{
+  --bg:#fffaf2; --ink:#3b3340; --sub:#6d6372; --line:#eadfd2; --card:#fff;
+  --R:#2f7fd6; --E:#8a4fc1; --I:#e07a1f; --S:#1f9a62;
+  --Rl:#e3effc; --El:#f1e7fa; --Il:#fdeedd; --Sl:#dff4e9;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+section{padding:34px 0 10px}
+h2{font-size:clamp(20px,4.6vw,26px);margin:0 0 6px;letter-spacing:.02em}
+h2 small{display:block;font-size:14px;color:var(--sub);font-weight:normal;letter-spacing:0}
+.lead{color:var(--sub);margin:0 0 16px}
+
+/* hero */
+.hero{background:radial-gradient(circle at 15% 20%,#ffe3ec 0,transparent 40%),radial-gradient(circle at 85% 10%,#e2f3ff 0,transparent 42%),radial-gradient(circle at 70% 90%,#e6f8e8 0,transparent 45%),#fffaf2;padding:30px 0 10px;text-align:center;overflow:hidden}
+.kick{display:inline-block;background:#fff;border:2px solid #f3c6d4;color:#c2507a;border-radius:999px;padding:2px 14px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(28px,7.5vw,48px);margin:10px 0 2px;line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#ffd9e4 62%)}
+.hero p{margin:4px 0 0;color:var(--sub)}
+.gang{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:18px auto 0;max-width:900px}
+.gang figure{margin:0;flex:1 1 0;min-width:0;text-align:center}
+.gang img{width:100%;height:auto;transform-origin:50% 100%;animation:hop 2.6s ease-in-out infinite}
+.gang figure:nth-child(2) img{animation-delay:.3s}.gang figure:nth-child(3) img{animation-delay:.6s}.gang figure:nth-child(4) img{animation-delay:.9s}.gang figure:nth-child(5) img{animation-delay:1.2s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}10%{transform:translateY(-8px) rotate(-2deg)}20%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.gang img{animation:none}}
+.gang figcaption{font-size:clamp(11px,2.8vw,14px);font-weight:bold;white-space:nowrap}
+
+/* domain legend */
+.dom{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.dom li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 6px;font-size:14px}
+.dom i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dom img{width:40px;height:40px;margin:-6px 0}
+
+/* map */
+.mapbox{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 6px 0 #f1e6d8}
+.map{position:relative;width:100%;aspect-ratio:1/1;max-height:640px;margin:0 auto;border-radius:16px;overflow:hidden;
+  background:
+   linear-gradient(#fff0,#fff0),
+   conic-gradient(from 0deg at 50% 50%,#eaf7ef 0 90deg,#fff2e4 90deg 180deg,#f4ecfb 180deg 270deg,#e9f2fd 270deg 360deg)}
+.map:before,.map:after{content:"";position:absolute;background:#d9cdbf}
+.map:before{left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px)}
+.map:after{top:50%;left:0;right:0;height:2px;transform:translateY(-1px)}
+.ax{position:absolute;font-size:clamp(11px,2.7vw,14px);font-weight:bold;background:#fffffff0;border-radius:999px;padding:1px 10px;z-index:2;white-space:nowrap}
+.ax img{width:26px;height:26px;display:inline-block;vertical-align:middle;margin:-4px 2px -4px -4px}
+.ax.l img,.ax.r img{margin:-4px auto 2px}
+.ax.t{top:8px;left:50%;transform:translateX(-50%);color:var(--S)}
+.ax.b{bottom:8px;left:50%;transform:translateX(-50%);color:var(--E)}
+.ax.l{left:6px;top:50%;transform:translateY(-50%);color:var(--R);writing-mode:vertical-rl;padding:10px 1px}
+.ax.r{right:6px;top:50%;transform:translateY(-50%);color:var(--I);writing-mode:vertical-rl;padding:10px 1px}
+
+.empty{right:8%;bottom:20%}
+.qlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.4}
+.qlist li{background:#fffaf2;border-radius:10px;padding:6px 8px}.qlist b{display:block;font-size:13px}
+.pin{position:absolute;width:clamp(58px,14vw,104px);transform:translate(-50%,-62%);z-index:3;border:0;background:none;padding:0;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pin img{width:100%;filter:drop-shadow(0 2px 2px #0002)}
+.pin span{display:block;margin:-4px auto 0;width:max-content;background:var(--ink);color:#fff;font-size:clamp(10px,2.6vw,13px);font-weight:bold;border-radius:999px;padding:0 9px}
+.pin:hover,.pin:focus-visible{transform:translate(-50%,-62%) scale(1.12);outline:none}
+.pin.on span{background:#d2477a}
+.empty{position:absolute;right:12%;bottom:24%;font-size:clamp(10px,2.5vw,13px);color:#b06a2a;transform:rotate(-6deg);text-align:center;z-index:1}
+.how{font-size:13px;color:var(--sub);margin:10px 4px 0}
+.tip{margin:12px 0 0;background:#fff7fa;border:2px dashed #f3c6d4;border-radius:14px;padding:10px 14px;min-height:56px}
+.tip b{color:#c2507a}
+
+/* overlap table */
+.tbl{overflow-x:auto;background:#fff;border:2px solid var(--line);border-radius:18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}
+col.c0{width:30%}
+th,td{padding:6px 2px;text-align:center;border-bottom:1px solid #f1e8de}
+thead th{background:#fffaf2;font-size:clamp(10px,2.6vw,13px);line-height:1.3;vertical-align:bottom}
+thead img{width:clamp(34px,9vw,52px);margin:0 auto}
+tbody th{text-align:left;padding-left:10px;font-size:clamp(11px,3vw,14px);line-height:1.3}
+tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+td .r{display:inline-grid;place-items:center;width:clamp(24px,6.6vw,30px);height:clamp(24px,6.6vw,30px);border-radius:50%;font-weight:bold;color:#fff;font-size:13px}
+td .r.top{box-shadow:0 0 0 3px #ffd34d}
+tr.share th,tr.share td{background:#fff8e1}
+.cnt{font-size:12px;color:var(--sub)}
+
+/* fun */
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fun article{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px 12px;position:relative}
+.fun article:before{content:attr(data-n);position:absolute;top:-12px;left:14px;background:#ffd34d;border-radius:999px;font-size:12px;font-weight:bold;padding:0 10px}
+.fun h3{margin:4px 0 4px;font-size:17px}
+.fun p{margin:0;font-size:14.5px}
+.vs{display:flex;align-items:center;gap:8px;margin:8px 0}
+.vs img{width:46px}
+.vs b{font-size:20px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;scroll-margin-top:16px}
+.card.on{border-color:#f39ab8;box-shadow:0 0 0 4px #ffe1ea}
+.card header{display:flex;gap:12px;align-items:center}
+.card header img{width:92px;flex:none}
+.card h3{margin:0;font-size:19px;line-height:1.35}
+.card .tag{font-size:13px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 8px;padding:0;list-style:none}
+.chips li{font-size:13px;border-radius:999px;padding:1px 10px;font-weight:bold}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:2px 0 10px;background:#f2ece4}
+.card p{margin:6px 0;font-size:14.5px}
+.card .ask{background:#fffaf2;border-radius:12px;padding:8px 12px;font-size:14px}
+.card .ask b{color:#c2507a}
+
+/* pairs */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pair{background:linear-gradient(135deg,#fff 0,#fff7fb 100%);border:2px solid #f6d6e2;border-radius:18px;padding:12px 16px}
+.pair .duo{display:flex;align-items:center;gap:6px}
+.pair .duo img{width:54px}
+.pair .duo b{font-size:22px;color:#d2477a}
+.pair h3{margin:6px 0 2px;font-size:16.5px}
+.pair p{margin:0;font-size:14.5px}
+
+footer{padding:30px 0 50px;color:var(--sub);font-size:13px;text-align:center}
+footer a{color:#c2507a}
+.back{display:inline-block;margin-top:8px;background:#fff;border:2px solid #f3c6d4;border-radius:999px;padding:4px 16px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kick">12/11 梅田AIリアルオフ会のおまけ</span>
+    <h1><em>5人の才能マップ</em></h1>
+    <p>同じ「AIたのしい！」の仲間でも、エンジンはこんなに違う。</p>
+    <div class="gang" id="gang"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>才能の4つのいろ<small>ストレングスファインダー（34資質）は、4つの領域に分かれます</small></h2>
+  <ul class="dom">
+    <li><img src="saino/dom_R.png" alt=""><i style="background:var(--R)"></i>人間関係構築力＝人とつながる</li>
+    <li><img src="saino/dom_I.png" alt=""><i style="background:var(--I)"></i>影響力＝場を動かす</li>
+    <li><img src="saino/dom_S.png" alt=""><i style="background:var(--S)"></i>戦略的思考力＝考える・学ぶ</li>
+    <li><img src="saino/dom_E.png" alt=""><i style="background:var(--E)"></i>実行力＝やり切る</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🗺️ 才能マップ<small>上位の資質ほど強く引っぱる、で置いてみました</small></h2>
+  <div class="mapbox">
+    <div class="map" id="map">
+      <span class="ax t"><img src="saino/dom_S.png" alt="">考える・学ぶ</span>
+      <span class="ax b"><img src="saino/dom_E.png" alt="">やり切る</span>
+      <span class="ax l"><img src="saino/dom_R.png" alt="">人に寄り添う</span>
+      <span class="ax r"><img src="saino/dom_I.png" alt="">場を動かす</span>
+      <div class="empty">🏝️ 今日のメンバーは<br>ここ、だれもいない！<br>（空き地です）</div>
+    </div>
+    <ul class="qlist"><li>↖ 左上<b>じっくり寄り添う研究家</b>人の話を聞いて、学んで深める</li><li>↗ 右上<b>未来を描いて引っぱる</b>アイデアと言葉でみんなを連れていく</li><li>↙ 左下<b>そばで支えて、やり遂げる</b>安心をつくり、約束を守り切る</li><li>↘ 右下<b>前に出て、どんどん動かす</b>今日は空き地</li></ul>
+    <p class="how">顔をタップすると、その人のひとことが出ます。</p>
+    <div class="tip" id="tip"><b>👆 だれかの顔を押してみて</b></div>
+  </div>
+</section>
+
+<section>
+  <h2>🎨 資質の重なり表<small>数字はその人の順位。⭐️は1位。2人以上いる資質は黄色の行</small></h2>
+  <div class="tbl"><table id="tbl"></table></div>
+  <p class="how">カオナシさんはTOP5まで、ほかの4人はTOP10まで。</p>
+</section>
+
+<section>
+  <h2>😂 ここがおもろい<small>並べてみたら見えた、資質のちがい</small></h2>
+  <div class="fun" id="fun"></div>
+</section>
+
+<section>
+  <h2>🧸 ひとりずつ<small>上位5つと、この人に頼るときのコツ</small></h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>🤝 この2人が組んだら<small>資質の相性で、勝手に組ませてみました</small></h2>
+  <div class="pairs" id="pairs"></div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  資質はストレングスファインダー（CliftonStrengths®）の結果から。プロフィールはリベシティの公開プロフィールと、本人が見せてくれたカードから。<br>
+  見立ては「おけもんの寄り添い型 個性診断」のプチ版です。ちがってたら笑って教えてください🙏<br>
+  <a class="back" href="./">← 今日の会のページへ</a>
+</footer>
+
+<script>
+const D={R:"人間関係構築力",I:"影響力",S:"戦略的思考力",E:"実行力"};
+const T={調和性:"R",共感性:"R",親密性:"R",ポジティブ:"R",成長促進:"R",個別化:"R",適応性:"R",運命思考:"R",包含:"R",
+ アレンジ:"E",責任感:"E",公平性:"E",慎重さ:"E",達成欲:"E",目標志向:"E",信念:"E",規律性:"E",回復志向:"E",
+ 最上志向:"I",コミュニケーション:"I",活発性:"I",社交性:"I",自己確信:"I",自我:"I",指令性:"I",競争性:"I",
+ 未来志向:"S",収集心:"S",内省:"S",学習欲:"S",着想:"S",戦略性:"S",分析思考:"S",原点思考:"S"};
+const P=[
+ {id:"oke",name:"おけもん",tag:"主催｜寄り添い型 個性診断師",img:"saino/oke.png",
+  top:["調和性","共感性","アレンジ","親密性","最上志向","責任感","コミュニケーション","公平性","ポジティブ","未来志向"],
+  one:"場の空気を読んで、みんなが楽しくいられる形にサッと組み替える人。",
+  body:"調和性×共感性×アレンジで、オフ会の「なんか居心地いい」をつくる係。最上志向が入っているので、ただの気配りで終わらず「もっと楽しく」まで磨きにいきます。",
+  ask:"「みんながもっと楽しくなる形、どうしたらいい？」と聞くと、場の組み立てが一瞬で出てきます。"},
+ {id:"yuko",name:"ゆうこさん",tag:"鳥好きWEBサイト制作者",img:"saino/yuko.png",
+  top:["親密性","調和性","成長促進","収集心","最上志向","共感性","内省","学習欲","ポジティブ","慎重さ"],
+  one:"信頼できる人と深くつながって、相手の「もっと良くなる」をそっと後押しする人。",
+  body:"TOP10に人間関係の資質が5つ。5人の中でいちばん「寄り添い」寄り。収集心×内省×学習欲で集めた知識を、最上志向で「ここ直したらもっと良くなるのに〜！」に変えるのが、サイト制作の職業病の正体かも。",
+  ask:"「ちょっとおせっかいしてほしい！」と頼むと、丁寧に寄り添いながら一緒に整えてくれます。"},
+ {id:"maki",name:"マキさん",tag:"Webマーケ／アパレル",img:"saino/maki.png",
+  top:["最上志向","未来志向","個別化","活発性","着想","ポジティブ","学習欲","社交性","達成欲","適応性"],
+  one:"「この人の、いちばんいい」を見つけて、未来へ連れていく人。",
+  body:"影響力・戦略・人間関係に3つずつ、実行力に1つ。4つの色がいちばんまんべんなく入った、5人の中のバランス型。活発性で思い立ったら即行動、着想×未来志向でまだない企画を描きます。",
+  ask:"「これ、もっと良くするには？」「新しいこと、やってみない？」で一気にエンジンがかかります。"},
+ {id:"ichigo",name:"いちごちゃん",tag:"オフ会主催×AI＠大阪",img:"saino/ichigo.png",
+  top:["戦略性","学習欲","最上志向","社交性","コミュニケーション","未来志向","自己確信","ポジティブ","達成欲","責任感"],
+  one:"先の道筋を一瞬で見つけて、言葉と人づきあいでみんなを連れていく人。",
+  body:"戦略性が1位なのは5人でいちごちゃんだけ。TOP10の影響力4つ・戦略3つで、マップのいちばん右上。初心者さんに「行動できるところまで」教えられるのは、戦略性で道を描いて、コミュニケーションで渡せるからかも。",
+  ask:"「ゴールまでの近道、どれだと思う？」と聞くと、いくつもの道から最短ルートを選んでくれます。"},
+ {id:"kao",name:"カオナシさん",tag:"50代からのnote×SNS",img:"saino/kao.png",
+  top:["調和性","慎重さ","責任感","共感性","運命思考"],
+  one:"前に出てぐいぐい、ではなく、横で支える深さを持つ人。",
+  body:"TOP5が人間関係3つと実行力2つ。マップの左下、いちばん「そばで支えて、やり遂げる」場所。共感性で相手の本音に気づき、慎重さ×責任感で、続けると決めたことをちゃんと続ける。noteを試しながら書き続けてこられた土台はここ。",
+  ask:"「わたし、何を書けばいいと思う？」と相談すると、対話から発信の種を一緒に見つけてくれます。"}
+];
+const W={"R":0,"I":0,"S":0,"E":0};
+function pos(p){const s={R:0,I:0,S:0,E:0};let t=0;p.top.forEach((x,i)=>{const w=11-(i+1);s[T[x]]+=w;t+=w});
+ const k=1.3; let x=(s.I-s.R)/t*k, y=(s.S-s.E)/t*k; x=Math.max(-.68,Math.min(.68,x)); y=Math.max(-.6,Math.min(.62,y));
+ return {x:50+x*50,y:50-y*50,s}}
+const C={R:"var(--R)",I:"var(--I)",S:"var(--S)",E:"var(--E)"};
+const L={R:"var(--Rl)",I:"var(--Il)",S:"var(--Sl)",E:"var(--El)"};
+
+/* gang */
+document.getElementById('gang').innerHTML=P.map(p=>`<figure><img src="${p.img}" alt="${p.name}のイラスト" width="300" height="300"><figcaption>${p.name}</figcaption></figure>`).join('');
+
+/* map */
+const map=document.getElementById('map'), tip=document.getElementById('tip');
+P.forEach(p=>{const q=pos(p);const b=document.createElement('button');b.className='pin';b.type='button';
+ b.style.left=q.x+'%';b.style.top=q.y+'%';b.innerHTML=`<img src="${p.img}" alt=""><span>${p.name}</span>`;b.setAttribute('aria-label',p.name+'のひとこと');
+ b.onclick=()=>{document.querySelectorAll('.pin').forEach(e=>e.classList.remove('on'));b.classList.add('on');
+  tip.innerHTML=`<b>${p.name}</b>｜${p.one}<br><a href="#c-${p.id}">→ くわしく見る</a>`;
+  document.querySelectorAll('.card').forEach(e=>e.classList.toggle('on',e.id==='c-'+p.id));};
+ map.appendChild(b)});
+
+/* table */
+const all={};P.forEach(p=>p.top.forEach((x,i)=>{(all[x]=all[x]||{})[p.id]=i+1}));
+const order=Object.keys(all).sort((a,b)=>Object.keys(all[b]).length-Object.keys(all[a]).length||"RISE".indexOf(T[a])-"RISE".indexOf(T[b]));
+let h=`<colgroup><col class="c0">${P.map(()=>'<col>').join('')}<col style="width:9%"></colgroup><thead><tr><th></th>${P.map(p=>`<th><img src="${p.img}" alt="">${p.name.replace(/(さん|ちゃん)$/,'')}</th>`).join('')}<th class="cnt">人数</th></tr></thead><tbody>`;
+order.forEach(x=>{const n=Object.keys(all[x]).length;
+ h+=`<tr class="${n>1?'share':''}"><th><i style="background:${C[T[x]]}"></i>${x}</th>`+P.map(p=>{const r=all[x][p.id];return `<td>${r?`<span class="r ${r===1?'top':''}" style="background:${C[T[x]]}">${r===1?'⭐️':r}</span>`:''}</td>`}).join('')+`<td class="cnt">${n}人</td></tr>`});
+document.getElementById('tbl').innerHTML=h+'</tbody>';
+
+/* fun */
+const im=id=>P.find(p=>p.id===id).img;
+const F=[
+ ["調和性、1位と30位",`<div class="vs"><img src="${im('oke')}" alt="おけもん"><img src="${im('kao')}" alt="カオナシさん"><b>1位</b>　↔　<img src="${im('ichigo')}" alt="いちごちゃん"><b>30位</b></div><p>おけもんとカオナシさんは調和性が1位（ゆうこさんも2位）。「みんなが揉めない道」をまず探す。いちごちゃんは30位で、そのぶん戦略性1位で「いちばん早い道」を選ぶ。同じ会議でも、見ている物がちがう。</p>`],
+ ["公平性、8位と34位",`<div class="vs"><img src="${im('oke')}" alt="おけもん"><b>8位</b>　↔　<img src="${im('maki')}" alt="マキさん"><b>34位</b></div><p>おけもんは「みんな同じルールで」が落ち着く。マキさんは34位で「決まりより、その人」。だから接客で一人ずつ似合う1着を選べる。おけもんが席がえを公平に組み、マキさんが一人ずつ声をかけると、最強の会。</p>`],
+ ["最上志向は、4人にいる",`<div class="vs"><img src="${im('oke')}" alt=""><img src="${im('yuko')}" alt=""><img src="${im('maki')}" alt=""><img src="${im('ichigo')}" alt=""></div><p>おけもん5位・ゆうこさん5位・マキさん1位・いちごちゃん3位。「ふつうに良い」では止まらない人が4人。今日のオフ会のAI作品が、どれも凝りまくりになる理由はたぶんこれ。</p>`],
+ ["ポジティブも、4人にいる",`<p>ゆうこさん9位・マキさん6位・いちごちゃん8位・おけもん9位。順位はまんなかでも、4人そろうと場はずっと明るい。「生きているだけでみんな偉い！」（いちごちゃんの好きな言葉）は、このメンバーの合言葉にしていい。</p>`],
+ ["マップの右下が、空き地",`<p>「前に出て、どんどん動かす」の場所に、今日の5人はだれもいない。指令性・競争性はだれのTOP10にも無し。だから、ぶつからずにずっとワイワイできる。ここに来る人が次に加わったら、会はまたちがう色になります。</p>`],
+ ["学ぶ人が、3人",`<p>学習欲がいちごちゃん2位・マキさん7位・ゆうこさん8位。新しいAIが出るたびに「触ってみよ」となる3人。おけもんは学習欲がTOP10に無いかわりに、未来志向とアレンジで「それ、オフ会にしよ！」に変える係。</p>`]
+];
+document.getElementById('fun').innerHTML=F.map((f,i)=>`<article data-n="おもろい ${i+1}"><h3>${f[0]}</h3>${f[1]}</article>`).join('');
+
+/* cards */
+document.getElementById('cards').innerHTML=P.map(p=>{const q=pos(p);const t=Object.values(q.s).reduce((a,b)=>a+b,0);
+ const bar=["R","I","S","E"].map(k=>q.s[k]?`<i style="width:${q.s[k]/t*100}%;background:${C[k]}" title="${D[k]}"></i>`:'').join('');
+ return `<article class="card" id="c-${p.id}"><header><img src="${p.img}" alt="${p.name}のイラスト" width="300" height="300"><div><h3>${p.name}</h3><div class="tag">${p.tag}</div></div></header>
+ <ul class="chips">${p.top.slice(0,5).map((x,i)=>`<li style="background:${L[T[x]]};color:${C[T[x]]}">${i+1}. ${x}</li>`).join('')}</ul>
+ <div class="bar" aria-label="4つの領域の割合">${bar}</div>
+ <p><b>${p.one}</b></p><p>${p.body}</p><div class="ask"><b>頼るときは</b>　${p.ask}</div></article>`}).join('');
+
+/* pairs */
+const PR=[
+ ["oke","ichigo","オフ会主催コンビ","おけもんが「居心地」をつくり、いちごちゃんが「近道」を描く。調和性1位×戦略性1位。初心者さんが迷わず楽しく進める会が、2人ならすぐ組めます。"],
+ ["yuko","maki","Webをつくる×Webで届ける","ゆうこさんが想いを汲んでサイトの形にし、マキさんが着想と未来志向で売れる企画にする。親密性×個別化で、お客さん一人ひとりにとことん合わせられる2人。"],
+ ["oke","kao","調和性1位どうし","2人とも、まず空気をやさしく整える人。カオナシさんの慎重さ×責任感と、おけもんのアレンジで「無理なく続く会」ができあがります。"],
+ ["maki","ichigo","突っ走りコンビ","最上志向・未来志向・学習欲・社交性・達成欲がかぶりまくり。2人で話すと、たぶん5分で新しい企画が3つ生まれて、1つはその日のうちに動き出す。"],
+ ["yuko","kao","じっくり寄り添いコンビ","調和性・共感性・慎重さが重なる2人。ゆうこさんは作る、カオナシさんは書く。相手の本音を聞いてから形にする、やさしい制作チーム。"]
+];
+document.getElementById('pairs').innerHTML=PR.map(([a,b,t,x])=>`<article class="pair"><div class="duo"><img src="${im(a)}" alt=""><b>×</b><img src="${im(b)}" alt=""></div><h3>${t}</h3><p>${x}</p></article>`).join('');
+</script>
+</body>
+</html>
