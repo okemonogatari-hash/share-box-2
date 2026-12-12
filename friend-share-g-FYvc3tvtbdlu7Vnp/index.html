@@ -914,6 +914,11 @@ main section{scroll-margin-top:44px}
 #trip button[aria-pressed=true]{background:#301937;color:#fff;border-color:#301937}
 #trip b,#trip small{display:block}#trip small{font-size:12px;margin:2px 0}#trip b{font-size:22px}#trip [aria-pressed=true] b{color:#ffcf79}
 #floor{position:relative;container-type:inline-size;isolation:isolate}
+#turnmap{display:flex;gap:3px;border-radius:12px;background:#eadfd3;margin:6px 0 9px;padding:4px}
+#turnmap button{flex:1;border:0;border-radius:9px;padding:8px 2px;font:bold 14px system-ui;cursor:pointer;background:none;color:#452f45}
+#turnmap button[aria-pressed=true]{background:#fff;color:#a11440;box-shadow:0 1px 4px #381c3026}
+#floor.up svg{transform:rotate(180deg)}
+#floor.up text{transform-box:fill-box;transform-origin:center;rotate:180deg}
 #floor svg{display:block;width:100%;height:auto}
 #floor button{cursor:pointer;position:absolute;transform:translate(-50%,-50%);width:14%;height:17%;border-radius:12px;border:2px solid #382138;background:#382138;color:#fff;font:bold 6cqw/1 system-ui;padding:0;box-shadow:0 3px 0 #0c031f2b}
 #floor button[aria-pressed=true]{color:#fff;background:#bb1b4a;border-color:#fff;box-shadow:0 0 0 3px #bb1b4a,0 0 0 6px #ffc6a4}
@@ -932,16 +937,17 @@ main section{scroll-margin-top:44px}
 <h2>わたしの席はどこ？</h2>
 <select id="who" aria-label="自分の名前"><option value="">自分の名前を選ぶと、3回分の席が出ます</option></select>
 <div id="trip" aria-label="席替えの回"></div>
-<div id="floor">
-<svg viewBox="0 0 660 432" role="img" aria-label="入口は左下。受付から見て奥にA・B・C、中央にD・Eと右の角にF、手前にG・H・I。黒い四角は柱。">
+<div id="turnmap" role="group" aria-label="地図の向き"><button type="button" aria-pressed="true">入口が上 ↗</button><button type="button" aria-pressed="false">入口が下 ↙</button></div>
+<div id="floor" class="up">
+<svg viewBox="0 0 660 432" role="img" aria-label="入口は右上。受付から見て奥にA・B・C、中央にD・Eと角にF、手前にG・H・I。黒い四角は柱。">
 <path d="M18 403V108H132V24H638L615 300 525 363 258 408H142" stroke="#422c42" stroke-width="7" fill="#fffcf6" stroke-linejoin="round"/>
 <path d="M20 112H105L199 401H145L92 290 20 304Z" fill="#efe2d0"/>
 <path d="M146 26V91H219V26M230 26V57H567V26" fill="#e2d8ca"/>
 <g font-family="system-ui" font-weight="700" font-size="22" text-anchor="middle" fill="#584352">
 <text x="397" y="49">奥の壁側</text>
 <text x="180" y="80" font-size="20">個室</text>
-<text x="76" y="185" transform="rotate(-15 76 185)">小部屋</text>
-<rect x="163" y="216" width="47" height="105" rx="10" fill="#12555a"/><text x="186" y="261" fill="white">受</text><text x="186" y="289" fill="white">付</text>
+<text x="76" y="185" >小部屋</text>
+<rect x="163" y="216" width="47" height="105" rx="10" fill="#12555a"/><text x="186" y="278" fill="white" font-size="20">受付</text>
 <text x="85" y="422" fill="#b31e45" font-size="27">入口</text>
 <text x="365" y="162" font-size="18">中央の通路</text>
 </g>
@@ -950,14 +956,14 @@ main section{scroll-margin-top:44px}
 <path d="M328 209H443M280 344L480 310" stroke="#ceac85" stroke-width="11" stroke-linecap="round"/>
 </svg>
 </div>
-<p class="hint">入口は左下。卓をタップすると、その回のメンバーが見られます。★は自分の卓、■は柱です。</p>
+<p class="hint"><b id="direction">入口は右上。</b>卓をタップすると、その回のメンバーが見られます。★は自分の卓、■は柱です。</p>
 <div id="deskinfo" aria-live="polite"></div>
 <p class="hint">机と椅子を動かして、各卓5〜6人で座る想定です。現地では卓の札とスタッフの案内を優先してください。</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:9px"><button type="button" id="sendmap" style="font:600 14px system-ui;background:#301937;color:white;padding:12px 18px;border:0;border-radius:9px;cursor:pointer">席マップをシェア</button>
 <a href="round1.png" id="allseats" style="padding:11px;font-weight:bold;font-size:14px;color:#9e2146">1回目の全卓を画像で見る</a></div>
 <script>
 (function(){
-const rows=[["TVLUqeYF2nR2gp36uUmJNJkV6aw1", "たい", [0, 1, 2]], ["4rqpDmdILdN9Q6hA5zBWC6nUVPh1", "のおら", [2, 3, 4]], ["rFqSH91UR4RninwejYXmD9S64HJ2", "とらまめ", [4, 5, 6]], ["bsiQxYzfrSXq4NNlOl7IGn35YO13", "おけもん", [6, 7, 8]], ["a17fHhAV53UaFCbrHdoH1wytwDt2", "hiro", [8, 1, 3]], ["Wv1C84Nqd8Va99LfH4iIcIkRwRL2", "ゆず", [0, 4, 8]], ["9ZlPK8Sl3NXlsGudJRiBqzftQek1", "まこ", [2, 2, 2]], ["KbHZEZQG5SaVEsHUuhSUSLGpaxz2", "はるく", [1, 3, 5]], ["JRSt7NWVywVYT3y3oj8c8XmJ9BE3", "リリコ", [6, 6, 6]], ["gcRWmlJGVaSr6CovafflW4cVheE2", "アーツ", [3, 3, 3]], ["yXtxo7of87YB3gQ21CwXIi5ilsw1", "しまうま１３", [0, 2, 0]], ["s95ZTR2mZuWKg2WSF6kjgyj6tw62", "いちごちゃん", [4, 6, 8]], ["PRT5Nkl8TEPxshVfmYEWnWy0sc33", "ドリー", [4, 2, 4]], ["5sekD2VbONaWeno666bSWjRRIGU2", "ナンディ", [1, 5, 0]], ["0WIUXtfWoHPpejZSiGlXoVfEgbj1", "Aya", [6, 8, 1]], ["KacxFkeWjscLAyWgoY19EVtqlgy2", "マイミーン", [5, 7, 0]], ["quTL22Zqr7fE5nOcDlhPRUwpDW73", "マキ", [7, 0, 2]], ["LSytG2b92NW8fZvPgHc8yKCfQyX2", "ひろなお", [7, 7, 7]], ["VT9QRkwOvtZmo8c42D9mt6PonJo2", "おめな", [8, 8, 8]], ["cdXXK3oJlkRKWCKmoHDZonfxqPt1", "いりー", [1, 1, 1]], ["UMyMV7l3glYG7iWLNXtoO3JVUaA3", "ミック", [3, 5, 7]], ["ChYt1GPcTdMwy3lxq6qsb7BESLq1", "あや", [7, 2, 6]], ["1TaYzieV12VQbpSROftjV3iSLOE2", "ゆうちゃん", [8, 3, 7]], ["KRoiVKqBfMdumdAVjrxecO650KO2", "タッカー", [5, 5, 5]], ["7pna6WqRbfMVG9TBYs6qhThe5cq2", "よしりん", [5, 8, 2]], ["kjzrOKJdoYUwXVd4bt2q8scnCxg1", "はづき", [0, 3, 6]], ["4JgqEVBhJbefiXpaCtbJR7JkGQF2", "れい", [1, 4, 7]], ["moET8qCFQ5W528CAzNjrXGDQg033", "あおい", [3, 4, 5]], ["5zJj3k1Z9JV8XBUWtGX1PbeRVI42", "やずもり", [3, 7, 2]], ["3trH7b0M4QOLvOyYA5A2zPGNmOA3", "モア", [5, 6, 7]], ["RnVAuXAwKpf1CkhDYkKvX4JpP563", "ぶっち", [4, 8, 3]], ["l36JkjgndhPkRuDja6ALLyineiY2", "さくら", [7, 8, 0]], ["tyqsqvITW5hWP5tKiBFp0sNFtO53", "ちな", [8, 0, 1]], ["ANsKWzWSksaTGen6y5BD035gGlh2", "ダンライ", [2, 4, 6]], ["G0PjWDu0bOeHXioRfe4wErdCWQ43", "ミナト", [2, 6, 1]], ["wrTYQhmC91ObxD5tqs2cEhG3q9B2", "いっしー", [3, 6, 0]], ["lAm3SzbfyMdnfNfu0Iwso8PYlR92", "ちゅーた", [7, 1, 4]], ["SjauvUxQXfS2iBinznqAcW5IJb62", "だぁーさん", [1, 2, 3]], ["WcdUyhFfl4RN1HUokn0RL8ZIght1", "ゆうすけ", [6, 1, 5]], ["w0Ub4776PeetDUdJn2BFuEfxvkk1", "マル", [5, 0, 4]], ["kRoitfUs33ZHEyiTXOIeer48AK42", "まぁみん", [4, 7, 1]], ["VgkYmQVf2DdEjXJqY7Esdde7Tqx1", "イシケン", [2, 5, 8]], ["AWUZEcqCf8OWdPTeCYsEyDrfsUC2", "Neko", [6, 0, 3]], ["3UdD4NQfkQUiDHcJ8IFY7kN5ca33", "Leyley", [0, 5, 1]], ["EuVkStAixKYsVH1hjGTtthOwdTQ2", "かずき", [4, 0, 5]], ["HtZpOPVKw8TMUUrWw4kiQNHga8w1", "トビ", [1, 6, 2]], ["TpunOj9PMPcSccuXhTxXccOYouR2", "らむりん", [5, 1, 6]], ["UvpHn9sIzFOhMVGxkGGZ48IBuRh2", "ダイチャン", [8, 4, 0]], ["g0ZX0HcX7hd9ixALTCMHAwx7XU23", "SHO-TA", [2, 7, 3]], ["mK6TSCFnHHRGvzl89AEHAakhrzn1", "たっちゃん", [3, 8, 4]], ["xsJqnn3WNQZBRRmvVLOxC3fAiEN2", "ジプシーモーゥ", [7, 3, 8]]], letters='ABCDEFGHI', coords=[[268,99],[395,99],[521,107],[296,224],[415,224],[548,228],[258,349],[375,334],[489,310]],places=['奥・柱のそば','奥・中央','奥・右の長い机','中央の長机・受付側','中央の長机・右側','右の角','手前・受付側','手前・中央','手前・右側'],times=['18:10〜18:40','18:45〜19:15','19:20〜19:50'];
+const rows=[["TVLUqeYF2nR2gp36uUmJNJkV6aw1", "たい", [0, 1, 2]], ["4rqpDmdILdN9Q6hA5zBWC6nUVPh1", "のおら", [2, 3, 4]], ["rFqSH91UR4RninwejYXmD9S64HJ2", "とらまめ", [4, 5, 6]], ["bsiQxYzfrSXq4NNlOl7IGn35YO13", "おけもん", [6, 7, 8]], ["a17fHhAV53UaFCbrHdoH1wytwDt2", "hiro", [8, 1, 3]], ["Wv1C84Nqd8Va99LfH4iIcIkRwRL2", "ゆず", [0, 4, 8]], ["9ZlPK8Sl3NXlsGudJRiBqzftQek1", "まこ", [2, 2, 2]], ["KbHZEZQG5SaVEsHUuhSUSLGpaxz2", "はるく", [1, 3, 5]], ["JRSt7NWVywVYT3y3oj8c8XmJ9BE3", "リリコ", [6, 6, 6]], ["gcRWmlJGVaSr6CovafflW4cVheE2", "アーツ", [3, 3, 3]], ["yXtxo7of87YB3gQ21CwXIi5ilsw1", "しまうま１３", [0, 2, 0]], ["s95ZTR2mZuWKg2WSF6kjgyj6tw62", "いちごちゃん", [4, 6, 8]], ["PRT5Nkl8TEPxshVfmYEWnWy0sc33", "ドリー", [4, 2, 4]], ["5sekD2VbONaWeno666bSWjRRIGU2", "ナンディ", [1, 5, 0]], ["0WIUXtfWoHPpejZSiGlXoVfEgbj1", "Aya", [6, 8, 1]], ["KacxFkeWjscLAyWgoY19EVtqlgy2", "マイミーン", [5, 7, 0]], ["quTL22Zqr7fE5nOcDlhPRUwpDW73", "マキ", [7, 0, 2]], ["LSytG2b92NW8fZvPgHc8yKCfQyX2", "ひろなお", [7, 7, 7]], ["VT9QRkwOvtZmo8c42D9mt6PonJo2", "おめな", [8, 8, 8]], ["cdXXK3oJlkRKWCKmoHDZonfxqPt1", "いりー", [1, 1, 1]], ["UMyMV7l3glYG7iWLNXtoO3JVUaA3", "ミック", [3, 5, 7]], ["ChYt1GPcTdMwy3lxq6qsb7BESLq1", "あや", [7, 2, 6]], ["1TaYzieV12VQbpSROftjV3iSLOE2", "ゆうちゃん", [8, 3, 7]], ["KRoiVKqBfMdumdAVjrxecO650KO2", "タッカー", [5, 5, 5]], ["7pna6WqRbfMVG9TBYs6qhThe5cq2", "よしりん", [5, 8, 2]], ["kjzrOKJdoYUwXVd4bt2q8scnCxg1", "はづき", [0, 3, 6]], ["4JgqEVBhJbefiXpaCtbJR7JkGQF2", "れい", [1, 4, 7]], ["moET8qCFQ5W528CAzNjrXGDQg033", "あおい", [3, 4, 5]], ["5zJj3k1Z9JV8XBUWtGX1PbeRVI42", "やずもり", [3, 7, 2]], ["3trH7b0M4QOLvOyYA5A2zPGNmOA3", "モア", [5, 6, 7]], ["RnVAuXAwKpf1CkhDYkKvX4JpP563", "ぶっち", [4, 8, 3]], ["l36JkjgndhPkRuDja6ALLyineiY2", "さくら", [7, 8, 0]], ["tyqsqvITW5hWP5tKiBFp0sNFtO53", "ちな", [8, 0, 1]], ["ANsKWzWSksaTGen6y5BD035gGlh2", "ダンライ", [2, 4, 6]], ["G0PjWDu0bOeHXioRfe4wErdCWQ43", "ミナト", [2, 6, 1]], ["wrTYQhmC91ObxD5tqs2cEhG3q9B2", "いっしー", [3, 6, 0]], ["lAm3SzbfyMdnfNfu0Iwso8PYlR92", "ちゅーた", [7, 1, 4]], ["SjauvUxQXfS2iBinznqAcW5IJb62", "だぁーさん", [1, 2, 3]], ["WcdUyhFfl4RN1HUokn0RL8ZIght1", "ゆうすけ", [6, 1, 5]], ["w0Ub4776PeetDUdJn2BFuEfxvkk1", "マル", [5, 0, 4]], ["kRoitfUs33ZHEyiTXOIeer48AK42", "まぁみん", [4, 7, 1]], ["VgkYmQVf2DdEjXJqY7Esdde7Tqx1", "イシケン", [2, 5, 8]], ["AWUZEcqCf8OWdPTeCYsEyDrfsUC2", "Neko", [6, 0, 3]], ["3UdD4NQfkQUiDHcJ8IFY7kN5ca33", "Leyley", [0, 5, 1]], ["EuVkStAixKYsVH1hjGTtthOwdTQ2", "かずき", [4, 0, 5]], ["HtZpOPVKw8TMUUrWw4kiQNHga8w1", "トビ", [1, 6, 2]], ["TpunOj9PMPcSccuXhTxXccOYouR2", "らむりん", [5, 1, 6]], ["UvpHn9sIzFOhMVGxkGGZ48IBuRh2", "ダイチャン", [8, 4, 0]], ["g0ZX0HcX7hd9ixALTCMHAwx7XU23", "SHO-TA", [2, 7, 3]], ["mK6TSCFnHHRGvzl89AEHAakhrzn1", "たっちゃん", [3, 8, 4]], ["xsJqnn3WNQZBRRmvVLOxC3fAiEN2", "ジプシーモーゥ", [7, 3, 8]]], letters='ABCDEFGHI', coords=[[268,99],[395,99],[521,107],[296,224],[415,224],[548,228],[258,349],[375,334],[489,310]],places=['奥・柱のそば','奥・中央','奥・楕円の机','中央の長机・受付側','中央の長机・楕円の机側','斜めの壁の角','手前・受付側','手前・中央','手前・角のそば'],times=['18:10〜18:40','18:45〜19:15','19:20〜19:50'];
 let who=document.getElementById('who'),trip=document.getElementById('trip'),floor=document.getElementById('floor'),info=document.getElementById('deskinfo'),r=0,k=0;
 let now=new Date(),t=now.getTime()-Date.parse('2026-12-12T18:00:00+09:00');
 if(t>=40*60000&&t<7200000)r=t<75*60000?1:2;
@@ -966,6 +972,16 @@ function self(){return rows.find(a=>a[0]===who.value)}
 function button(parent,fn){const b=document.createElement('button');b.type='button';b.onclick=fn;parent.appendChild(b);return b}
 const rounds=times.map((tm,i)=>button(trip,()=>document.querySelector('.rt [data-r="'+(i+1)+'"]').click()));
 const desks=coords.map(([x,y],i)=>{let b=button(floor,()=>{k=i;draw()});b.textContent=letters[i];b.setAttribute('aria-label',letters[i]+'卓 '+places[i]);b.style.left=x/6.6+'%';b.style.top=y/4.32+'%';return b});
+const directions=document.querySelectorAll('#turnmap button');
+function orient(up){
+floor.classList.toggle('up',up);
+directions.forEach((el,i)=>el.setAttribute('aria-pressed',up===(i===0)));
+const caption=up?'入口は右上。':'入口は左下。';
+document.getElementById('direction').textContent=caption;
+floor.querySelector('svg').setAttribute('aria-label',caption+'受付から見て奥にA・B・C、中央にD・Eと角にF、手前にG・H・I。黒い四角は柱。');
+coords.forEach(([x,y],i)=>{desks[i].style.left=(up?660-x:x)/6.6+'%';desks[i].style.top=(up?432-y:y)/4.32+'%'});
+}
+directions.forEach((el,i)=>el.onclick=()=>orient(i===0));orient(true);
 function draw(){
 const link=document.getElementById('allseats');link.href='round'+(r+1)+'.png';link.textContent=(r+1)+'回目の全卓を画像で見る';
 const me=self(),group=rows.filter(a=>a[2][r]===k);
