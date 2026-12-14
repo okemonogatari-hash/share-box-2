@@ -103,6 +103,13 @@
   /* ── 12/14 モックで足した分 ── */
   .mock{position:fixed;left:12px;top:10px;z-index:9;background:#FF5A5F;color:#fff;font:900 14px/1 "Noto Sans JP",sans-serif;padding:7px 12px;border-radius:999px}
   #s1 .theme{font-size:84px}
+  #s1 .when{margin-top:26px;font-size:52px}
+  #s1 .who{position:absolute;left:110px;top:695px;display:flex;align-items:flex-end;gap:28px;z-index:1}
+  #s1 .p{text-align:center}
+  #s1 .p img.tachie{height:230px;width:auto;max-width:165px;object-fit:contain;margin:0 auto;display:block;border:none;box-shadow:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+  #s1 .p span{display:block;font-size:28px;font-weight:900;margin-top:8px;white-space:nowrap}
+  #s1 .p.mc{margin-left:18px;padding-left:38px;border-left:4px dashed #c7c7cc}
+  #s1 .p.mc i{display:inline-block;font-style:normal;font-size:22px;font-weight:900;background:var(--blue);color:#fff;padding:2px 14px;border-radius:999px;margin-top:4px}
   /* 資質ってなに？ */
   #sA .lead{position:absolute;left:120px;top:250px;font-size:60px;font-weight:900;line-height:1.5}
   #sA .lead em{font-style:normal;background:linear-gradient(transparent 62%,var(--y) 62%)}
@@ -111,12 +118,36 @@
   #sA .cards small{display:block;font-size:30px;font-weight:700;color:var(--sub);margin-top:6px}
   #sA .cat{right:60px;width:400px}
   /* 自己紹介＋資質 */
-  #s4 .row{top:250px;gap:50px}
-  #s4 .p img{width:240px;height:240px}
-  #s4 .p b{font-size:54px;margin-top:20px}
-  #s4 .tags{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
-  .tag{display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:6px 26px;font-size:32px;font-weight:900;white-space:nowrap}
-  #s4 .foot{bottom:60px}
+  #s4 .row{top:210px;gap:42px;align-items:flex-end}
+  #s4 .p{width:390px}
+  #s4 .p img.tachie{height:285px;width:auto;max-width:240px;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
+  #s4 .p .dompill{display:inline-block;margin-top:12px;color:#fff;font-size:26px;font-weight:900;padding:4px 20px;border-radius:999px}
+  #s4 .p b{font-size:48px;margin-top:8px}
+  #s4 .tags{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
+  .tag{display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:5px 24px;font-size:30px;font-weight:900;white-space:nowrap}
+  #s4 .foot{bottom:44px}
+
+  /* 正反対バトル①② */
+  .battle .h{top:54px;font-size:76px}
+  .battle .h .num{background:#E54D6E;color:#fff;width:96px;height:96px;font-size:52px}
+  .battle .rare{position:absolute;right:96px;top:66px;background:#E54D6E;color:#fff;font-size:36px;font-weight:900;padding:14px 36px;border-radius:999px;border:5px solid var(--ink)}
+  .battle .bcard{position:absolute;top:196px;width:825px;height:664px;background:#fff;border:6px solid var(--ink);border-radius:42px;padding:28px 38px 30px;display:flex;flex-direction:column;justify-content:space-between}
+  .battle .bcard.left{left:90px}
+  .battle .bcard.right{right:90px}
+  .battle .btop{display:flex;align-items:center;gap:28px}
+  .battle .btop img{height:295px;width:auto;max-width:235px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.15))}
+  .battle .bmeta{flex:1;min-width:0}
+  .battle .brole{display:inline-block;color:#fff;font-size:26px;font-weight:900;padding:5px 20px;border-radius:999px}
+  .battle .bname{font-size:52px;font-weight:900;margin-top:10px;line-height:1.15}
+  .battle .bcatch{font-size:31px;font-weight:900;color:var(--sub);margin-top:10px;line-height:1.35}
+  .battle .bstats{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .battle .bstat{display:flex;align-items:center;justify-content:space-between;background:#FFF8D9;border:4px solid var(--ink);border-radius:20px;padding:11px 24px;font-size:34px;font-weight:900}
+  .battle .bstat.low{background:#F2F4F8;color:var(--sub)}
+  .battle .bstat em{font-style:normal;font-size:38px;color:#E54D6E}
+  .battle .bstat.low em{color:#6e6e73}
+  .battle .vsball{position:absolute;left:50%;top:470px;transform:translate(-50%,-50%);width:136px;height:136px;border-radius:50%;background:var(--ink);color:var(--y);border:8px solid #fff;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .battle .bfoot{position:absolute;left:90px;right:90px;bottom:48px;background:#fff;border:5px solid var(--ink);border-radius:999px;padding:18px 36px;text-align:center;font-size:34px;font-weight:900;line-height:1.3;white-space:nowrap}
+  .battle .bfoot em{font-style:normal;color:var(--blue)}
   /* ペアの回 */
   .pair{position:absolute;left:120px;top:230px;display:flex;align-items:center;gap:36px}
   .pair .who{display:flex;align-items:center;gap:22px;background:var(--y);border-radius:999px;padding:14px 44px 14px 14px}
@@ -165,9 +196,9 @@
   .sv .lab{display:inline-block;background:var(--ink);color:#fff;font-size:32px;font-weight:900;padding:6px 26px;border-radius:999px}
   .sv .t{font-size:60px;font-weight:900;line-height:1.3;margin-top:22px;color:var(--blue)}
   .sv .box p{font-size:38px;font-weight:700;line-height:1.5;margin-top:14px}
-  .sv .ppl{position:absolute;left:50px;bottom:36px;display:flex;gap:30px}
-  .sv .ppl div{text-align:center;width:190px}
-  .sv .ppl img{width:130px;height:130px;border-width:5px;box-shadow:0 0 0 3px var(--ink)}
+  .sv .ppl{position:absolute;left:44px;right:44px;bottom:28px;display:flex;justify-content:space-around;align-items:flex-end;gap:16px}
+  .sv .ppl div{text-align:center;flex:1}
+  .sv .ppl img.tachie{height:210px;width:auto;max-width:170px;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.14))}
   .sv .ppl b{display:block;font-size:30px;font-weight:900;margin-top:6px;white-space:nowrap}
   .sv .ppl small{display:block;font-size:24px;font-weight:700;color:var(--sub);white-space:nowrap}
   .sv .foot2{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:52px;font-weight:900}
@@ -177,7 +208,7 @@
   #sE .cat{right:80px;width:440px}
   #sN .yokoku{position:absolute;left:120px;top:70px;background:var(--ink);color:#fff;font-size:46px;font-weight:900;padding:10px 40px;border-radius:999px}
   #sN .card{position:absolute;left:100px;top:180px;width:1340px;height:600px;background:#fff;border:5px solid var(--ink);border-radius:40px}
-  #sN .who{position:absolute;left:56px;top:50px;width:200px;height:200px;border:6px solid var(--ink);border-radius:50%;object-fit:cover}
+  #sN .who{position:absolute;left:56px;top:24px;height:242px;width:auto;max-width:210px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
   #sN .nanto{position:absolute;left:300px;top:62px;font-size:72px;font-weight:900;white-space:nowrap}
   #sN .nanto em{font-style:normal;color:var(--blue)}
   #sN .kin{position:absolute;left:300px;top:172px;font-size:44px;font-weight:700;color:var(--sub)}
@@ -206,12 +237,12 @@
       <div class="pill">AIブース座談会 第2回</div>
       <div class="theme">資質で見る、<br>自分に合った<br>AIとの付き合い方</div>
       <div class="when">12/14（月）21:00〜</div>
-      <div class="who" style="top:800px">
-        <div class="p"><img class="icon" src="img/15.jpg" alt=""><span>くまさん</span></div>
-        <div class="p"><img class="icon" src="img/04.jpg" alt=""><span>かずまるさん</span></div>
-        <div class="p"><img class="icon" src="img/01.jpg" alt=""><span>なるさん</span></div>
-        <div class="p"><img class="icon" src="img/13.jpg" alt=""><span>ますまるさん</span></div>
-        <div class="p mc"><img class="icon" src="img/16.jpg" alt=""><span>おけもん</span><i>MC</i></div>
+      <div class="who">
+        <div class="p"><img class="tachie" src="img/tachie_kuma.webp" alt="くまさん"><span>くまさん</span></div>
+        <div class="p"><img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん"><span>かずまるさん</span></div>
+        <div class="p"><img class="tachie" src="img/tachie_naru.webp" alt="なるさん"><span>なるさん</span></div>
+        <div class="p"><img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん"><span>ますまるさん</span></div>
+        <div class="p mc"><img class="tachie" src="img/tachie_okemon.webp" alt="おけもん"><span>おけもん</span><i>MC</i></div>
       </div>
     </div>
     <div class="right"></div>
@@ -236,7 +267,7 @@
     <div class="h">本日のおしながき</div>
     <ol>
       <li><span class="num">1</span>はじまりのごあいさつ<small>チャットで話しかけてね</small></li>
-      <li><span class="num">2</span>自己紹介と、わたしの資質</li>
+      <li><span class="num">2</span>自己紹介と、正反対バトル①②</li>
       <li><span class="num">3</span>問い① 旅行の決め方、どうしてる？</li>
       <li><span class="num">4</span>問い② AIは友だち？ それとも道具？</li>
       <li><span class="num">5</span>まとめと、次回のお知らせ</li>
@@ -261,13 +292,130 @@
   <section class="s yel" id="s4">
     <div class="h"><span class="num">2</span>自己紹介と、わたしの資質</div>
     <div class="row">
-      <div class="p"><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><div class="tags"><span class="tag">収集心</span><span class="tag">親密性</span><span class="tag">着想</span></div></div>
-      <div class="p"><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">公平性</span><span class="tag">規律性</span></div></div>
-      <div class="p"><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">コミュニケーション</span><span class="tag">競争性</span></div></div>
-      <div class="p"><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><div class="tags"><span class="tag">最上志向</span><span class="tag">親密性</span><span class="tag">ポジティブ</span></div></div>
+      <div class="p"><img class="tachie" src="img/tachie_kuma.webp" alt="くまさん"><span class="dompill" style="background:#228B5B">戦略的思考 5</span><b>くまさん</b><div class="tags"><span class="tag">収集心</span><span class="tag">親密性</span><span class="tag">着想</span></div></div>
+      <div class="p"><img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん"><span class="dompill" style="background:#7B4FB5">実行力 6</span><b>かずまるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">公平性</span><span class="tag">規律性</span></div></div>
+      <div class="p"><img class="tachie" src="img/tachie_naru.webp" alt="なるさん"><span class="dompill" style="background:#D97B12">影響力 4</span><b>なるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">コミュニケーション</span><span class="tag">競争性</span></div></div>
+      <div class="p"><img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん"><span class="dompill" style="background:#2470CC">人間関係 7</span><b>ますまるさん</b><div class="tags"><span class="tag">最上志向</span><span class="tag">親密性</span><span class="tag">ポジティブ</span></div></div>
     </div>
     <div class="foot"><em class="lab" style="font-style:normal">1人ずつ</em><span><i class="num" style="font-style:normal">1</i>お名前</span><span><i class="num" style="font-style:normal">2</i>ふだんやっていること</span><span><i class="num" style="font-style:normal">3</i>資質「あるある」</span></div>
     <div class="no">5</div>
+  </section>
+
+  <!-- 6 正反対バトル① くま × かずまる -->
+  <section class="s yel battle" id="b1">
+    <div class="h"><span class="num">VS</span>正反対バトル ①</div>
+    <div class="rare">着想×規律性＝公式でわずか 0.5%！</div>
+    <div class="bcard left">
+      <div class="btop">
+        <img src="img/tachie_kuma.webp" alt="くまさん">
+        <div class="bmeta">
+          <span class="brole" style="background:#228B5B">ひろげる冒険家</span>
+          <div class="bname">くまさん</div>
+          <div class="bcatch">枠をこえて<br>アイデアを広げる！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>着想（ひらめき）</span><em>3位</em></div>
+        <div class="bstat"><span>個別化（1人ずつ）</span><em>5位</em></div>
+        <div class="bstat low"><span>規律性・公平性</span><em>11位〜</em></div>
+      </div>
+    </div>
+    <div class="vsball">VS</div>
+    <div class="bcard right">
+      <div class="btop">
+        <img src="img/tachie_kazumaru.webp" alt="かずまるさん">
+        <div class="bmeta">
+          <span class="brole" style="background:#7B4FB5">ととのえる守護神</span>
+          <div class="bname">かずまるさん</div>
+          <div class="bcatch">ルールと段取りで<br>安心をつくる！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>規律性（段取り）</span><em>3位</em></div>
+        <div class="bstat"><span>公平性（標準ルール）</span><em>2位</em></div>
+        <div class="bstat low"><span>着想 34位 ／ 個別化</span><em>32位</em></div>
+      </div>
+    </div>
+    <div class="bfoot">🤝 なのに<em>「信念」は2人とも8位！</em> 0→1を広げる × 仕組みで守る、息ぴったりの相性</div>
+    <div class="no">6</div>
+  </section>
+
+  <!-- 7 正反対バトル② なる × ますまる -->
+  <section class="s yel battle" id="b2">
+    <div class="h"><span class="num">VS</span>正反対バトル ②</div>
+    <div class="rare">目標志向×適応性＝公式でわずか 1.2%！</div>
+    <div class="bcard left">
+      <div class="btop">
+        <img src="img/tachie_naru.webp" alt="なるさん">
+        <div class="bmeta">
+          <span class="brole" style="background:#D97B12">決めて走りきる隊長</span>
+          <div class="bname">なるさん</div>
+          <div class="bcatch">ゴールを決めて<br>まっすぐ走る！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>目標志向（ゴール）</span><em>6位</em></div>
+        <div class="bstat"><span>コミュニケーション</span><em>2位</em></div>
+        <div class="bstat low"><span>適応性 21位 ／ 親密性</span><em>26位</em></div>
+      </div>
+    </div>
+    <div class="vsball">VS</div>
+    <div class="bcard right">
+      <div class="btop">
+        <img src="img/tachie_masumaru.webp" alt="ますまるさん">
+        <div class="bmeta">
+          <span class="brole" style="background:#2470CC">流れに乗るムードメーカー</span>
+          <div class="bname">ますまるさん</div>
+          <div class="bcatch">いまこの瞬間の<br>流れを楽しむ！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>適応性（いまの流れ）</span><em>5位</em></div>
+        <div class="bstat"><span>親密性（深い関係）</span><em>2位</em></div>
+        <div class="bstat low"><span>目標志向 23位 ／ コミュ</span><em>31位</em></div>
+      </div>
+    </div>
+    <div class="bfoot">🤝 なのに<em>「最上志向・ポジティブ・学習欲」の3つが共通！</em> 同じゴールを別の道から叶えるコンビ</div>
+    <div class="no">7</div>
+  </section>
+
+  <!-- 8 おまけ参考：おけもん × べちばー -->
+  <section class="s yel battle" id="b3">
+    <div class="h" style="font-size:66px"><span class="num" style="background:var(--blue);font-size:34px">参考</span>最上志向 × 回復志向</div>
+    <div class="rare" style="background:var(--blue);font-size:30px;padding:12px 28px;top:68px">Gallup公式が名指し「Top5に揃いにくい真逆」</div>
+    <div class="bcard left">
+      <div class="btop">
+        <img src="img/tachie_okemon.webp" alt="おけもん">
+        <div class="bmeta">
+          <span class="brole" style="background:#D97B12">いい所を磨く人</span>
+          <div class="bname">おけもん</div>
+          <div class="bcatch">うまくいっている物を<br>もっと最高にしたい！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>最上志向（磨く）</span><em>5位</em></div>
+        <div class="bstat low"><span>回復志向（直す）</span><em>33位</em></div>
+        <div class="bstat" style="background:#EEF5FF"><span>共感性・ポジティブ・親密性</span><em style="color:var(--blue)">TOP10</em></div>
+      </div>
+    </div>
+    <div class="vsball" style="background:var(--blue);color:#fff">×</div>
+    <div class="bcard right">
+      <div class="btop">
+        <img src="img/tachie_bechiba.webp" alt="べちばーさん">
+        <div class="bmeta">
+          <span class="brole" style="background:#7B4FB5">困りごとを直す人</span>
+          <div class="bname">べちばーさん</div>
+          <div class="bcatch">壊れている所を見つけて<br>元の姿に戻したい！</div>
+        </div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><span>回復志向（直す）</span><em>5位</em></div>
+        <div class="bstat low"><span>最上志向（磨く）</span><em>30位</em></div>
+        <div class="bstat" style="background:#EEF5FF"><span>共感性・ポジティブ・親密性</span><em style="color:var(--blue)">TOP10</em></div>
+      </div>
+    </div>
+    <div class="bfoot">🤝 認め合えば<em>「問題に気づく人」×「もう次へ行こう！と合図を出す人」</em>（Gallup公式より）</div>
+    <div class="no">8</div>
   </section>
 
   <!-- 問い1 -->
@@ -277,17 +425,17 @@
     <div class="ab ab3"><div><i>A</i>ぜんぶ決めてから<br>出発する</div><div><i>B</i>行ってから<br>その場で決める</div><div><i>C</i>みんなの様子を見て<br>決めたり、任せたり</div></div>
     <div class="ask">みんなはどれ？　チャットで教えてね！</div>
     <img class="cat sm" src="img/neko_think.png" alt="">
-    <div class="no">6</div>
+    <div class="no">9</div>
   </section>
 
   <!-- 問い1 資質で見ると -->
   <section class="s yel sv" id="v1">
     <div class="h">資質で見ると…</div>
-    <div class="box b1"><span class="lab">Aっぽい資質</span><div class="t">規律性・目標志向</div><p>段取りやゴールが決まっていると、<br>安心して楽しめる。</p><div class="ppl"><div><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><small>規律性 3番目</small></div><div><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><small>目標志向 6番目</small></div></div></div>
+    <div class="box b1"><span class="lab">Aっぽい資質</span><div class="t">規律性・目標志向</div><p>段取りやゴールが決まっていると、<br>安心して楽しめる。</p><div class="ppl"><div><img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん"><b>かずまるさん</b><small>規律性 3番目</small></div><div><img class="tachie" src="img/tachie_naru.webp" alt="なるさん"><b>なるさん</b><small>目標志向 6番目</small></div></div></div>
     <div class="x">×</div>
-    <div class="box b2"><span class="lab">Bっぽい資質</span><div class="t">適応性・着想</div><p>その場の流れやひらめきで、<br>動くのが楽しい。</p><div class="ppl"><div><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><small>適応性 5番目</small></div><div><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><small>着想 3番目</small></div></div></div>
+    <div class="box b2"><span class="lab">Bっぽい資質</span><div class="t">適応性・着想</div><p>その場の流れやひらめきで、<br>動くのが楽しい。</p><div class="ppl"><div><img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん"><b>ますまるさん</b><small>適応性 5番目</small></div><div><img class="tachie" src="img/tachie_kuma.webp" alt="くまさん"><b>くまさん</b><small>着想 3番目</small></div></div></div>
     <div class="foot2">ほんとにそうなのか、4人に聞いてみよう！<small>Cっぽいのは「調和性」かも？（かずまるさん・なるさん・おけもんの1番目）</small></div>
-    <div class="no">7</div>
+    <div class="no">10</div>
   </section>
 
   <!-- 問い2 -->
@@ -297,28 +445,28 @@
     <div class="ab"><div><i>A</i>友だちみたいに<br>話しかけたい</div><div><i>B</i>道具として、やることを<br>やってくれたらいい</div></div>
     <div class="ask">みんなはどっち？　チャットで教えてね！</div>
     <img class="cat sm" src="img/neko_work.png" alt="">
-    <div class="no">8</div>
+    <div class="no">11</div>
   </section>
 
   <!-- 問い2 資質で見ると -->
   <section class="s yel sv" id="v2">
     <div class="h">資質で見ると…</div>
-    <div class="box b1"><span class="lab">Aっぽい？</span><div class="t">親密性が、上のほう</div><p>少ない相手と、<br>深くじっくり付き合いたい。</p><div class="ppl"><div><img class="icon" src="img/15.jpg" alt=""><b>くまさん</b><small>2番目</small></div><div><img class="icon" src="img/13.jpg" alt=""><b>ますまるさん</b><small>2番目</small></div><div><img class="icon" src="img/16.jpg" alt=""><b>おけもん</b><small>4番目</small></div></div></div>
+    <div class="box b1"><span class="lab">Aっぽい？</span><div class="t">親密性が、上のほう</div><p>少ない相手と、<br>深くじっくり付き合いたい。</p><div class="ppl"><div><img class="tachie" src="img/tachie_kuma.webp" alt="くまさん"><b>くまさん</b><small>2番目</small></div><div><img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん"><b>ますまるさん</b><small>2番目</small></div><div><img class="tachie" src="img/tachie_okemon.webp" alt="おけもん"><b>おけもん</b><small>4番目</small></div></div></div>
     <div class="x">×</div>
-    <div class="box b2"><span class="lab">Bっぽい？</span><div class="t">親密性が、まんなか〜下</div><p>相手との近さよりも、<br>ほかのことが先にくる。</p><div class="ppl"><div><img class="icon" src="img/04.jpg" alt=""><b>かずまるさん</b><small>17番目</small></div><div><img class="icon" src="img/01.jpg" alt=""><b>なるさん</b><small>26番目</small></div></div></div>
+    <div class="box b2"><span class="lab">Bっぽい？</span><div class="t">親密性が、まんなか〜下</div><p>相手との近さよりも、<br>ほかのことが先にくる。</p><div class="ppl"><div><img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん"><b>かずまるさん</b><small>17番目</small></div><div><img class="tachie" src="img/tachie_naru.webp" alt="なるさん"><b>なるさん</b><small>26番目</small></div></div></div>
     <div class="foot2">AIにも「親密性」は出る？　答え合わせしてみよう！</div>
-    <div class="no">9</div>
+    <div class="no">12</div>
   </section>
 
-  <!-- 10 まとめ -->
+  <!-- 13 まとめ -->
   <section class="s" id="sE">
     <div class="big">違うから、おもしろい。</div>
     <div class="sub">旅行の決め方が人それぞれなように、<br>AIとの付き合い方も、<em>自分に合うやり方でOK！</em></div>
     <img class="cat" src="img/neko_hello.png" alt="">
-    <div class="no">10</div>
+    <div class="no">13</div>
   </section>
 
-  <!-- 11 お知らせ -->
+  <!-- 14 お知らせ -->
   <section class="s yel" id="s7">
     <div class="h">お知らせ</div>
     <div class="box b1">
@@ -333,14 +481,14 @@
     </div>
     <img class="neko" src="img/neko_thanks.png" alt="">
     <div class="thanks">ありがとうございました！</div>
-    <div class="no">11</div>
+    <div class="no">14</div>
   </section>
 
-  <!-- 12 次回予告 -->
+  <!-- 15 次回予告 -->
   <section class="s yel" id="sN">
     <div class="yokoku">次回予告</div>
     <div class="card">
-      <img class="icon who" src="img/13.jpg" alt="">
+      <img class="who" src="img/tachie_masumaru.webp" alt="ますまるさん">
       <div class="nanto">次回のMCは、<em>ますまるさん</em>！</div>
       <div class="kin">ちょっぴり緊張しているみたい…</div>
       <div class="info">
@@ -351,7 +499,7 @@
     </div>
     <div class="cta">みんなで応援しに来てね！<small>聞くだけでも、チャットで「がんばれ〜」のひとことでも大歓迎</small></div>
     <img class="cat" src="img/neko_hello.png" alt="">
-    <div class="no">12</div>
+    <div class="no">15</div>
   </section>
 
 </div>
