@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>【予習ガイド】12/14 AIブース座談会「正反対の資質の4人が集まったらどうなる？！」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#F8D548;
+  --y-soft:#FFF8D9;
+  --y-deep:#8A6200;
+  --bg:#FFFDF6;
+  --card:#FFFFFF;
+  --ink:#222226;
+  --sub:#5F5F66;
+  --line:rgba(34,34,38,.12);
+  --blue:#2A78DD;
+  --pink:#E55A7A;
+  --exec:#7B4FB5; --exec-bg:#F2ECFA;
+  --infl:#D97B12; --infl-bg:#FEF2E1;
+  --rela:#2470CC; --rela-bg:#E7F2FD;
+  --think:#228B5B; --think-bg:#E5F6EE;
+  --shadow:0 10px 28px rgba(34,34,38,.07);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Maru Gothic","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-weight:500;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+
+/* ── HERO ── */
+header{
+  background:var(--y);
+  padding:28px 0 0;
+  overflow:hidden;
+  border-bottom:4px solid var(--ink);
+}
+.hero-top{text-align:center}
+.kicker{
+  display:inline-block;
+  font-size:13px;font-weight:900;letter-spacing:.05em;
+  background:rgba(255,255,255,.78);
+  padding:4px 14px;border-radius:999px;
+}
+.pill{
+  display:inline-block;
+  background:var(--ink);color:#fff;
+  font-weight:900;font-size:13.5px;
+  padding:5px 16px;border-radius:999px;
+  margin-top:10px;
+}
+h1{
+  font-size:clamp(24px,6vw,38px);
+  font-weight:900;line-height:1.32;
+  margin-top:14px;
+  text-wrap:balance;
+}
+h1 .hl{
+  display:inline-block;
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:14px;
+  padding:0 10px 2px;
+  margin:2px 2px 4px;
+  box-shadow:0 4px 0 var(--ink);
+}
+.when-box{
+  display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;
+  background:#fff;border:3px solid var(--ink);border-radius:16px;
+  padding:8px 18px;margin-top:16px;
+  font-weight:900;font-size:15px;
+}
+.when-box small{font-size:13px;color:var(--sub);font-weight:700}
+.lead{
+  max-width:560px;margin:14px auto 0;
+  font-weight:700;font-size:15px;line-height:1.7;
+}
+
+/* 5人勢ぞろいステージ */
+.stage{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  align-items:end;
+  gap:6px;
+  padding:10px 6px 0;
+}
+.stage-item{
+  display:flex;flex-direction:column;align-items:center;
+  text-decoration:none;
+  transition:transform .2s ease;
+}
+.stage-item:hover{transform:translateY(-6px)}
+.stage-item img{
+  width:100%;max-width:136px;max-height:175px;
+  object-fit:contain;
+  filter:drop-shadow(0 6px 10px rgba(34,34,38,.16));
+}
+.stage-name{
+  background:var(--ink);color:#fff;
+  font-size:12px;font-weight:900;
+  padding:3px 10px;border-radius:999px;
+  margin:4px 0 12px;white-space:nowrap;
+}
+.stage-item.mc .stage-name{background:var(--blue)}
+
+/* 目次ナビ */
+.toc{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,253,246,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);
+  padding:10px 0;
+}
+.toc-inner{
+  display:flex;gap:7px;flex-wrap:wrap;justify-content:center;
+  padding:0 18px;max-width:780px;margin:0 auto;
+}
+.toc-inner::-webkit-scrollbar{display:none}
+.toc a{
+  flex:none;text-decoration:none;
+  background:#fff;border:2px solid var(--ink);
+  border-radius:999px;padding:4px 13px;
+  font-size:13px;font-weight:900;
+  transition:background .15s;
+}
+.toc a:hover{background:var(--y)}
+
+/* ── SECTION ── */
+section{padding:46px 0 8px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec-num{
+  flex:none;width:42px;height:42px;border-radius:50%;
+  background:var(--y);border:3px solid var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:900;
+}
+h2{font-size:clamp(21px,4.5vw,27px);font-weight:900;line-height:1.35;text-wrap:balance}
+h3{font-size:clamp(18px,3.8vw,22px);font-weight:900;line-height:1.4}
+p+p{margin-top:10px}
+mark{background:linear-gradient(transparent 58%,var(--y) 58%);font-weight:900;color:inherit;padding:0 2px}
+
+/* ── CARD / BOX ── */
+.card{
+  background:var(--card);
+  border:3px solid var(--ink);
+  border-radius:22px;
+  padding:20px;
+}
+.soft-box{
+  background:var(--y-soft);
+  border:2px dashed #D8B430;
+  border-radius:18px;
+  padding:16px 18px;
+  margin-top:16px;
+}
+
+/* 3つのポイント */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.three div{
+  background:#fff;border:2.5px solid var(--ink);border-radius:16px;
+  padding:14px;font-weight:900;font-size:15px;
+}
+.three .ico{font-size:22px;display:block;margin-bottom:4px}
+.three small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:4px;line-height:1.5}
+
+/* 4領域 */
+.doms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.dom{border-radius:14px;padding:12px 10px;color:#fff;text-align:center}
+.dom b{display:block;font-weight:900;font-size:14.5px;line-height:1.3}
+.dom span{display:block;font-size:12px;opacity:.92;margin-top:3px}
+.exec{--c:var(--exec);--cbg:var(--exec-bg)}
+.infl{--c:var(--infl);--cbg:var(--infl-bg)}
+.rela{--c:var(--rela);--cbg:var(--rela-bg)}
+.think{--c:var(--think);--cbg:var(--think-bg)}
+.dom{background:var(--c)}
+
+.chip{
+  display:inline-flex;align-items:center;gap:4px;
+  border:2px solid var(--c);color:var(--c);background:#fff;
+  border-radius:999px;padding:2px 11px;
+  font-size:13px;font-weight:900;white-space:nowrap;
+}
+.chip .rk{font-size:11px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* ── 4人＋MC キャラクターカード ── */
+.quad-banner{
+  background:var(--ink);color:#fff;
+  border-radius:18px;padding:16px 18px;margin:16px 0 18px;
+}
+.quad-banner b{color:var(--y);font-size:17px}
+.quad-banner p{font-size:14.5px;margin-top:4px;line-height:1.65}
+
+.member-grid{display:grid;gap:16px}
+.member{
+  background:#fff;border:3px solid var(--ink);border-radius:24px;
+  padding:18px;
+  display:grid;grid-template-columns:138px 1fr;gap:16px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.member.mc-card{background:var(--y-soft)}
+.member-visual{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--mbg,#F6F4EC);
+  border-radius:18px;padding:10px 6px 6px;
+}
+.member-visual img{
+  width:118px;height:152px;object-fit:contain;
+  filter:drop-shadow(0 6px 10px rgba(34,34,38,.14));
+}
+.role-tag{
+  display:inline-block;
+  background:var(--mc,var(--ink));color:#fff;
+  font-size:11.5px;font-weight:900;
+  padding:2px 10px;border-radius:999px;
+  margin-bottom:6px;
+}
+.member-name{font-size:21px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.member-catch{font-size:14.5px;font-weight:900;color:var(--mc,var(--ink));margin-top:2px}
+.member-desc{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.6}
+
+/* 4領域バランスバー */
+.bar-wrap{margin-top:10px}
+.bar-label{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:4px;display:flex;justify-content:space-between}
+.dmbar{
+  display:flex;height:22px;border-radius:999px;overflow:hidden;
+  border:2px solid var(--ink);background:#eee;
+}
+.dmbar span{
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;
+}
+.dmbar .exec{background:var(--exec)}
+.dmbar .infl{background:var(--infl)}
+.dmbar .rela{background:var(--rela)}
+.dmbar .think{background:var(--think)}
+
+.ai-guess{
+  margin-top:10px;background:#F5F8FD;border-left:4px solid var(--blue);
+  border-radius:0 12px 12px 0;padding:8px 12px;font-size:13.5px;line-height:1.55;
+}
+.ai-guess b{color:var(--blue)}
+
+/* ── 正反対ペア徹底解剖（目玉！） ── */
+.vs-card{
+  background:#fff;border:3.5px solid var(--ink);border-radius:26px;
+  padding:22px 20px;margin-top:20px;
+}
+.vs-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--pink);color:#fff;
+  font-size:12.5px;font-weight:900;
+  padding:4px 14px;border-radius:999px;
+}
+.vs-title{font-size:clamp(20px,4.5vw,25px);font-weight:900;margin-top:10px;line-height:1.35}
+.vs-sub{font-size:14.5px;color:var(--sub);font-weight:700;margin-top:4px}
+
+.vs-stage{
+  margin-top:16px;
+  background:#FFFBF0;
+  border:2.5px solid var(--ink);border-radius:20px;
+  padding:16px 12px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+}
+.vs-side{text-align:center}
+.vs-side img{
+  width:110px;height:142px;object-fit:contain;margin:0 auto;
+  filter:drop-shadow(0 6px 10px rgba(34,34,38,.15));
+}
+.vs-side b{display:block;font-size:16px;font-weight:900;margin-top:4px}
+.vs-side span{display:block;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.4}
+.vs-mid{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--ink);color:var(--y);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;
+}
+
+.rare-callout{
+  margin-top:14px;
+  background:#FFF0F3;border:2px solid #F3B3C1;border-radius:16px;
+  padding:12px 15px;font-size:14.5px;line-height:1.65;
+}
+.rare-callout b{color:#B61F42}
+
+/* 順位スライダー（1位〜34位） */
+.slider-box{margin-top:16px}
+.slider-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12.5px;font-weight:900;color:var(--sub);margin-bottom:6px;
+}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:900}
+.leg-a{color:#C53052}.leg-b{color:#1D5EB0}
+.srow{
+  display:grid;grid-template-columns:7.6em 3.6em 1fr 3.6em;
+  align-items:center;gap:6px;
+  padding:7px 0;border-bottom:1px solid var(--line);
+}
+.srow:last-child{border-bottom:none}
+.sname{font-size:13.5px;font-weight:900}
+.sval{font-size:12.5px;font-weight:900;white-space:nowrap}
+.sval.a{color:#C53052;text-align:right}
+.sval.b{color:#1D5EB0;text-align:left}
+.track{
+  position:relative;height:14px;border-radius:999px;
+  background:#F3EFE3;
+  border:1.5px solid rgba(34,34,38,.16);
+}
+.track .midline{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(34,34,38,.2)}
+.dot{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;
+  border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
+}
+.dot.da{background:#E54D6E}
+.dot.db{background:#2A78DD}
+.rng{
+  position:absolute;top:50%;transform:translateY(-50%);
+  height:6px;border-radius:999px;opacity:.55;
+}
+.rng.da{background:#E54D6E;right:0}
+.rng.db{background:#2A78DD;right:0}
+.axis-lbl{
+  display:grid;grid-template-columns:7.6em 3.6em 1fr 3.6em;gap:6px;
+  font-size:11px;font-weight:700;color:var(--sub);margin-bottom:2px;
+}
+.axis-lbl .ax{display:flex;justify-content:space-between}
+
+/* 相性・化学反応ボックス */
+.chem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.chem{border-radius:16px;padding:14px 15px;font-size:14px;line-height:1.6}
+.chem.diff{background:#F5F7FA;border:2px solid #D5DFEE}
+.chem.same{background:#FFF8D9;border:2px solid #EBC742}
+.chem h4{font-size:14.5px;font-weight:900;margin-bottom:5px}
+
+/* 斜めの相性マップ */
+.cross-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cross{
+  background:#fff;border:2.5px solid var(--ink);border-radius:18px;
+  padding:14px 16px;
+}
+.cross-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cross-top img{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);object-fit:cover}
+.cross-top b{font-size:15px;font-weight:900}
+.cross p{font-size:13.5px;color:var(--sub);line-height:1.6}
+.cross .tag-mini{
+  display:inline-block;background:var(--y);color:var(--ink);
+  font-size:11.5px;font-weight:900;padding:1px 9px;border-radius:999px;margin-bottom:5px;
+}
+
+/* ── インタラクティブ問いコーナー ── */
+.quiz{
+  background:var(--y);border:3px solid var(--ink);border-radius:24px;
+  padding:20px;margin-top:16px;
+}
+.quiz-kicker{
+  display:inline-block;background:var(--ink);color:#fff;
+  font-size:12.5px;font-weight:900;padding:3px 12px;border-radius:999px;
+}
+.quiz h3{margin-top:8px}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opts.cols2{grid-template-columns:1fr 1fr}
+.opts.cols3{grid-template-columns:repeat(3,1fr)}
+.opt-btn{
+  appearance:none;border:3px solid var(--ink);border-radius:16px;
+  background:#fff;color:var(--ink);
+  padding:12px 14px;text-align:left;cursor:pointer;
+  font-family:inherit;font-weight:900;font-size:14.5px;line-height:1.45;
+  transition:transform .12s, background .15s;
+}
+.opt-btn:hover{transform:translateY(-2px);background:#FFFDF6}
+.opt-btn.active{background:var(--ink);color:#fff;transform:translateY(1px)}
+.opt-btn i{font-style:normal;color:var(--blue);margin-right:6px;font-size:16px}
+.opt-btn.active i{color:var(--y)}
+.quiz-result{
+  margin-top:12px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.65;
+}
+.quiz-result b{color:var(--blue)}
+
+/* ── ことば辞典（フィルタ付き） ── */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+.fbtn{
+  appearance:none;border:2px solid var(--ink);border-radius:999px;
+  background:#fff;color:var(--ink);
+  padding:5px 13px;font-family:inherit;font-size:13px;font-weight:900;
+  cursor:pointer;transition:background .15s, color .15s;
+}
+.fbtn.on{background:var(--ink);color:#fff}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word{
+  border:2px solid var(--line);border-left:7px solid var(--c);
+  background:#fff;border-radius:14px;padding:12px 14px;
+}
+.js-ready .word.hidden{display:none}
+.word h4{font-size:16.5px;font-weight:900;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.word h4 small{font-size:11.5px;font-weight:900;color:var(--c)}
+.word p{font-size:14px;line-height:1.55;margin-top:3px}
+.word .ai{color:var(--sub);font-size:13px;margin-top:5px}
+.aitag{
+  display:inline-block;background:var(--blue);color:#fff;
+  font-size:10.5px;font-weight:900;border-radius:5px;
+  padding:0 6px;margin-right:5px;line-height:1.7;
+}
+
+/* ── 当日の楽しみ方・QR ── */
+.steps-list{list-style:none;margin-top:12px;display:grid;gap:10px}
+.steps-list li{
+  display:flex;gap:12px;align-items:center;
+  background:#fff;border:2.5px solid var(--ink);border-radius:16px;
+  padding:12px 16px;font-weight:900;font-size:15.5px;
+}
+.steps-list .n{
+  flex:none;width:32px;height:32px;border-radius:50%;
+  background:var(--y);border:2.5px solid var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:900;
+}
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.qr-card{
+  background:#fff;border:2.5px solid var(--ink);border-radius:18px;
+  padding:14px;display:flex;align-items:center;gap:12px;
+}
+.qr-card img{width:88px;height:88px;border-radius:10px;border:2px solid var(--ink);flex:none}
+.qr-card b{display:block;font-size:15px;font-weight:900;line-height:1.35}
+.qr-card small{display:block;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.45}
+
+footer{
+  background:var(--y);border-top:4px solid var(--ink);
+  margin-top:52px;padding:32px 0 38px;text-align:center;
+}
+footer .f-title{font-size:clamp(20px,4.8vw,26px);font-weight:900;line-height:1.45}
+footer .f-neko{width:136px;margin:12px auto 0}
+footer small{display:block;font-size:12px;color:var(--ink);opacity:.85;margin-top:14px;line-height:1.7}
+
+/* ── RESPONSIVE ── */
+@media (max-width:680px){
+  .stage{grid-template-columns:repeat(5,1fr);gap:2px}
+  .stage-item img{max-height:105px}
+  .stage-name{font-size:10px;padding:2px 6px}
+  .three{grid-template-columns:1fr}
+  .doms{grid-template-columns:1fr 1fr}
+  .member{grid-template-columns:1fr;text-align:left}
+  .member-visual{flex-direction:row;gap:14px;justify-content:center;padding:12px}
+  .member-visual img{width:104px;height:130px}
+  .chem-grid,.cross-grid,.words,.qr-grid,.opts.cols2,.opts.cols3{grid-template-columns:1fr}
+  .vs-stage{padding:12px 8px}
+  .vs-side img{width:88px;height:112px}
+  .vs-mid{width:40px;height:40px;font-size:16px}
+  .srow,.axis-lbl{grid-template-columns:6.4em 3.2em 1fr 3.2em;gap:4px}
+  .sname{font-size:12.5px}
+}
+@media (max-width:400px){
+  .wrap{padding:0 14px}
+  .stage-item img{max-height:84px}
+  .stage-name{font-size:9.5px;padding:2px 5px}
+  .srow,.axis-lbl{grid-template-columns:5.8em 3em 1fr 3em}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero-top">
+    <div class="kicker">お金の勉強フェス2027 ｜ AIブース</div><br>
+    <div class="pill">AIブース座談会 第2回 ｜ 3分でワクワク予習ガイド</div>
+    <h1>資質が<span class="hl">正反対</span>の4人が集まったら、<br>AIとの付き合い方はどうなるの？？</h1>
+    <div class="when-box">
+      <span>📅 12/14（月）21:00〜21:45</span>
+      <small>（最大22:00）｜ oVice 12F 大規模イベント会場〜夏〜</small>
+    </div>
+    <p class="lead">同じAIを使っているのに、やり方は人によってぜんぜん違う！<br>「なんであの人とこんなに違うの？」がスッキリ面白くなる予習ページです。読まずに来ても大歓迎！</p>
+
+    <div class="stage" aria-label="今夜の出演メンバー5人">
+      <a class="stage-item" href="#m-kuma">
+        <img src="img/tachie_kuma.webp" alt="くまさんの立ち絵">
+        <span class="stage-name">くま</span>
+      </a>
+      <a class="stage-item" href="#m-kazumaru">
+        <img src="img/tachie_kazumaru.webp" alt="かずまるさんの立ち絵">
+        <span class="stage-name">かずまる</span>
+      </a>
+      <a class="stage-item" href="#m-naru">
+        <img src="img/tachie_naru.webp" alt="なるさんの立ち絵">
+        <span class="stage-name">なる</span>
+      </a>
+      <a class="stage-item" href="#m-masumaru">
+        <img src="img/tachie_masumaru.webp" alt="ますまるさんの立ち絵">
+        <span class="stage-name">ますまる</span>
+      </a>
+      <a class="stage-item mc" href="#m-okemon">
+        <img src="img/tachie_okemon.webp" alt="おけもん（MC）の立ち絵">
+        <span class="stage-name">MC おけもん</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="ページ内目次">
+  <div class="toc-inner">
+    <a href="#sec-what">資質ってなに？</a>
+    <a href="#sec-cast">今夜の4人とMC</a>
+    <a href="#sec-vs">正反対ペアと相性</a>
+    <a href="#sec-quiz">今夜の2大トーク</a>
+    <a href="#sec-dict">ことば辞典</a>
+    <a href="#sec-enjoy">当日の楽しみ方</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 1. 資質ってなに？ -->
+<section id="sec-what">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>資質ってなに？</h2>
+  </div>
+  <p>がんばらなくても、<mark>つい自然にやってしまう考え方・感じ方・動き方のくせ</mark>のことです。</p>
+  <p>「友だちみたいにAIに話しかける人」もいれば、「道具としてサクッと指示したい人」もいる。その違いの正体を、今夜は4人の資質からのぞいてみます！</p>
+
+  <div class="three">
+    <div><span class="ico">🎨</span>ぜんぶで34種類<small>「ストレングスファインダー」という診断で、自分の順番がわかります</small></div>
+    <div><span class="ico">🌈</span>良い・悪いはない<small>あるのは「違い」だけ。上にあるほど、その人らしさが濃く出ます</small></div>
+    <div><span class="ico">🤖</span>AIの使い方にも出る<small>じつは旅行の決め方と、AIとの付き合い方はそっくりかも？</small></div>
+  </div>
+
+  <div class="doms" aria-label="4つの資質グループ">
+    <div class="dom exec"><b>実行力</b><span>やり切る・整える</span></div>
+    <div class="dom infl"><b>影響力</b><span>動かす・伝える</span></div>
+    <div class="dom rela"><b>人間関係構築力</b><span>つながる・寄り添う</span></div>
+    <div class="dom think"><b>戦略的思考力</b><span>考える・ひらめく</span></div>
+  </div>
+  <div class="soft-box">
+    <b>診断を受けていなくても100%楽しめます！</b><br>
+    このページを読みながら「わたし、この人に近いかも！」をひとり見つけておくと、当日の「わかる〜！」「えっ、そっち派！？」が何倍も面白くなります。
+  </div>
+</section>
+
+<!-- 2. 奇跡の4人＋MC -->
+<section id="sec-cast">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>今夜の4人とMC</h2>
+  </div>
+  <p>今回の4人の「上位10資質」を4つのグループで色分けしてみたら……なんと、<b>まるでRPGのパーティみたいに役割が4方向にきれいに分かれました！</b></p>
+
+  <div class="quad-banner">
+    <b>ここが見どころ！4人の「偏り」がぜんぶ違う</b>
+    <p>🐻 くま＝<b>戦略的思考力 5個</b> ／ 🦊 かずまる＝<b>実行力 6個（戦略0）</b> ／ 🍶 なる＝<b>影響力 4個＋実行 2</b> ／ 💻 ますまる＝<b>人間関係構築力 7個（実行0）</b>。<br>そしてMCのおけもんが、全員の共通資質を持ってつなぐ「通訳役」です！</p>
+  </div>
+
+  <div class="member-grid">
+
+    <!-- くまさん -->
+    <article class="member" id="m-kuma" style="--mc:var(--think);--mbg:#ECF8F2">
+      <div class="member-visual">
+        <img src="img/tachie_kuma.webp" alt="くまさんの立ち絵">
+      </div>
+      <div>
+        <span class="role-tag">戦略的思考力 5個（上位10中）</span>
+        <div class="member-name">🐻 くまさん</div>
+        <div class="member-catch">集めて、つないで、未来を描く「ひらめきの冒険家」</div>
+        <p class="member-desc">面白い情報や道具をどんどん集め（収集心1位）、点と点をつないで新しいアイデアを生み出す（着想3位・戦略性4位）。じつは「親密性2位」で、近い人との深い対話も大好き！</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>上位10のバランス</span><span>戦略5 / 関係3 / 実行2</span></div>
+          <div class="dmbar">
+            <span class="think" style="flex:5">戦略 5</span>
+            <span class="rela" style="flex:3">関係 3</span>
+            <span class="exec" style="flex:2">実行 2</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip think"><span class="rk">1</span>収集心</span>
+          <span class="chip rela"><span class="rk">2</span>親密性</span>
+          <span class="chip think"><span class="rk">3</span>着想</span>
+          <span class="chip think"><span class="rk">4</span>戦略性</span>
+          <span class="chip rela"><span class="rk">5</span>個別化</span>
+        </div>
+        <div class="ai-guess"><b>🤖 AIとの付き合い方予想：</b>新しいAIやツールを片っ端から試して、お気に入りのAIを「自分専用カスタム相棒」に育てていそう！</div>
+      </div>
+    </article>
+
+    <!-- かずまるさん -->
+    <article class="member" id="m-kazumaru" style="--mc:var(--exec);--mbg:#F3EEFA">
+      <div class="member-visual">
+        <img src="img/tachie_kazumaru.webp" alt="かずまるさんの立ち絵">
+      </div>
+      <div>
+        <span class="role-tag">実行力 6個・戦略0（上位10中）</span>
+        <div class="member-name">🦊 かずまるさん</div>
+        <div class="member-catch">整えて、確かめて、みんなを守る「安心と仕組みの守護神」</div>
+        <p class="member-desc">全員が迷わない標準ルールや段取りを整え（公平性2位・規律性3位）、危ない落とし穴を事前にチェック（慎重さ4位）。調和性1位で、チームの安心感の土台をつくる頼れる存在！</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>上位10のバランス</span><span>実行6 / 関係4（戦略0）</span></div>
+          <div class="dmbar">
+            <span class="exec" style="flex:6">実行 6</span>
+            <span class="rela" style="flex:4">関係 4</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip rela"><span class="rk">1</span>調和性</span>
+          <span class="chip exec"><span class="rk">2</span>公平性</span>
+          <span class="chip exec"><span class="rk">3</span>規律性</span>
+          <span class="chip exec"><span class="rk">4</span>慎重さ</span>
+          <span class="chip exec"><span class="rk">5</span>アレンジ</span>
+        </div>
+        <div class="ai-guess"><b>🤖 AIとの付き合い方予想：</b>AIへの頼み方をきれいな「型」にして、出てきた答えもウラ取りしてから確実に活かす堅実派かも！</div>
+      </div>
+    </article>
+
+    <!-- なるさん -->
+    <article class="member" id="m-naru" style="--mc:var(--infl);--mbg:#FEF4E6">
+      <div class="member-visual">
+        <img src="img/tachie_naru.webp" alt="なるさんの立ち絵">
+      </div>
+      <div>
+        <span class="role-tag">影響力 4個＋実行力 2個（上位10中）</span>
+        <div class="member-name">🍶 なるさん</div>
+        <div class="member-catch">決めて、語って、走りきる「熱量とゴールの切り込み隊長」</div>
+        <p class="member-desc">言葉にして伝え（コミュニケーション2位）、一番を目指して（競争性3位）、ゴールを決めてやり遂げる（達成欲5位・目標志向6位・活発性8位）。しかも1位は「調和性」だから、熱くてもやさしい！</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>上位10のバランス</span><span>影響4 / 実行2 / 関係2 / 戦略2</span></div>
+          <div class="dmbar">
+            <span class="infl" style="flex:4">影響 4</span>
+            <span class="exec" style="flex:2">実行 2</span>
+            <span class="rela" style="flex:2">関係 2</span>
+            <span class="think" style="flex:2">戦略 2</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip rela"><span class="rk">1</span>調和性</span>
+          <span class="chip infl"><span class="rk">2</span>コミュニケーション</span>
+          <span class="chip infl"><span class="rk">3</span>競争性</span>
+          <span class="chip infl"><span class="rk">4</span>最上志向</span>
+          <span class="chip exec"><span class="rk">5</span>達成欲</span>
+        </div>
+        <div class="ai-guess"><b>🤖 AIとの付き合い方予想：</b>「今日はこれを仕上げる！」とゴールを決めてAIを開き、スピーディに壁打ちして形にしていそう！</div>
+      </div>
+    </article>
+
+    <!-- ますまるさん -->
+    <article class="member" id="m-masumaru" style="--mc:var(--rela);--mbg:#EAF3FE">
+      <div class="member-visual">
+        <img src="img/tachie_masumaru.webp" alt="ますまるさんの立ち絵">
+      </div>
+      <div>
+        <span class="role-tag">人間関係構築力 7個・実行0（上位10中）</span>
+        <div class="member-name">💻 ますまるさん</div>
+        <div class="member-catch">流れに乗って、ご縁を楽しむ「愛されムードメーカー」</div>
+        <p class="member-desc">上位10のうち7つが人間関係構築力！親密性2位・ポジティブ3位・適応性5位・運命思考6位で、その場の空気やハプニングも笑顔で楽しさに変える天才。1位の「最上志向」で妥協なく磨く一面も！</p>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>上位10のバランス</span><span>関係7 / 影響2 / 戦略1（実行0）</span></div>
+          <div class="dmbar">
+            <span class="rela" style="flex:7">関係 7</span>
+            <span class="infl" style="flex:2">影響 2</span>
+            <span class="think" style="flex:1">1</span>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip infl"><span class="rk">1</span>最上志向</span>
+          <span class="chip rela"><span class="rk">2</span>親密性</span>
+          <span class="chip rela"><span class="rk">3</span>ポジティブ</span>
+          <span class="chip think"><span class="rk">4</span>学習欲</span>
+          <span class="chip rela"><span class="rk">5</span>適応性</span>
+        </div>
+        <div class="ai-guess"><b>🤖 AIとの付き合い方予想：</b>「今日ね、こんなことがあって〜」と友だちみたいに話しかけて、会話の流れから思いがけない名案を引き出していそう！</div>
+      </div>
+    </article>
+
+    <!-- MCおけもん -->
+    <article class="member mc-card" id="m-okemon" style="--mc:var(--ink);--mbg:#FFF2B8">
+      <div class="member-visual">
+        <img src="img/tachie_okemon.webp" alt="おけもん（MC）の立ち絵">
+      </div>
+      <div>
+        <span class="role-tag">MC ｜ 4人の通訳＆ハブ役</span>
+        <div class="member-name">🦫 おけもん</div>
+        <div class="member-catch">みんなの声を聞いてつなぐ、認定コーチMC</div>
+        <p class="member-desc">かずまる・なるの「調和性1位」、くま・ますまるの「親密性」、なる・ますまるの「最上志向」をぜんぶ上位5に持つ奇跡のハブ！ちなみに「慎重さ34位」で、かずまるさん（4位）とは真逆です（笑）。</p>
+        <div class="chips">
+          <span class="chip rela"><span class="rk">1</span>調和性</span>
+          <span class="chip rela"><span class="rk">2</span>共感性</span>
+          <span class="chip exec"><span class="rk">3</span>アレンジ</span>
+          <span class="chip rela"><span class="rk">4</span>親密性</span>
+          <span class="chip infl"><span class="rk">5</span>最上志向</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- 3. 正反対ペア徹底解剖＆相性マップ -->
+<section id="sec-vs">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>正反対ペアと相性</h2>
+  </div>
+  <p>じつはこの4人、Gallup公式データでも<b>「同じ人が両方持つことはめったにない！」</b>とされる超レアな正反対ペアが2組そろうように組まれています。数字で比べると鳥肌モノです👇</p>
+
+  <!-- VS 1: くま × かずまる -->
+  <article class="vs-card">
+    <span class="vs-badge">🔥 正反対ペア ①</span>
+    <h3 class="vs-title">🐻 くまさん × 🦊 かずまるさん<br>「ひろげる冒険家」×「ととのえる守護神」</h3>
+    <p class="vs-sub">戦略的思考力 5 vs 0 ／ 実行力 2 vs 6。考え方のスタート地点がまったく逆！</p>
+
+    <div class="vs-stage">
+      <div class="vs-side">
+        <img src="img/tachie_kuma.webp" alt="くまさん">
+        <b>くまさん</b>
+        <span>枠をこえて<br>アイデアを広げる！</span>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-side">
+        <img src="img/tachie_kazumaru.webp" alt="かずまるさん">
+        <b>かずまるさん</b>
+        <span>ルールと段取りで<br>安心をつくる！</span>
+      </div>
+    </div>
+
+    <div class="rare-callout">
+      <b>📊 Gallup公式データで見る「0.5%の真逆」</b><br>
+      <b>着想</b>を持つ人が<b>規律性</b>もTop5に持つ確率は、なんと<b>わずか 0.5%</b>（公式の珍しい組み合わせ第1位）！<br>
+      くまさんは着想が<b>3位</b>、かずまるさんは規律性が<b>3位</b>で着想が<b>34位（最下位）</b>。「一人ずつカスタムしたい（個別化）」と「みんな同じルールで（公平性）」もきれいに両端です！
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head">
+        <span>34資質の中のポジション比較</span>
+        <div class="legend"><span class="leg-a">● くま</span><span class="leg-b">● かずまる</span></div>
+      </div>
+      <div class="axis-lbl"><div></div><div></div><div class="ax"><span>◀ 1位（強い）</span><span>34位 ▶</span></div><div></div></div>
+      <div class="srow"><div class="sname">着想</div><div class="sval a">3位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:6.1%"></span><span class="dot db" style="left:100%"></span></div><div class="sval b">34位</div></div>
+      <div class="srow"><div class="sname">規律性</div><div class="sval a">11位〜</div><div class="track"><span class="midline"></span><span class="rng da" style="left:30.3%"></span><span class="dot db" style="left:6.1%"></span></div><div class="sval b">3位</div></div>
+      <div class="srow"><div class="sname">個別化</div><div class="sval a">5位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:12.1%"></span><span class="dot db" style="left:93.9%"></span></div><div class="sval b">32位</div></div>
+      <div class="srow"><div class="sname">公平性</div><div class="sval a">11位〜</div><div class="track"><span class="midline"></span><span class="rng da" style="left:30.3%"></span><span class="dot db" style="left:3.0%"></span></div><div class="sval b">2位</div></div>
+      <div class="srow"><div class="sname">未来志向</div><div class="sval a">6位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:15.2%"></span><span class="dot db" style="left:87.9%"></span></div><div class="sval b">30位</div></div>
+      <div class="srow"><div class="sname">収集心</div><div class="sval a">1位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:0%"></span><span class="dot db" style="left:72.7%"></span></div><div class="sval b">25位</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--sub);margin-top:6px">※くまさんは上位10資質までの公開のため、11位以下は帯で表示しています。</p>
+
+    <div class="chem-grid">
+      <div class="chem diff">
+        <h4>⚡ すれ違いやすいポイント</h4>
+        くまさんが「こんな面白いAI出たよ！とりあえず試そう！」と広げたとき、かずまるさんは「手順や安全性は大丈夫かな？」と立ち止まりたくなるかも。
+      </div>
+      <div class="chem same">
+        <h4>🤝 じつは息ぴったりの相性！</h4>
+        なんと2人とも<b>「信念」がピタリ 8位</b>で一致！大事にしたい価値観の軸が同じだから、<b>「くまさんが0→1の種を見つけ、かずまるさんが誰でも使える仕組みにする」</b>という見事なアクセル×ブレーキ相性です！
+      </div>
+    </div>
+  </article>
+
+  <!-- VS 2: なる × ますまる -->
+  <article class="vs-card">
+    <span class="vs-badge">🔥 正反対ペア ②</span>
+    <h3 class="vs-title">🍶 なるさん × 💻 ますまるさん<br>「決めて走りきる隊長」×「流れに乗るムードメーカー」</h3>
+    <p class="vs-sub">影響力 4＋実行 2 vs 人間関係構築力 7（実行0）。進み方のリズムが真逆！</p>
+
+    <div class="vs-stage">
+      <div class="vs-side">
+        <img src="img/tachie_naru.webp" alt="なるさん">
+        <b>なるさん</b>
+        <span>ゴールを決めて<br>まっすぐ走りきる！</span>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-side">
+        <img src="img/tachie_masumaru.webp" alt="ますまるさん">
+        <b>ますまるさん</b>
+        <span>いまこの瞬間の<br>流れを楽しむ！</span>
+      </div>
+    </div>
+
+    <div class="rare-callout">
+      <b>📊 Gallup公式データで見る「1.2%の真逆」</b><br>
+      <b>適応性</b>と<b>目標志向</b>を両方Top5に持つ確率は<b>わずか 1.2%</b>！<br>
+      言葉でグイッと伝える<b>コミュニケーション（2位 vs 31位）</b>、1番を狙う<b>競争性（3位 vs 30位）</b>、1対1で深くつながる<b>親密性（26位 vs 2位）</b>、ご縁を感じる<b>運命思考（33位 vs 6位）</b>まで見事に真っ向逆です！
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-head">
+        <span>34資質の中のポジション比較</span>
+        <div class="legend"><span class="leg-a">● なる</span><span class="leg-b">● ますまる</span></div>
+      </div>
+      <div class="axis-lbl"><div></div><div></div><div class="ax"><span>◀ 1位（強い）</span><span>34位 ▶</span></div><div></div></div>
+      <div class="srow"><div class="sname">目標志向</div><div class="sval a">6位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:15.2%"></span><span class="dot db" style="left:66.7%"></span></div><div class="sval b">23位</div></div>
+      <div class="srow"><div class="sname">適応性</div><div class="sval a">21位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:60.6%"></span><span class="dot db" style="left:12.1%"></span></div><div class="sval b">5位</div></div>
+      <div class="srow"><div class="sname">コミュニケーション</div><div class="sval a">2位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:3.0%"></span><span class="dot db" style="left:90.9%"></span></div><div class="sval b">31位</div></div>
+      <div class="srow"><div class="sname">競争性</div><div class="sval a">3位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:6.1%"></span><span class="dot db" style="left:87.9%"></span></div><div class="sval b">30位</div></div>
+      <div class="srow"><div class="sname">親密性</div><div class="sval a">26位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:75.8%"></span><span class="dot db" style="left:3.0%"></span></div><div class="sval b">2位</div></div>
+      <div class="srow"><div class="sname">運命思考</div><div class="sval a">33位</div><div class="track"><span class="midline"></span><span class="dot da" style="left:97.0%"></span><span class="dot db" style="left:15.2%"></span></div><div class="sval b">6位</div></div>
+    </div>
+
+    <div class="chem-grid">
+      <div class="chem diff">
+        <h4>⚡ すれ違いやすいポイント</h4>
+        なるさんが「まずゴールと期限を決めて走ろう！」と旗を立てたとき、ますまるさんは「その場の流れで面白い方へ寄り道してもいいじゃん♪」と感じるかも。
+      </div>
+      <div class="chem same">
+        <h4>🤝 じつは息ピッタリの相性！</h4>
+        なんと<b>最上志向（4位・1位）・ポジティブ（7位・3位）・学習欲（9位・4位）</b>の3つが2人とも上位10！<b>「もっと良くしたい！楽しい！」という目的地は同じで、登るルートだけが違う名コンビ</b>です！
+      </div>
+    </div>
+  </article>
+
+  <!-- 斜めの相性も面白い！ -->
+  <h3 style="margin-top:28px">✨ まだまだある！4人の「斜めの相性」</h3>
+  <div class="cross-grid">
+    <div class="cross">
+      <span class="tag-mini">相棒タイプ親友コンビ</span>
+      <div class="cross-top">
+        <img src="img/15.jpg" alt="くまさん">
+        <img src="img/13.jpg" alt="ますまるさん">
+        <b>くま × ますまる</b>
+      </div>
+      <p>なんと2人とも<b>親密性 2位</b>！個別化・ポジティブ・学習欲も共通で、「お気に入りのAIとじっくり仲良くなる」感覚がいちばん近そう！</p>
+    </div>
+    <div class="cross">
+      <span class="tag-mini">平和1位なのに速度が逆！</span>
+      <div class="cross-top">
+        <img src="img/04.jpg" alt="かずまるさん">
+        <img src="img/01.jpg" alt="なるさん">
+        <b>かずまる × なる</b>
+      </div>
+      <p>2人とも<b>調和性 1位</b>の平和主義！なのに<b>慎重さ（4位 vs 28位）× 活発性（33位 vs 8位）</b>が真っ向逆。「まず確かめたい」vs「まず動きたい」！</p>
+    </div>
+    <div class="cross">
+      <span class="tag-mini">ルール派 vs ひとりずつ派</span>
+      <div class="cross-top">
+        <img src="img/04.jpg" alt="かずまるさん">
+        <img src="img/13.jpg" alt="ますまるさん">
+        <b>かずまる × ますまる</b>
+      </div>
+      <p><b>公平性（2位 vs 34位）</b>・<b>個別化（32位 vs 7位）</b>・<b>実行力（6 vs 0）</b>で真逆。でも<b>成長促進（6位・8位）</b>と<b>共感性（10位・9位）</b>が近くて、人の応援では心がつながる！</p>
+    </div>
+    <div class="cross" style="background:var(--y-soft)">
+      <span class="tag-mini">4人全員のあったかい共通点</span>
+      <div class="cross-top">
+        <img src="img/16.jpg" alt="おけもん">
+        <b>ダメ出しより「いい所を見る」4人</b>
+      </div>
+      <p>実は4人とも（MCおけもんも！）問題探しをする<b>回復志向</b>が下位寄り。だから正反対でもケンカにならず、<b>「そういうやり方もあるんだ！」と笑い合える</b>のが今夜のいちばんの魅力です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 今夜の2大トークテーマ（インタラクティブ） -->
+<section id="sec-quiz">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>今夜の2大トーク</h2>
+  </div>
+  <p>今夜は、だれでもわかる「旅行」の話からスタートして、同じ違いが「AIとの付き合い方」にも出るのかを答え合わせします！下のボタンを押すと、あなたのプチタイプが出ます👇</p>
+
+  <!-- 問い1 -->
+  <div class="quiz" id="q1">
+    <span class="quiz-kicker">問い ① ｜ 旅行の決め方</span>
+    <h3>旅行に行くとき、どうやって決めてる？</h3>
+    <div class="opts cols3">
+      <button type="button" class="opt-btn" data-q="1" data-a="A"><i>A</i>ぜんぶ決めてから出発する</button>
+      <button type="button" class="opt-btn" data-q="1" data-a="B"><i>B</i>行ってからその場で決める</button>
+      <button type="button" class="opt-btn" data-q="1" data-a="C"><i>C</i>みんなの様子を見て決めたり、任せたり</button>
+    </div>
+    <div class="quiz-result" id="res1">
+      👆 気になるボタンをタップしてみてね！（当日のチャットでも A・B・C で教えてね！）
+    </div>
+  </div>
+
+  <!-- 問い2 -->
+  <div class="quiz" id="q2">
+    <span class="quiz-kicker">問い ② ｜ AIとの距離感</span>
+    <h3>AIとは、どんなふうに付き合いたい？</h3>
+    <div class="opts cols2">
+      <button type="button" class="opt-btn" data-q="2" data-a="A"><i>A</i>友だちみたいに話しかけたい</button>
+      <button type="button" class="opt-btn" data-q="2" data-a="B"><i>B</i>道具として、やることをやってくれたらいい</button>
+    </div>
+    <div class="quiz-result" id="res2">
+      👆 あなたはどっち派？タップすると、今夜の4人の中で近いタイプがわかります！
+    </div>
+  </div>
+</section>
+
+<!-- 5. ことば辞典 -->
+<section id="sec-dict">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>ことば辞典</h2>
+  </div>
+  <p><span class="aitag">AI</span> は「AIだとこう使っていそう」という予想です。当たっているかは今夜のお楽しみ！</p>
+
+  <div class="filters" role="group" aria-label="グループで絞り込む">
+    <button type="button" class="fbtn on" data-f="all">すべて（15）</button>
+    <button type="button" class="fbtn" data-f="exec">実行力</button>
+    <button type="button" class="fbtn" data-f="infl">影響力</button>
+    <button type="button" class="fbtn" data-f="rela">人間関係構築力</button>
+    <button type="button" class="fbtn" data-f="think">戦略的思考力</button>
+  </div>
+
+  <div class="words" id="word-list">
+    <div class="word think" data-d="think"><h4>収集心<small>戦略的思考力</small></h4><p>情報や「おもしろいもの」を、つい集めてしまう。</p><p class="ai"><span class="aitag">AI</span>調べものや新しいAI集めが大好きかも？</p></div>
+    <div class="word think" data-d="think"><h4>着想<small>戦略的思考力</small></h4><p>ばらばらのものをつないで、新しい案がぽんと出る。</p><p class="ai"><span class="aitag">AI</span>AIと雑談しながらアイデアを広げるかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>規律性<small>実行力</small></h4><p>手順や段取りが決まっていると落ち着く。</p><p class="ai"><span class="aitag">AI</span>AIへの頼み方を「型」にしているかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>慎重さ<small>実行力</small></h4><p>動く前に、リスクをひととおり確かめたい。</p><p class="ai"><span class="aitag">AI</span>AIの答えをうのみにせず確かめるかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>公平性<small>実行力</small></h4><p>みんなに同じルール、がしっくりくる。</p><p class="ai"><span class="aitag">AI</span>誰が使っても同じ結果になる形を作るかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>目標志向<small>実行力</small></h4><p>ゴールを決めて、まっすぐ進みたい。</p><p class="ai"><span class="aitag">AI</span>「今日はこれを仕上げる」と決めてから開くかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>達成欲<small>実行力</small></h4><p>毎日なにかをやり遂げたい。</p><p class="ai"><span class="aitag">AI</span>AIで「できた！」の数を増やしているかも？</p></div>
+    <div class="word exec" data-d="exec"><h4>アレンジ<small>実行力</small></h4><p>たくさんの物ごとを、いちばんいい形に組みかえる。</p><p class="ai"><span class="aitag">AI</span>いくつものAIを組み合わせて動かすかも？</p></div>
+    <div class="word infl" data-d="infl"><h4>コミュニケーション<small>影響力</small></h4><p>考えを言葉にして伝えるのが好き。</p><p class="ai"><span class="aitag">AI</span>AIと声でおしゃべりして整理するかも？</p></div>
+    <div class="word infl" data-d="infl"><h4>最上志向<small>影響力</small></h4><p>いいものを、もっとよくしたい。</p><p class="ai"><span class="aitag">AI</span>AIの答えを何度もみがき直すかも？</p></div>
+    <div class="word rela" data-d="rela"><h4>調和性<small>人間関係構築力</small></h4><p>ぶつかるより、重なるところを探したい。</p><p class="ai"><span class="aitag">AI</span>AIに意見のまとめ役を頼むかも？</p></div>
+    <div class="word rela" data-d="rela"><h4>適応性<small>人間関係構築力</small></h4><p>「いま、この瞬間」に合わせて動ける。</p><p class="ai"><span class="aitag">AI</span>その場の流れでAIに聞き、行き先を変えるかも？</p></div>
+    <div class="word rela" data-d="rela"><h4>ポジティブ<small>人間関係構築力</small></h4><p>楽しさを見つけて、場を明るくする。</p><p class="ai"><span class="aitag">AI</span>AIを遊び相手にもしているかも？</p></div>
+    <div class="word rela" data-d="rela"><h4>親密性<small>人間関係構築力</small></h4><p>少ない相手と、深くつきあいたい。</p><p class="ai"><span class="aitag">AI</span>お気に入りのAIをひとつ育てているかも？</p></div>
+    <div class="word rela" data-d="rela"><h4>共感性<small>人間関係構築力</small></h4><p>まわりの人の気持ちを、自分のことのように感じる。</p><p class="ai"><span class="aitag">AI</span>AIにも「ありがとう」と声をかけているかも？</p></div>
+  </div>
+</section>
+
+<!-- 6. 当日の楽しみ方 -->
+<section id="sec-enjoy">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>当日の楽しみ方</h2>
+  </div>
+  <ul class="steps-list">
+    <li><span class="n">1</span>「わたしは4人の中でだれに近いかも？」と思いながら聞く</li>
+    <li><span class="n">2</span>oViceのチャットで A・B・C やツッコミ・感想をどんどん送る</li>
+    <li><span class="n">3</span>終わったら <span style="color:var(--blue)">#AIブース座談会</span> で感想をつぶやく！</li>
+  </ul>
+
+  <div class="qr-grid">
+    <div class="qr-card">
+      <img src="img/qr_koryu.png" alt="AIブース交流チャットのQRコード">
+      <div>
+        <b>AIブース交流チャット</b>
+        <small>メンバーの自己紹介リレーが毎日つづいています！座談会のお知らせもここ。</small>
+      </div>
+    </div>
+    <div class="qr-card">
+      <img src="img/qr_tsubuyaki.png" alt="#AIブース座談会 つぶやき検索のQRコード">
+      <div>
+        <b>#AIブース座談会</b>
+        <small>みんなの感想や気づきをのぞいたり、自分のつぶやきもぜひ！</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">今夜 12/14（月）21:00<br>oVice 12F「夏」でお待ちしています！</div>
+    <img class="f-neko" src="img/neko_thanks.png" alt="みらいねこ">
+    <small>資質の説明は、AIブースのメンバーが自分たちの言葉で書いたものです。<br>正式な診断は Gallup社の「クリフトンストレングス（旧ストレングスファインダー）」です。<br>希少ペアの確率（着想×規律性 0.5%・適応性×目標志向 1.2%）は Gallup公式の珍しい組み合わせデータに基づいています。</small>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js-ready");
+const R1 = {
+  A: "<b>段取り安心タイプ！</b> 規律性（3位）の<b>かずまるさん</b>や、目標志向（6位）の<b>なるさん</b>に近いかも！AIも「目的や手順を決めて使う」と気持ちいいタイプかもしれません✨",
+  B: "<b>ひらめき＆流れタイプ！</b> 適応性（5位）の<b>ますまるさん</b>や、着想（3位）の<b>くまさん</b>に近いかも！AIと雑談しながら思わぬ方向へ広げるのが楽しいタイプかもしれません✨",
+  C: "<b>空気よみ＆調整タイプ！</b> 調和性1位の<b>かずまるさん・なるさん・おけもん</b>と共通する感覚かも！状況に合わせてAIを使い分けるのが上手なタイプかもしれません✨"
+};
+const R2 = {
+  A: "<b>相棒・友だちタイプ！</b> 「親密性」が2位の<b>くまさん・ますまるさん</b>、4位の<b>おけもん</b>に近いかも！お気に入りのAIに話しかけて育てていくのが合いそう✨",
+  B: "<b>頼れる道具・プロツールタイプ！</b> 「親密性」がまんなか〜下の<b>かずまるさん（17位）・なるさん（26位）</b>に近いかも！ほしい結果をサクッと引き出す使い方が合いそう✨"
+};
+document.querySelectorAll(".opt-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const q = btn.dataset.q, a = btn.dataset.a;
+    document.querySelectorAll(`.opt-btn[data-q="${q}"]`).forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const box = document.getElementById("res" + q);
+    box.innerHTML = (q === "1" ? R1[a] : R2[a]) + "<br><small style='color:#5F5F66'>※ほんとうに4人もそうなのか、今夜の答え合わせをお楽しみに！</small>";
+  });
+});
+
+document.querySelectorAll(".fbtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.f;
+    document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    document.querySelectorAll("#word-list .word").forEach(w => {
+      w.classList.toggle("hidden", f !== "all" && w.dataset.d !== f);
+    });
+  });
+});
+</script>
+</body>
+</html>
