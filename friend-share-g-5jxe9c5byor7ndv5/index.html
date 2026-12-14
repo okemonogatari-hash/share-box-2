@@ -117,15 +117,19 @@
   #sA .cards div{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:30px 44px;font-size:44px;font-weight:900;line-height:1.4}
   #sA .cards small{display:block;font-size:30px;font-weight:700;color:var(--sub);margin-top:6px}
   #sA .cat{right:60px;width:400px}
-  /* 自己紹介＋資質 */
-  #s4 .row{top:210px;gap:42px;align-items:flex-end}
-  #s4 .p{width:390px}
-  #s4 .p img.tachie{height:285px;width:auto;max-width:240px;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.15))}
-  #s4 .p .dompill{display:inline-block;margin-top:12px;color:#fff;font-size:26px;font-weight:900;padding:4px 20px;border-radius:999px}
-  #s4 .p b{font-size:48px;margin-top:8px}
-  #s4 .tags{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
-  .tag{display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:5px 24px;font-size:30px;font-weight:900;white-space:nowrap}
-  #s4 .foot{bottom:44px}
+  /* 自己紹介＋資質（TOP5・4領域カラー） */
+  #s4 .h small{font-size:34px;font-weight:900;background:#fff;border:4px solid var(--ink);border-radius:999px;padding:6px 24px;margin-left:10px}
+  #s4 .row{top:186px;gap:34px;align-items:flex-start}
+  #s4 .p{width:410px;background:rgba(255,255,255,.55);border:4px solid var(--ink);border-radius:32px;padding:16px 20px 20px}
+  #s4 .p img.tachie{height:215px;width:auto;max-width:190px;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+  #s4 .p b{font-size:42px;margin-top:6px;line-height:1.2}
+  #s4 .tags{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:12px}
+  .tag{display:flex;align-items:center;gap:12px;background:#fff;border:4px solid var(--tc,var(--ink));border-radius:999px;padding:4px 18px 4px 8px;font-size:27px;font-weight:900;white-space:nowrap;color:var(--ink)}
+  .tag i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--tc,var(--ink));color:#fff;font-style:normal;font-size:21px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+  .t-exec{--tc:#7B4FB5} .t-infl{--tc:#D97B12} .t-rela{--tc:#2470CC} .t-think{--tc:#228B5B}
+  #s4 .foot{bottom:32px}
+  #s4 .foot span{padding:10px 32px 10px 14px;font-size:40px}
+  #s4 .foot span .num{width:54px;height:54px;font-size:30px}
 
   /* 正反対バトル①② */
   .battle .h{top:54px;font-size:76px}
@@ -290,12 +294,52 @@
 
   <!-- 5 自己紹介＋資質 -->
   <section class="s yel" id="s4">
-    <div class="h"><span class="num">2</span>自己紹介と、わたしの資質</div>
+    <div class="h"><span class="num">2</span>自己紹介と、わたしの資質<small>上位5つ（TOP5）</small></div>
     <div class="row">
-      <div class="p"><img class="tachie" src="img/tachie_kuma.webp" alt="くまさん"><span class="dompill" style="background:#228B5B">戦略的思考 5</span><b>くまさん</b><div class="tags"><span class="tag">収集心</span><span class="tag">親密性</span><span class="tag">着想</span></div></div>
-      <div class="p"><img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん"><span class="dompill" style="background:#7B4FB5">実行力 6</span><b>かずまるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">公平性</span><span class="tag">規律性</span></div></div>
-      <div class="p"><img class="tachie" src="img/tachie_naru.webp" alt="なるさん"><span class="dompill" style="background:#D97B12">影響力 4</span><b>なるさん</b><div class="tags"><span class="tag">調和性</span><span class="tag">コミュニケーション</span><span class="tag">競争性</span></div></div>
-      <div class="p"><img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん"><span class="dompill" style="background:#2470CC">人間関係 7</span><b>ますまるさん</b><div class="tags"><span class="tag">最上志向</span><span class="tag">親密性</span><span class="tag">ポジティブ</span></div></div>
+      <div class="p">
+        <img class="tachie" src="img/tachie_kuma.webp" alt="くまさん">
+        <b>くまさん</b>
+        <div class="tags">
+          <span class="tag t-think"><i>1</i>収集心</span>
+          <span class="tag t-rela"><i>2</i>親密性</span>
+          <span class="tag t-think"><i>3</i>着想</span>
+          <span class="tag t-think"><i>4</i>戦略性</span>
+          <span class="tag t-rela"><i>5</i>個別化</span>
+        </div>
+      </div>
+      <div class="p">
+        <img class="tachie" src="img/tachie_kazumaru.webp" alt="かずまるさん">
+        <b>かずまるさん</b>
+        <div class="tags">
+          <span class="tag t-rela"><i>1</i>調和性</span>
+          <span class="tag t-exec"><i>2</i>公平性</span>
+          <span class="tag t-exec"><i>3</i>規律性</span>
+          <span class="tag t-exec"><i>4</i>慎重さ</span>
+          <span class="tag t-exec"><i>5</i>アレンジ</span>
+        </div>
+      </div>
+      <div class="p">
+        <img class="tachie" src="img/tachie_naru.webp" alt="なるさん">
+        <b>なるさん</b>
+        <div class="tags">
+          <span class="tag t-rela"><i>1</i>調和性</span>
+          <span class="tag t-infl"><i>2</i>コミュニケーション</span>
+          <span class="tag t-infl"><i>3</i>競争性</span>
+          <span class="tag t-infl"><i>4</i>最上志向</span>
+          <span class="tag t-exec"><i>5</i>達成欲</span>
+        </div>
+      </div>
+      <div class="p">
+        <img class="tachie" src="img/tachie_masumaru.webp" alt="ますまるさん">
+        <b>ますまるさん</b>
+        <div class="tags">
+          <span class="tag t-infl"><i>1</i>最上志向</span>
+          <span class="tag t-rela"><i>2</i>親密性</span>
+          <span class="tag t-rela"><i>3</i>ポジティブ</span>
+          <span class="tag t-think"><i>4</i>学習欲</span>
+          <span class="tag t-rela"><i>5</i>適応性</span>
+        </div>
+      </div>
     </div>
     <div class="foot"><em class="lab" style="font-style:normal">1人ずつ</em><span><i class="num" style="font-style:normal">1</i>お名前</span><span><i class="num" style="font-style:normal">2</i>ふだんやっていること</span><span><i class="num" style="font-style:normal">3</i>資質「あるある」</span></div>
     <div class="no">5</div>
