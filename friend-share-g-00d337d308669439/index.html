@@ -12,6 +12,8 @@ a{color:#894124;text-underline-offset:4px}.frame{width:min(1080px,93%);margin:22
 .duoStory .featureTop{background:linear-gradient(115deg,#e0f4e9,#fff8e9 46%,#ffe6e5)}.duoHero{display:flex;align-items:center;justify-content:center;gap:5%;margin:12px auto 22px}.duoHero a{display:grid;justify-items:center;color:#533329;text-decoration:none;font-size:clamp(15px,3.4vw,21px);width:min(42%,190px)}.duoHero img{width:100%;mix-blend-mode:multiply}.duoHero span{background:#fff;color:#794982;font-size:14px;border-radius:20px;padding:4px 10px;margin-top:5px}.duoHero b{color:#ab6041;font-size:26px}.duoStory .duoNote{font-size:14px;color:#755042;text-align:center}.duoStory .duoIntro{font-size:17px}.broadcast blockquote{margin:16px 0 4px;background:#fff4d8;border-radius:15px;padding:14px;color:#873c24;font-weight:bold}.duoStory .relay{background:#fff6dc}.voice img{float:right;mix-blend-mode:multiply;width:24%;max-width:135px}.duoStory .featureTop h1{font-size:clamp(19px,5.4vw,39px)}.duoStory .duet small{display:block;letter-spacing:0}.duoStory .common .friend{flex:1}.duoStory .featureTop>b{display:block}.duoStory .paper h2{text-align:left;margin-top:8px}.duoStory p{text-wrap:pretty}
 
 .duoStory .featureTop>b{text-wrap:balance;font-size:clamp(14px,3.7vw,17px)}
+.about h3{font-size:18px;margin:0 0 8px}.about dl{margin:14px 0 26px;display:grid;gap:12px}.about dl div{display:grid;grid-template-columns:8.5em 1fr;gap:14px;border-bottom:1px dashed #ecd2b8;padding-bottom:12px}.about dt{font-weight:700;color:#aa442f}.about dd{margin:0}.aboutVoice{margin-bottom:26px}.about blockquote{margin:0 0 10px;padding:12px 18px;background:#fff6e3;border-radius:18px}.about cite{display:block;font-style:normal;font-size:13px;color:#805a48}.aboutTwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-bottom:26px}.aboutBox{background:#eef8f1;border-radius:20px;padding:16px 20px}.aboutBox+.aboutBox{background:#edf5fd}.aboutBox ul{margin:0;padding-left:1.2em}.aboutBox li{margin-bottom:6px}.aboutLike{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.aboutLike span{background:#fdeef1;color:#833451;border-radius:99px;padding:4px 14px;font-size:15px}.aboutBooth{background:#fff0d6;border-radius:18px;padding:14px 18px;margin:0 0 18px}.about .read{width:fit-content;margin:auto;padding:9px 22px}.aboutNote{font-size:13px;text-align:center;color:#805a48;margin-bottom:0}
+@media(max-width:600px){.about dl div{grid-template-columns:1fr;gap:2px}.aboutBox{padding:14px 16px}}
 </style>
 <style id="sheet"></style><div id="root"><p class="pending">みんなの本棚を開いています…</p></div>
 <script>
@@ -19,7 +21,7 @@ const root=document.getElementById('root'),sheet=document.getElementById('sheet'
 let key,D,seq=0
 async function load(file){
  if(cache.has(file))return cache.get(file)
- const res=await fetch(file+'.bin'+(file==='library'?'?edition=20261215-duo':''));if(!res.ok)throw Error()
+ const res=await fetch(file+'.bin'+(/^(library|map)$/.test(file)?'?edition=20261215-one':''));if(!res.ok)throw Error()
  const bytes=new Uint8Array(await res.arrayBuffer()),buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
  const text=new TextDecoder().decode(buf);cache.set(file,text);return text
 }
@@ -75,6 +77,20 @@ function archivePage(item){
  scrollTo(0,0)
 }
 
+// 図鑑の「どんな人？」。才能マップの紹介ページにしか無かった話を、立ち絵のある図鑑へまとめた場所。
+const safe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function aboutCard(p){
+ const x=p.about,me=p.k==='okemon',list=(t,a)=>a.length?'<div class="aboutBox"><h3>'+t+'</h3><ul>'+a.map(v=>'<li>'+safe(v)+'</li>').join('')+'</ul></div>':''
+ return '<section id="about" class="about"><small>'+safe(x.doing)+'</small><h2>'+(me?'いま、やっていること':fname(p)+'って、どんな人？')+'</h2>'
+ +'<dl>'+x.now.map(v=>'<div><dt>'+safe(v.label)+'</dt><dd>'+safe(v.text)+'</dd></div>').join('')+'</dl>'
+ +'<div class="aboutVoice"><h3>'+(me?'わたしの言葉':'ご本人の言葉')+'</h3>'+x.voice.map(v=>'<blockquote>'+safe(v.quote)+'<cite>'+safe(v.from)+'より</cite></blockquote>').join('')+'</div>'
+ +'<div class="aboutTwo">'+list('こう頼むと動きやすいかも',x.ask)+list(me?'こんな話、ふってくれたら嬉しい':'こんな話、聞いてみたい',x.talk)+'</div>'
+ +'<h3>好きなもの</h3><p class="aboutLike">'+x.like.map(v=>'<span>'+safe(v)+'</span>').join('')+'</p>'
+ +'<p class="aboutBooth">🎪 '+safe(x.booth)+'</p>'
+ +'<a class="read" href="'+safe(x.url)+'" target="_blank" rel="noopener">リベのプロフィールを見る ↗</a>'
+ +'<p class="aboutNote">リベのプロフィールをもとに、おけもんがまとめました（2026年10月14日時点）。'+(me?'':'頼み方は想像です。ちがうところがあったら教えてね。')+'</p></section>'
+}
+
 function home(team,t){
  const all=D.a,traits=[...new Set(all.flatMap(p=>p.t))].sort((a,b)=>a.localeCompare(b,'ja'))
  if(!traits.includes(t))t='';if(!D.teams[team])team=0
@@ -94,9 +110,7 @@ async function mapView(ticket){
  root.innerHTML='<p class="pending">才能マップを開いています…</p>'
  let map=await load('map')
  if(seq!==ticket)return
- map=map.replace('<span class="sp"></span>', '<a id="openShelf" href="'+location.href.split('#')[0]+base+'" target="_parent">📚 本棚</a><span class="sp"></span>')
- .replace('<div class="acts">','<div class="acts"><a class="btn key" style="background:#8f4131;color:white" target="_parent" href="'+location.href.split('#')[0]+base+'/${P.key}">📚 ${P.key==="yuna"?"絵本を読む":"強みを深掘りする"} →</a>')
- .replace('</head>','<style>@media(max-width:550px){.gnav .inner{gap:2px;justify-content:center}.gnav .inner a{font-size:12px;padding:10px 5px}.gnav .tagline,.gnav .sp{display:none}}</style></head>')
+ map=map.replaceAll('__BASE__',location.href.split('#')[0]+base)
  frameURL=URL.createObjectURL(new Blob([map],{type:'text/html;charset=utf-8'}))
  const f=document.createElement('iframe');f.title='チームの才能マップ';f.style='position:fixed;inset:0;width:100%;height:100%;border:0;background:white';f.src=frameURL
  root.replaceChildren(f);document.title='AIブース｜チームの才能マップ'
@@ -115,7 +129,7 @@ async function show(){
  sheet.textContent=doc.querySelector('style').textContent
  document.title=doc.title
  main.querySelectorAll('a[href^="#"]').forEach(a=>a.href=link(p,a.hash.slice(1)))
- const paths='<div class="path"><a href="'+base+'">📚 16人の本棚</a><a href="' +base+'/map">🗺️ チーム全体</a><a href="'+D.map+'#m/'+p.k+'">🗺️ '+p.n+'の紹介 ↗</a><a href="'+D.map+'">以前のマップ ↗</a></div>'
+ const paths='<div class="path"><a href="'+base+'">📚 16人の本棚</a><a href="'+base+'/map">🗺️ チームの才能マップ</a></div>'
  root.innerHTML=paths;root.append(main)
  if(p.t.length){
  main.querySelectorAll('.cards article').forEach((card,i)=>{
@@ -128,6 +142,7 @@ async function show(){
  main.querySelector('footer').insertAdjacentHTML('beforebegin','<div class="connections"><div class="eyebrow">チームのつながり</div>'+p.teams.map(i=>'<a href="'+filter(i)+'">'+D.teams[i]+'</a><div class="friendbox">'+D.a.filter(q=>q!==p&&q.teams.includes(i)).map(q=>friend(q)).join('')+'</div>').join('')+'</div>')
  root.insertAdjacentHTML('beforeend',paths)
  D.issues.forEach((item,i)=>{if(item.people.includes(id))main.querySelector('section').insertAdjacentHTML('afterend',issueBanner(item,i))})
+ main.querySelector('section').insertAdjacentHTML('afterend',aboutCard(p))
  let dest=part&&document.getElementById(part)
  if(dest)dest.scrollIntoView();else scrollTo(0,0)
 }
