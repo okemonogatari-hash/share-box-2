@@ -8,6 +8,10 @@ a{color:#894124;text-underline-offset:4px}.frame{width:min(1080px,93%);margin:22
 @media(max-width:650px){.comic{grid-template-columns:repeat(2,1fr)}.duet,.choices{grid-template-columns:1fr}.featureLink{padding:12px 8px;font-size:12px}.featureLink strong{font-size:19px}.featureLink>b{display:none}.coverArt{width:28%}.featureLink small{font-size:11px}.common{display:grid;grid-template-columns:1fr 1fr;gap:4px}.common>b{grid-column:1/-1}.common .friend{font-size:12px;padding:4px}.common img{width:28px}.featureLink>span:nth-child(2){flex:1}}
 .recap .choices{grid-template-columns:1fr}.recap .featureTop,.recap .highlight{background:linear-gradient(147deg,#ffefd2,#fff9ec 50%,#d5f0e8)}.recap.ai .featureTop,.recap.ai .highlight{background:linear-gradient(147deg,#ffe0dd,#fff6ee 55%,#eae3ff)}.lineup{display:flex;max-width:430px;margin:20px auto 0;align-items:end}.lineup a{width:25%}.lineup img,.faceLink img{width:100%;mix-blend-mode:multiply;display:block}.recap .listen{display:inline-block;background:#7f3529;color:white;border-radius:28px;padding:7px 15px;font-size:14px;font-weight:700;text-decoration:none;margin-top:10px}.recap .moment{display:grid;grid-template-columns:23% 1fr;gap:5%;align-items:center}.moment .faceLink{font-size:14px;text-align:center;text-decoration:none}.moment h3{font-size:22px}.moment p{margin:0}.recap .pill{font-size:15px;padding:6px 12px}.recap .featureTop>b{display:block}.recap .highlight h2{text-align:left}.recap .featureTop br{display:none}.recap .featureTop .listen{margin-top:16px}.featureLink.group .coverArt{display:grid;grid-template-columns:1fr 1fr;max-width:144px}.featureLink.group img{width:100%}.featureLink.group{background:linear-gradient(120deg,#fff3d9,#fbf1f6)}.issueList{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.issueList .featureLink{flex-direction:column;text-align:center;gap:4px;margin:0;padding:14px;width:100%}.issueList .featureLink .coverArt{display:flex;width:100%;height:85px;align-items:center;justify-content:center;max-width:100%}.issueList .featureLink.group img{width:24%}.issueList .featureLink:not(.group) img{max-width:85px}.issueList .featureLink strong{font-size:19px}.issueList .featureLink>b{display:none}
 @media(max-width:750px){.issueList{grid-template-columns:1fr;gap:9px}.issueList .featureLink{flex-direction:row;text-align:left;gap:10px;padding:10px}.issueList .featureLink .coverArt{width:26%;height:auto}.issueList .featureLink.group .coverArt{display:grid}.issueList .featureLink.group img{width:100%}.issueList .featureLink strong{font-size:17px}.recap .moment{display:block}.moment .faceLink{float:right;width:28%;margin:0 0 5px 8px}.moment .faceLink b{display:none}.moment h3{font-size:19px}.recap .featureTop h1{font-size:clamp(21px,5.3vw,29px)}}
+
+.duoStory .featureTop{background:linear-gradient(115deg,#e0f4e9,#fff8e9 46%,#ffe6e5)}.duoHero{display:flex;align-items:center;justify-content:center;gap:5%;margin:12px auto 22px}.duoHero a{display:grid;justify-items:center;color:#533329;text-decoration:none;font-size:clamp(15px,3.4vw,21px);width:min(42%,190px)}.duoHero img{width:100%;mix-blend-mode:multiply}.duoHero span{background:#fff;color:#794982;font-size:14px;border-radius:20px;padding:4px 10px;margin-top:5px}.duoHero b{color:#ab6041;font-size:26px}.duoStory .duoNote{font-size:14px;color:#755042;text-align:center}.duoStory .duoIntro{font-size:17px}.broadcast blockquote{margin:16px 0 4px;background:#fff4d8;border-radius:15px;padding:14px;color:#873c24;font-weight:bold}.duoStory .relay{background:#fff6dc}.voice img{float:right;mix-blend-mode:multiply;width:24%;max-width:135px}.duoStory .featureTop h1{font-size:clamp(19px,5.4vw,39px)}.duoStory .duet small{display:block;letter-spacing:0}.duoStory .common .friend{flex:1}.duoStory .featureTop>b{display:block}.duoStory .paper h2{text-align:left;margin-top:8px}.duoStory p{text-wrap:pretty}
+
+.duoStory .featureTop>b{text-wrap:balance;font-size:clamp(14px,3.7vw,17px)}
 </style>
 <style id="sheet"></style><div id="root"><p class="pending">みんなの本棚を開いています…</p></div>
 <script>
@@ -15,7 +19,7 @@ const root=document.getElementById('root'),sheet=document.getElementById('sheet'
 let key,D,seq=0
 async function load(file){
  if(cache.has(file))return cache.get(file)
- const res=await fetch(file+'.bin'+(file==='library'?'?edition=20261215-3':''));if(!res.ok)throw Error()
+ const res=await fetch(file+'.bin'+(file==='library'?'?edition=20261215-duo':''));if(!res.ok)throw Error()
  const bytes=new Uint8Array(await res.arrayBuffer()),buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
  const text=new TextDecoder().decode(buf);cache.set(file,text);return text
 }
@@ -31,46 +35,22 @@ function topFive(p,team,t){
 }
 function issueBanner(item,i){
  const people=item.people.map(k=>D.a.find(p=>p.k===k))
- return '<a class="featureLink '+(item.scenes?'group':'')+'" href="'+base+'/special/'+item.id+'"><span class="coverArt">'+people.map(p=>'<img alt="" src="'+p.img+'">').join('')+'</span><span><small>特集　#'+String(i+1).padStart(2,'0')+'　／　'+item.label+'</small><strong>'+item.title+'</strong><span>'+(item.scenes?item.lead:people.map(fname).join(' × '))+'</span></span><b>→</b></a>'
-}
-function drawWinter(i){
- const last=i===4,x=[100,68,59,52,52][i],y=[6,0,1,1,1][i]
- const scarf='<g fill="#e94a47" stroke="#ac302c" stroke-width="2"><path d="M10 0q14 12 29 11l-3 16Q16 26 5 8Z"/><rect x="-22" y="-5" rx="6" width="45" height="12"/><path stroke="#fff2cc" stroke-width="3" d="M29 11l-4 12M35 11l-4 13"/></g>'
- return `<svg role="img" aria-label="${['赤いマフラーで雪道を歩くうさぎ','雪玉を転がすうさぎ','赤いマフラーで雪だるまを作ったうさぎ','マフラーが消えたうさぎと雪だるま','うさぎの赤いマフラーを巻いた雪だるま'][i]}" viewBox="0 0 200 172">
- <rect width="200" height="172" rx="18" fill="${['#d1eaf6','#cfebf7','#cee4f8','#d6e2fd','#ffe3cc'][i]}"/>
- <path d="M0 100Q50 68 110 98T200 90V154Q200 172 182 172H18Q0 172 0 154Z" fill="#fffdfa"/>
- ${[12,36,58,82,112,139,161,184].map((x,j)=>'<circle fill="white" cx="'+x+'" cy="'+(13+(j*37+i*19)%70)+'" r="'+(2+j%3)+'"/>').join('')}
- <g stroke="#699c9a" stroke-linecap="round" stroke-width="4"><path d="M18 101V60M6 89L18 74 31 89M10 72L18 60 26 72M175 94V49M161 80L175 65 189 80M166 62L175 49 184 62"/></g>
- <ellipse cx="100" cy="145" rx="85" ry="8" fill="#dfeef4"/>
- ${i? `<g transform="translate(135 103)" stroke="#91b4cb" stroke-width="2.5" fill="white"><circle cy="10" r="33"/>${i>1?`<circle cy="-32" r="25"/><g fill="#674437" stroke="none"><circle cx="-11" cy="-35" r="2.6"/><circle cx="8" cy="-35" r="2.6"/><circle cy="3" r="3"/><circle cy="17" r="3"/></g><path fill="#f49739" stroke="none" d="M-3 -32l-15 5 16 1Z"/><path d="M-7 -20Q0 ${last?-10:-18} 7 -20" stroke="#674437" fill="none"/><path fill="#477b94" stroke="none" d="M-20 -51l5 -18h30l5 18Z"/>${last?'<g transform="translate(0 -10) scale(1.1)">'+scarf+'</g>':''}`:''}</g>`:''}
- <g transform="translate(${x} ${y}) rotate(${[0,11,-6,4,-7][i]} 0 102)" stroke="#725044" stroke-width="2.7" stroke-linejoin="round" fill="#fffef5">
- <ellipse cx="-13" cy="137" rx="12" ry="7"/><ellipse cx="13" cy="137" rx="12" ry="7"/>
- <rect x="-22" y="95" width="44" height="40" rx="19" fill="#ffcf72"/><ellipse cx="-21" cy="114" rx="7" ry="10"/><ellipse cx="24" cy="109" rx="8" ry="10"/>
- <path d="M-23 63Q-38 19 -20 18Q-9 17 -8 54H7Q7 12 22 18Q34 24 22 63C48 80 30 104 0 104S-47 78 -23 63Z"/>
- <path d="M-19 51l-3 -21M16 51l4 -21" stroke="#ffb3ab" stroke-width="7" stroke-linecap="round"/>
- <g fill="#ffb9af" stroke="none"><ellipse cx="-19" cy="86" rx="7" ry="4"/><ellipse cx="23" cy="86" rx="7" ry="4"/></g>
- ${last?'<path d="M-16 80q5 -9 10 0M8 80q5 -9 10 0" fill="none"/>':'<circle cx="-10" cy="78" r="2.4" fill="#694431"/><circle cx="14" cy="78" r="2.4" fill="#694431"/>'}
- <path d="M-4 87q3 5 6 0q3 5 6 0" fill="none" stroke-linecap="round"/>
- ${i<3?'<g transform="translate(0 103)">'+scarf+'</g>':''}</g>
- ${last?'<path fill="#ec665c" d="M91 52Q64 30 82 27Q90 26 91 35Q100 18 107 31Q111 38 91 52"/>':''}</svg>`
+ return '<a class="featureLink '+(item.scenes?'group':'')+'" href="'+base+'/special/'+item.id+'"><span class="coverArt">'+people.map(p=>'<img alt="" src="'+p.img+'">').join('')+'</span><span><small>特集　#'+String(i+1).padStart(2,'0')+'　／　'+item.label+'</small><strong>'+item.title+'</strong><span>'+(item.lead)+'</span></span><b>→</b></a>'
 }
 function specialPage(item){
  if(!item)return home(0,'')
  if(item.scenes)return archivePage(item)
  const people=item.people.map(k=>D.a.find(p=>p.k===k)),[a,b]=people
  const common=[item.trait,...a.t.filter(t=>t!==item.trait&&b.t.includes(t))].map(t=>'<div class="common"><b>'+t+'</b>'+people.map(p=>friend(p,t)).join('')+'</div>').join('')
- const comic=['雪だ！','ころころ','できた！','あれっ？'].map((s,i)=>'<div>'+drawWinter(i)+'<b>'+(i+1)+'　'+s+'</b></div>').join('')
  const nav='<div class="path"><a href="'+base+'">← みんなの本棚</a><a href="'+base+'/map">🗺️ 才能マップ</a></div>'
  const face=p=>'<a href="'+link(p,'c'+(p.t.indexOf(item.trait)+1))+'"><img class="portrait" src="'+p.img+'" alt="'+fname(p)+'の回復志向を読む"></a>'
+ const host=D.a.find(p=>p.k==='okemon')
+ const hero=people.map(p=>'<a href="'+link(p,'c'+(p.t.indexOf(item.trait)+1))+'"><img src="'+p.img+'" alt=""><strong>'+fname(p)+'</strong><span>回復志向 '+(p.t.indexOf(item.trait)+1)+'位　→</span></a>').join('<b aria-hidden="true">×</b>')
+ const body=item.body.replace('{{face0}}',face(a)).replace('{{face1}}',face(b)).replace('{{common}}',common)
+ .replace('{{clip1}}',playAt(1574,'会場の反応を聴く')).replace('{{clip2}}',playAt(1647,'べちばーさんの話を聴く'))
+ .replace('{{host}}','<a href="'+link(host,'c5')+'"><img src="'+host.img+'" alt="おけもんの最上志向を読む"></a>')
  document.title=item.title+'｜AIブースのコンビ特集'
- root.innerHTML=nav+'<div class="feature"><div class="featureTop"><small>AI BOOTH　✦　コンビ特集 '+String(D.issues.indexOf(item)+1).padStart(2,'0')+'</small><h1>'+item.title+'</h1><b>'+(item.scenes?item.lead:people.map(fname).join(' × '))+'</b><br><span>'+item.label+'</span></div>'+item.body.replace('{{face0}}',face(a)).replace('{{face1}}',face(b)).replace('{{common}}',common).replace('{{comic}}',comic).replace('{{ending}}',drawWinter(4))+'</div>'+nav
- root.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
-  root.querySelectorAll('[data-answer]').forEach(el=>el.setAttribute('aria-pressed',el===btn?'true':'false'))
-  root.querySelector('#reply').textContent=['最初の３枚には、ちゃんと赤いマフラーがあるね。最後の絵を頼んだ言葉を、一緒に見てみよう。','実は親子で描いていて、ひとりは「このままがいい」んだって。何を残しておきたかったのかな？'][btn.dataset.answer]
- })
- root.querySelector('.feature').insertAdjacentHTML('beforeend','<div class="paper"><small>🎙️ この特集のきっかけ　／　12月14日の座談会</small><h3>「えっ、くるみさん高いんや」</h3><p>回復志向が上位にある人を会場で尋ねたとき、おけもんがくるみさんの名前を呼んだ場面です。もう少し先では、べちばーさんの名前も。いいものを作りたい思いは一緒、という話が続きます。</p><div class="pills">'+playAt(1574,'くるみさんの名前が出るところ')+playAt(1647,'いいものを作りたい')+'</div></div>'+issueBanner(D.issues[1],1))
- const reveal=root.querySelector('#reveal')
- if(reveal)reveal.onclick=()=>{const end=root.querySelector('#lastpanel');end.hidden=!end.hidden;reveal.setAttribute('aria-expanded',String(!end.hidden));reveal.textContent=end.hidden?'４コマ目の続きを見る　♡':'もう一度、隠す';if(!end.hidden)end.scrollIntoView({block:'center'})}
+ root.innerHTML=nav+'<div class="feature recap duoStory"><div class="featureTop"><small>AI BOOTH　✦　コンビ特集 01</small><h1>'+item.title+'</h1><div class="duoHero">'+hero+'</div><b>'+item.lead+'</b></div>'+body+issueBanner(D.issues[1],1)+'</div>'+nav
  scrollTo(0,0)
 }
 
