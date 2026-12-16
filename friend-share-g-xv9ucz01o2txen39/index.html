@@ -150,6 +150,54 @@ h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
 .two .card .m9{margin-top:auto}
 .closing{font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(20px,2.6vw,26px);line-height:1.5;margin-top:14px;color:#FFF3C4}
 @media(max-width:1000px){.fort{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.fort .pts{grid-column:1/-1}}
+/* ギミック 2026-12-16 */
+.heroart{cursor:pointer}
+.js-ready .heroart .say{position:absolute;right:14px;bottom:14px;max-width:70%;background:#fff;border:3px solid var(--pink);border-radius:18px 18px 4px 18px;padding:8px 14px;font-weight:900;font-family:"Zen Maru Gothic";font-size:16px;color:var(--ink);opacity:0;transform:translateY(8px) scale(.9);transition:.25s}
+.js-ready .heroart .say.on{opacity:1;transform:none}
+.heroart .tap{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:3px 10px}
+.js-ready .petal{position:absolute;top:-30px;width:16px;height:12px;background:#FFB7C8;border-radius:12px 0 12px 0;pointer-events:none;animation:fall linear infinite;opacity:.85}
+.hero{position:relative;overflow:hidden}
+@keyframes fall{to{transform:translate(60px,900px) rotate(540deg)}}
+.live{background:linear-gradient(90deg,var(--pink),#F08A3C)!important}
+.live .num{color:#fff!important}
+.omi{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#fff,#FFF4F7);border:3px solid var(--gold);border-radius:30px;padding:22px;box-shadow:0 8px 0 var(--gold2)}
+.dial{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto}
+.dial svg{width:100%;height:100%;display:block}
+#needle{transform-origin:200px 200px;transition:transform 2.8s cubic-bezier(.15,.85,.2,1)}
+.spin{display:block;margin:14px auto 0;font:900 18px "Zen Maru Gothic",sans-serif;color:#fff;background:linear-gradient(90deg,var(--pink),#F08A3C);border:0;border-radius:99px;padding:12px 28px;min-height:48px;cursor:pointer;box-shadow:0 5px 0 #B83E5E}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #B83E5E}
+.spin:disabled{opacity:.7}
+.res{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center}
+.res img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 0 var(--pink2)}
+.res .big{font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.2}
+.res .big i{font-style:normal;color:var(--gold);margin-right:6px}
+.res .ln{font-family:"Zen Maru Gothic";font-weight:900;color:var(--pink);font-size:20px;margin:6px 0}
+.res .ac{background:#FFF8E4;border-radius:14px;padding:8px 12px;font-weight:700;font-size:15px}
+.res .hint{color:var(--sub);font-size:14px}
+.res.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.graph svg .pt{cursor:pointer}
+.graph svg .pt:hover circle{stroke-width:5}
+.pulse{animation:pulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.35}}
+.key div{cursor:pointer;transition:transform .15s}
+.key div:hover{transform:translateY(-2px)}
+.key div.sel{outline:3px solid var(--pink);outline-offset:2px}
+.mc.flash{animation:flash 1.4s}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 #E8557A00}30%{box-shadow:0 0 0 8px #E8557A88;transform:translateY(-6px)}}
+.mc.dim{opacity:.35}
+.wig:hover img,.wig:active img{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-2deg) scale(1.03)}75%{transform:rotate(2deg) scale(1.03)}}
+.spark{position:fixed;pointer-events:none;font-size:20px;z-index:50;animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+.party{position:fixed;inset:0;z-index:60;background:#3A2236cc;display:grid;place-items:center;padding:20px}
+.js-ready .party[hidden]{display:none}
+.party div{background:#fff;border-radius:28px;padding:18px;max-width:440px;text-align:center;border:4px solid var(--gold);animation:pop .6s}
+.party img{width:100%;border-radius:20px}
+.party b{display:block;font-family:"Zen Maru Gothic";font-size:26px;color:var(--pink);margin:10px 0 4px}
+.party button{margin-top:10px;font:700 16px "M PLUS Rounded 1c";border:2px solid var(--pink);background:#fff;color:var(--pink);border-radius:99px;padding:8px 22px;min-height:44px;cursor:pointer}
+@media(max-width:760px){.omi{grid-template-columns:1fr}.res{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.js-ready .petal{display:none}#needle{transition:none}.pulse,.mc.flash,.wig:hover img,.res.pop,.spark{animation:none}}
 @media(max-width:900px){.top{grid-template-columns:1fr}.heroart{order:-1;max-width:560px}}
 @media(max-width:600px){.fort{grid-template-columns:1fr}.fort .art{max-width:280px}}
 @media(max-width:900px){.top{grid-template-columns:1fr}.seal{max-width:420px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}.fort{grid-template-columns:1fr}.links{grid-template-columns:1fr}}
@@ -168,20 +216,31 @@ h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
     <p class="lead">金の羅針盤座・命数9の、五星三心でいちばん運気がいい<b>「開運の年」</b>。上品な変わり者が天才と呼ばれる季節を、本の運気グラフと行動ポイントで1年分たどる手帖。</p>
     <div class="tags"><span class="p">金の羅針盤座</span><span class="p">命数9 上品な変わり者</span><span>2026 幸運の年</span><span>2027 開運の年</span><span>2028 ブレーキの年</span></div>
     <div class="count">
-     <div><span class="num" id="c1">--</span>日で開運の年</div>
+     <div class="live">開運の年まで <span class="num" id="c1">--</span></div>
      <div><span class="num" id="c2">--</span>日で◇解放の月</div>
      <div><span class="num" id="c3">--</span>日で☆開運の月</div>
     </div>
    </div>
-   <div class="heroart"><img src="getters_img/hero.jpg" alt="ピンクの山頂で金の羅針盤を掲げるカピバラと、喜ぶインコ。空に大きな金の星"><span class="badge"><i>☆</i>開運の年</span></div>
+   <div class="heroart wig" id="heroart" role="button" tabindex="0" aria-label="カピバラさんにさわる"><img src="getters_img/hero.jpg" alt="ピンクの山頂で金の羅針盤を掲げるカピバラと、喜ぶインコ。空に大きな金の星"><span class="badge"><i>☆</i>開運の年</span><span class="tap">さわってみて</span><span class="say" id="say"></span></div>
   </div>
  </div>
 </section>
 
 <section class="band" style="padding-top:8px">
  <div class="wrap">
+  <h2>羅針盤をまわして、今日の1か月</h2>
+  <p class="note">針が止まった月が、今日のおけちゃんへのメッセージ。何回まわしてもいいよ。</p>
+  <div class="omi">
+   <div><div class="dial"><svg id="dial" viewBox="0 0 400 400" role="img" aria-label="12か月の記号が並んだ金の羅針盤"></svg></div><button type="button" class="spin" id="spin">羅針盤をまわす</button></div>
+   <div class="res" id="res"><img src="getters_img/hero.jpg" alt="" id="rimg"><div><div class="big" id="rbig"><i>☆</i>どの月に止まるかな</div><div class="ln" id="rln">12年に1度の山頂、のぞいてみよう</div><div class="ac" id="rac">ボタンを押すと、針がくるくる回るよ</div><p class="hint" id="rhint"></p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
   <h2>2027年の毎月の運気グラフ</h2>
-  <p class="note">本の「ひと目でわかる！運気ナビ」を写した目安。点の高さは記号の並びから置いたもので、本に数値は載っていません。2026年9月の▼から、2027年7月の☆まで一気に上る形。</p>
+  <p class="note">本の「ひと目でわかる！運気ナビ」を写した目安。点の高さは記号の並びから置いたもので、本に数値は載っていません。2026年9月の▼から、2027年7月の☆まで一気に上る形。<b>点を押すと、その月の絵カードへ飛ぶよ。</b></p>
   <div class="gbox"><div class="graph" id="graph"><svg id="gsvg" role="img" aria-label="2026年9月から2028年3月までの毎月の運気。2027年7月の開運の月が最も高い"></svg></div></div>
   <div class="marks"><span><i style="background:var(--gold2)"></i>勝負どき 4〜7月（大事な決断は2・4・7月）</span><span><i style="background:var(--rest2)"></i>ひと休み 9〜11月</span><span>横にすべらせて見られます</span></div>
  </div>
@@ -199,7 +258,7 @@ h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
 <section class="band" style="padding-top:0">
  <div class="wrap">
   <h2>運気の記号、早見表</h2>
-  <p class="note">五星三心は、12の運気が12年（と12か月）でめぐる占い。記号の意味は、本の説明をこの手帖用に短く言いかえたもの。</p>
+  <p class="note">五星三心は、12の運気が12年（と12か月）でめぐる占い。記号の意味は、本の説明をこの手帖用に短く言いかえたもの。<b>記号を押すと、グラフと絵カードでその月が光るよ。</b></p>
   <div class="key" id="key"></div>
  </div>
 </section>
@@ -251,7 +310,7 @@ h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
   <p class="note">ひとつ丸がつくたび、山頂に近づく。チェックはこの端末に残ります。</p>
   <div class="check">
    <ul id="checks"></ul>
-   <div class="prog"><img src="getters_img/check.jpg" alt="手帖にオレンジのペンで丸をつけるカピバラ" loading="lazy"><div class="n" id="pn">0 / 10</div><div class="bar"><i id="pb"></i></div><div id="pm">1つずつ、山頂へ</div></div>
+   <div class="prog wig"><img src="getters_img/check.jpg" alt="手帖にオレンジのペンで丸をつけるカピバラ" loading="lazy"><div class="n" id="pn">0 / 10</div><div class="bar"><i id="pb"></i></div><div id="pm">1つずつ、山頂へ</div></div>
   </div>
  </div>
 </section>
@@ -281,8 +340,10 @@ h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
  </div>
 </section>
 
+<div class="party" id="party" hidden><div><img src="getters_img/hero.jpg" alt="山頂で羅針盤を掲げるカピバラ"><b>10個ぜんぶ、できた！</b><p>☆開運の年、まるごと満喫したね。次の☆は2039年。</p><button type="button" id="pclose">とじる</button></div></div>
 <script>
 {
+document.documentElement.classList.add("js-ready");
 const G=[
  {y:2026,m:9,s:"▼",n:"乱気",v:.14},{y:2026,m:10,s:"×",n:"裏運気",v:.34},{y:2026,m:11,s:"▲",n:"整理",v:.24},{y:2026,m:12,s:"○",n:"チャレンジ",v:.66},
  {y:2027,m:1,s:"○",n:"チャレンジ",v:.72,c:"素敵な出会い"},{y:2027,m:2,s:"□",n:"健康管理",v:.8,d:1},{y:2027,m:3,s:"■",n:"リフレッシュ",v:.73},{y:2027,m:4,s:"◇",n:"解放",v:.88,d:1,c:"長年の夢や希望が叶う"},
@@ -306,7 +367,7 @@ const CH=[["迷ったら「正しい」より「楽しい」を選ぶ", "総合�
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const low=s=>"▼×▲".includes(s);
 /* monthly graph */
-const gs=document.getElementById("gsvg"),gb=document.getElementById("graph");
+let hl="";const gs=document.getElementById("gsvg"),gb=document.getElementById("graph");
 const drawG=()=>{
  const W=gb.clientWidth,H=gb.clientHeight,L=34,R=34,T=104,B=146,n=G.length,st=(W-L-R)/(n-1);
  const x=i=>L+i*st,y=v=>T+(1-v)*(H-T-B);
@@ -319,8 +380,8 @@ const drawG=()=>{
  o+=`<polyline points="${G.map((d,i)=>x(i)+","+y(d.v)).join(" ")}" fill="none" stroke="#E8557A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`;
  G.forEach((d,i)=>{
   const X=x(i),Yv=y(d.v),big=d.s==="☆"&&d.m===7,r=big?24:18,lo=low(d.s);
-  o+=`<circle cx="${X}" cy="${Yv}" r="${r}" fill="${d.s==="☆"?"#FFE7A8":lo?"#ECE8F7":"#fff"}" stroke="${d.s==="☆"?"#D99A14":lo?"#8A7FB5":"#E8557A"}" stroke-width="3"/>`;
-  o+=`<text x="${X}" y="${Yv+(big?9:7)}" text-anchor="middle" font-size="${big?26:20}" font-weight="900" fill="${d.s==="☆"?"#B97E08":lo?"#5F5590":"#3A2236"}" style="stroke-width:0">${d.s}</text>`;
+  o+=`<g class="pt" data-i="${i}">`;if(hl&&d.s===hl)o+=`<circle class="pulse" cx="${X}" cy="${Yv}" r="${r+6}" fill="#E8557A" opacity=".5"/>`;o+=`<circle cx="${X}" cy="${Yv}" r="${r}" fill="${d.s==="☆"?"#FFE7A8":lo?"#ECE8F7":"#fff"}" stroke="${d.s==="☆"?"#D99A14":lo?"#8A7FB5":"#E8557A"}" stroke-width="3"/>`;
+  o+=`<text x="${X}" y="${Yv+(big?9:7)}" text-anchor="middle" font-size="${big?26:20}" font-weight="900" fill="${d.s==="☆"?"#B97E08":lo?"#5F5590":"#3A2236"}" style="stroke-width:0">${d.s}</text></g>`;
   if(d.d)o+=`<text x="${X}" y="${Yv-r-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#E8557A">決断◎</text>`;
   if(d.c)o+=`<text x="${d.m===1?X+16:X}" y="${Yv-r-(d.d?24:8)}" text-anchor="${d.m===1?"end":"middle"}" font-size="13" font-weight="700" fill="#3A2236">${esc(d.c)}</text>`;
   const cur=d.y===2027;
@@ -344,12 +405,12 @@ const drawY=()=>{
 };
 const roY=new ResizeObserver(drawY);roY.observe(yb);
 /* key */
-document.getElementById("key").innerHTML=K.map(k=>`<div class="${k[3]?"now":k[4]?"lo":""}"><span class="s">${k[0]}</span><span><b>${k[1]}の${k[3]?"年（2027）":"運気"}</b>${esc(k[2])}</span></div>`).join("");
+document.getElementById("key").innerHTML=K.map(k=>`<div data-s="${k[0]}" tabindex="0" role="button" class="${k[3]?"now":k[4]?"lo":""}"><span class="s">${k[0]}</span><span><b>${k[1]}の${k[3]?"年（2027）":"運気"}</b>${esc(k[2])}</span></div>`).join("");
 /* fortunes */
 const tabs=document.getElementById("tabs"),fort=document.getElementById("fort");
 const show=i=>{const f=F[i];
  tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
- fort.innerHTML=`<div class="art"><img src="getters_img/${f.img}.jpg" alt="${esc(f.t)}の絵"></div><div><span class="lb">${esc(f.t)}</span><h3>${esc(f.h)}</h3>${f.p.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="oke">${f.o}</div></div><div class="pts"><b>${esc(f.t)}の行動ポイント</b><ul>${f.l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+ fort.innerHTML=`<div class="art wig"><img src="getters_img/${f.img}.jpg" alt="${esc(f.t)}の絵"></div><div><span class="lb">${esc(f.t)}</span><h3>${esc(f.h)}</h3>${f.p.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="oke">${f.o}</div></div><div class="pts"><b>${esc(f.t)}の行動ポイント</b><ul>${f.l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
 };
 tabs.innerHTML=F.map((f,i)=>`<button type="button" role="tab" id="tab-${i}">${esc(f.t)}</button>`).join("");
 tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
@@ -357,22 +418,52 @@ tabs.addEventListener("keydown",e=>{const bs=[...tabs.querySelectorAll("button")
 show(0);
 /* month strip */
 const strip=document.getElementById("strip");
-strip.innerHTML=G.filter(d=>d.y===2027).map((d,i)=>`<article class="mc ${d.s==="☆"||d.d?"hi":low(d.s)?"lo":""}"><img src="months/m${String(d.m).padStart(2,"0")}.jpg" alt="${d.m}月の絵" loading="lazy"><span class="sb">${d.s}</span><div class="tx"><b>${d.m}月</b><em>${esc(d.n)}の月</em><p>${esc(MW[i])}</p></div></article>`).join("");
+strip.innerHTML=G.filter(d=>d.y===2027).map((d,i)=>`<article class="mc wig ${d.s==="☆"||d.d?"hi":low(d.s)?"lo":""}"><img src="months/m${String(d.m).padStart(2,"0")}.jpg" alt="${d.m}月の絵" loading="lazy"><span class="sb">${d.s}</span><div class="tx"><b>${d.m}月</b><em>${esc(d.n)}の月</em><p>${esc(MW[i])}</p></div></article>`).join("");
 const stepS=k=>{const c=strip.querySelector(".mc");strip.scrollBy({left:k*(c.offsetWidth+14),behavior:"smooth"})};
 document.getElementById("prev").addEventListener("click",()=>stepS(-1));
 document.getElementById("next").addEventListener("click",()=>stepS(1));
 strip.tabIndex=0;strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();stepS(1)}if(e.key==="ArrowLeft"){e.preventDefault();stepS(-1)}});
+/* gimmicks */
+const MC=[...strip.querySelectorAll(".mc")];
+MC.forEach((c,i)=>c.dataset.m=i+1);
+const goMonth=m=>{const c=MC[m-1];if(!c)return;strip.scrollTo({left:c.offsetLeft-strip.offsetLeft-4,behavior:"smooth"});c.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")};
+gs.addEventListener("click",e=>{const g=e.target.closest(".pt");if(!g)return;const d=G[+g.dataset.i];if(d.y===2027)goMonth(d.m);else spark(e.clientX,e.clientY,6)});
+const keyEl=document.getElementById("key");
+const pick=el=>{const sy=el.dataset.s;hl=hl===sy?"":sy;keyEl.querySelectorAll("div").forEach(x=>x.classList.toggle("sel",x.dataset.s===hl));const ms=G.filter(d=>d.y===2027);MC.forEach((c,i)=>c.classList.toggle("dim",!!hl&&ms[i].s!==hl));drawG();if(hl){const f=ms.findIndex(d=>d.s===hl);if(f>=0)strip.scrollTo({left:MC[f].offsetLeft-strip.offsetLeft-4,behavior:"smooth"})}};
+keyEl.addEventListener("click",e=>{const el=e.target.closest("[data-s]");if(el)pick(el)});
+keyEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const el=e.target.closest("[data-s]");if(el){e.preventDefault();pick(el)}}});
+/* sparks */
+const SP=["☆","✿","✦","♡","◎"];
+const spark=(x,y,n)=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let k=0;k<n;k++){const e=document.createElement("span");e.className="spark";e.textContent=SP[k%SP.length];e.style.left=x+"px";e.style.top=y+"px";e.style.color=k%2?"#E8557A":"#D99A14";const a=Math.random()*6.28,r=40+Math.random()*60;e.style.setProperty("--dx",Math.cos(a)*r+"px");e.style.setProperty("--dy",Math.sin(a)*r+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),950)}};
+/* hero talk */
+const SAY=["12年に1度だよ！","次の☆は2039年","7月7日、種まこうね","正しいより、楽しい！","4月のプレゼン、本気でね","麻婆豆腐たべたい…","ヘッドスパ予約した？","まあいいか、って言ってみて"];let si=0;
+const ha=document.getElementById("heroart"),say=document.getElementById("say");let st0;
+const talk=e=>{say.textContent=SAY[si++%SAY.length];say.classList.add("on");clearTimeout(st0);st0=setTimeout(()=>say.classList.remove("on"),2200);const r=ha.getBoundingClientRect();spark(e&&e.clientX?e.clientX:r.left+r.width/2,e&&e.clientY?e.clientY:r.top+r.height/2,8)};
+ha.addEventListener("click",talk);ha.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}});
+/* petals */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const hero=document.querySelector(".hero");for(let k=0;k<12;k++){const p=document.createElement("i");p.className="petal";p.style.left=Math.random()*100+"%";p.style.animationDuration=9+Math.random()*8+"s";p.style.animationDelay=-Math.random()*15+"s";p.style.transform="scale("+(.6+Math.random()*.7)+")";hero.appendChild(p)}}
+/* compass omikuji */
+const dial=document.getElementById("dial"),M27=G.filter(d=>d.y===2027);
+const ACT=["新しい扉をひとつノックする","体のメンテナンスの予約を入れる","温泉か銭湯でゆるむ","人前で、好きなことを話す","明日の持ち物を前の晩にそろえる","懐かしい人に連絡してみる","☆の日に、財布か口座をひとつ","決めたことを、淡々と続ける","本屋さんで1冊えらぶ","大きな約束は、12月まで寝かせる","いらない物をひとつ手放す","オレンジ色の物を身につける"];
+(()=>{let o=`<defs><radialGradient id="dg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#FFE3EA"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D26A"/><stop offset="1" stop-color="#C98A0E"/></linearGradient></defs><circle cx="200" cy="200" r="194" fill="url(#gr)"/><circle cx="200" cy="200" r="178" fill="url(#dg)"/><circle cx="200" cy="200" r="120" fill="none" stroke="#F3C9D4" stroke-width="2" stroke-dasharray="4 6"/>`;
+M27.forEach((d,i)=>{const a=(i*30-90)*Math.PI/180,x=200+150*Math.cos(a),y=200+150*Math.sin(a),lo=low(d.s),hi=d.s==="☆";o+=`<circle cx="${x}" cy="${y}" r="22" fill="${hi?"#FFE7A8":lo?"#ECE8F7":"#fff"}" stroke="${hi?"#D99A14":lo?"#8A7FB5":"#E8557A"}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="900" fill="${hi?"#B97E08":lo?"#5F5590":"#3A2236"}">${d.s}</text>`;const x2=200+108*Math.cos(a),y2=200+108*Math.sin(a);o+=`<text x="${x2}" y="${y2+5}" text-anchor="middle" font-size="13" font-weight="900" fill="#6E5468">${d.m}月</text>`});
+o+=`<g id="needle"><polygon points="200,70 212,200 200,214 188,200" fill="#E8557A"/><polygon points="200,330 212,200 200,186 188,200" fill="#8A7FB5"/><circle cx="200" cy="200" r="16" fill="url(#gr)" stroke="#fff" stroke-width="4"/></g>`;dial.innerHTML=o})();
+let rot=0,spins=0;const btn=document.getElementById("spin"),res=document.getElementById("res");
+btn.addEventListener("click",()=>{btn.disabled=true;const k=Math.floor(Math.random()*12);rot+=1080+((k*30-rot%360)+360)%360;document.getElementById("needle").style.transform=`rotate(${rot}deg)`;const wait=matchMedia("(prefers-reduced-motion: reduce)").matches?50:2850;
+ setTimeout(()=>{const d=M27[k];spins++;document.getElementById("rimg").src=`months/m${String(d.m).padStart(2,"0")}.jpg`;document.getElementById("rimg").alt=`${d.m}月の絵`;document.getElementById("rbig").innerHTML=`<i>${d.s}</i>${d.m}月 ${esc(d.n)}の月`;document.getElementById("rln").textContent=MW[k];document.getElementById("rac").textContent="今日の開運アクション："+ACT[k];document.getElementById("rhint").textContent=d.s==="☆"?"大当たり！☆の月に止まったよ":spins>2?`${spins}回目。何度でもどうぞ`:"";res.classList.remove("pop");void res.offsetWidth;res.classList.add("pop");const r=res.getBoundingClientRect();spark(r.left+r.width/2,r.top+40,d.s==="☆"?18:8);btn.disabled=false;btn.textContent="もう一回まわす";if(innerWidth<760)res.scrollIntoView({behavior:"smooth",block:"nearest"})},wait)});
 /* checklist */
 const ul=document.getElementById("checks");
 ul.innerHTML=CH.map((c,i)=>`<li><label><input type="checkbox" id="g27-${i}"><span>${esc(c[0])}<small>${esc(c[1])}</small></span></label></li>`).join("");
 const cs=[...ul.querySelectorAll("input")],msg=["1つずつ、山頂へ","いいスタート！","その調子","上り坂、順調","半分の手前まで来た","半分！","山頂が見えてきた","あと3つ","あと2つ","あと1つ！","全部できた。☆開運の年、満喫だね"];
 const upd=()=>{const n=cs.filter(c=>c.checked).length;document.getElementById("pn").textContent=n+" / "+cs.length;document.getElementById("pb").style.width=(n/cs.length*100)+"%";document.getElementById("pm").textContent=msg[n]};
 let sv={};try{sv=JSON.parse(localStorage.getItem("okemon-getters-2027")||"{}")}catch(e){}
-cs.forEach(c=>{c.checked=!!sv[c.id];c.addEventListener("change",()=>{sv[c.id]=c.checked;try{localStorage.setItem("okemon-getters-2027",JSON.stringify(sv))}catch(e){}upd()})});
+cs.forEach(c=>{c.checked=!!sv[c.id];c.addEventListener("change",()=>{sv[c.id]=c.checked;try{localStorage.setItem("okemon-getters-2027",JSON.stringify(sv))}catch(e){}upd();if(c.checked){const r=c.getBoundingClientRect();spark(r.left+11,r.top+11,10);if(cs.every(x=>x.checked))setTimeout(()=>{document.getElementById("party").hidden=false;spark(innerWidth/2,innerHeight/2,24)},500)}})});
+document.getElementById("pclose").addEventListener("click",()=>document.getElementById("party").hidden=true);
 upd();
 /* countdown */
 const days=t=>Math.max(0,Math.ceil((t-new Date())/864e5));
-document.getElementById("c1").textContent=days(new Date("2027-01-01T00:00:00+09:00"));
+const T0=new Date("2027-01-01T00:00:00+09:00"),c1=document.getElementById("c1");
+const tick=()=>{let t=Math.max(0,T0-new Date());const D=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,sc=Math.floor(t/1e3)%60;c1.textContent=t?`${D}日 ${h}:${String(m).padStart(2,"0")}:${String(sc).padStart(2,"0")}`:"いま！";};tick();setInterval(tick,1000);
 document.getElementById("c2").textContent=days(new Date("2027-04-01T00:00:00+09:00"));
 document.getElementById("c3").textContent=days(new Date("2027-06-01T00:00:00+09:00"));
 }
