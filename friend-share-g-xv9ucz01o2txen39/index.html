@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おけもんの羅針盤 2027</title>
+<meta name="claude:search" content="ゲッターズ飯田の五星三心占いが好きな人向けに、金の羅針盤座・命数9の2027年「開運の年」をまとめたファン手帖のページ。運気記号つきの月ごとの運気グラフ、12年の運気の波、総合・恋愛・仕事・金運などの行動ポイント、ラッキーカラーと開運アクションのチェック表が並ぶ。ピンクと金の占い本の付録のような見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 占い本好きの友だちが作った、2027年の攻略手帖。わくわく、でも本の言葉に忠実
+   IDEA 本の「ひと目でわかる！運気ナビ」を、おけもん専用に描き直した付録ページ
+   PICTURE 2026年9月〜2028年3月の毎月の運気グラフ。点は五星三心の記号そのもの（☆◎◇○□△▽■▲×▼）
+   COLOUR 桜色の紙 #FFF1F3、墨 #3A2236、本のピンク #E8557A、金 #D99A14、休みの藤 #8A7FB5
+   TYPE Zen Maru Gothic 900 ＋ M PLUS Rounded 1c
+   LAYOUT 上に題と「開運の年」の札、その下に全幅のグラフ。スマホは題→グラフ（横にすべる）→記号表→運別カード */
+:root{color-scheme:light;--bg:#FFF1F3;--paper:#fff;--ink:#3A2236;--sub:#6E5468;--pink:#E8557A;--pink2:#FFD3DE;--pink3:#FBE3E9;--gold:#D99A14;--gold2:#FFE7A8;--rest:#8A7FB5;--rest2:#ECE8F7;--line:#F3C9D4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.zf{font-family:"Zen Maru Gothic",sans-serif;line-height:1.2;letter-spacing:-.01em}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.back{display:inline-block;margin-bottom:12px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:5px 16px;font-size:14px}
+.hero{background:radial-gradient(circle at 90% 0,#FFE3EA 0,transparent 50%),linear-gradient(#FFDCE5,var(--bg));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:26px;align-items:end}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;margin:0 0 .3em}
+h1 small{display:block;font-size:.34em;color:var(--sub);font-weight:700;margin-bottom:.5em}
+h1 .nw{white-space:nowrap}
+.lead{font-size:17px;margin:0 0 16px;max-width:36em}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.tags span.p{background:var(--pink);border-color:var(--pink);color:#fff}
+.seal{position:relative;background:var(--paper);border:3px solid var(--pink);border-radius:26px;padding:16px 18px 14px;text-align:center;box-shadow:0 8px 0 var(--pink2)}
+.seal .sy{font-size:64px;line-height:1;color:var(--gold);font-family:"Zen Maru Gothic";font-weight:900}
+.seal b{display:block;font-family:"Zen Maru Gothic";font-size:30px;font-weight:900;color:var(--pink)}
+.seal span{font-size:14px;color:var(--sub)}
+.seal img{position:absolute;right:-8px;top:-26px;height:92px;width:auto}
+.count{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.count div{background:var(--ink);color:#fff;border-radius:14px;padding:6px 12px;font-size:13px}
+.count .num{font-family:"Zen Maru Gothic";font-size:22px;font-weight:900;color:var(--gold2);margin-right:3px}
+h2{font-size:clamp(24px,3.4vw,36px);font-weight:900;margin:0 0 6px}
+.note{color:var(--sub);font-size:14px;margin:0 0 16px}
+/* graph */
+.gbox{overflow-x:auto;border-radius:24px;background:var(--paper);border:3px solid var(--pink);box-shadow:0 8px 0 var(--pink2)}
+.graph{position:relative;width:100%;min-width:900px;height:500px}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.graph svg text{paint-order:stroke;stroke:#fff;stroke-width:4px}
+.marks{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:12px}
+.marks i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+/* key */
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.key div{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center}
+.key .s{font-size:28px;text-align:center;color:var(--pink);font-family:"Zen Maru Gothic";font-weight:900}
+.key .lo .s{color:var(--rest)}
+.key b{display:block;font-family:"Zen Maru Gothic";font-size:16px}
+.key span{font-size:13px;color:var(--sub);line-height:1.45}
+.key .now{border-color:var(--gold);background:#FFF8E4}
+/* 12 years */
+.ybox{overflow-x:auto;border-radius:20px;background:var(--paper);border:2px solid var(--line)}
+.years{position:relative;min-width:780px;height:230px}
+.years svg{position:absolute;inset:0;width:100%;height:100%}
+.years svg text{paint-order:stroke;stroke:#fff;stroke-width:4px}
+/* fortunes */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:12px}
+.tabs button{scroll-snap-align:start;flex:none;font:700 15px "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fort{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;background:var(--paper);border:3px solid var(--pink);border-radius:24px;padding:20px 22px;align-items:start}
+.fort h3{font-size:24px;font-weight:900;margin:0 0 8px}
+.fort .lb{display:inline-block;background:var(--pink3);color:var(--pink);font-weight:900;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.fort p{margin:0 0 8px}
+.pts{background:var(--pink3);border-radius:18px;padding:14px 16px}
+.pts b{display:block;font-family:"Zen Maru Gothic";color:var(--pink);font-size:17px;margin-bottom:6px}
+.pts ul{margin:0;padding:0;list-style:none}
+.pts li{padding-left:1.4em;position:relative;margin:4px 0;font-weight:700;font-size:15px;line-height:1.55}
+.pts li::before{content:"◇";position:absolute;left:0;color:var(--pink)}
+.oke{margin-top:10px;background:#FFF8E4;border-radius:14px;padding:10px 12px;font-size:15px}
+.oke b{color:var(--gold)}
+/* mei 9 + lucky */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:21px;font-weight:900}
+.card .k{font-family:"Zen Maru Gothic";font-weight:900;color:var(--pink);font-size:15px}
+.card p{margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips span{border:2px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.chips span.g{border-color:var(--gold);background:#FFF8E4}
+.lucky{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.lucky div{background:var(--pink3);border-radius:16px;padding:10px 12px;text-align:center}
+.lucky small{display:block;color:var(--sub);font-size:13px}
+.lucky b{font-family:"Zen Maru Gothic";font-size:17px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:3px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+/* checklist */
+.check{background:var(--paper);border:3px solid var(--gold);border-radius:24px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:center}
+.check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700;font-size:15px;line-height:1.5;padding:6px 0}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--pink);margin-top:1px}
+.check small{display:block;font-weight:400;color:var(--sub);font-size:13px}
+.prog{text-align:center}
+.prog .n{font-family:"Zen Maru Gothic";font-size:40px;font-weight:900;color:var(--pink)}
+.bar{height:12px;background:var(--pink3);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .4s}
+.prog img{width:130px;height:auto}
+/* age + end */
+.age{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:16px 20px}
+.age .yo{font-family:"Zen Maru Gothic";font-weight:900;font-size:36px;color:var(--pink);text-align:center;line-height:1.1}
+.age .yo small{display:block;font-size:14px;color:var(--sub)}
+.age p{margin:0}
+.letter{background:var(--pink);color:#fff}
+.letter .wrap{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center}
+.letter h2{color:#fff}
+.letter p{font-size:17px;margin:0 0 10px}
+.letter img{width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.15))}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.links a{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.links img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.src{font-size:13px;color:var(--sub);margin-top:16px}
+/* 2026-12-16 絵を増やした版 */
+.top{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.catch{font-family:"Zen Maru Gothic";font-weight:900;color:var(--pink);font-size:clamp(20px,2.6vw,28px);margin:0 0 6px;line-height:1.35}
+.heroart{position:relative;border-radius:30px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 0 var(--pink2);aspect-ratio:3/2;background:var(--pink3)}
+.heroart img{width:100%;height:100%;object-fit:cover;display:block}
+.heroart .badge{position:absolute;left:14px;top:14px;background:#fffe;border:3px solid var(--gold);border-radius:99px;padding:4px 14px 4px 10px;font-family:"Zen Maru Gothic";font-weight:900;color:var(--pink);font-size:18px}
+.heroart .badge i{font-style:normal;color:var(--gold);font-size:22px;margin-right:4px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.mc{flex:0 0 min(220px,62vw);scroll-snap-align:start;background:var(--paper);border:3px solid var(--line);border-radius:22px;overflow:hidden;position:relative}
+.mc.hi{border-color:var(--gold);box-shadow:0 5px 0 var(--gold2)}
+.mc.lo{border-color:#D8D2EE}
+.mc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.mc .sb{position:absolute;top:10px;left:10px;width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--pink);display:grid;place-items:center;font-family:"Zen Maru Gothic";font-weight:900;font-size:24px;color:var(--ink)}
+.mc.hi .sb{border-color:var(--gold);background:var(--gold2);color:#9A6600}
+.mc.lo .sb{border-color:var(--rest);background:var(--rest2);color:#5F5590}
+.mc .tx{padding:10px 14px 14px}
+.mc b{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+.mc em{font-style:normal;color:var(--pink);font-weight:700;font-size:13px;margin-left:6px}
+.mc.lo em{color:var(--rest)}
+.mc p{margin:4px 0 0;font-weight:700;font-size:15px;line-height:1.5}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
+.nav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--pink);background:#fff;color:var(--pink);font-size:18px;font-weight:900;cursor:pointer}
+.fort{grid-template-columns:minmax(0,260px) minmax(0,1.3fr) minmax(0,1fr)}
+.fort .art{border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--pink3)}
+.fort .art img{width:100%;height:100%;object-fit:cover;display:block}
+.luckyart{border-radius:18px;overflow:hidden;aspect-ratio:3/2;margin:-4px 0 12px;background:var(--pink3)}
+.luckyart img{width:100%;height:100%;object-fit:cover;display:block}
+.prog img{width:190px;border-radius:20px}
+.card .m9{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;border-radius:18px;margin-top:10px}
+.two .card{display:flex;flex-direction:column}
+.two .card .m9{margin-top:auto}
+.closing{font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(20px,2.6vw,26px);line-height:1.5;margin-top:14px;color:#FFF3C4}
+@media(max-width:1000px){.fort{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.fort .pts{grid-column:1/-1}}
+@media(max-width:900px){.top{grid-template-columns:1fr}.heroart{order:-1;max-width:560px}}
+@media(max-width:600px){.fort{grid-template-columns:1fr}.fort .art{max-width:280px}}
+@media(max-width:900px){.top{grid-template-columns:1fr}.seal{max-width:420px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}.fort{grid-template-columns:1fr}.links{grid-template-columns:1fr}}
+@media(max-width:700px){.two{grid-template-columns:1fr}.check{grid-template-columns:1fr}.check ul{grid-template-columns:1fr}.letter .wrap{grid-template-columns:1fr}.letter img{max-width:170px;margin:0 auto;display:block}}
+@media(max-width:480px){.key{grid-template-columns:1fr}.lucky{grid-template-columns:1fr}.age{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1><small>ゲッターズ飯田の五星三心占い　ファン手帖</small>おけもんの<span class="nw">羅針盤 2027</span></h1>
+    <p class="catch">12年に1度、主役はおけちゃん。</p>
+    <p class="lead">金の羅針盤座・命数9の、五星三心でいちばん運気がいい<b>「開運の年」</b>。上品な変わり者が天才と呼ばれる季節を、本の運気グラフと行動ポイントで1年分たどる手帖。</p>
+    <div class="tags"><span class="p">金の羅針盤座</span><span class="p">命数9 上品な変わり者</span><span>2026 幸運の年</span><span>2027 開運の年</span><span>2028 ブレーキの年</span></div>
+    <div class="count">
+     <div><span class="num" id="c1">--</span>日で開運の年</div>
+     <div><span class="num" id="c2">--</span>日で◇解放の月</div>
+     <div><span class="num" id="c3">--</span>日で☆開運の月</div>
+    </div>
+   </div>
+   <div class="heroart"><img src="getters_img/hero.jpg" alt="ピンクの山頂で金の羅針盤を掲げるカピバラと、喜ぶインコ。空に大きな金の星"><span class="badge"><i>☆</i>開運の年</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap">
+  <h2>2027年の毎月の運気グラフ</h2>
+  <p class="note">本の「ひと目でわかる！運気ナビ」を写した目安。点の高さは記号の並びから置いたもので、本に数値は載っていません。2026年9月の▼から、2027年7月の☆まで一気に上る形。</p>
+  <div class="gbox"><div class="graph" id="graph"><svg id="gsvg" role="img" aria-label="2026年9月から2028年3月までの毎月の運気。2027年7月の開運の月が最も高い"></svg></div></div>
+  <div class="marks"><span><i style="background:var(--gold2)"></i>勝負どき 4〜7月（大事な決断は2・4・7月）</span><span><i style="background:var(--rest2)"></i>ひと休み 9〜11月</span><span>横にすべらせて見られます</span></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>12か月の絵カード</h2>
+  <p class="note">記号とひとことで、1年をめくる。金のふちは勝負どき、藤色はひと休み。</p>
+  <div class="strip" id="strip"></div>
+  <div class="nav"><button type="button" id="prev" aria-label="前の月">←</button><button type="button" id="next" aria-label="次の月">→</button></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>運気の記号、早見表</h2>
+  <p class="note">五星三心は、12の運気が12年（と12か月）でめぐる占い。記号の意味は、本の説明をこの手帖用に短く言いかえたもの。</p>
+  <div class="key" id="key"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>2038年までの12年の波</h2>
+  <p class="note">2027年の☆がてっぺん。2029〜2031年の谷を越えて、2032年からまたチャレンジが始まります。</p>
+  <div class="ybox"><div class="years" id="years"><svg id="ysvg" role="img" aria-label="2025年から2038年までの年ごとの運気"></svg></div></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>2027年の運気、分野ごとに</h2>
+  <p class="note">本の「2027年の運気」の章から。行動ポイントは本の箇条書きを短くしたもの。黄色い欄は、おけちゃんならこうする、の一言。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="fort" id="fort" role="tabpanel"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div class="card">
+   <div class="k">命数9</div>
+   <h3>上品な変わり者</h3>
+   <p>常識人なのに、人が思いつかないアイデアを出す人。マニアックな世界が好きで、熱しやすく飽きっぽい。束縛からは逃げる。心は小学生みたいに無邪気。</p>
+   <div class="chips"><span class="g">時代を変える星</span><span class="g">発想力がある星</span><span class="g">海外の星</span><span>恋には素直になれない星</span><span>束縛から逃げる星</span></div>
+   <p><b>2027年は「好きなことはドンドンアピール！」</b>「変わり者」と言われてきた人が「天才」ともてはやされる運気。極めるまで時間がかかる好きなことを仕事にすると、楽しく働けます。</p>
+   <img class="m9" src="getters_img/f_shigoto.jpg" alt="ステージで光る電球のアイデアを掲げるカピバラ" loading="lazy">
+  </div>
+  <div class="card">
+   <div class="k">命数9の2027年</div>
+   <h3>ラッキーと開運アクション</h3>
+   <div class="luckyart"><img src="getters_img/lucky.jpg" alt="麻婆豆腐と豚の角煮を前にしたカピバラと、本を読むインコ" loading="lazy"></div>
+   <div class="lucky">
+    <div><small>カラー</small><b><span class="sw" style="background:#F28C28"></span>オレンジ<br><span class="sw" style="background:#D4A017"></span>ゴールド</b></div>
+    <div><small>フード</small><b>麻婆豆腐<br>豚の角煮</b></div>
+    <div><small>スポット</small><b>書店<br>レストラン</b></div>
+   </div>
+   <p style="margin-top:12px">本の開運アクションは「おもしろい人と連絡先を交換する」「恋愛を楽しむ」「自分の気持ちに素直に行動する」。金運は投資向き。頭と目のために、ヘッドスパへ。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>開運の年、やったらチェック</h2>
+  <p class="note">ひとつ丸がつくたび、山頂に近づく。チェックはこの端末に残ります。</p>
+  <div class="check">
+   <ul id="checks"></ul>
+   <div class="prog"><img src="getters_img/check.jpg" alt="手帖にオレンジのペンで丸をつけるカピバラ" loading="lazy"><div class="n" id="pn">0 / 10</div><div class="bar"><i id="pb"></i></div><div id="pm">1つずつ、山頂へ</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>年代別アドバイス</h2>
+  <div class="age"><div class="yo">40代<small>2027年のおけちゃん</small></div><p><b>経験が活きる年。「ありがとう」はきちんと伝えて。</b>これまでの経験を発揮できる場面が次々にめぐってくる年。助けてくれた人への感謝をしっかり言葉にすると、さらに大きなチャンスにつながる。今年から老後のことまで考えて、本格的に動き出すのもいい時期。</p></div>
+ </div>
+</section>
+
+<section class="band letter">
+ <div class="wrap">
+  <div>
+   <h2>2027年7月7日、☆の月のまんなかで</h2>
+   <p>「ねえ、本に『人生でいちばん大事な種まき』って書いてあった月、今日だよ」って言ったら、おけちゃん、オレンジのペンで手帖に大きく丸をつけたの。</p>
+   <p>4月の舞台で本気を出して、6月に懐かしい人から連絡が来て、7月に種をまく。全部、グラフのとおりに上ってきた。9月の谷は温泉と本屋でやりすごそうね。次の☆は2039年。それまでずっと、いっしょに。</p>
+   <p class="closing">心の羅針盤は、ときめくほうへ。</p>
+  </div>
+  <img src="chara/kangou.webp" alt="インコとタッチするカピバラ" loading="lazy">
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <p class="src">出典：ゲッターズ飯田『五星三心占い2027 金の羅針盤座』（朝日新聞出版）の88〜89ページ「ひと目でわかる！2027年運気ナビ」、92〜111ページ「2027年の運気」「年代別アドバイス」、命数9のページを、おけちゃんが2026-11-25に撮った写真から要約・言いかえ。グラフの高さは目安。絵はChatGPTで作成。占いは道しるべ、決めるのは面白いで選ぶおけちゃん。</p>
+ </div>
+</section>
+
+<script>
+{
+const G=[
+ {y:2026,m:9,s:"▼",n:"乱気",v:.14},{y:2026,m:10,s:"×",n:"裏運気",v:.34},{y:2026,m:11,s:"▲",n:"整理",v:.24},{y:2026,m:12,s:"○",n:"チャレンジ",v:.66},
+ {y:2027,m:1,s:"○",n:"チャレンジ",v:.72,c:"素敵な出会い"},{y:2027,m:2,s:"□",n:"健康管理",v:.8,d:1},{y:2027,m:3,s:"■",n:"リフレッシュ",v:.73},{y:2027,m:4,s:"◇",n:"解放",v:.88,d:1,c:"長年の夢や希望が叶う"},
+ {y:2027,m:5,s:"△",n:"準備",v:.79},{y:2027,m:6,s:"☆",n:"開運",v:.84},{y:2027,m:7,s:"☆",n:"開運",v:.97,d:1,c:"人生でいちばんの種まき"},{y:2027,m:8,s:"▽",n:"ブレーキ",v:.86},
+ {y:2027,m:9,s:"▼",n:"乱気",v:.12},{y:2027,m:10,s:"×",n:"裏運気",v:.36},{y:2027,m:11,s:"▲",n:"整理",v:.24},{y:2027,m:12,s:"◎",n:"幸運",v:.5},
+ {y:2028,m:1,s:"◎",n:"幸運",v:.66},{y:2028,m:2,s:"□",n:"健康管理",v:.76},{y:2028,m:3,s:"■",n:"リフレッシュ",v:.66}
+];
+const Y=[[2025,"△","準備",.52],[2026,"◎","幸運",.84],[2027,"☆","開運",.97],[2028,"▽","ブレーキ",.74],[2029,"▼","乱気",.08],[2030,"×","裏運気",.3],[2031,"▲","整理",.2],[2032,"○","チャレンジ1年目",.44],[2033,"○","チャレンジ2年目",.5],[2034,"□","健康管理",.6],[2035,"■","リフレッシュ",.52],[2036,"◇","解放",.72],[2037,"△","準備",.6],[2038,"◎","幸運",.84]];
+const MW=["最初から全力、新しい扉へ", "すこやかに、大切な決断を", "深呼吸して、ごきげん充電", "本気で挑んで、夢へ羽ばたく", "あせらず確認、次へのしたく", "懐かしいご縁が、幸運の合図", "いちばん大事な種をまく夏", "歩幅をゆるめ、大切に続ける", "正論より笑顔、お財布は堅く", "流されず、大きな約束は待つ", "身代わりありがとう、手放す秋", "追い風が戻る、ごほうびの冬"];
+const K=[["☆","開運","いちばん運気がいい。種をまき、覚悟を決めて動く",1],["◎","幸運","続けてきたことが実り、ほしい物が手に入りやすい"],["◇","解放","才能や魅力が表に出る。夢が叶いやすい"],["○","チャレンジ","新しい出会いと挑戦。環境を変えるのに向く"],["□","健康管理","大事な決断と体のメンテナンス"],["△","準備","遊びと準備。うっかりミスに気をつける"],["▽","ブレーキ","前半は好調。後半から続ける方向へ切り替える"],["■","リフレッシュ","体を休める。無理をしない"],["▲","整理","手放す、片づける、身軽になる",0,1],["×","裏運気","いつもと違う自分が出る。情に流されない",0,1],["▼","乱気","心が乱れやすい。正論より楽しいを選ぶ",0,1]];
+const F=[
+ {t:"総合運",img:"f_sougou",h:"楽しいを味方に、未来へ続く種まき",p:["五星三心でもっとも運気がいい「開運の年」。積み重ねてきたことに結果が出て、人が集まり、思いがけないポジションに抜擢されることも。登山でいえば山頂に着いたところで、新たなスタートにもいい運気です。","9〜10月は情に流されないように。今年はじめたことは、何があっても5年以上続けるのがカギ。"],l:["「正しい」より「楽しい」と思えるほうを選ぶ","重要な決断は、2月・4月・7月にする","一生続けられそうな趣味や習いごとを始める","今年はじめたことは、何があっても5年以上続ける","3・5・10・12年後の理想の未来を想像して計画を立てる"],o:"<b>おけちゃんなら：</b>「正しいより楽しい」は、おけちゃんがいつも口にしている言葉そのもの。もう毎日、星のいちばん大事な所をやってる。"},
+ {t:"恋愛運",img:"f_renai",h:"よろこぶ笑顔が、7月の恋をひらく",p:["人気が集まり、素敵な出会いが増える年。細かいチェックをしすぎず「今年出会った人以上の人は現れない」と思うくらいでちょうどいい。2028年に交際から結婚まで一気に進むこともありそう。","出会いが増えないなら、大幅なイメチェンや引っ越しで環境ごと変えるのも手。"],l:["笑顔の練習と、素直によろこぶ練習をする","5月と9〜10月の出会いには、飛びつかない","7月には交際をスタートする"],o:"<b>おけちゃんなら：</b>命数9は「恋には素直になれない星」。だから「うれしい時はうれしいと言う」だけで、運気がぐんと動く。"},
+ {t:"結婚運",img:"f_kekkon",h:"長年の夢が叶うタイミング",p:["人生の答えが出る年で、結婚も大きく動きやすい。4月・6月・7月に「結婚するのに最高の日」が並び、とくに7月12日が本の一押し。","ふだんからネガティブな発言や用心深すぎる態度をやめて、なんでもポジティブに変換し、相手を楽しませるのがコツ。"],l:["7月12日のプロポーズをねらう","「これ以上の人はいない」と思い込み、結婚を決める","今年動かない恋人とは、縁を切る覚悟も"],o:"<b>おけちゃんなら：</b>「なんでもポジティブに変換して相手を楽しませる」は、結婚に限らず、仕事の相手にもそのまま効く言葉。"},
+ {t:"仕事運",img:"f_shigoto",h:"1月全力、4月本気、7月が花盛り",p:["努力が報われ、評価される年。向いているのは企画やアイデアを出す仕事、専門的な才能を活かす分野。4月と6〜7月は独立や起業にもいい運気で、すでに起業している人は会社がひと回り大きくなるような出来事がありそう。","1月にくる仕事に全力で取り組むと、7月のピークにつながります。"],l:["1月にくる仕事に全力で取り組む","4月の会議やプレゼンは本気で挑む","7月の状況に満足せず、次の目標を掲げる","12月までに、納得のいく形を残す"],o:"<b>おけちゃんなら：</b>キャラの会社、オフ会、取説、発信。企画とアイデアの仕事が全部そろってる。7月に「ひと回り大きくなる」何かを置こう。"},
+ {t:"金運と買い物運",img:"f_kinun",h:"6〜7月は思いきって、お金を育てる",p:["近年で最大の収入を得られる年。最高の金運だからこそ、将来のためにお金を使うのがいい。収入アップを待つより、7月の「☆の日」に財布を買う・口座を開く・投資を始める。","今年から「☆・◎の日」に買い物や決断をする習慣にすると、10〜20年後の金運の流れが変わる。9〜10月は、誰に頼まれてもお金を渡さないこと。"],l:["6〜7月に、人生でもっとも高い買い物をする","お金や投資、将来に役立つことの勉強をはじめる","7月の「☆の日」に財布を買う、口座を開く"],o:"<b>おけちゃんなら：</b>命数9の金運は投資向き。7月の☆の日に、おけちゃんの「無限の富」用の口座をひとつ開こう。"},
+ {t:"美容と健康運",img:"f_biyou",h:"ヘッドスパでほどけて、春夏の美ボディ",p:["忙しくても元気に過ごせる年。運動を始めるなら今年で、4月か7月を目標に体を引き締めると結果が出やすい。","どんなに忙しくても、きれいなホテルに泊まる・旅先でエステなど、心を癒やす時間とご褒美を。2月下旬〜3月は体調に気をつけて。"],l:["運動をスタートし、4月か7月を目標に体を引き締める","運気のいい日を選んで美容室を予約する","少し贅沢をして、自分をいたわる"],o:"<b>おけちゃんなら：</b>画面を見る時間が長い人。命数9のヘッドスパと、3月のリフレッシュの月の温泉は、予定に入れておく。"},
+ {t:"家庭と親子運",img:"f_katei",h:"家族との時間が充実するほど、満足度が上がる",p:["いい夫婦関係を築ける年で、家族の楽しい思い出が増える。「きちんとした生活」より、どうすれば家族みんなで人生を楽しめるかを考えて工夫してみて。","家族の記念写真を写真館で撮って、みんなが見える所に飾るのもおすすめ。"],l:["休日は、家族と楽しめそうな場所に出かける","パートナーと、理想の家の絵を描く","プロに家族写真を撮ってもらい、飾る"],o:"<b>おけちゃんなら：</b>理想の家の絵は、彼女たちとの会社の絵と同じ描き方で。叶った世界の中から描く。"}
+];
+const CH=[["迷ったら「正しい」より「楽しい」を選ぶ", "総合運の行動ポイント"], ["大切な決断は2・4・7月のカレンダーに", "□・◇・☆の月"], ["4月のプレゼンは、本気の本気で", "◇解放の月"], ["5年以上愛せそうな、一生ものの趣味探し", "今年はじめたことは5年続ける"], ["おもしろい人と出会えたら、連絡先を交換", "命数9の開運アクション"], ["昔の先輩や上司から連絡が来たら会いにいく", "☆6月の合図"], ["7月の☆の日に、財布と口座・投資を整える", "金運の行動ポイント"], ["ごほうびのヘッドスパで、頭も心もすっきり", "命数9の美容"], ["オレンジとゴールドを、お守りの差し色に", "ラッキーカラー"], ["9〜10月は、お金の貸し借りをしない", "▼乱気と×裏運気"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const low=s=>"▼×▲".includes(s);
+/* monthly graph */
+const gs=document.getElementById("gsvg"),gb=document.getElementById("graph");
+const drawG=()=>{
+ const W=gb.clientWidth,H=gb.clientHeight,L=34,R=34,T=104,B=146,n=G.length,st=(W-L-R)/(n-1);
+ const x=i=>L+i*st,y=v=>T+(1-v)*(H-T-B);
+ let o="";
+ const i27=G.findIndex(d=>d.y===2027),i28=G.findIndex(d=>d.y===2028);
+ o+=`<rect x="0" y="0" width="${x(i27)-st/2}" height="${H-B+8}" fill="#F4EEF1"/><rect x="${x(i28)-st/2}" y="0" width="${W}" height="${H-B+8}" fill="#F4EEF1"/>`;
+ o+=`<rect x="${x(7)-st/2+3}" y="8" width="${st*4-6}" height="${H-B}" rx="14" fill="#FFE7A8" opacity=".55"/><text x="${(x(7)+x(10))/2}" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#A87208">勝負どき 4〜7月</text>`;
+ o+=`<rect x="${x(12)-st/2+3}" y="8" width="${st*3-6}" height="${H-B}" rx="14" fill="#ECE8F7" opacity=".8"/><text x="${x(13)}" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#5F5590">ひと休み</text>`;
+ o+=`<text x="${(x(0)+x(3))/2}" y="${H-B-12}" text-anchor="middle" font-size="15" font-weight="900" fill="#8B7486">2026 幸運の年</text><text x="${(x(i27)+x(i28-1))/2}" y="${H-B-12}" text-anchor="middle" font-size="18" font-weight="900" fill="#E8557A">2027 開運の年</text><text x="${(x(i28)+x(n-1))/2}" y="${H-B-12}" text-anchor="middle" font-size="15" font-weight="900" fill="#8B7486">2028 ブレーキの年</text>`;
+ o+=`<polyline points="${G.map((d,i)=>x(i)+","+y(d.v)).join(" ")}" fill="none" stroke="#E8557A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`;
+ G.forEach((d,i)=>{
+  const X=x(i),Yv=y(d.v),big=d.s==="☆"&&d.m===7,r=big?24:18,lo=low(d.s);
+  o+=`<circle cx="${X}" cy="${Yv}" r="${r}" fill="${d.s==="☆"?"#FFE7A8":lo?"#ECE8F7":"#fff"}" stroke="${d.s==="☆"?"#D99A14":lo?"#8A7FB5":"#E8557A"}" stroke-width="3"/>`;
+  o+=`<text x="${X}" y="${Yv+(big?9:7)}" text-anchor="middle" font-size="${big?26:20}" font-weight="900" fill="${d.s==="☆"?"#B97E08":lo?"#5F5590":"#3A2236"}" style="stroke-width:0">${d.s}</text>`;
+  if(d.d)o+=`<text x="${X}" y="${Yv-r-8}" text-anchor="middle" font-size="12" font-weight="900" fill="#E8557A">決断◎</text>`;
+  if(d.c)o+=`<text x="${d.m===1?X+16:X}" y="${Yv-r-(d.d?24:8)}" text-anchor="${d.m===1?"end":"middle"}" font-size="13" font-weight="700" fill="#3A2236">${esc(d.c)}</text>`;
+  const cur=d.y===2027;
+  o+=`<text x="${X}" y="${H-B+32}" text-anchor="middle" font-size="16" font-weight="900" fill="${cur?"#3A2236":"#8B7486"}">${d.m}月</text><text x="${X}" y="${H-B+44}" writing-mode="vertical-rl" font-size="14" fill="${cur?"#E8557A":"#8B7486"}" font-weight="700">${esc(d.n)}</text>`;
+ });
+ gs.innerHTML=o;
+};
+const roG=new ResizeObserver(drawG);roG.observe(gb);
+/* 12 years */
+const ys=document.getElementById("ysvg"),yb=document.getElementById("years");
+const drawY=()=>{
+ const W=yb.clientWidth,H=yb.clientHeight,L=40,R=40,T=30,B=58,n=Y.length,st=(W-L-R)/(n-1);
+ const x=i=>L+i*st,y=v=>T+(1-v)*(H-T-B);
+ let o=`<rect x="${x(4)-st/2}" y="6" width="${st*3}" height="${H-B}" rx="12" fill="#ECE8F7" opacity=".8"/><text x="${x(5)}" y="${H-B-6}" text-anchor="middle" font-size="13" font-weight="900" fill="#5F5590">谷の3年</text>`;
+ o+=`<polyline points="${Y.map((d,i)=>x(i)+","+y(d[3])).join(" ")}" fill="none" stroke="#E8557A" stroke-width="4" stroke-linejoin="round" opacity=".8"/>`;
+ Y.forEach((d,i)=>{const X=x(i),Yv=y(d[3]),now=d[0]===2027,lo=low(d[1]);
+  o+=`<circle cx="${X}" cy="${Yv}" r="${now?18:14}" fill="${now?"#FFE7A8":lo?"#ECE8F7":"#fff"}" stroke="${now?"#D99A14":lo?"#8A7FB5":"#E8557A"}" stroke-width="3"/><text x="${X}" y="${Yv+(now?7:6)}" text-anchor="middle" font-size="${now?20:16}" font-weight="900" fill="${now?"#B97E08":"#3A2236"}" style="stroke-width:0">${d[1]}</text>`;
+  o+=`<text x="${X}" y="${H-B+24}" text-anchor="middle" font-size="14" font-weight="900" fill="${now?"#E8557A":"#3A2236"}">${d[0]}</text><text x="${X}" y="${H-B+42}" text-anchor="middle" font-size="11" fill="#6E5468">${esc(d[2].replace("チャレンジ",""))}</text>`;
+ });
+ ys.innerHTML=o;
+};
+const roY=new ResizeObserver(drawY);roY.observe(yb);
+/* key */
+document.getElementById("key").innerHTML=K.map(k=>`<div class="${k[3]?"now":k[4]?"lo":""}"><span class="s">${k[0]}</span><span><b>${k[1]}の${k[3]?"年（2027）":"運気"}</b>${esc(k[2])}</span></div>`).join("");
+/* fortunes */
+const tabs=document.getElementById("tabs"),fort=document.getElementById("fort");
+const show=i=>{const f=F[i];
+ tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+ fort.innerHTML=`<div class="art"><img src="getters_img/${f.img}.jpg" alt="${esc(f.t)}の絵"></div><div><span class="lb">${esc(f.t)}</span><h3>${esc(f.h)}</h3>${f.p.map(t=>`<p>${esc(t)}</p>`).join("")}<div class="oke">${f.o}</div></div><div class="pts"><b>${esc(f.t)}の行動ポイント</b><ul>${f.l.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+};
+tabs.innerHTML=F.map((f,i)=>`<button type="button" role="tab" id="tab-${i}">${esc(f.t)}</button>`).join("");
+tabs.querySelectorAll("button").forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+tabs.addEventListener("keydown",e=>{const bs=[...tabs.querySelectorAll("button")],i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const j=(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length;bs[j].focus();bs[j].scrollIntoView({block:"nearest",inline:"nearest"});show(j)}});
+show(0);
+/* month strip */
+const strip=document.getElementById("strip");
+strip.innerHTML=G.filter(d=>d.y===2027).map((d,i)=>`<article class="mc ${d.s==="☆"||d.d?"hi":low(d.s)?"lo":""}"><img src="months/m${String(d.m).padStart(2,"0")}.jpg" alt="${d.m}月の絵" loading="lazy"><span class="sb">${d.s}</span><div class="tx"><b>${d.m}月</b><em>${esc(d.n)}の月</em><p>${esc(MW[i])}</p></div></article>`).join("");
+const stepS=k=>{const c=strip.querySelector(".mc");strip.scrollBy({left:k*(c.offsetWidth+14),behavior:"smooth"})};
+document.getElementById("prev").addEventListener("click",()=>stepS(-1));
+document.getElementById("next").addEventListener("click",()=>stepS(1));
+strip.tabIndex=0;strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();stepS(1)}if(e.key==="ArrowLeft"){e.preventDefault();stepS(-1)}});
+/* checklist */
+const ul=document.getElementById("checks");
+ul.innerHTML=CH.map((c,i)=>`<li><label><input type="checkbox" id="g27-${i}"><span>${esc(c[0])}<small>${esc(c[1])}</small></span></label></li>`).join("");
+const cs=[...ul.querySelectorAll("input")],msg=["1つずつ、山頂へ","いいスタート！","その調子","上り坂、順調","半分の手前まで来た","半分！","山頂が見えてきた","あと3つ","あと2つ","あと1つ！","全部できた。☆開運の年、満喫だね"];
+const upd=()=>{const n=cs.filter(c=>c.checked).length;document.getElementById("pn").textContent=n+" / "+cs.length;document.getElementById("pb").style.width=(n/cs.length*100)+"%";document.getElementById("pm").textContent=msg[n]};
+let sv={};try{sv=JSON.parse(localStorage.getItem("okemon-getters-2027")||"{}")}catch(e){}
+cs.forEach(c=>{c.checked=!!sv[c.id];c.addEventListener("change",()=>{sv[c.id]=c.checked;try{localStorage.setItem("okemon-getters-2027",JSON.stringify(sv))}catch(e){}upd()})});
+upd();
+/* countdown */
+const days=t=>Math.max(0,Math.ceil((t-new Date())/864e5));
+document.getElementById("c1").textContent=days(new Date("2027-01-01T00:00:00+09:00"));
+document.getElementById("c2").textContent=days(new Date("2027-04-01T00:00:00+09:00"));
+document.getElementById("c3").textContent=days(new Date("2027-06-01T00:00:00+09:00"));
+}
+</script>
+</body>
+</html>
