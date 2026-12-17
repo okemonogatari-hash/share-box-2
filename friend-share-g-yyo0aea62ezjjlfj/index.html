@@ -24,9 +24,35 @@ pre{white-space:pre-wrap;background:#fffdf9;border:1px solid var(--line);border-
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{background:var(--soft)}
-.tablebox{overflow-x:auto}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablebox table{min-width:640px}
+.swipe{display:none;font-size:13px;color:var(--sub)}
+@media (max-width:640px){.swipe{display:block}}
 .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
 .voices li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.tabr{position:absolute;opacity:0;pointer-events:none}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:10px 0;margin-bottom:8px}
+.tabs label{flex:1;text-align:center;padding:12px 8px;border-radius:12px;border:2px solid var(--accent);color:var(--accent);font-weight:800;cursor:pointer;background:#fff;font-size:15px}
+#t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2]{background:var(--accent);color:#fff}
+.panel{display:none}
+#t1:checked~.p1,#t2:checked~.p2{display:block}
+.banner{background:var(--soft);border:1px dashed #e0b48a;border-radius:12px;padding:10px 14px;font-size:14px;color:var(--sub)}
+.mock{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(90,60,30,.08)}
+.mock .hero{width:100%;height:auto;display:block}
+.mbody{padding:20px}
+.cat{font-size:13px;color:var(--sub)}
+.mtitle{font-size:clamp(20px,4.6vw,26px);margin:.3em 0}
+.seller{font-size:14px;color:var(--sub);margin-bottom:14px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 10px;margin-top:4px}
+.pricebox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin:10px 0 6px}
+.lab{display:inline-block;font-size:13px;color:var(--sub);margin-right:10px}
+.yen{font-size:24px;color:var(--ink)}
+.sm{font-size:13px;color:var(--sub)}
+.mh{font-size:17px;border-left:5px solid var(--accent);padding-left:10px;margin:24px 0 8px}
+.md h4{font-size:16px;margin:18px 0 6px}
+.md p{margin:.4em 0}
+.md blockquote{margin:6px 0;padding:8px 12px;background:var(--soft);border-radius:10px}
+.fakebtn{margin:26px auto 4px;max-width:360px;text-align:center;background:var(--accent);color:#fff;font-weight:800;padding:14px;border-radius:12px}
 .steps li{margin:.6em 0}
 h3{font-size:17px;margin:18px 0 8px}
 .tips{max-height:none}
@@ -44,9 +70,30 @@ a{color:#9c3f17}
 .js-ready .toast.on{opacity:1}
 .toast{display:none}.js-ready .toast{display:block}
 </style></head><body><div class="wrap">
+<input type="radio" name="tab" id="t1" class="tabr" checked>
+<input type="radio" name="tab" id="t2" class="tabr">
+<nav class="tabs"><label for="t1">① 完成見本（サンプルページ）</label><label for="t2">② AIへのREADME</label></nav>
+
+<div class="panel p1">
+<p class="banner">これは「出し直したら、Meetsでこう見える」という見本です（金額・文は叩き台）。作り方とAIへの渡し方は <b>② AIへのREADME</b> タブへ。</p>
+<article class="mock">
+<img class="hero" src="thumb_chatgpt.jpg" alt="サムネ見本：そのスマホで、プロの一枚。" width="1536" height="1024">
+<div class="mbody">
+<div class="cat">学び ＞ カメラ・写真</div>
+<h1 class="mtitle">【出張】プロが教えるスマホ写真講座｜お店・ご自宅で</h1>
+<div class="seller">ヒーロ＠カメラマン・フォトスタジオ運営　<span class="pill">これまでの実績：受注22件・感想19件</span></div>
+<div class="pricebox"><div><span class="lab">料金の目安</span><b class="yen">8,000円</b><span class="sm">（税込・大阪府内の交通費込み）</span></div><div><span class="lab">対応エリア</span>大阪府全域（京都府・兵庫県・奈良県は＋2,000円）</div></div>
+<h3 class="mh">サービスの詳細</h3><div class="md"><p>こんにちは、プロカメラマンのヒーロです。</p><p>これまでMeetsで22件のご依頼・19件のご感想をいただいてきたスマホ写真講座を、出張対面レッスンとしてご案内いたします。</p><p>「毎日スマホで撮っているけれど、なんだかパッとしない…」</p><p>そんなお悩みをお持ちの個人事業主の方、お店を運営されている方、日常の写真をもっと楽しみたい方のもとへ伺い、いつもの環境でそのまま活かせる撮り方をお伝えします。</p><h4>📷 こんなお悩みありませんか？</h4><ul><li>お店の料理やメニューを撮っても、実物ほど美味しそうに見えない</li><li>サロンの施術写真やホームページ・チラシ用の写真を、もっと伝わる仕上がりにしたい</li><li>毎回なんとなくシャッターを押していて、光や角度の正解がわからない</li><li>家族やお子さん、旅行先での写真を、もう少しきれいに残せるようになりたい</li><li>スマホの設定や写真の編集アプリをどう使えばいいか迷っている</li></ul><h4>💡 この講座で持って帰れること</h4><p>特別なカメラや高価な機材は不要です。普段お使いのスマホで、明日からすぐ使えるコツを体系的にお伝えします。</p><ul><li><b>光の見方・活かし方</b><br><span class='sm'>私は普段、複数のストロボで光を作る撮影を得意としています。スマホ撮影でも大切なのは同じ「光の向きと質」です。お店やご自宅の窓からの自然光、室内照明をどう活かすか、仕組みからお伝えします。</span></li><li><b>伝わる構図と「寄り・引き」のバランス</b><br><span class='sm'>「何を一番見せたいか」を決めるだけで、写真の印象は大きく変わります。主役を引き立てる構図と、距離感（寄り・引き）の選び方を実践します。</span></li><li><b>スマホの設定と、その場で使える小物の工夫</b><br><span class='sm'>普段あまり触らないスマホの便利な設定や、身近な小物・便利グッズを使って写真の仕上がりを整えるコツをご紹介します。</span></li><li><b>写真の魅力を引き出す軽い編集のコツ</b><br><span class='sm'>撮りっぱなしから一歩進めるための、自然な明るさ・色味の調整方法やおすすめの編集アプリもお伝えします。</span></li></ul><h4>📝 講座のすすめ方</h4><p>ご依頼いただいた場所へ私が伺い、普段まさに写真を撮っている現場でレッスンを行います。</p><ol><li><b>スライドで基本の仕組みを解説</b><br><span class='sm'>まずは「なぜこの写真は良く見えるのか」を、スライドを使ってわかりやすく整理します。</span></li><li><b>撮りたい物を一緒に撮影</b><br><span class='sm'>お店の料理やコーヒー、サロンの施術空間、身の回りの小物など、実際の被写体を使って一緒に撮っていきます。</span></li><li><b>その場でビフォー・アフターを比較</b><br><span class='sm'>角度や光の当て方を少し変えた写真を並べて見比べることで、変化の理由を体感していただきます。</span></li><li><b>撮った写真の見直しと編集アドバイス</b><br><span class='sm'>最後に撮影した写真を見直し、仕上げの加工や今後の撮影に向けたポイントをまとめます。</span></li></ol><h4>📍 開催場所について</h4><p>ご依頼者様のお店・サロン・ご自宅・近隣のカフェ・レンタルスペースなど、ご指定の場所へ出張して対面で行います。</p><p>「普段撮っている環境そのままで相談したい」という方に特にご好評いただいています。</p><p>※平日限定で、リベシティ梅田オフィスでの開催も可能です（事前申請制）。</p><h4>💬 受講者の声（一部抜粋）</h4><blockquote>「開始5分で『頼んでよかった！』と思いました」（製造業経営）</blockquote><blockquote>「いつもなんとなくで撮っていた料理の写真を、順を追って丁寧に仕組みから教えていただきました」（シチリア料理店）</blockquote><blockquote>「サロン内での撮影について出張レッスン。こんな写真が撮りたいの再現方法だけでなく、写真加工のコツやおすすめのアプリまで教えていただきました」（ネイリスト）</blockquote><h4>👤 講師について</h4><p>カメラ歴15年のプロカメラマンです。元ITエンジニアの会社員から独立し、2025年に法人を設立して大阪・本町を拠点に活動しています。</p><p>本業では、成人式の前撮り、ブライダル、モデルやミュージシャンの宣材、経営者のプロフィール、婚活写真、家族写真、七五三、店舗・飲食物の撮影などを幅広く手がけています。</p><p>プロの現場で培った「光を作る知識」を、元ITエンジニアらしく順序立てて、スマホでも実践しやすい形でお伝えいたします。</p><h4>🔄 ご依頼の流れ</h4><ol><li><b>DMにて事前ヒアリング</b><br><span class='sm'>撮りたいもの（料理・施術・ご家族など）や今のお悩み、ご希望の場所・日時をお聞かせください。</span></li><li><b>日程・場所の確定</b><br><span class='sm'>お話を伺ったうえで、当日の内容・場所・料金を確定します。</span></li><li><b>当日の出張レッスン</b><br><span class='sm'>ご指定の場所へ伺い、対面でレッスンを行います。</span></li><li><b>お支払い</b><br><span class='sm'>レッスン終了後、所定の金額をお支払いいただきます。</span></li></ol><h4>🎒 ご準備いただくもの</h4><ul><li>普段お使いのスマートフォン（iPhone・Androidどちらも対応可能です。充電を済ませてお持ちください）</li><li>実際に撮ってみたい物（料理・商品・小物など。お店やご自宅にある場合はそのままで大丈夫です）</li><li>メモを取りたい方は筆記用具</li></ul><p>「まずは自分の店で撮るコツを聞いてみたい」というご相談だけでも歓迎です。お気軽にDMからご連絡ください。</p></div>
+<h3 class="mh">料金の詳細</h3><div class="md"><p>表示価格はすべて<b>税込・出張費および交通費込み</b>の金額です。</p><h4>個人レッスン（マンツーマン）</h4><ul><li><b>1時間コース：8,000円（税込）</b><br><span class='sm'>（大阪府内の出張費・交通費込み）</span><br><span class='sm'>光と構図の基本解説に加え、撮りたいシーンを1〜2点絞って一緒に実践する標準コースです。</span></li><li><b>2時間コース：14,000円（税込）</b><br><span class='sm'>（大阪府内の出張費・交通費込み）</span><br><span class='sm'>複数のメニューや施術シーンの撮り分け、小物の工夫、編集アプリの操作までじっくり実践したい方におすすめです。</span></li></ul><h4>グループ受講（単発のみ）</h4><ul><li><b>1名あたり：5,000円（税込）</b><br><span class='sm'>（大阪府内の出張費・交通費込み）</span><br><span class='sm'>開催条件：2〜4名（2名様以上で開催いたします）</span><br><span class='sm'>単発開催のみのご案内となります。お店・サロンのスタッフ様同士や、リベシティ会員様同士でのご参加にご利用ください。</span></li></ul><h4>エリア加算（大阪府外への出張）</h4><ul><li><b>京都府・兵庫県・奈良県：上記料金に ＋2,000円（税込）</b><br><span class='sm'>※エリアごとの出張費・交通費を含めた加算額です。その他のエリアについては、事前にDMにてご相談ください。</span></li></ul><h4>延長料金</h4><ul><li><b>30分につき：4,000円（税込）</b><br><span class='sm'>※当日のスケジュールに空きがある場合のみ対応可能です。</span></li></ul><h4>割引について</h4><ul><li>初回割引・リピーター割引は現在設定しておりません。表示の税込価格がそのままお支払い金額となりますので、安心してご依頼ください。</li></ul></div>
+<h3 class="mh">受付条件・注意事項</h3><div class="md"><ul><li><b>提供形式について</b><br><span class='sm'>ご依頼者様のお店・ご自宅・カフェ・レンタルスペースなどへ出張して行う、対面レッスン限定です。平日は事前申請制にてリベシティ梅田オフィスでの実施にも対応しております（ご希望の場合は日程に余裕をもってご相談ください）。</span></li><li><b>屋外撮影・雨天時の対応</b><br><span class='sm'>屋外での撮影をご希望の場合、雨天や荒天時は日程の変更、または屋内（カフェやご自宅など）での実施へ切り替えさせていただきます。天候が怪しい場合は、前日〜当日朝までにDMでご相談のうえ判断いたします。</span></li><li><b>飲食代・スペース代について</b><br><span class='sm'>カフェやレンタルスペースをご利用の場合、ご依頼者様ご自身の飲食代およびレンタルスペースの利用料はご依頼者様のご負担となります。講師分の飲食代は私自身で負担いたします。</span></li><li><b>撮影した写真の取り扱いについて</b><br><span class='sm'>レッスン中に撮影した写真や当日の様子を、私の方で実績紹介やPR等に使用することは、事前のご承諾なしには一切いたしません。掲載をお願いしたい場合は、必ず事前に確認のうえご了承をいただいてから使用いたします。</span></li><li><b>対応機材について</b><br><span class='sm'>スマートフォン（iPhone・Android）での撮影に特化した講座です。事前ヒアリング時にご使用の機種をお知らせいただけると、当日スムーズにご案内できます。</span></li></ul></div>
+<div class="fakebtn">依頼相談する</div>
+</div></article>
+</div>
+
+<div class="panel p2">
 <header>
 <div class="kicker">2026.12.17 営業相談会のおみやげ</div>
-<h1>スマホ写真講座を、Meetsにもう一度出すためのパック</h1>
+<h1>AIへのREADME：スマホ写真講座をMeetsにもう一度出す</h1>
 <p class="lead">ヒーロさんへ。止まった理由の見立て・公式ルール・競合・下書き一式をまとめました。<br>
 このページのURLを、いつも使っているAIにそのまま貼れば、AIが全部読んで、Meetsの入力欄ごとの文まで一緒に作れます。下書きとサムネは参考の叩き台です。</p>
 </header>
@@ -85,7 +132,7 @@ a{color:#9c3f17}
 
 <section>
 <h2><span class="n">3</span>競合（Meetsで教える系の写真講座）</h2>
-<div class="tablebox"><table><thead><tr><th>サービス</th><th>エリア</th><th>料金の目安</th><th>実績</th><th>目を引く所</th></tr></thead><tbody><tr><td>【初心者向けオーダーメードカメラ講座】写真の撮り方教えします</td><td>関東7都県</td><td>8,000円</td><td>受注71件</td><td>一眼の基礎。近所の公園・カフェで。遠方はオンラインも</td></tr><tr><td>【初心者向け】iPhoneでの写真の撮り方アドバイスします！</td><td>東京・神奈川</td><td>11,000円（2時間1万円）</td><td>受注24件</td><td>スマホ特化の素直な構成（おすすめ→場所→流れ）</td></tr><tr><td>初心者OK｜カメラの使い方・撮り方の悩み、対面で解決します</td><td>大阪（北区・西区）</td><td>6,600円</td><td>受注16件</td><td>平日はリベシティ梅田オフィス。1h=悩み2つ／2h=悩み3つ</td></tr><tr><td>【自分で綺麗に撮れる！】写真&amp;動画撮影コンサル</td><td>東海4県</td><td>66,000円</td><td>受注26件</td><td>普段の撮影場所に伺う。機材提案まで</td></tr><tr><td>【愛媛・中四国】初心者向けカメラ基礎講座</td><td>中四国</td><td>5,000円＋エリア加算</td><td>受注18件</td><td>エリアごとの料金を正しく設定している見本</td></tr><tr><td>カメラ超初心者さん向けレッスン</td><td>岡山</td><td>24,000円</td><td>受注4件</td><td>座学2h＋実践2h、プロ撮影データ30カット付き</td></tr><tr><td>プロが直伝！カメラ入門レッスン《京都・大阪・神戸》</td><td>京阪神</td><td>5,000円</td><td>ビギナー</td><td>一眼向け。スマホは要相談</td></tr><tr><td>【サポート】おうちでもカンタン！できる！スマホ写真講座</td><td>静岡</td><td>5,000円</td><td>ビギナー</td><td>チェックリスト・カルテ付き、1週間のDMサポート</td></tr><tr><td>「日常が楽しくなる写真の撮り方｜カフェで実践」</td><td>大阪</td><td>4,000円</td><td>ビギナー</td><td>グループ・カフェ実践</td></tr><tr><td>アパレル向け 自宅撮影レッスン</td><td>埼玉・東京</td><td>4,000円</td><td>—</td><td>※せどり寄りの書き方</td></tr></tbody></table></div>
+<p class="swipe">← 表は横にスワイプできます →</p><div class="tablebox"><table><thead><tr><th>サービス</th><th>エリア</th><th>料金の目安</th><th>実績</th><th>目を引く所</th></tr></thead><tbody><tr><td>【初心者向けオーダーメードカメラ講座】写真の撮り方教えします</td><td>関東7都県</td><td>8,000円</td><td>受注71件</td><td>一眼の基礎。近所の公園・カフェで。遠方はオンラインも</td></tr><tr><td>【初心者向け】iPhoneでの写真の撮り方アドバイスします！</td><td>東京・神奈川</td><td>11,000円（2時間1万円）</td><td>受注24件</td><td>スマホ特化の素直な構成（おすすめ→場所→流れ）</td></tr><tr><td>初心者OK｜カメラの使い方・撮り方の悩み、対面で解決します</td><td>大阪（北区・西区）</td><td>6,600円</td><td>受注16件</td><td>平日はリベシティ梅田オフィス。1h=悩み2つ／2h=悩み3つ</td></tr><tr><td>【自分で綺麗に撮れる！】写真&amp;動画撮影コンサル</td><td>東海4県</td><td>66,000円</td><td>受注26件</td><td>普段の撮影場所に伺う。機材提案まで</td></tr><tr><td>【愛媛・中四国】初心者向けカメラ基礎講座</td><td>中四国</td><td>5,000円＋エリア加算</td><td>受注18件</td><td>エリアごとの料金を正しく設定している見本</td></tr><tr><td>カメラ超初心者さん向けレッスン</td><td>岡山</td><td>24,000円</td><td>受注4件</td><td>座学2h＋実践2h、プロ撮影データ30カット付き</td></tr><tr><td>プロが直伝！カメラ入門レッスン《京都・大阪・神戸》</td><td>京阪神</td><td>5,000円</td><td>ビギナー</td><td>一眼向け。スマホは要相談</td></tr><tr><td>【サポート】おうちでもカンタン！できる！スマホ写真講座</td><td>静岡</td><td>5,000円</td><td>ビギナー</td><td>チェックリスト・カルテ付き、1週間のDMサポート</td></tr><tr><td>「日常が楽しくなる写真の撮り方｜カフェで実践」</td><td>大阪</td><td>4,000円</td><td>ビギナー</td><td>グループ・カフェ実践</td></tr><tr><td>アパレル向け 自宅撮影レッスン</td><td>埼玉・東京</td><td>4,000円</td><td>—</td><td>※せどり寄りの書き方</td></tr></tbody></table></div>
 <p><b>読み：</b>関西で「スマホに絞って教える」出品は、いま実績のある人がほぼいません。大阪の対抗は一眼中心。ヒーロさんの22件の実績と声が、そのまま強みになります。</p>
 </section>
 
@@ -99,7 +146,7 @@ a{color:#9c3f17}
 <ol class="steps"><li><b>運営からの通知を探す</b><br>リベシティのお知らせ・メール・DMに、止まった理由が届いていないか見る。届いていれば、それが一番の正解。分からなければ Meets のお問い合わせフォームで「どこを直せば出せるか」を聞く。</li><li><b>サービス管理を開く</b><br>Meets右上のメニュー →「サービス管理」。元のサービスが残っていて編集できるなら「編集する」。残っていない・編集できない時は「出品する」から新しく作る。</li><li><b>AIと入力欄の文を作る</b><br>このページのURLと頼み文をAIに渡す。AIが欄ごとに文を出すので、下の表の順に貼る。</li><li><b>画像を入れる</b><br>1枚目＝サムネ。2枚目以降に、ご自身の Before/After の作例・教えている様子（お客さまの顔は許可を取るか写さない）を入れると強い。</li><li><b>リベシティマップと紐づける</b><br>フォームの「リベシティマップ」でスタジオを選ぶ。スタジオで受けたい人は、マップのお店ページから。</li><li><b>出す前のチェックを通して「出品する」</b><br>下の10項目に全部チェックが入ったら出品。出したら、ログアウトした画面か別のスマホで、タイトル・料金・エリアの見え方を確かめる。</li></ol>
 <p class="note">入口：<a href="https://meets.libecity.com/provider/services" target="_blank" rel="noopener">サービス管理</a>／<a href="https://meets.libecity.com/provider/services/new" target="_blank" rel="noopener">新しく出品する</a>／<a href="https://forms.gle/8D7ARrooR8LKmvqe9" target="_blank" rel="noopener">Meetsへのお問い合わせ</a></p>
 <h3>入力欄と、入れる物（画面の上から順）</h3>
-<div class="tablebox"><table><thead><tr><th>入力欄</th><th>書き方のポイント</th><th>下書きのどこ</th></tr></thead><tbody><tr><td><b>カテゴリ</b></td><td>「学び」→ サブカテゴリ「カメラ・写真」</td><td>—</td></tr><tr><td><b>タイトル</b></td><td>30文字まで。「出張」「スマホ」を入れる</td><td>下書きA</td></tr><tr><td><b>サービスの詳細</b></td><td>誰の・どんな悩みを・どこに伺って・何を持って帰れるか。スタジオは書かない</td><td>下書きC</td></tr><tr><td><b>資格・許認可</b></td><td>必須ではない。書くなら事実だけ</td><td>下書きG</td></tr><tr><td><b>受付条件</b></td><td>スマホ持参・対面のみ・グループは◯名から など</td><td>下書きE</td></tr><tr><td><b>対応エリア</b></td><td>市区町村単位で複数選べる。この料金で伺える範囲だけ選ぶ</td><td>—</td></tr><tr><td><b>料金の目安</b></td><td>税込・交通費込みの一番安い基本料金（500円〜）。「交通費別途」は不可</td><td>下書きD</td></tr><tr><td><b>エリアごとの料金</b></td><td>対応エリアを選ぶと出てくる。府外の加算（例：京都・兵庫・奈良 +2,000円）をここで設定</td><td>下書きD</td></tr><tr><td><b>オプション料金</b></td><td>延長など、依頼者が選べる物だけ。交通費はここに入れない</td><td>下書きD</td></tr><tr><td><b>料金の詳細</b></td><td>コースごとの時間と中身、グループの人数と1名あたりの料金</td><td>下書きD</td></tr><tr><td><b>リベポイントでの支払い</b></td><td>対応が必須。チェックを入れる</td><td>—</td></tr><tr><td><b>支払い方法</b></td><td>リベポイント以外の方法（現金・振込・PayPay など）</td><td>—</td></tr><tr><td><b>注意事項</b></td><td>雨天・飲食代やスペース代・撮った写真の扱い</td><td>下書きE</td></tr><tr><td><b>キャンセルポリシー</b></td><td>基本のポリシーか、独自に書くか選ぶ</td><td>—</td></tr><tr><td><b>依頼相談テンプレート</b></td><td>依頼者に最初に書いてほしい項目</td><td>下書きF</td></tr><tr><td><b>サービス画像</b></td><td>最大12枚・3:2推奨（750×500）・jpg/png/gif・1枚10MBまで・リベ大の素材は不可。1枚目がサムネ</td><td>サムネ案</td></tr><tr><td><b>リベシティマップ</b></td><td>同じ事業の店舗を選ぶと、出品ページにスタジオが「関連情報」で出る（スタジオ撮影はこちらで案内できる）</td><td>—</td></tr><tr><td><b>公開範囲</b></td><td>「会員以外にも公開」か「会員のみ」</td><td>—</td></tr></tbody></table></div>
+<p class="swipe">← 表は横にスワイプできます →</p><div class="tablebox"><table><thead><tr><th>入力欄</th><th>書き方のポイント</th><th>下書きのどこ</th></tr></thead><tbody><tr><td><b>カテゴリ</b></td><td>「学び」→ サブカテゴリ「カメラ・写真」</td><td>—</td></tr><tr><td><b>タイトル</b></td><td>30文字まで。「出張」「スマホ」を入れる</td><td>下書きA</td></tr><tr><td><b>サービスの詳細</b></td><td>誰の・どんな悩みを・どこに伺って・何を持って帰れるか。スタジオは書かない</td><td>下書きC</td></tr><tr><td><b>資格・許認可</b></td><td>必須ではない。書くなら事実だけ</td><td>下書きG</td></tr><tr><td><b>受付条件</b></td><td>スマホ持参・対面のみ・グループは◯名から など</td><td>下書きE</td></tr><tr><td><b>対応エリア</b></td><td>市区町村単位で複数選べる。この料金で伺える範囲だけ選ぶ</td><td>—</td></tr><tr><td><b>料金の目安</b></td><td>税込・交通費込みの一番安い基本料金（500円〜）。「交通費別途」は不可</td><td>下書きD</td></tr><tr><td><b>エリアごとの料金</b></td><td>対応エリアを選ぶと出てくる。府外の加算（例：京都・兵庫・奈良 +2,000円）をここで設定</td><td>下書きD</td></tr><tr><td><b>オプション料金</b></td><td>延長など、依頼者が選べる物だけ。交通費はここに入れない</td><td>下書きD</td></tr><tr><td><b>料金の詳細</b></td><td>コースごとの時間と中身、グループの人数と1名あたりの料金</td><td>下書きD</td></tr><tr><td><b>リベポイントでの支払い</b></td><td>対応が必須。チェックを入れる</td><td>—</td></tr><tr><td><b>支払い方法</b></td><td>リベポイント以外の方法（現金・振込・PayPay など）</td><td>—</td></tr><tr><td><b>注意事項</b></td><td>雨天・飲食代やスペース代・撮った写真の扱い</td><td>下書きE</td></tr><tr><td><b>キャンセルポリシー</b></td><td>基本のポリシーか、独自に書くか選ぶ</td><td>—</td></tr><tr><td><b>依頼相談テンプレート</b></td><td>依頼者に最初に書いてほしい項目</td><td>下書きF</td></tr><tr><td><b>サービス画像</b></td><td>最大12枚・3:2推奨（750×500）・jpg/png/gif・1枚10MBまで・リベ大の素材は不可。1枚目がサムネ</td><td>サムネ案</td></tr><tr><td><b>リベシティマップ</b></td><td>同じ事業の店舗を選ぶと、出品ページにスタジオが「関連情報」で出る（スタジオ撮影はこちらで案内できる）</td><td>—</td></tr><tr><td><b>公開範囲</b></td><td>「会員以外にも公開」か「会員のみ」</td><td>—</td></tr></tbody></table></div>
 </section>
 
 <section class="thumb">
@@ -559,6 +606,7 @@ a{color:#9c3f17}
 （必須の資格はない講座。書くなら：カメラ歴15年／フォトスタジオ運営法人の代表 など、事実だけ）
 </pre>
 <p class="note">調べた日：2026年12月17日（Meetsの掲載・公式FAQはこの日の内容です）</p>
+</div>
 </div>
 <div class="toast" id="toast">コピーしました</div>
 <script>
