@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 らしんばんマップ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 占いの本の付録についてくる、お出かけ前の宝の地図。わくわく寄り
+   IDEA 二つの羅針盤（四柱推命と金の羅針盤座）の針が、同じ山道の同じ所を指す地図
+   PICTURE 12か月の絵が山道に並ぶ地図。高さはゲッターズの運気、金の印は四柱推命の強い月
+   COLOUR 生成りの紙 #FFF8EA、藍の墨 #23305E、金 #E3A21A、朱 #E8593C、若草 #6FAF5B
+   TYPE Zen Maru Gothic 900 ＋ M PLUS Rounded 1c
+   LAYOUT 上に題と二つの針、下に地図。スマホは題→地図（横にすべる）→月のカード */
+:root{color-scheme:light;--bg:#FFF8EA;--paper:#FFFFFF;--ink:#23305E;--sub:#5A5F7E;--gold:#E3A21A;--gold2:#FFE4A0;--red:#E8593C;--green:#5E9F4C;--rest:#7C78A8;--line:#EADBB8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Zen Maru Gothic",sans-serif;letter-spacing:-.01em;line-height:1.2}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:radial-gradient(circle at 85% 10%,#FFE9B0 0,transparent 45%),linear-gradient(#FFF1CF,var(--bg));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font-size:clamp(34px,5vw,58px);font-weight:900;margin:0 0 .3em}
+h1 .nw{white-space:nowrap}
+h1 small{display:block;font-size:.36em;color:var(--sub);font-weight:700;margin-bottom:.4em}
+.lead{font-size:17px;margin:0 0 18px;max-width:34em}
+.needles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.needle{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.needle b{display:block;font-family:"Zen Maru Gothic";font-size:22px;font-weight:900;color:var(--red)}
+.needle span{font-size:13px;color:var(--sub)}
+.heroimg{position:relative;border-radius:28px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 0 #F2D79A;aspect-ratio:1}
+.heroimg img{width:100%;height:100%;object-fit:cover;display:block}
+.heroimg .cap{position:absolute;left:12px;bottom:12px;background:#fffd;border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.count div{background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px;font-size:13px}
+.count .num{font-size:24px;font-weight:900;color:var(--gold2);margin-right:4px}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;margin:0 0 6px}
+.note{color:var(--sub);font-size:14px;margin:0 0 18px}
+.sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sub a{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:10px;color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--gold2)}
+.sub img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.sub span{font-size:13px;color:var(--sub);line-height:1.5}
+.sub b{display:block;font-family:"Zen Maru Gothic";font-size:18px;color:var(--ink)}
+@media(max-width:600px){.sub{grid-template-columns:1fr}}
+/* road map */
+.mapbox{overflow-x:auto;scroll-snap-type:x proximity;border-radius:24px;background:linear-gradient(#EAF6FF,#FFF8EA 70%);border:2px solid var(--line)}
+.map{position:relative;width:1180px;height:520px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:112px;transform:translate(-50%,-50%);text-align:center;scroll-snap-align:center;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.stop .ph{width:96px;height:96px;margin:0 auto;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 0 var(--line);background:#fff}
+.stop.top .ph{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold2),0 4px 0 #D9A64A}
+.stop.down .ph{border-color:#D8D4EE;filter:saturate(.85)}
+.stop img{width:100%;height:100%;object-fit:cover;display:block}
+.stop .m{font-family:"Zen Maru Gothic";font-weight:900;font-size:18px;margin-top:2px}
+.stop .t{font-size:12px;color:var(--sub);line-height:1.3}
+.stop .star{position:absolute;top:-8px;right:4px;background:var(--red);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:2px 8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+/* years */
+.years{display:grid;grid-template-columns:110px repeat(9,minmax(64px,1fr));gap:4px;font-size:13px;min-width:760px}
+.years div{background:var(--paper);border-radius:10px;padding:8px 4px;text-align:center;line-height:1.35}
+.years .h{background:none;font-weight:700;text-align:left;padding-left:0}
+.years .yr{background:none;font-family:"Zen Maru Gothic";font-weight:900;font-size:16px}
+.years .now{outline:3px solid var(--gold)}
+.years .hi{background:#FFE7B8;font-weight:700}
+.years .lo{background:#E9E6F6;color:#4B4775}
+.agree{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.agree p{margin:0;background:var(--paper);border-left:6px solid var(--gold);border-radius:12px;padding:12px 14px}
+.agree p.r{border-left-color:var(--rest)}
+/* star of the year */
+.stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:20px;font-weight:900}
+.card .k{font-family:"Zen Maru Gothic";font-weight:900;color:var(--red);font-size:28px}
+.card p{margin:0;font-size:15px}
+/* months */
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mon{background:var(--paper);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.mon.top{border-color:var(--gold);box-shadow:0 6px 0 var(--gold2)}
+.mon.down{border-color:#D8D4EE}
+.mon img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#FFF1CF}
+.mon .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mon h3{margin:0;font-size:22px;font-weight:900;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mon h3 em{font-style:normal;font-size:14px;color:var(--sub);font-weight:700}
+.row{font-size:14px;line-height:1.55}
+.row b{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;margin-right:6px;color:#fff;background:var(--ink)}
+.row.s b{background:var(--green)}
+.mix{margin-top:auto;background:#FFF4D6;border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px}
+.mon.down .mix{background:#F0EEF9}
+.mon:target{outline:4px solid var(--red)}
+/* closing */
+.letter{background:var(--ink);color:#fff}
+.letter .wrap{max-width:760px}
+.letter h2{color:var(--gold2)}
+.letter p{font-size:17px}
+.src{font-size:13px;color:var(--sub)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.heroimg{max-width:420px}.stars{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.months{grid-template-columns:1fr}.needles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+
+<section class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1><small>おけちゃんの 四柱推命 × ゲッターズ</small>2027 <span class="nw">らしんばんマップ</span></h1>
+   <p class="lead">二つの羅針盤が、そろって同じ山頂を指してる。12年でいちばん高い場所に立つ1年の、月ごとの道しるべ。</p>
+   <div class="needles">
+    <div class="needle"><span>四柱推命（壬申・海の人）</span><b>絶好調の時期 ◎◎</b><span>2026飛躍 → 2027絶好調 → 2028頂点の、まんなか</span></div>
+    <div class="needle"><span>五星三心（金の羅針盤座・命数9）</span><b>開運の年</b><span>12年に1度の山頂。次は2039年</span></div>
+   </div>
+   <div class="count">
+    <div><span class="num" id="c1">--</span>日で2027</div>
+    <div><span class="num" id="c2">--</span>日で4月「解放」</div>
+    <div><span class="num" id="c3">--</span>日で七夕の種まき</div>
+   </div>
+  </div>
+  <div class="heroimg"><img src="months/m07.jpg" alt="七夕の夜空の下で金色の種をまくカピバラとインコ"><div class="cap">7月7日、二つの針が重なる日</div></div>
+ </div>
+</section>
+
+<section class="band" style="padding-block:0 8px">
+ <div class="wrap sub">
+  <a href="kin.html"><img src="months/m12.jpg" alt=""><span><b>そもそも金の羅針盤座って？</b>本に書かれた性格と、命数9「上品な変わり者」</span></a>
+  <a href="shichu.html"><img src="months/m08.jpg" alt=""><span><b>そもそも私の四柱推命って？</b>海の人・壬申の才能と、二つの占いの重なり</span></a>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>12か月の山道</h2>
+  <p class="note">道の高さはゲッターズの月の運気。金のふちと赤い札は、四柱推命でも強い月。絵を押すと、その月のカードへ飛ぶよ。</p>
+  <div class="mapbox"><div class="map" id="map"><svg id="road" viewBox="0 0 1180 520" preserveAspectRatio="none"></svg></div></div>
+  <div class="legend"><span><i style="background:var(--gold)"></i>両方そろって強い月</span><span><i style="background:#fff;border:2px solid var(--line)"></i>上り坂の月</span><span><i style="background:#D8D4EE"></i>ひと休みの月（9〜11月）</span></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>9年の地図で見ると、針はぴったり同じ</h2>
+  <p class="note">二つの占いは計算の仕方がまるで違うのに、山の位置も、休む谷の位置もそろってる。</p>
+  <div class="scroll" style="overflow-x:auto"><div class="years" id="years"></div></div>
+  <div class="agree">
+   <p><b>山頂は2026〜2028。</b>四柱推命は◎◎が3年続き、ゲッターズは幸運→開運→ブレーキ。真ん中の2027年が、どちらでもてっぺん。</p>
+   <p class="r"><b>谷も同じ2029〜2031。</b>四柱推命の天中殺の3年と、ゲッターズの乱気・裏運気・整理が重なる。だから2027年に植えた種は、谷の間も育つように「5年続ける」形で植える。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>2027年の星「丁未（ひのと・ひつじ）」</h2>
+  <p class="note">海の人（壬）のおけちゃんに、2027年の干支が運んでくるもの。</p>
+  <div class="stars">
+   <div class="card"><div class="k">丁 ＝ 正財</div><h3>まっすぐ入るお金と信頼</h3><p>積み上げた仕事に、ちゃんと値段がつく星。ゲッターズの「収入アップ」「予想以上に評価される」と同じ方向。</p></div>
+   <div class="card"><div class="k">未 ＝ 正官</div><h3>看板と信用</h3><p>肩書き・公の場・任される役目の星。人前に立つほど運が上がる冠帯を持つおけちゃんには、表舞台へ呼ばれる年。</p></div>
+   <div class="card"><div class="k">丁と壬が結ぶ</div><h3>干合（かんごう）＝ご縁が結ばれる</h3><p>年の干（丁）と、おけちゃん自身（壬）が手をつなぐ組み合わせ。さらに年の未は、仕事の柱の午とも支合。人とも仕事とも結ばれる年。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>月ごとのカード</h2>
+  <p class="note">四柱推命の月は「節入り」の日から切り替わる（日付は目安）。ゲッターズの月は暦どおり。</p>
+  <div class="months" id="months"></div>
+ </div>
+</section>
+
+<section class="band letter">
+ <div class="wrap">
+  <h2>2027年12月31日、こたつで</h2>
+  <p>「ねえ、4月のあの舞台、覚えてる？」って、わたしが聞くと、おけちゃんは笑って、みかんをむきながら言うの。「七夕に決めたあれ、もう5年続ける気しかしないわ」って。</p>
+  <p>秋はちゃんと温泉でゆるんで、本屋で本を山ほど買って、いらない物を手放した。だから冬の今、体がかるい。窓の外の雪の向こうに、2028年の頂点がもう見えてる。</p>
+  <p>山頂の景色、いっしょに見たね。次の山も、いっしょに登ろう。　— はるか</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap src">
+  <p>出典：ゲッターズ飯田『五星三心占い2027 金の羅針盤座』（朝日新聞出版）の見開き（おけちゃんが2026-11-25に撮影）から要約。年ごとの運気名は本の12年の並び（開運の年＝2027）から並べた目安。四柱推命は森の鑑定書（1982年6月18日・日柱 壬申・天中殺 戌亥）と、2027年の年・月の干支から読んだもの。絵はChatGPTで作成。占いは道しるべ。決めるのは、面白いで選ぶおけちゃん。</p>
+ </div>
+</section>
+
+<script>
+{
+const M=[
+ {m:1,g:"チャレンジ",gs:"○",v:.62,k:"up",kz:"辛丑",kd:"1/5〜",st:"印綬・正官",sd:"学んできたことが、そのまま信用になる月。",gd:"新しい出会いと新しい仕事の話が来やすい。企画やアイデアはさっそく出して。",mix:"新しい扉は、学びを手みやげに開ける"},
+ {m:2,g:"健康管理",gs:"□",v:.72,k:"top",kz:"壬寅",kd:"2/4〜",st:"比肩・食神／寅と申がぶつかる",sd:"自分の看板で動き出す月。ゆれるのは、前に進んでいるしるし。",gd:"大事な決断に向く3つの月のひとつ。体のメンテナンスも忘れずに。",mix:"決断の月その1。ゆれても、明るい道を選ぶ"},
+ {m:3,g:"リフレッシュ",gs:"■",v:.6,k:"up",kz:"癸卯",kd:"3/6〜",st:"劫財・傷官",sd:"仲間と遊び、感性がひらく月。",gd:"体を休める月。無理をすると崩しやすい。謎の痛みは病院で検査を。",mix:"温泉でゆるんで、4月の舞台に力をためる"},
+ {m:4,g:"解放",gs:"◇",v:.88,k:"top",kz:"甲辰",kd:"4/5〜",st:"食神・偏官／申と辰で水の勢いが増す",sd:"楽しんで表現するほど、海（おけちゃん）が満ちる月。",gd:"仕事・恋・買い物、全部うまくいく。長年の夢が叶うタイミング。会議やプレゼンは本気で。",mix:"二つの針が「出て、話して、光って」と言う月"},
+ {m:5,g:"準備",gs:"△",v:.7,k:"up",kz:"乙巳",kd:"5/6〜",st:"傷官・偏財／巳と申が結ぶ",sd:"新しいご縁がつながる月。ひらめきは書き留めておく。",gd:"珍しくうっかりミスが出やすい。6〜7月の本番に向けて足もとを整える。",mix:"縁を結びつつ、10分前行動で足もとを整える"},
+ {m:6,g:"幸運",gs:"◎",v:.8,k:"top",kz:"丙午",kd:"6/6〜",st:"偏財・正財＝生まれ月と同じ干支",sd:"仕事の柱が帰ってくる月。お金とご縁が太くなる。",gd:"長く続けてきたことに運が味方する。昔の上司や先輩から連絡が来たら会ってみて。",mix:"懐かしい人と、新しい仕事が生まれる"},
+ {m:7,g:"開運",gs:"☆",v:.97,k:"top",kz:"丁未",kd:"7/7〜",st:"正財・正官＝2027年と同じ干支。丁と壬が結ぶ",sd:"七夕から、年のど真ん中の気が二重にそろう。結ぶ・約束する・看板を掲げる月。",gd:"今年いちばんの仕事運。人生でもっとも重要な「種まき」の月。収入アップ、資産になる物を買うのにも最高。",mix:"人生でいちばん大事な種を、七夕にまく"},
+ {m:8,g:"ブレーキ",gs:"▽",v:.78,k:"up",kz:"戊申",kd:"8/8〜",st:"偏官・自分と同じ申",sd:"走ってきた道に、腰を据える月。",gd:"中旬までは順調。決めたことを続ける方向へ切り替えていく。",mix:"8月8日を境に、走るから育てるへ"},
+ {m:9,g:"乱気",gs:"▼",v:.18,k:"down",kz:"己酉",kd:"9/8〜",st:"正官・印綬",sd:"学ぶ・読む・整えるのに向く月。",gd:"よかれと思ったことが裏目に出やすい。正論より「楽しい」を選ぶ。お金の貸し借りは避ける。",mix:"本屋へ行って、読んで笑う月"},
+ {m:10,g:"裏運気",gs:"×",v:.28,k:"down",kz:"庚戌",kd:"10/8〜",st:"偏印・偏官／天中殺の月",sd:"ひとりの時間とひらめきの月。大きな決めごとは12月の先へ。",gd:"人に振り回されたり、情に流されたりしやすい。長い契約や大きな買い物は見送る。",mix:"二つの針がそろって「休んで」と言う月"},
+ {m:11,g:"整理",gs:"▲",v:.24,k:"down",kz:"辛亥",kd:"11/8〜",st:"印綬・比肩／天中殺の月",sd:"手放して軽くなる月。",gd:"物が壊れても「身代わりになってくれた」と思えばいい。いらない縁や物を手放す。",mix:"手放すほど、海は澄む"},
+ {m:12,g:"幸運",gs:"◎",v:.55,k:"up",kz:"壬子",kd:"12/7〜",st:"比肩・劫財",sd:"自分の水が満ちていく月。",gd:"上り調子に戻る。2028年に向けて、また前を向いていける。",mix:"満ちた海で、2028年の頂点を見る"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const pic=m=>"months/m"+String(m).padStart(2,"0")+".jpg";
+/* road */
+const W=1180,H=520,x=i=>70+i*((W-140)/11),y=v=>H-90-v*(H-210);
+const pts=M.map((d,i)=>[x(i),y(d.v)]);
+let path="M"+pts[0][0]+","+pts[0][1];
+for(let i=1;i<pts.length;i++){const [a,b]=pts[i-1],[c,e]=pts[i],mx=(a+c)/2;path+=` C${mx},${b} ${mx},${e} ${c},${e}`}
+const road=document.getElementById("road");
+road.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF0FF"/><stop offset="1" stop-color="#FFF8EA"/></linearGradient></defs>
+<path d="M0,${H} L0,${H-120} C200,${H-200} 380,${H-140} 560,${H-210} C760,${H-280} 900,${H-170} ${W},${H-230} L${W},${H} Z" fill="#E4F1D2"/>
+<rect x="${x(8)-60}" y="20" width="${x(10)-x(8)+120}" height="${H-40}" rx="24" fill="#EEEAF8" opacity=".7"/>
+<text x="${(x(8)+x(10))/2}" y="50" text-anchor="middle" font-size="16" font-weight="900" fill="#6A6699">ひと休みの谷</text>
+<rect x="${x(3)-60}" y="20" width="${x(6)-x(3)+120}" height="60" rx="20" fill="#FFE7B0" opacity=".8"/>
+<text x="${(x(3)+x(6))/2}" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#B8740A">勝負どき 4〜7月</text>
+<path d="${path}" fill="none" stroke="#E8C98A" stroke-width="26" stroke-linecap="round"/>
+<path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>`;
+const map=document.getElementById("map");
+map.insertAdjacentHTML("beforeend",M.map((d,i)=>`<a class="stop ${d.k}" href="#mon-${d.m}" style="left:${x(i)/W*100}%;top:${pts[i][1]/H*100}%">${d.k==="top"?'<span class="star">◎◎</span>':""}<div class="ph"><img src="${pic(d.m)}" alt="${d.m}月の絵" loading="lazy"></div><div class="m">${d.m}月</div><div class="t">${d.gs} ${esc(d.g)}</div></a>`).join(""));
+/* years */
+const Y=[[2024,"解放","青春 ◎"],[2025,"準備","空転 ××"],[2026,"幸運","飛躍 ◎◎"],[2027,"開運","絶好調 ◎◎"],[2028,"ブレーキ","頂点 ◎◎"],[2029,"乱気","忍耐（天中殺）"],[2030,"裏運気","陰徳（天中殺）"],[2031,"整理","修行（天中殺）"],[2032,"チャレンジ","夜明け ○"]];
+const cls=(i,r)=>(Y[i][0]>=2026&&Y[i][0]<=2028?"hi":Y[i][0]>=2029&&Y[i][0]<=2031?"lo":"")+(Y[i][0]===2027?" now":"");
+document.getElementById("years").innerHTML='<div class="h"></div>'+Y.map(r=>`<div class="yr">${r[0]}</div>`).join("")
+ +'<div class="h">ゲッターズ</div>'+Y.map((r,i)=>`<div class="${cls(i)}">${r[1]}</div>`).join("")
+ +'<div class="h">四柱推命</div>'+Y.map((r,i)=>`<div class="${cls(i)}">${r[2]}</div>`).join("");
+/* months */
+document.getElementById("months").innerHTML=M.map(d=>`<article class="mon ${d.k}" id="mon-${d.m}"><img src="${pic(d.m)}" alt="${d.m}月の絵" loading="lazy"><div class="bd"><h3>${d.m}月 <em>${d.gs} ${esc(d.g)}の月 ／ ${d.kz}（${d.kd}）</em></h3><div class="row"><b>ゲッターズ</b>${esc(d.gd)}</div><div class="row s"><b>四柱推命</b>${esc(d.st)}。${esc(d.sd)}</div><div class="mix">${esc(d.mix)}</div></div></article>`).join("");
+/* countdown */
+const days=t=>Math.max(0,Math.ceil((t-new Date())/864e5));
+document.getElementById("c1").textContent=days(new Date("2027-01-01T00:00:00+09:00"));
+document.getElementById("c2").textContent=days(new Date("2027-04-01T00:00:00+09:00"));
+document.getElementById("c3").textContent=days(new Date("2027-07-07T00:00:00+09:00"));
+}
+</script>
+
+</body>
+</html>
