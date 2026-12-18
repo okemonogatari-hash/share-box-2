@@ -122,8 +122,13 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
 .dl .box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px}
 .dl h3{margin:0 0 4px;font-size:20px}
 .dl .sub{margin:0 0 10px;font-size:14px}
-.dl a.big{display:block;margin:8px 0 0;text-align:center}
+.dl a.big{display:block;margin:8px 0 0;text-align:center;font-size:16px;padding:10px 12px}
 .dl .main{background:var(--yuzu);color:var(--ink)}
+
+.hero{display:block;width:100%;max-width:720px;height:auto;margin:20px auto 0;border-radius:22px;border:3px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.links li.v{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center}
+.links li.v img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid var(--ink);display:block}
+@media(min-width:760px){.links li.v{grid-template-columns:200px 1fr}.links li.v img{width:200px}}
 </style>
 </head>
 <body>
@@ -133,6 +138,7 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
   <h1>あなただけの<em>推し秘書</em>を<br>つくろう🦫</h1>
   <p>dotsの初期設定から、最初の「これお願い！」まで。上から順に進めると、2時間で自分の秘書ができあがります。</p>
   <div class="when">12月18日（金）14:00〜16:00　大阪・梅田オフィス</div>
+  <img class="hero" src="hero.jpg" width="1170" height="400" alt="スマホとパソコンを囲んで笑う、カピバラとカエルと女の子と小鳥のイラスト">
 </div></header>
 
 <nav class="nav" aria-label="目次"><div class="wrap">
@@ -148,19 +154,19 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
   <div class="dl">
     <div class="box">
       <h3>🟢 dots（ChatGPT）</h3>
-      <p class="sub">今日の主役です。ChatGPTのアプリの中に「dot」のタブがあります。</p>
-      <a class="big main" href="https://apps.apple.com/jp/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone｜App Storeで入れる・更新する</a>
-      <a class="big main" href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android｜Google Playで入れる・更新する</a>
-      <a class="big" href="https://chatgpt.com/dots" target="_blank" rel="noopener">パソコン｜chatgpt.com/dots をひらく</a>
-      <a class="big" href="https://chatgpt.com/download" target="_blank" rel="noopener">パソコン用アプリ（Mac・Windows）</a>
-      <a class="big" href="https://help.openai.com/ja-jp/articles/20001530" target="_blank" rel="noopener">公式スタートガイドを読む</a>
+      <p class="sub">今日の主役です。ChatGPTのアプリの中に「dot」のタブがあります。もう入っている人は、同じボタンから最新版に更新してください。</p>
+      <a class="big main" href="https://apps.apple.com/jp/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone（App Store）</a>
+      <a class="big main" href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android（Google Play）</a>
+      <a class="big" href="https://chatgpt.com/dots" target="_blank" rel="noopener">パソコンでひらく</a>
+      <a class="big" href="https://chatgpt.com/download" target="_blank" rel="noopener">パソコン用アプリ</a>
+      <a class="big" href="https://help.openai.com/ja-jp/articles/20001530" target="_blank" rel="noopener">公式スタートガイド</a>
     </div>
     <div class="box">
       <h3>🟣 Muse（Meta）</h3>
       <p class="sub">くらべてみたい人向けです。無料でも、上限つきで試せます。</p>
-      <a class="big main" href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">iPhone｜App Storeで入れる</a>
-      <a class="big main" href="https://play.google.com/store/apps/details?id=com.facebook.aura" target="_blank" rel="noopener">Android｜Google Playで入れる</a>
-      <a class="big" href="https://muse.ai/" target="_blank" rel="noopener">パソコン｜muse.ai をひらく</a>
+      <a class="big main" href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">iPhone（App Store）</a>
+      <a class="big main" href="https://play.google.com/store/apps/details?id=com.facebook.aura" target="_blank" rel="noopener">Android（Google Play）</a>
+      <a class="big" href="https://muse.ai/" target="_blank" rel="noopener">パソコンでひらく</a>
     </div>
   </div>
 </section>
@@ -357,7 +363,7 @@ const LINKS=[
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 document.getElementById("menuList").innerHTML=MENU.map(m=>`<article><div class="top"><span class="emo" aria-hidden="true">${m.e}</span><span>${m.hot?`<span class="hot">${esc(m.hot)}</span>`:""}<span class="kind">${esc(m.k||"")}</span></span></div><h3>${esc(m.t)}</h3><p class="scene">${esc(m.s)}</p><div class="fuda"><p class="say">${esc(m.p)}</p><div class="bar"><span class="hint"></span><button type="button" data-copy>コピーする</button></div></div><p class="next">つぎの一言：<b>「${esc(m.n)}」</b></p></article>`).join("");
 document.getElementById("faqList").innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
-document.getElementById("linkList").innerHTML=LINKS.map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a><small>${esc(l[2])}</small></li>`).join("");
+document.getElementById("linkList").innerHTML=LINKS.map(l=>{const y=(l[0].match(/youtube\.com\/watch\?v=([\w-]+)/)||[])[1];const t=`<a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a><small>${esc(l[2])}</small>`;return y?`<li class="v"><a href="${l[0]}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img loading="lazy" src="https://i.ytimg.com/vi/${y}/mqdefault.jpg" alt=""></a><div>${t}</div></li>`:`<li>${t}</li>`}).join("");
 
 // コピー
 document.addEventListener("click",e=>{
