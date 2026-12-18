@@ -116,6 +116,14 @@ details p{margin:0;padding:0 16px 14px 40px}
 .links small{display:block;color:var(--sub);font-size:14px}
 footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.dl{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:760px){.dl{grid-template-columns:1fr 1fr}}
+.dl .box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px}
+.dl h3{margin:0 0 4px;font-size:20px}
+.dl .sub{margin:0 0 10px;font-size:14px}
+.dl a.big{display:block;margin:8px 0 0;text-align:center}
+.dl .main{background:var(--yuzu);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -128,10 +136,34 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
 </div></header>
 
 <nav class="nav" aria-label="目次"><div class="wrap">
-  <a href="#omiyage">もって帰る物</a><a href="#jikan">時間割</a><a href="#step1">①ひらく</a><a href="#step2">②名前をつける</a><a href="#step3">③これお願い！</a><a href="#menu">④お願いメニュー</a><a href="#card">推し秘書カード</a><a href="#faq">よくある質問</a><a href="#motto">もっと遊ぶ</a>
+  <a href="#ireru">ダウンロード</a><a href="#omiyage">もって帰る物</a><a href="#jikan">時間割</a><a href="#step1">①ひらく</a><a href="#step2">②名前をつける</a><a href="#step3">③これお願い！</a><a href="#menu">④お願いメニュー</a><a href="#card">推し秘書カード</a><a href="#faq">よくある質問</a><a href="#motto">もっと遊ぶ</a>
 </div></nav>
 
 <main class="wrap">
+
+<section id="ireru">
+  <div class="eyebrow">まずここから</div>
+  <h2>公式の入口とダウンロード</h2>
+  <p>自分の端末のボタンを押してください。どれも公式のページです。</p>
+  <div class="dl">
+    <div class="box">
+      <h3>🟢 dots（ChatGPT）</h3>
+      <p class="sub">今日の主役です。ChatGPTのアプリの中に「dot」のタブがあります。</p>
+      <a class="big main" href="https://apps.apple.com/jp/app/chatgpt/id6448311069" target="_blank" rel="noopener">iPhone｜App Storeで入れる・更新する</a>
+      <a class="big main" href="https://play.google.com/store/apps/details?id=com.openai.chatgpt" target="_blank" rel="noopener">Android｜Google Playで入れる・更新する</a>
+      <a class="big" href="https://chatgpt.com/dots" target="_blank" rel="noopener">パソコン｜chatgpt.com/dots をひらく</a>
+      <a class="big" href="https://chatgpt.com/download" target="_blank" rel="noopener">パソコン用アプリ（Mac・Windows）</a>
+      <a class="big" href="https://help.openai.com/ja-jp/articles/20001530" target="_blank" rel="noopener">公式スタートガイドを読む</a>
+    </div>
+    <div class="box">
+      <h3>🟣 Muse（Meta）</h3>
+      <p class="sub">くらべてみたい人向けです。無料でも、上限つきで試せます。</p>
+      <a class="big main" href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">iPhone｜App Storeで入れる</a>
+      <a class="big main" href="https://play.google.com/store/apps/details?id=com.facebook.aura" target="_blank" rel="noopener">Android｜Google Playで入れる</a>
+      <a class="big" href="https://muse.ai/" target="_blank" rel="noopener">パソコン｜muse.ai をひらく</a>
+    </div>
+  </div>
+</section>
 
 <section id="omiyage">
   <div class="eyebrow">きょうのおみやげ</div>
