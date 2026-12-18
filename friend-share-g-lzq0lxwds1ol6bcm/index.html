@@ -129,6 +129,22 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
 .links li.v{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center}
 .links li.v img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid var(--ink);display:block}
 @media(min-width:760px){.links li.v{grid-template-columns:200px 1fr}.links li.v img{width:200px}}
+
+.cmp{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:760px){.cmp{grid-template-columns:repeat(3,1fr)}}
+.cmp .box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:16px}
+.cmp .box.me{border-width:4px;border-color:var(--moss)}
+.cmp .emo{font-size:40px;line-height:1}
+.cmp h3{margin:6px 0 2px;font-size:20px}
+.cmp .who{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.cmp p{margin:6px 0 0;font-size:15px}
+.cmp dl{margin:8px 0 0;font-size:15px}
+.cmp dt{font-weight:900;margin-top:8px;color:var(--moss)}
+.cmp dd{margin:0}
+.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.flow li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.flow b{display:block}
+h3.sub2{margin:30px 0 0;font-size:20px}
 </style>
 </head>
 <body>
@@ -142,7 +158,7 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
 </div></header>
 
 <nav class="nav" aria-label="目次"><div class="wrap">
-  <a href="#ireru">ダウンロード</a><a href="#omiyage">もって帰る物</a><a href="#jikan">時間割</a><a href="#step1">①ひらく</a><a href="#step2">②名前をつける</a><a href="#step3">③これお願い！</a><a href="#menu">④お願いメニュー</a><a href="#card">推し秘書カード</a><a href="#faq">よくある質問</a><a href="#motto">もっと遊ぶ</a>
+  <a href="#ireru">ダウンロード</a><a href="#zentei">秘書型AIって？</a><a href="#omiyage">もって帰る物</a><a href="#jikan">時間割</a><a href="#step1">①ひらく</a><a href="#step2">②名前をつける</a><a href="#step3">③これお願い！</a><a href="#menu">④お願いメニュー</a><a href="#card">推し秘書カード</a><a href="#faq">よくある質問</a><a href="#motto">もっと遊ぶ</a>
 </div></nav>
 
 <main class="wrap">
@@ -169,6 +185,36 @@ footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center
       <a class="big" href="https://muse.ai/" target="_blank" rel="noopener">パソコンでひらく</a>
     </div>
   </div>
+</section>
+
+<section id="zentei">
+  <div class="eyebrow">はじめに</div>
+  <h2>そもそも「秘書型AI」ってなに？</h2>
+  <p>ひとことで言うと、<b>こちらが開かなくても、ずっと動いていてくれるAI</b>です。</p>
+
+  <h3 class="sub2">なぜ生まれたの？</h3>
+  <ol class="flow">
+    <li><b>💬 これまでのAIは「聞いたら答える」でした</b>ChatGPTもClaudeも、こちらが画面を開いて質問した時だけ動きます。閉じたら、そこで止まります。</li>
+    <li><b>😵 だから、頼むのを忘れると何も起きませんでした</b>毎朝ひらいて同じことを頼むのは手間です。寝ている間や仕事中は、何も進みません。</li>
+    <li><b>🦫 そこで「向こうから来てくれるAI」が出てきました</b>インターネットの向こうにある自分専用の場所で、ずっと動きます。毎朝のお知らせを届けたり、値段を見張ったり、予定の前の日に声をかけたりしてくれます。スマホやパソコンを閉じていても進みます。</li>
+  </ol>
+  <div class="note"><b>作った会社の言い方</b><br>Anthropicは Claude Duet を、ふだんのClaudeとくらべて「Claudeのほうから先に来る」ものだと紹介しています。毎朝の短い報告と、数時間ごとの見回りがその中身です。dotsとMuseも、同じ流れの中で2026年に出てきました。</div>
+
+  <h3 class="sub2">AIは、大きく3つの役に分かれます</h3>
+  <div class="cmp">
+    <div class="box"><div class="emo" aria-hidden="true">💬</div><h3>相談相手</h3><p class="who">ChatGPT・Claude・Gemini のチャット</p><p>聞いたことに、その場で答えてくれます。調べもの、文章の相談、アイデア出しに向いています。</p></div>
+    <div class="box me"><div class="emo" aria-hidden="true">🦫</div><h3>秘書さん（今日はここ）</h3><p class="who">dots・Muse・Claude Duet</p><p>暮らしと仕事の用事を、ずっと見ていてくれます。毎朝のお知らせ、見張り、リマインド、下書きづくりに向いています。</p></div>
+    <div class="box"><div class="emo" aria-hidden="true">🔨</div><h3>職人さん</h3><p class="who">Claude Code・Codex</p><p>パソコンの中で、アプリや資料や自動化の仕組みを作って直します。こちらが仕事を渡して、作ってもらう道具です。</p></div>
+  </div>
+  <p>秘書さんは「気づいて知らせる」、職人さんは「頼まれた物を作る」。はじめての人は、秘書さんから入るのがいちばん楽しいです。</p>
+
+  <h3 class="sub2">dots・Muse・Duet は、どうちがうの？</h3>
+  <div class="cmp">
+    <div class="box me"><div class="emo" aria-hidden="true">🟢</div><h3>dots</h3><p class="who">OpenAI（ChatGPTの会社）</p><dl><dt>ひとことで</dt><dd>ChatGPTの中に住んでいる秘書</dd><dt>はじめ方</dt><dd>ChatGPTのPlus以上で、アプリの「dot」タブから</dd><dt>とくいなこと</dt><dd>毎朝・毎週など、決まった時間のお願い。ChatGPTを使っている人はそのまま始められます。</dd></dl></div>
+    <div class="box"><div class="emo" aria-hidden="true">🟣</div><h3>Muse</h3><p class="who">Meta（InstagramやFacebookの会社）</p><dl><dt>ひとことで</dt><dd>暮らしの用事を引き受けてくれる友だち</dd><dt>はじめ方</dt><dd>無料でも、上限つきで使えます</dd><dt>とくいなこと</dt><dd>見た目も話し方もやわらかく、動くキャラクターが作れます。買い物や予約など、暮らしの用事が中心です。</dd><dt>気をつけること</dt><dd>話した内容をAIの学習に使う設定が、はじめはオンです。設定で切れます。</dd></dl></div>
+    <div class="box"><div class="emo" aria-hidden="true">🎻</div><h3>Claude Duet</h3><p class="who">Anthropic（Claudeの会社）</p><dl><dt>ひとことで</dt><dd>必要な時だけ声をかけてくる、仕事の相棒</dd><dt>はじめ方</dt><dd>Claudeのアカウントから。まだお試し版で、順番待ちのことがあります</dd><dt>とくいなこと</dt><dd>Claudeで使っている記憶や連携を、そのまま引き継ぎます。送信や支払いの前に、かならず確認してくれます。</dd></dl></div>
+  </div>
+  <div class="note"><b>このくらべ方について</b><br>2026年11月の終わりに、各社の公式ページと比較記事を読んでまとめたものです。料金や使える国はよく変わるので、申しこむ前に公式ページを見てください。<br><a href="https://chatgpt.com/dots" target="_blank" rel="noopener">dots 公式</a>　<a href="https://muse.ai/" target="_blank" rel="noopener">Muse 公式</a>　<a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">Claude Duet 公式</a></div>
 </section>
 
 <section id="omiyage">
