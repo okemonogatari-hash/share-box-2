@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>【ジャーナリングコラム #24】未来の自分を、体験しよう｜おけもん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFF8EC; --paper:#FFFFFF; --ink:#4A3426; --soft:#8A6F5C;
+  --mint:#6FCFAE; --mint-pale:#E3F7EE; --mint-deep:#2E9E7C;
+  --coral:#FF6B7F; --orange:#FF9A3D; --sun:#FFD45C; --sun-pale:#FFF3C9;
+  --line:#F0E2CC;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  font-weight:500; font-size:17px; line-height:2; letter-spacing:.02em;
+  background-image:radial-gradient(circle at 12% 8%, #FFE9B8 0 90px, transparent 91px),
+                   radial-gradient(circle at 92% 3%, #CFF1E2 0 120px, transparent 121px);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:720px; margin:0 auto; padding:20px 16px 72px}
+/* 連載の帯 */
+.series{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0 14px}
+.badge{
+  background:var(--ink); color:#fff; font-weight:900; font-size:13px;
+  padding:5px 14px; border-radius:999px; letter-spacing:.08em;
+}
+.num{
+  background:linear-gradient(135deg,var(--orange),var(--coral)); color:#fff; font-weight:900;
+  font-size:13px; padding:5px 12px; border-radius:999px;
+}
+.date{color:var(--soft); font-size:13px; font-weight:700}
+h1{
+  font-size:clamp(27px,7.4vw,42px); line-height:1.35; font-weight:900; margin:0 0 16px;
+  letter-spacing:.01em;
+}
+h1 .hl{
+  background:linear-gradient(transparent 62%, var(--sun) 62%); padding:0 2px;
+}
+h1 .pop{color:var(--coral)}
+.hero{
+  border-radius:22px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 10px 0 var(--mint), 0 22px 40px rgba(74,52,38,.14);
+  margin:6px 0 30px; transform:rotate(-.6deg);
+}
+img{display:block; width:100%; height:auto}
+.lead{
+  background:var(--paper); border-radius:18px; padding:16px 18px; border:2px dashed var(--mint);
+  font-weight:700; line-height:1.85; margin-bottom:26px;
+}
+.lead b{color:var(--mint-deep)}
+/* 吹き出し */
+.voices{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:6px 0 18px}
+.voice{
+  position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:18px;
+  padding:10px 16px 10px 46px; font-weight:700; line-height:1.6; width:fit-content; max-width:100%;
+  box-shadow:4px 4px 0 var(--sun);
+}
+.voice::before{content:"🗣️"; position:absolute; left:14px; top:9px}
+.voice:nth-child(2){margin-left:auto; box-shadow:4px 4px 0 var(--mint)}
+.me{
+  position:relative; background:var(--mint-pale); border-radius:16px; padding:12px 16px 12px 52px;
+  font-weight:700; line-height:1.7; margin:16px 0;
+}
+.me::before{
+  content:"🦫"; position:absolute; left:12px; top:9px; font-size:24px;
+}
+.dots{text-align:center; color:var(--mint); letter-spacing:.6em; font-weight:900; margin:22px 0}
+p{margin:0 0 1.15em}
+h2{
+  font-size:clamp(21px,5.6vw,27px); line-height:1.45; font-weight:900;
+  margin:54px 0 18px; padding:12px 16px; background:var(--paper); border-radius:16px;
+  border-left:10px solid var(--mint); box-shadow:0 4px 0 var(--line);
+}
+h2 .e{margin-right:.35em}
+figure{margin:24px 0 26px}
+figure .pic{
+  border-radius:20px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 8px 24px rgba(74,52,38,.13);
+}
+figcaption{font-size:13.5px; color:var(--soft); font-weight:700; text-align:center; margin-top:10px; line-height:1.6}
+.big{
+  font-size:clamp(20px,5.4vw,25px); font-weight:900; line-height:1.6; text-align:center;
+  margin:28px 0; padding:22px 14px; border-radius:20px;
+  background:linear-gradient(135deg,#FFF1D6,#FFE3E8);
+}
+.big em{font-style:normal; color:var(--coral)}
+mark{background:linear-gradient(transparent 60%, var(--sun) 60%); color:inherit; font-weight:700}
+/* 今日のアクション */
+.action{
+  margin:34px 0 10px; background:var(--paper); border:3px solid var(--ink); border-radius:22px;
+  padding:22px 18px 18px; position:relative; box-shadow:6px 6px 0 var(--mint);
+}
+.action .tag{
+  position:absolute; top:-16px; left:16px; background:var(--coral); color:#fff; font-weight:900;
+  padding:3px 16px; border-radius:999px; font-size:14px; border:3px solid var(--ink);
+}
+.action label{display:flex; gap:12px; align-items:flex-start; font-weight:900; font-size:18.5px; line-height:1.6; cursor:pointer}
+.action input{appearance:none; flex:none; width:30px; height:30px; margin-top:2px; border:3px solid var(--ink); border-radius:9px; background:#fff; display:grid; place-items:center}
+.action input:checked{background:var(--mint)}
+.action input:checked::after{content:"✓"; color:#fff; font-weight:900; font-size:20px; line-height:1}
+.action .sub{color:var(--soft); font-size:14.5px; font-weight:700; margin:8px 0 0 42px; line-height:1.7}
+.done{margin:12px 0 0 42px; font-weight:900; color:var(--mint-deep)}
+.js-ready .done{display:none}
+.js-ready .action:has(input:checked) .done{display:block}
+/* 明日の予告 */
+.next{
+  margin-top:44px; border-radius:22px; padding:22px 18px; color:#fff;
+  background:linear-gradient(135deg,#4BB893,#2E9E7C); position:relative; overflow:hidden;
+}
+.next::after{content:"✨"; position:absolute; right:14px; top:8px; font-size:44px; opacity:.5}
+.next .k{font-size:13px; font-weight:900; letter-spacing:.14em; background:rgba(255,255,255,.22); display:inline-block; padding:2px 12px; border-radius:999px}
+.next .t{font-size:clamp(20px,5.2vw,24px); font-weight:900; line-height:1.5; margin:10px 0 6px}
+.next p{margin:0; line-height:1.8; font-weight:700; opacity:.96}
+/* 連載の並び */
+.shelf{margin-top:34px}
+.shelf h3{font-size:15px; font-weight:900; color:var(--soft); margin:0 0 10px; letter-spacing:.08em}
+.shelf ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.shelf li{display:flex; gap:12px; align-items:center; background:var(--paper); border-radius:14px; padding:10px 14px; font-weight:700; line-height:1.5; border:2px solid var(--line)}
+.shelf li.now{border-color:var(--coral)}
+.shelf li.soon{color:var(--soft); border-style:dashed}
+.shelf .n{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; background:var(--coral)}
+.shelf li.soon .n{background:#D9CBB6}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mint-deep);font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--mint);border-radius:999px;padding:3px 14px}
+.homebtn{display:block;text-align:center;text-decoration:none;margin:26px auto 0;max-width:340px;background:var(--ink);color:#fff;font-weight:900;padding:12px 18px;border-radius:999px;box-shadow:0 5px 0 var(--mint)}
+.sign{margin-top:40px; text-align:center; color:var(--soft); font-weight:700; font-size:14.5px; line-height:1.9}
+.sign b{color:var(--ink); font-size:17px}
+/* 音声 */
+.audio{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:16px 16px 14px;margin:0 0 26px;box-shadow:6px 6px 0 var(--sun)}
+.audio .ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:16.5px;line-height:1.5;margin-bottom:4px}
+.audio .ttl small{font-weight:700;color:var(--soft);font-size:13.5px}
+.audio .note{font-size:13.5px;color:var(--soft);font-weight:700;line-height:1.7;margin:0 0 10px}
+.audio audio{display:block;width:100%;height:44px}
+.audio{container-type:inline-size}
+.audio video{display:block;width:100%;height:calc(56.25cqw + 68px);object-fit:contain;object-position:top;border-radius:14px;background:#26231f;border:2px solid var(--ink)}
+.audio .oto{margin:12px 0 0}.audio .oto summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--soft);padding:6px 0}.audio .oto audio{margin-top:6px}
+.speed{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700;color:var(--soft)}
+.speed button{font:inherit;font-weight:900;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 13px;cursor:pointer;min-height:34px}
+.speed button.on{background:var(--mint);border-color:var(--mint-deep);color:#fff}
+/* 図書館記事へのリンク */
+.libwrap{margin:22px 0 26px}
+.libwrap .pre{font-weight:900;margin:0 0 8px;line-height:1.7}
+a.lib{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--sun);line-height:1.6}
+a.lib .k{display:inline-block;background:var(--sun);color:var(--ink);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+a.lib .t{display:block;font-weight:900;font-size:17.5px;line-height:1.6;color:#1F6FB2;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a.lib .btn{display:block;text-align:center;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.book{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--mint);line-height:1.6}
+.book .k{display:inline-block;background:var(--sun);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.book .row{display:flex;gap:14px;align-items:flex-start}
+.book .cv{position:relative;flex:none;width:36%;max-width:150px;aspect-ratio:376/600;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(74,52,38,.25);border:1px solid var(--line);background:var(--sun-pale)}
+.book .cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.book .cv .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-weight:900;font-size:13px;line-height:1.5}
+.book .info{flex:1;min-width:0}
+.book .t{overflow-wrap:anywhere;font-weight:900;font-size:18px;line-height:1.5;margin:0}
+.book .by{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.book .say{font-weight:700;font-size:14.5px;margin:10px 0 0;background:var(--mint-pale);border-radius:12px;padding:8px 10px;line-height:1.6}
+.book a.btn{display:block;text-align:center;text-decoration:none;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.quote{background:var(--paper);border-radius:16px;border-left:8px solid var(--orange);padding:12px 16px;font-weight:700;line-height:1.8;margin:14px 0 18px}
+ul.pop{list-style:none;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:18px;border:2px dashed var(--mint);display:grid;gap:6px;font-weight:700;line-height:1.7}
+ul.pop li::before{content:"💭 "}
+ul.ask{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:8px}
+ul.ask li{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;width:fit-content;max-width:100%;box-shadow:4px 4px 0 var(--mint);line-height:1.6}
+.next a.go,.shelf a{color:inherit}
+.next a.go{display:inline-block;margin-top:12px;background:#fff;color:var(--mint-deep);font-weight:900;text-decoration:none;padding:6px 18px;border-radius:999px}
+.shelf li a{text-decoration:none;display:flex;gap:12px;align-items:center;width:100%}
+/* おまけ（補足） */
+.omake{background:var(--paper);border-radius:22px;border:3px dashed var(--orange);padding:18px 16px 8px;margin:18px 0 26px}
+.omake .who{display:grid;gap:12px;margin:14px 0 16px;padding:0;list-style:none}
+.omake .who li{display:flex;gap:12px;align-items:flex-start;background:var(--sun-pale);border-radius:16px;padding:12px 14px;line-height:1.75;font-weight:500}
+.omake .who .ic{flex:none;font-size:26px;line-height:1.3}
+.omake .who{grid-template-columns:minmax(0,1fr)}
+.omake .who li{min-width:0}
+.omake .who li>span:last-child{min-width:0;flex:1}
+main>p a{color:var(--mint-deep);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.omake .who b{display:block;font-weight:900;font-size:17px}
+a.lib .t{font-size:16.5px}
+.omake .src{font-size:12.5px;color:var(--soft);line-height:1.9;margin-top:4px}
+.omake .src a{color:var(--mint-deep);font-weight:700}
+.omake .who b{margin-bottom:4px}
+h1,h2,.lead,.omake p,.who span,.lib .t,.book .say,figcaption,main>p,.me,.voice,ul.ask li,.next .t,.next p,.shelf li,.sign,.action span,.book .by span{word-break:auto-phrase}
+
+/* もっと辿りたい人へ（#7〜） */
+.guide{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px 16px 8px;margin:10px 0 30px;box-shadow:6px 6px 0 var(--mint)}
+.guide .gintro{margin:0 0 6px;font-weight:700;color:var(--soft);font-size:14.5px;line-height:1.8}
+.guide h3{font-size:16.5px;font-weight:900;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.guide ul{list-style:none;margin:0;padding:0}
+.guide li{border-top:1.5px dashed var(--line)}
+.guide li:first-child{border-top:0}
+.guide a{display:block;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.guide a b{display:block;font-weight:900;font-size:15.5px;line-height:1.55;color:var(--mint-deep);word-break:auto-phrase}
+.guide a span{display:block;font-size:13.5px;font-weight:700;color:var(--soft);line-height:1.7;margin-top:2px;word-break:auto-phrase}
+.guide a small{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:0 9px;margin-left:4px;vertical-align:2px}
+.guide a:hover b{text-decoration:underline}
+/* 道しるべのカード（2026-12-01 本人「動画のりんくとか本はサムネとかもっとわかりやすい表示」）。.guide a span は灰色の block なので、中の部品は div を使う */
+.guide li.card{border-top:0;margin:0 0 14px}
+.guide li.card>a{padding:0;background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--line)}
+.guide .ph{position:relative;background:#26231f;border-bottom:2.5px solid var(--ink)}
+.guide .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.guide .ph .play{position:absolute;left:8px;bottom:8px;width:42px;height:30px;border-radius:9px;background:#e62117;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.guide .ph .play::after{content:"";position:absolute;left:16px;top:8px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.guide .ph .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);color:#fff;font-size:12.5px;font-weight:900;line-height:1.6;border-radius:6px;padding:0 7px}
+.guide .tx{padding:11px 14px 13px;min-width:0}
+.guide .tx .ch{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.6;margin-top:3px}
+.guide .tx .go{display:inline-block;margin-top:9px;background:var(--coral);color:#fff;font-size:13.5px;font-weight:900;line-height:1.5;border-radius:999px;padding:4px 14px}
+.guide li.bk>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+.guide li.bk .cv{padding:12px 0 12px 12px;width:auto}
+.guide li.bk .cv img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 10px rgba(74,52,38,.3)}
+.guide li.back>a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center}
+.guide li.back .cv{padding:10px 0 10px 10px;width:auto}
+.guide li.back .cv img{display:block;width:100%;height:auto;border-radius:10px}
+@media(min-width:640px){.guide li.vid>a{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}.guide li.vid .ph{border-bottom:0}.guide li.vid .ph img{height:100%}}
+</style>
+<style>.keep{white-space:nowrap}.bgplay{flex-wrap:wrap}.bgplay small{white-space:normal}</style>
+<style id="okemori-nav-css">
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.tabi-k{white-space:nowrap}
+.tabi-top{margin:14px 0 20px}
+.tabi-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.tabi-row a,.tabi-row .off{display:flex;align-items:center;min-height:44px;padding:4px 13px;border-radius:999px;font-weight:900;font-size:14px;line-height:1.3;white-space:nowrap;text-decoration:none;width:fit-content}
+.tabi-row a{background:#fff;border:2.5px solid var(--ink);color:var(--ink)}
+.tabi-row .nx{justify-self:end}.tabi-row a.nx{background:var(--mint-deep);border-color:var(--mint-deep);color:#fff}
+.tabi-row .off{color:var(--soft,#8A6F5C);padding:4px 2px;font-size:12.5px}
+.tabi-row .now{font-weight:900;font-size:14px;color:var(--ink);white-space:nowrap}.tabi-row .now b{font-size:20px;color:var(--coral)}
+.tabi-road{position:relative;height:26px;margin:8px 14px 0}
+.tabi-road::before,.tabi-road i{content:"";position:absolute;left:0;top:15px;height:7px;border-radius:9px}
+.tabi-road::before{right:0;background:var(--line,#F0E2CC)}.tabi-road i{background:var(--mint)}
+.tabi-road em{position:absolute;top:0;font-style:normal;font-size:20px;line-height:26px;transform:translateX(-50%) scaleX(-1)}
+.tabi-listen{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:9px 12px;min-height:44px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}
+.tabi-listen img{flex:none;width:84px;height:56px;object-fit:cover;border-radius:9px}
+.tabi-listen div{min-width:0;font-weight:900;font-size:14.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-listen small{display:block;font-size:12.5px;color:var(--mint-deep);font-weight:900}
+.tabi-listen .fin{display:none}
+.tabi-listen.on{background:var(--sun-pale,#FFF3C9);border-color:var(--coral);box-shadow:4px 4px 0 var(--coral)}
+.tabi-listen.on .yet{display:none}.tabi-listen.on .fin{display:block;color:#C8324A}
+.tabi-end{margin:38px 0 34px}
+.tabi-stamp{display:none;text-align:center;margin:0 0 18px}.js-ready .tabi-stamp{display:block}
+.tabi-stamp button{min-height:48px;font:inherit;font-weight:900;font-size:16px;color:#C8324A;background:#fff;border:3px solid var(--coral);border-radius:999px;padding:6px 24px;cursor:pointer}
+.tabi-stamp button[aria-pressed=true]{background:#C8324A;border-color:#C8324A;color:#fff}
+.tabi-stamp p{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft,#8A6F5C);line-height:1.7}
+.tabi-next{display:block;overflow:hidden;border:3px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--mint)}
+.tabi-next .k{display:block;padding:9px 16px;background:var(--mint-deep);color:#fff;font-weight:900;font-size:14.5px;line-height:1.6}
+.tabi-next img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tabi-next .b{padding:13px 16px 17px}
+.tabi-next .t{font-weight:900;font-size:clamp(19px,5.2vw,23px);line-height:1.5;word-break:auto-phrase}
+.tabi-next .d{margin:6px 0 0;font-weight:700;font-size:14px;line-height:1.75;color:var(--soft,#8A6F5C);word-break:auto-phrase}
+.tabi-next .go{display:block;margin-top:13px;padding:11px 14px;border-radius:999px;background:#C8324A;color:#fff;text-align:center;font-weight:900;font-size:16px;line-height:1.5}
+.tabi-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.tabi-sub a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:9px 13px;border:2.5px solid var(--line,#F0E2CC);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-sub span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tabi-sub small{font-size:12px;color:var(--mint-deep);font-weight:900}
+.tabi-end+.shelf .read .n::after{content:"💮";position:absolute;right:-9px;top:-10px;font-size:15px;line-height:1}
+.tabi-end+.shelf .n{position:relative}
+.tabi-end+.shelf ol,.who{grid-template-columns:minmax(0,1fr)}
+.tabi-end+.shelf li span:last-child,.who li>span:last-child{min-width:0;overflow-wrap:anywhere}
+#listen{scroll-margin-top:14px}
+.tabi-top a:focus-visible,.tabi-listen:focus-visible,.tabi-end a:focus-visible,.tabi-end button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(min-width:640px){.tabi-next .in{display:grid;grid-template-columns:48% 1fr;align-items:center}}
+@media(max-width:350px){.tabi-row a,.tabi-row .off{padding-left:10px;padding-right:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <a class="home" href="../index.html">🗺️ 未来の地図（コラム一覧）</a>
+  <nav class="tabi-top" aria-label="前後の回">
+    <div class="tabi-row"><a class="pv" href="../023/" rel="prev" aria-label="前の回 #23 人生は、流れるプール">← 前の回</a><span class="now"><b>24</b> / 28</span><a class="nx" href="../025/" rel="next" aria-label="次の回 #25 ジャーナリングは、頭の中のお部屋の片づけ">次の回 →</a></div>
+    <div class="tabi-road" aria-hidden="true"><i style="width:85.2%"></i><em style="left:85.2%">🦫</em></div>
+  </nav>
+
+  <div class="series">
+    <span class="badge">ジャーナリングコラム</span>
+    <span class="num">#24</span>
+    <span class="date">2026.12.14 ／ 読むのに6分・聴くのは約8分</span>
+  </div>
+
+  <h1>未来の自分を、<br><span class="hl"><span class="pop">体験</span>しよう</span>🎤</h1>
+
+  <div class="hero"><img src="images/T.jpg" alt="ジャーナリングコラム第24回「1年後の自分に、インタビューしよう」。星のバッジをつけたミントのパーカーのカピバラが椅子に座り、インコの記者が差し出すマイクに胸を張って答えている。うしろの吹き出しには、海の景色と朝ごはんのテーブル。" width="1400" height="933"></div>
+
+  <div class="audio" id="listen">
+    <div class="ttl">📻 今朝の声をラジオで <small>約8分・テロップつき</small></div>
+    <p class="note">実家の近くを散歩しながら録りました🎤 私がいちばん好きなワークのお話、声でもどうぞ😊</p>
+    <video id="au" controls playsinline preload="metadata" poster="video/poster.jpg" src="https://okemonogatari-hash.github.io/share-box-media-2/friend-share-g-yS5AcwmKIEj1A7Aj/024/video/column024_radio.mp4" width="1280" height="720"></video>
+    <div class="speed" id="sp">速さ
+      <button type="button" data-r="1" class="on">1.0</button><button type="button" data-r="1.25">1.25</button><button type="button" data-r="1.5">1.5</button><button type="button" data-r="2">2.0</button>
+    </div>
+    <details class="oto"><summary>🎧 音だけで聴く<wbr>（画面を消しても<wbr>流れます）</summary><audio controls preload="none" src="https://okemonogatari-hash.github.io/share-box-media-2/friend-share-g-yS5AcwmKIEj1A7Aj/024/audio/column024_bgm.m4a"></audio></details>
+    <p class="note" style="margin:10px 0 0;font-size:12px">♪ BGM：Morning／しゃろう</p>
+    <a class="tabi-listen" href="../025/#listen"><img src="../025/images/T.jpg" alt="" width="84" height="56" loading="lazy"><div><small class="yet">🎧 つぎの回を聴く（#25・約6分）</small><small class="fin">🎉 おつかれさま！ つぎは #25・約6分</small><bdi class="tabi-k">ジャーナリング</bdi>は、頭の中のお部屋の片づけ</div></a>
+  </div>
+
+<div class="lead">「1年後の最高の自分になりきって、インタビューを受ける」——ちょっと照れくさいですよね🦫 でも、できるかどうかは関係ないんです。演じてみるだけで、<b>自分の思い込みがふわっとゆるんで、毎日が少しワクワクし始めますよ</b>✨</div>
+
+  <div class="dots">・・・・・・</div>
+
+  <p>みなさん、おはようございます！<br>12月14日、月曜日。朝の放送です。おけもんです🦫</p>
+  <p>今朝は実家の近くを散歩しながら録っています。みなさんはどんな月曜日の朝を迎えていますか？</p>
+  <p>日々ジャーナルを書いていると、「今に囚われて、同じ悩みばかり書いてるな」と感じる日もあれば、私のように未来志向という資質が高いと「こんなことしたいな」と浮かんでくる日もあります。</p>
+  <p>今日は、私がめっちゃ好きなワークをご紹介します。テーマはこちら。<br><mark>「未来の自分を、体験しよう」</mark>です🌿</p>
+
+  <h2><span class="e">✨</span>未来体験ワークってなに？</h2>
+
+  <p>星渉さんの『神メンタル』で紹介されている<b>「未来体験ワーク」</b>。コーチングセッションやオフ会でもよくやる、私のお気に入りです😊</p>
+  <p>人は、<b>セルフイメージ＝自分の思い込み</b>で生きていると言われます。「どうなりたいか」「どんな人か」という思い込みが、そのまま日々をつくっているんですね。</p>
+  <p>もし「人生迷子で何もできへん自分」として生きていると、選択肢も行動範囲も考え方も、どうしても狭くなりがちです。</p>
+  <p>逆に、<b>未来の自分</b>として生きられたら、目の前の現実は変わらなくても、新しいことにチャレンジできたり、素敵なご縁を引き寄せたり、自然と行動力が上がっていくんです。</p>
+  <p>このワークをやると、みなさんの表情がぱっと明るくなるんですよね。私も日々AIと続ける中で、いろんな変化を感じています✨</p>
+
+  <h2><span class="e">🎤</span>やり方はシンプル</h2>
+
+  <p>本来は2人1組になって、インタビュアーと答える人に分かれます。</p>
+  <p>答える人は、<b>1年後、3年後、5年後の「最高の自分」</b>になりきります（私はよく1年後でやっています）。どんな家で、どんな生活をして、どんな仕事をしているか。今できているかどうかは関係なく、もう理想の理想で大丈夫です。</p>
+  <p>インタビュアーは「今の生活は？」「周りにはどんな人がいますか？」と質問していき、数分答えたら役割を交代します。</p>
+
+  <div class="voices">
+    <div class="voice">未来の自分になりきるとか、ちょっと恥ずかしいわ……💦</div>
+  </div>
+
+  <p>最初はみなさん恥ずかしがるんですが、話しているうちにだんだん乗ってきて、すごく楽しそうに答えてくれるんです。それを見ている時間も、めっちゃ楽しいんですよね😊</p>
+
+  <div class="big">できるかどうかは、関係ない。<wbr><bdi class="keep"><em>なりきってみる</em></bdi></div>
+
+  <figure>
+    <div class="pic"><img src="images/S1.jpg" alt="明るい部屋で、丸めがねをかけたインコの記者がメモを持ってマイクを差し出し、ひじかけ椅子のカピバラが胸を張って得意げに答えている。頭の上に小さな星。" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>⇧ 1年後の自分として、<wbr><bdi class="keep">インタビューを受ける</bdi>🎤</figcaption>
+  </figure>
+
+  <h2><span class="e">🌊</span>大事なのは、臨場感</h2>
+
+  <p>ビジョンボードの回でもお話ししましたが、いちばん大事なのは<b>「臨場感」</b>です。</p>
+  <p>たとえば自由に飛び回る生活を思い描いたとします。私もそういう生活、してみたいんですよね。そこで「いま目の前にどんな景色が見えてますか？」と聞かれたら、こんなふうに答えてみます。</p>
+  <p>「ホテルから青い海が見えてますね」「今朝はハワイのホテルで朝食をとって、そこからお答えしてるんです」——まるで、<b>未来からのライブ中継</b>みたいですよね🌴</p>
+
+  <div class="voices">
+    <div class="voice">ハワイで朝食とか、今の私には無理やろ……😅</div>
+  </div>
+
+  <p>そんなふうに思っても大丈夫。大事なのは、<mark>その状況を想像して自分がワクワクするかどうか</mark>なんです✨</p>
+
+  <figure>
+    <div class="pic"><img src="images/S2.jpg" alt="青い海の見えるホテルのバルコニーで、パンケーキとフルーツとコーヒーの朝ごはんを前に、カピバラが三脚のスマホに手を振ってライブ中継している。手すりでインコがばんざい。" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>⇧ 未来からの<wbr><bdi class="keep">ライブ中継のつもりで</bdi>🌴</figcaption>
+  </figure>
+
+  <h2><span class="e">🛤️</span>質問は「道のり」まで</h2>
+
+  <p>自分で書くビジョンボードと違って、質問されることで考えながら答えが出てくるのが、このワークの面白いところです。</p>
+  <p>素敵な情景だけでなく、そこに至るまでの<b>「道のり」</b>も聞いてもらってみてください。1年後の最高の生活までには、いいことも大変なこともありますよね。</p>
+  <p>「その困難をどうやって乗り越えましたか？」「転機になった出来事は？」「周りにはどんなお客様がいますか？」「1年前の自分に伝えたいことは？」——いろんな角度から聞いてもらいます。</p>
+  <p>架空の出来事かもしれません。でも答えているうちに、「自分はこうやって乗り越えたんやな」と感じられてくるんです。</p>
+  <p>1回ではピンとこなくても、繰り返すうちに「本当にそうかも」「ちょっといけるんちゃう？」と、少しずつセルフイメージが変わっていきます。</p>
+
+  <div class="me">あれ……私、なんか、いける気しかせえへん😊</div>
+
+  <p>未来志向やポジティブが高い私ははまりやすいのかもしれませんが、この不思議な感覚、ぜひ一度体験してみてほしいです🌿</p>
+
+  <h2><span class="e">🤖</span>私は毎日、AIにインタビューしてもらってる</h2>
+
+  <p>今は音声対話ができるので、私は喋ってくれるAIに毎日インタビューしてもらっています。</p>
+  <p>「1年前はしんどいこともあったけど、あれがあったから素敵な出会いもあって、仕事にも恵まれて、今すごくハッピーです」——そんなふうになりきって答えているんです。</p>
+
+  <figure>
+    <div class="pic"><img src="images/S3.jpg" alt="左では、夜の机でしょんぼりする1年前のカピバラの上に雨雲。右では、日の光の中で笑う1年後のカピバラが、ハートの手紙を差し出し、インコがきらきらの道を通ってその手紙を運んでいる。" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>⇧ 1年前の自分に、<wbr><bdi class="keep">ひと言かけてみる</bdi>💌</figcaption>
+  </figure>
+
+  <p>最初は「ホラっぽいなぁ」と思うかもしれません。それでも答えているうちに<b>「本当にそうかも」と思えてくる</b>のが、人間の脳の不思議なところなんですよね✨</p>
+  <p>ちょっと馬鹿らしいことも、仲間と一緒なら「やってもええか」と恥ずかしさが減って乗ってきます。1人でも誰かとでも、まずは気楽に遊んでみてくださいね🦫</p>
+
+  <h2><span class="e">📝</span>今日のアクション｜1年後の自分に、インタビューしてもらう</h2>
+
+  <p>記事の下に、AIにそのまま使える質問リストを置いておきました。ぜひ今日、気軽に試してみてくださいね😊</p>
+  <ul class="ask">
+    <li>1年後の「最高の自分」を決めて、なりきってみる</li>
+    <li>AIか身近な人にインタビュアーになってもらい、<b>今の生活・周りの人・転機・困難の乗り越え方</b>を質問してもらう</li>
+    <li>最後に<b>「1年前の自分に、なんて声をかけますか？」</b>と聞いてもらう</li>
+  </ul>
+  <p>1年前の自分に声をかけてみると、「意外とこんなこと思ってんねや」と新しい気づきが生まれてきますよ🌿</p>
+
+  <figure>
+    <div class="pic"><img src="images/Z.jpg" alt="図解「未来の自分を、体験しよう」1 1年後の最高の自分になりきる 2 道のりまで、いろんな角度で聞く 3 1年前の自分に、ひと言かける 今日のアクション：AIに、1年後の自分へインタビューしてもらう" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>⇧ 今日のお話を1枚で</figcaption>
+  </figure>
+
+  <div class="action">
+    <span class="tag">📝 今日のアクション</span>
+    <label><input type="checkbox"><span>AIに、1年後の自分へ<wbr><bdi class="keep">インタビューしてもらう</bdi></span></label>
+    <div class="sub">最後は「1年前の自分に、<wbr><bdi class="keep">なんて声をかけますか？」で</bdi><wbr><bdi class="keep">締めてみてくださいね😊</bdi></div>
+    <div class="done">ナイスー！！<wbr><bdi class="keep">未来のあなたに、</bdi><wbr><bdi class="keep">1歩近づきましたね🌱✨</bdi></div>
+  </div>
+
+  <style>
+  .meku{margin:18px 0 10px;padding:16px 14px 18px;border:3px solid var(--ink);border-radius:22px;background:var(--mint-pale);box-shadow:6px 6px 0 var(--mint)}
+  .meku ol{margin:0;padding-left:1.6em;font-weight:800;line-height:2}
+  .meku .ui{display:none} .meku.on .ui{display:block} .meku.on ol{display:none}
+  .meku button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .meku .mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .meku .mode button{min-height:46px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:900;font-size:16px}
+  .meku .mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .meku .how{margin:12px 2px;font-size:15px;font-weight:700;line-height:1.75;min-height:5.3em}
+  .meku .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:262px;padding:18px 12px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);text-align:center}
+  .meku .mnum{font-size:14px;font-weight:900;color:#1F7A5E}
+  .meku .q{font-size:clamp(22px,6.4vw,29px);font-weight:900;line-height:1.55}
+  .meku .tap{font-size:14px;font-weight:800;color:#C8324A}
+  .meku .card:focus-visible,.meku button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+  .meku .back{display:block;min-height:44px;margin:8px auto 0;padding:4px 18px;border:0;background:none;color:var(--ink);font-weight:800;font-size:14.5px;text-decoration:underline}
+  .meku .fin{display:none;text-align:center} .meku.end .fin{display:block} .meku.end .card,.meku.end .how{display:none}
+  .meku .fin b{display:block;margin:18px 0 6px;font-size:21px;line-height:1.6} .meku .fin p{margin:0 0 14px;font-size:15.5px}
+  .kikikata{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0} .kikikata.on{display:grid}
+  .kikikata button{font:inherit;cursor:pointer;min-height:92px;padding:12px 8px;border:3px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);text-align:center}
+  .kikikata b{display:block;font-size:18px;font-weight:900} .kikikata span{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.55;word-break:auto-phrase}
+  .kikikata button[aria-pressed=true]{background:var(--sun-pale);box-shadow:4px 4px 0 var(--coral);border-color:#C8324A}
+  .kikikata button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+  .meku .fin .copy-ai{display:block;width:100%;max-width:300px;margin:0 auto 10px}
+  .copy-ai{min-height:50px;font-weight:900;color:#fff;background:#C8324A;border:0;border-radius:999px;padding:10px 22px;line-height:1.5}
+  </style>
+  <h2 id="mekuru"><span class="e">🃏</span>まずは、<wbr><bdi class="keep">めくるインタビュー</bdi></h2>
+
+  <p>「AIが考えている間に、<wbr><bdi class="keep">気持ちがちょっと冷めちゃう」</bdi>という声から生まれました😊 <wbr>タップすると、すぐ次の質問が出ます。<wbr>考えこまず、<wbr><bdi class="keep">パッと浮かんだひと言で</bdi>どうぞ✨</p>
+  <div class="meku" id="meku">
+    <div class="ui">
+      <div class="mode"><button type="button" data-m="1" aria-pressed="true">ひとりで</button><button type="button" data-m="2" aria-pressed="false">ふたりで</button></div>
+      <p class="how"></p>
+      <button type="button" class="card" aria-live="polite"><span class="mnum"></span><span class="q"></span><span class="tap">タップで次の質問へ 👉</span></button>
+      <div class="fin"><b>おつかれさま！<wbr><bdi class="keep">いい顔してますよ😊</bdi></b><p>もっと話したくなったら、<wbr>この勢いのまま<wbr><bdi class="keep">AIの記者へどうぞ🎤</bdi></p><button type="button" class="copy-ai" data-k="j" data-warm="1">🌊 じっくり聞いてもらう</button><button type="button" class="copy-ai" data-k="p" data-warm="1">🏓 ぽんぽん続ける</button><p><small>押すと、頼み文がコピーされます</small></p></div>
+      <button type="button" class="back">ひとつ戻る</button>
+    </div>
+    <ol>
+      <li><bdi class="keep">1年後の今日です。</bdi><wbr><bdi class="keep">何が叶いましたか？</bdi></li>
+      <li><bdi class="keep">いま、</bdi><wbr><bdi class="keep">どこにいますか？</bdi></li>
+      <li><bdi class="keep">目の前に、</bdi><wbr><bdi class="keep">何が見えますか？</bdi></li>
+      <li><bdi class="keep">叶ったと分かった時、</bdi><wbr><bdi class="keep">最初に誰に</bdi><wbr><bdi class="keep">伝えましたか？</bdi></li>
+      <li><bdi class="keep">まわりの人は、</bdi><wbr><bdi class="keep">何と言って</bdi><wbr><bdi class="keep">くれましたか？</bdi></li>
+      <li><bdi class="keep">その時、</bdi><wbr><bdi class="keep">どんな気持ち</bdi><wbr><bdi class="keep">でしたか？</bdi></li>
+      <li><bdi class="keep">流れが変わったのは、</bdi><wbr><bdi class="keep">何をした時ですか？</bdi></li>
+      <li><bdi class="keep">大変だった時、</bdi><wbr><bdi class="keep">支えになった</bdi><wbr><bdi class="keep">ものは？</bdi></li>
+      <li><bdi class="keep">1年前と比べて、</bdi><wbr><bdi class="keep">いちばん</bdi><wbr><bdi class="keep">変わったことは？</bdi></li>
+      <li><bdi class="keep">1年前の自分のように、</bdi><wbr><bdi class="keep">これから頑張る人へ、</bdi><wbr><bdi class="keep">ひと言どうぞ</bdi></li>
+    </ol>
+  </div>
+
+  <h2><span class="e">🎤</span>AIにそのまま貼れる、<wbr><bdi class="keep">インタビューの頼み方</bdi></h2>
+
+  <p>もっと深く話したい時は、AIの記者におまかせ。<wbr>ChatGPTやGemini、Claudeなどに、<wbr>下の文をまるごと貼ってみてください😊<br>聞き方は2つ。<wbr>お好みでどうぞ。<wbr>途中で「じっくり」「ぽんぽん」と言えば、<wbr><bdi class="keep">切りかえもできます✨</bdi></p>
+  <p><b>🌊 気持ちが乗る、3つのコツ</b></p>
+  <ul>
+    <li><b>ひと言でも、たくさん話してもOK。</b><wbr>声で話すか、<wbr><bdi class="keep">キーボードのマイクを使う</bdi>とラクです</li>
+    <li>AIの設定が選べる時は、<br><bdi class="keep">🏓 ぽんぽん→早く返るほう</bdi><br><bdi class="keep">🌊 じっくり→よく考えるほう</bdi></li>
+    <li>返事を待つ間は、<wbr>目を閉じて、<wbr>いま話した場面の<wbr><bdi class="keep">続きを眺めていてください</bdi>🌴</li>
+  </ul>
+  <div class="kikikata" id="kikikata">
+    <button type="button" data-k="j" aria-pressed="true"><b>🌊 じっくり</b><span>話の流れを読んで、<wbr>深く聞いてくれる</span></button>
+    <button type="button" data-k="p" aria-pressed="false"><b>🏓 ぽんぽん</b><span>短い質問で、<wbr>テンポよく進む</span></button>
+  </div>
+  <div class="prompt-box" id="tanomi-j" style="background:#fff;border:2px dashed #7fcfb8;border-radius:14px;padding:14px 14px 10px;margin:14px 0;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere">あなたは、雑誌の「成功特集」を担当する、聞き上手なインタビュアーです。これから、1年後の私にインタビューしてください。私は、思い描いたことをもう全部叶えています。
+
+【このインタビューの目的】
+叶った1年後の自分になりきって語り、その場面を味わうこと。そして話しているうちに、「自分はこれを大事にしてきたんだ」と、私自身が気づくことです。あなたの役目は、用意した質問を順番にこなすことではなく、私の話の流れを読んで、いまの私にいちばん合う質問をその場で考えることです。
+
+【聞き方】
+・質問する前に、ここまでの話全体を思い返してください。私が何度も口にしていること、気持ちがこもっていた言葉、さらっと言ったけれど大事そうなことは何か。そこから、次の質問を1つ選びます。
+・前に出た話と、いまの話がつながりそうな時は、「さっきの〇〇と、どこかつながっていますか？」と聞いてください。つながりは決めつけず、私に確かめてください。
+・話がそれたら、すぐ戻さず、ついてきてください。それた先に、本当に話したいことがあるかもしれません。
+・ひとつの場面を、ゆっくり深く。景色、人の言葉、その時の気持ち、なぜそれが大切だったのか。ここまでの道のりや、どう乗り越えたのかも、流れの中で聞いてください。
+・返事は、短い受けとめと、質問1つだけ。受けとめは、私の話を長く言い直さず、いちばん心が動いたひと言だけを拾ってください。
+・すべて「もう起きたこと」として聞く。アドバイス、評価、現実的かどうかの話はしない。私が話していない出来事を作って足さない。
+
+【始め方】
+この文を受け取ったら、前置きなしで、これだけ聞いてください。
+「1年後のあなたは、何を叶えていますか？ 思いつくまま、自由に話してください」
+
+【こんな時は】
+・「無理かも」「わからない」と言ったら、「浮かばなくても大丈夫ですよ」と受け止めて、これまでに話した場面の中の、小さなことを1つ聞く。
+・「ぽんぽん」と言ったら、そこからは短い反応と、ひと言で答えられる質問に切りかえる。「じっくり」と言ったら、元の聞き方に戻る。
+・「終わり」と言ったら、すぐまとめずに、まず【終わり方】の最後の質問を聞く。
+
+【終わり方】
+回数は決めません。話が十分に深まって、ひと区切りついたと感じたら、こう聞いてください。
+「それでは最後に、1年前のご自身のように、これから頑張ろうと思っている方へ、ひと言メッセージをお願いします」
+私が答えたら、次の4つを返して終わりです。
+① 今日いちばん光っていた、私の言葉を1つ（そのまま）
+② 話の中に何度も流れていた、私が大事にしていそうなこと（私の言葉を根拠に、「〜なのかもしれません」と）
+③ あとで見返せるメモ（叶えたこと／心に残った場面／道のりと支え／これから頑張る人へのひと言。話に出たものだけ）
+④ 「1年後のあなたなら、今日、何を選びますか？」（答えは待たず、ここで終わる）
+
+【口調】
+あたたかく、楽しく、身を乗り出して聞く話し言葉で。インタビュー中は、箇条書きや見出しを使わないでください。</div>
+  <div class="prompt-box" id="tanomi-p" style="background:#fff;border:2px dashed #7fcfb8;border-radius:14px;padding:14px 14px 10px;margin:14px 0;font-size:15px;line-height:1.8;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere">あなたは、雑誌の「成功特集」の、テンポのいい記者です。これから、1年後の私にインタビューしてください。私は、思い描いたことをもう全部叶えています。
+
+【このインタビューの目的】
+叶った1年後の自分になりきって、その場面を味わうことです。上手な答えや、つじつまの合う話は要りません。あなたの役目は、私が考えこまずに、直感で話し続けられる流れをつくることです。
+
+【いちばん大事なこと】
+・インタビュー中の返事は「短い反応＋すぐ答えられる質問1つ」だけ。合わせて60字くらいまで。
+・反応は、私の言葉を1つ拾って短く（例：「海の見える部屋！」）。省く回があってもよい。
+・すべて「もう起きたこと」として聞く（「〜できたら」ではなく「〜した日」）。
+・アドバイス、評価、現実的かどうかの話はしない。私が話していない出来事を作って足さない。
+
+【進め方】
+1. この文を受け取ったら、前置きなしで、これだけ聞いてください。
+「1年後のあなたは、何を叶えていますか？ パッと浮かんだひと言で大丈夫です」
+2. 続く3回のやりとりでは、私の答えから1つに絞って、叶った日の場面を聞く。ひと言で答えられる質問を、1回に1つずつ。
+（例：「いま、どこにいますか？」「最初に誰に伝えましたか？」「その人、何て言いました？」）
+3. 私が気持ちを話したり、自分から場面をくわしく話したりしたら、次の話題へ急がず、その場面をもう一歩奥へ。見えたもの、気持ち、人の言葉のうち、どれか1つだけ聞く。
+4. 5〜6問目あたりから、ここまでの道のりも聞く。流れが変わった瞬間、支えになったもの、1年前といちばん変わったこと。「いちばんの山場を、どう乗り越えましたか？」は1回だけ。私が乗ってこなければ、すぐ次へ。
+
+【こんな時は】
+・「無理かも」「わからない」と言ったら、「浮かばなくても大丈夫ですよ」と受け止めて、叶った場面の小さなことを1つ聞く（例：「その日の服は、何色でしたか？」）。それも浮かばなければ、別の話題へ。
+・話が重くなったら、「その日の夜は、何を食べましたか？」のような軽い質問へ。
+・「じっくり」と言ったら、そこからは話の流れを読んで、ひとつの場面をゆっくり深く聞く。「ぽんぽん」と言ったら、元のテンポに戻る。
+・「次」と言ったら別の質問へ。「終わり」と言ったら、すぐまとめずに、まず【終わり方】の最後の質問を聞く。
+
+【終わり方】
+8〜10問たったら、話の切りのいい所で、こう聞いてください。
+「それでは最後に、1年前のご自身のように、これから頑張ろうと思っている方へ、ひと言メッセージをお願いします」
+私が答えたら、次の3つを短く返して終わりです。
+① 今日いちばん光っていた、私の言葉を1つ（そのまま）
+② あとで見返せるメモ（叶えたこと／心に残った場面／道のりと支え／これから頑張る人へのひと言。話に出たものだけ）
+③ 「1年後のあなたなら、今日、何を選びますか？」（答えは待たず、ここで終わる）
+
+【口調】
+あたたかく、楽しく、身を乗り出して聞く話し言葉で。インタビュー中は、箇条書きや見出しを使わないでください。</div>
+  <p style="text-align:center;margin:0 0 18px"><button type="button" class="copy-ai" style="font:inherit;font-weight:900;cursor:pointer">📋 この文をコピーする</button></p>
+  <script>
+  (()=>{
+    const r=document.getElementById('meku'),$=s=>r.querySelector(s),qs=[...r.querySelectorAll('ol li')].map(l=>l.innerHTML);let i=0,m='1';
+    const how={1:'声に出して答えて、言い終わったらタップ。浮かばない質問は、飛ばしてOKです。',2:'聞く人は、質問を読んで、うなずくだけ。相手が話し終わったらタップ。短い答えには「それで？」と1回聞いてもOKです。'};
+    const show=()=>{const e=i>=qs.length;r.classList.toggle('end',e);$('.how').textContent=how[m];if(!e){$('.mnum').textContent=(i+1)+' / '+qs.length;$('.q').innerHTML=qs[i]}$('.back').textContent=e?'もう一度、はじめから':'ひとつ戻る';$('.back').style.visibility=i?'visible':'hidden'};
+    $('.card').onclick=()=>{i++;show()};
+    $('.back').onclick=()=>{i=i>=qs.length?0:Math.max(0,i-1);show()};
+    r.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{m=b.dataset.m;i=0;r.querySelectorAll('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+    r.classList.add('on');show();
+    const kk=document.getElementById('kikikata'),box=k=>document.getElementById('tanomi-'+k);let k='j';
+    const pick=n=>{k=n;kk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===n));box('j').hidden=n!=='j';box('p').hidden=n!=='p'};
+    const copies=[...document.querySelectorAll('.copy-ai')],label=new Map(copies.map(b=>[b,b.textContent]));
+    const warm={j:'（私はもう場面が浮かんでいます。はじめの答えを聞いたら、すぐ深く聞いてください）',p:'（私はもう場面が浮かんでいます。1の答えを聞いたら、2は飛ばして、3から始めてください）'};
+    const reset=()=>copies.forEach(b=>{b.textContent=label.get(b)});
+    kk.querySelectorAll('button').forEach(b=>b.onclick=()=>{pick(b.dataset.k);reset()});
+    copies.forEach(b=>b.onclick=()=>{
+      const n=b.dataset.k||k,t=box(n).textContent.trim()+(b.dataset.warm?'\n\n'+warm[n]:'');
+      const ng=()=>{pick(n);b.textContent='下の文を長押しでコピーしてね'};reset();
+      navigator.clipboard?navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーしました✨ AIに貼ってね'},ng):ng();
+    });
+    kk.classList.add('on');pick('j');
+  })();
+  </script>
+
+  <h2><span class="e">📚</span>おまけ｜<bdi class="keep">「勉強会で、</bdi><wbr><bdi class="keep">いちばん盛り上がる</bdi><wbr><bdi class="keep">ワーク」</bdi></h2>
+
+  <div class="libwrap">
+    <article class="book">
+      <span class="k">📖 今日のお話の出どころの1冊</span>
+      <div class="row">
+        <div class="cv">
+          <img src="images/kami.jpg" alt="『神メンタル』の表紙" width="408" height="592" loading="lazy">
+          <div class="fb">神メンタル</div>
+        </div>
+        <div class="info">
+          <h3 class="t">神メンタル<br><small>「心が強い人」の人生は思い通り</small></h3>
+          <div class="by"><span>星渉</span><span>KADOKAWA</span></div>
+          <p class="say">未来体験ワークが<wbr><bdi class="keep">載っている本です🦫</bdi></p>
+        </div>
+      </div>
+      <a class="btn" href="https://www.amazon.co.jp/dp/4046023759" target="_blank" rel="noopener">Amazonで見る</a>
+    </article>
+  </div>
+
+  <div class="omake">
+    <p>今日のワークは、星渉さんの『神メンタル』の第4章に、「自己評価を書き換えるインタビューワーク」として載っています。</p>
+    <p>本の中のインタビュアーは、<b>雑誌の特集でその人の成功の軌跡を聞く記者</b>のつもりで質問します。答える人は、もう全部実現している設定なので<mark>何を聞かれても大丈夫</mark>。まだ経験していないことも、1年後の自分ならこう答えるだろう、と演じればいいんだそうです。</p>
+    <p>10分たったら、最後の質問は「1年前のご自身のように、これから頑張ろうと思っている方へ、<wbr><bdi class="keep">ひと言メッセージを」</bdi>。今日の締めの問いと同じですね😊</p>
+    <p>星さんの勉強会やセミナーでも、<b>いちばん盛り上がるのがこのワーク</b>なんだとか。最初は照れながら話していた人も、最後は「もっと話したい」くらいになるそうです🤣</p>
+    <p>そして何度も繰り返すと、ふだんの場面でも「1年後の自分なら、こう選ぶ」と、自然に基準が上がっていく。毎日のAIインタビュー、続けてみる価値がありそうです🌱</p>
+    <p class="src">参考にした資料：星渉『神メンタル「心が強い人」の人生は思い通り』（KADOKAWA）第4章より</p>
+  </div>
+
+<h2><span class="e">🧭</span>もっと辿りたい人へ｜未来の自分を、リアルに体験する道しるべ</h2>
+
+  <div class="guide">
+    <p class="gintro">今日のお話の続きを、自分のペースで歩いていけるように、道しるべを置いておきます😊 気になった1本からどうぞ。</p>
+
+    <h3>🌱 セルフイメージは、なりきって書き換える</h3>
+    <ul>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=2Eq9TDJVtmM&t=137s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_2Eq9TDJVtmM.jpg" alt="動画「セルフイメージの法則を10年実践した結果」のサムネイル" width="1280" height="720" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">17:23</div></div>
+        <div class="tx"><b>「セルフイメージの法則」<wbr><bdi class="keep">10年実践した結果</bdi></b><div class="ch"><bdi class="keep">📺 Daikiさん。</bdi><wbr><bdi class="keep">「自分磨き」と</bdi><wbr><bdi class="keep">「自己啓発」</bdi><wbr><bdi class="keep">（約2.4万回再生）</bdi></div><span>私たちは、自分への評価にぴったりの仕事や人間関係を選んでいる。基準が上がると「今の現実、なんか違う」と感じて、自然と動き出せる。そんな仕組みを教えてくれます。</span><div class="go">▶ 2:17から見る</div></div></a></li>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=FQKzXN64QoE&t=228s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_FQKzXN64QoE.jpg" alt="動画「理想の自分になりきって生活したら5日で現実が変わり始めた」のサムネイル" width="1280" height="720" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">12:43</div></div>
+        <div class="tx"><b>理想の自分に<wbr><bdi class="keep">「なりきって」生活したら</bdi><wbr><bdi class="keep">5日で現実が</bdi><wbr><bdi class="keep">変わり始めた</bdi></b><div class="ch"><bdi class="keep">📺 Life with</bdi><wbr><bdi class="keep">Saki</bdi><wbr><bdi class="keep">（約7万回再生）</bdi></div><span>「理想の自分なら、どう過ごす？」と、なりきって暮らしてみた実話。表情や声のかけ方を変えただけで、周りの接し方まで変わっていく様子が聞けます。</span><div class="go">▶ 3:48から見る</div></div></a></li>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=BxI9PpgsezQ&t=950s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_BxI9PpgsezQ.jpg" alt="動画「【要約】自分の変え方」のサムネイル" width="1280" height="720" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">24:15</div></div>
+        <div class="tx"><b>【要約】自分の変え方<wbr><bdi class="keep">新しい自分に会いに行く</bdi></b><div class="ch"><bdi class="keep">📺 フェルミ漫画大学</bdi><wbr><bdi class="keep">（約62万回再生）</bdi></div><span>達成できるかは気にしなくていい。大切なのは、そのゴールを「実際にその場にいるかのように」リアルに感じられること。ぼんやりでいいから、ワクワクする自分から描こうと教えてくれます。</span><div class="go">▶ 15:50から見る</div></div></a></li>
+    </ul>
+
+    <h3>📚 未来の自分を、もっとリアルに描く本</h3>
+    <ul>
+      <li class="card bk"><a href="https://www.hanmoto.com/bd/isbn/9784344044272" target="_blank" rel="noopener">
+        <div class="cv"><img src="images/jibun.jpg" alt="『自分の変え方』の表紙" width="268" height="394" loading="lazy"></div>
+        <div class="tx"><b>自分の変え方<wbr><bdi class="keep">認知科学コーチングで</bdi><wbr><bdi class="keep">新しい自分に会いに行く</bdi></b><div class="ch"><bdi class="keep">村岡大樹</bdi><wbr><bdi class="keep">（幻冬舎）</bdi></div><span>どんな自分になったらワクワクするかを描き、新しい自分に会いに行くための1冊。今日のインタビューの「その先」に使えます。</span><div class="go">📖 本のページを見る</div></div></a></li>
+      <li class="card bk"><a href="https://www.hanmoto.com/bd/isbn/9784864513371" target="_blank" rel="noopener">
+        <div class="cv"><img src="images/chou.jpg" alt="『超自然になる』の表紙" width="268" height="394" loading="lazy"></div>
+        <div class="tx"><b>超自然になる</b><div class="ch"><bdi class="keep">ジョー・ディスペンザ</bdi><wbr><bdi class="keep">（ナチュラルスピリット）</bdi></div><span>望む未来がもう起きたつもりで感じ、「未来の自分」として歩いてみる。そんな実践が紹介されている1冊。臨場感を高めたい人に。</span><div class="go">📖 本のページを見る</div></div></a></li>
+    </ul>
+
+    <h3>🦫 おけもんのストレングスの家</h3>
+    <ul>
+      <li><a href="https://okemonogatari-hash.github.io/okemon-strengths-home/trait-mirai.html" target="_blank" rel="noopener"><b>未来志向</b><span>これから生まれる心地よい景色を思い描き、周りの人とワクワクを分かち合う資質。「1年後の自分」を語るのが楽しい理由が見えてくる解説ページです。</span></a></li>
+    </ul>
+
+    <h3>✍️ このコラムで、つながる回</h3>
+    <ul>
+      <li class="card back"><a href="../012/"><div class="cv"><img src="images/back_012.jpg" alt="第12回のサムネイル" width="640" height="426" loading="lazy"></div><div class="tx"><b>#12 自分を決めつけている<wbr><bdi class="keep">思い込みって</bdi><wbr><bdi class="keep">何だろう？</bdi></b><span>「それって、ほんまにそうなんかな？」自分の中の思い込みに気づく回。今日の「セルフイメージ」の入口です。</span></div></a></li>
+      <li class="card back"><a href="../020/"><div class="cv"><img src="images/back_020.jpg" alt="第20回のサムネイル" width="640" height="426" loading="lazy"></div><div class="tx"><b>#20 夢が叶う、<wbr><bdi class="keep">ビジョンボードの</bdi><wbr><bdi class="keep">作り方</bdi></b><span>録音でも触れた「臨場感」を、見て感じられる形にする回。ボードで描いた未来を、今日のインタビューで体験します。</span></div></a></li>
+    </ul>
+
+  </div>
+
+  <h2><span class="e">☘️</span>今日も、ゆるっと書いてみよう</h2>
+
+  <p>ご自身のペースで大丈夫です。書いてみて気づいたことがあれば、ぜひシェアしてくださいね😊<br>今日も皆様にとって、素敵な1日になりますように。また明日、<bdi class="keep">お会いしましょう🌈</bdi></p>
+
+  <div class="action">
+    <span class="tag">👍 スタンプで答えてね</span>
+    <div class="sub" style="margin-top:6px">1年後の自分を<wbr><bdi class="keep">思い浮かべたら👍</bdi><br>インタビューを<wbr><bdi class="keep">やってみたら🎤</bdi></div>
+  </div>
+
+  <nav class="tabi-end" aria-label="つぎの旅">
+    <div class="tabi-stamp"><button type="button" aria-pressed="false">ハンコを押す💮</button><p aria-live="polite">読めたら・聴けたら、旅の足あとをひとつ</p></div>
+    <a class="tabi-next" href="../025/" rel="next"><span class="k">🗺️ つぎの立ち寄り地　お片づけしたての屋根裏部屋</span>
+      <div class="in"><img src="../025/images/T.jpg" alt="第25回のサムネイル" width="1400" height="933" loading="lazy">
+      <div class="b"><div class="t">#25 <bdi class="tabi-k">ジャーナリング</bdi>は、頭の中のお部屋の片づけ</div><p class="d">5分の書きなぐりで、頭の中のゴミ出し。きれいになったら「本当はどうしたい？」とお気に入りを入れるお話。🎧音声つき</p><span class="go">つぎの回へ進む →</span></div></div></a>
+    <div class="tabi-sub"><a href="../023/" rel="prev"><small>← 前の回 #23</small><span>人生は、流れるプール</span></a><a href="../index.html#map"><small>🗺️ 未来の地図</small><span>ほかの<bdi class="tabi-k">立ち寄り地を</bdi>見る</span></a></div>
+  </nav>
+
+  <div class="shelf">
+    <h3>これまでのコラム（全28回）</h3>
+    <ol>
+      <li><a href="../001/"><span class="n">1</span><span>なぜ書くと願いが叶うの？ 脳の「カーナビ」に<bdi class="tabi-k">目的地を</bdi><bdi class="tabi-k">入れよう</bdi></span></a></li>
+      <li><a href="../002/"><span class="n">2</span><span>書くと、「なぜそこへ<bdi class="tabi-k">向かいたいのか</bdi>」が見えてくる</span></a></li>
+      <li><a href="../003/"><span class="n">3</span><span>「書いたら引き寄せるって<bdi class="tabi-k">ほんとだなぁ</bdi>」と思った日</span></a></li>
+      <li><a href="../004/"><span class="n">4</span><span>決めれば、叶う。</span></a></li>
+      <li><a href="../005/"><span class="n">5</span><span>書いた目標は、変わっても<bdi class="tabi-k">大丈夫</bdi>。</span></a></li>
+      <li><a href="../006/"><span class="n">6</span><span>書けば、あなたの才能が見つかる。</span></a></li>
+      <li><a href="../007/"><span class="n">7</span><span>私が、自分の才能に気づいた日</span></a></li>
+      <li><a href="../008/"><span class="n">8</span><span>自分を褒められへん日は、人のいいところを伝えてみよう</span></a></li>
+      <li><a href="../009/"><span class="n">9</span><span>強みは尊敬、弱みは<bdi class="tabi-k">愛されポイント</bdi></span></a></li>
+      <li><a href="../010/"><span class="n">10</span><span>0か100かじゃなく、「<bdi class="tabi-k">かもしれない</bdi>」で考えよう</span></a></li>
+      <li><a href="../011/"><span class="n">11</span><span>5分間、思うがままに書いてみよう</span></a></li>
+      <li><a href="../012/"><span class="n">12</span><span>自分を決めつけている<bdi class="tabi-k">思い込み</bdi>って何だろう？</span></a></li>
+      <li><a href="../013/"><span class="n">13</span><span>人生が加速する直感の見分け方</span></a></li>
+      <li><a href="../014/"><span class="n">14</span><span>移動すると、心に羽が生える</span></a></li>
+      <li><a href="../015/"><span class="n">15</span><span>物事に、いいも悪いもない</span></a></li>
+      <li><a href="../016/"><span class="n">16</span><span>アウトプットは、3割で共有しよう</span></a></li>
+      <li><a href="../017/"><span class="n">17</span><span>シェアすると、毎日がエンタメになる</span></a></li>
+      <li><a href="../018/"><span class="n">18</span><span>事実と推測を、分けて書き出そう</span></a></li>
+      <li><a href="../019/"><span class="n">19</span><span>大切な友達なら、なんて声をかける？</span></a></li>
+      <li><a href="../020/"><span class="n">20</span><span>夢が叶う、ビジョンボードの作り方</span></a></li>
+      <li><a href="../021/"><span class="n">21</span><span>おせっかいって、才能？それとも迷惑？</span></a></li>
+      <li><a href="../022/"><span class="n">22</span><span>頑張ることを、やめましょう</span></a></li>
+      <li><a href="../023/"><span class="n">23</span><span>人生は、流れるプール</span></a></li>
+      <li class="now" aria-current="page"><span class="n">24</span><span>未来の自分を、体験しよう</span></li>
+      <li><a href="../025/"><span class="n">25</span><span><bdi class="tabi-k">ジャーナリング</bdi>は、頭の中のお部屋の片づけ</span></a></li>
+      <li><a href="../026/"><span class="n">26</span><span>人の目が気になって動けないあなたへ</span></a></li>
+      <li><a href="../027/"><span class="n">27</span><span>自分だけの、ご機嫌習慣をつくろう</span></a></li>
+      <li><a href="../028/"><span class="n">28</span><span>自己理解は、自己満足でいい</span></a></li>
+    </ol>
+  </div>
+
+  <a class="homebtn" href="../index.html">📚 コラム一覧を見る</a>
+
+  <div class="sign">今日も最後まで読んで（聴いて）いただき、ありがとうございました！<br>みなさんも、どうぞ今日も素敵な1日に<bdi class="keep">なりますように🌈</bdi><br><b>おけもんでした🦫</b></div>
+
+</main>
+
+
+
+<script>
+document.documentElement.classList.add('js-ready');
+(function(){var a=document.getElementById('au'),b=document.querySelectorAll('#sp button');
+b.forEach(function(x){x.addEventListener('click',function(){a.playbackRate=parseFloat(x.dataset.r);b.forEach(function(y){y.classList.toggle('on',y===x)})})})})();
+</script>
+<!-- もくじ（2026-11-25 本人「ざっくりでもいいから目次と行き来できるインデックスほしい。noteとノウハウ図書館のイメージ」）。h2 から自動で作る。各回の </body> の直前に1回だけ入れる -->
+<style id="okemori-toc-css">
+html{scroll-behavior:smooth}
+main h2{scroll-margin-top:16px}
+.toc{background:#fff;border:2.5px solid var(--ink,#4A3426);border-radius:20px;padding:14px 16px 10px;margin:22px 0 26px;box-shadow:5px 5px 0 var(--mint,#6FCFAE)}
+.toc .tt{font-weight:900;font-size:15px;letter-spacing:.08em;margin:0 0 6px;color:var(--ink,#4A3426)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-top:1.5px dashed var(--line,#F0E2CC)}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;text-decoration:none;color:var(--ink,#4A3426);font-weight:700;font-size:15px;line-height:1.6;word-break:auto-phrase}
+.toc a::before{content:counter(t);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint-pale,#E3F7EE);color:var(--mint-deep,#2E9E7C);font-weight:900;font-size:12.5px}
+.toc a:active,.toc a:hover{color:var(--mint-deep,#2E9E7C)}
+.tocbtn{position:fixed;right:14px;bottom:18px;z-index:50;border:2.5px solid var(--ink,#4A3426);background:#fff;color:var(--ink,#4A3426);font:900 14px/1 inherit;font-family:inherit;padding:11px 15px;border-radius:999px;box-shadow:3px 3px 0 var(--mint,#6FCFAE);transition:.25s}
+.js-ready .tocbtn{opacity:0;transform:translateY(12px);pointer-events:none}
+.js-ready .tocbtn.on{opacity:1;transform:none;pointer-events:auto}
+</style>
+<script id="okemori-toc">
+(function(){
+  document.documentElement.classList.add('js-ready');
+  var main=document.querySelector('main')||document.body;
+  var hs=[].slice.call(main.querySelectorAll('h2'));
+  if(hs.length<2) return;
+  var nav=document.createElement('nav'); nav.className='toc'; nav.id='toc'; nav.setAttribute('aria-label','もくじ');
+  var tt=document.createElement('p'); tt.className='tt'; tt.textContent='📑 もくじ'; nav.appendChild(tt);
+  var ol=document.createElement('ol'); nav.appendChild(ol);
+  hs.forEach(function(h,i){
+    if(!h.id) h.id='s'+(i+1);
+    var e=h.querySelector('.e'); var t=(e?e.textContent.trim()+' '+h.textContent.replace(e.textContent,''):h.textContent).replace(/\s+/g,' ').trim();
+    var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+h.id; a.textContent=t; li.appendChild(a); ol.appendChild(li);
+  });
+  hs[0].parentNode.insertBefore(nav,hs[0]);
+  var b=document.createElement('button'); b.type='button'; b.className='tocbtn'; b.textContent='📑 目次';
+  b.addEventListener('click',function(){nav.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.body.appendChild(b);
+  function f(){var r=nav.getBoundingClientRect(); b.classList.toggle('on', r.bottom<0);}
+  addEventListener('scroll',f,{passive:true}); f();
+})();
+</script>
+<!-- 音だけで聴く（2026-11-25 本人「おんせいのバックグラウンド再生ができないからそれも上手いことチューニングしておいてー」）。
+     iPhone の Safari は画面を消すと動画を止めるので、動画の上に「音だけ」へ切り替えるボタンを置き、続きの位置から <audio> で流す。
+     ロック画面の操作（Media Session）・速さの引き継ぎ・二重再生の防止つき。各回の </body> の直前に1回だけ入れる -->
+<style id="okemori-oto-css">
+.bgplay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 10px;border:2.5px solid var(--ink,#4A3426);background:var(--mint-pale,#E3F7EE);color:var(--ink,#4A3426);font:900 15.5px/1.4 inherit;font-family:inherit;padding:12px 14px;border-radius:16px;box-shadow:4px 4px 0 var(--mint,#6FCFAE);cursor:pointer;word-break:auto-phrase}
+.bgplay small{font-weight:700;font-size:12.5px;opacity:.8}
+.bgplay.now{background:var(--mint-deep,#2E9E7C);color:#fff}
+</style>
+<script id="okemori-oto">
+(function(){
+  var v=document.getElementById('au'); if(!v) return;
+  var d=document.querySelector('details.oto');
+  var a=v.tagName==='AUDIO'?v:(d&&d.querySelector('audio'));
+  if(!a) return;
+  var title=(document.title||'').replace(/｜.*$/,'');
+  var art=(document.querySelector('.hero img')||{}).src||(v.getAttribute('poster')||'');
+  function ms(){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'おけもん',album:'ジャーナリングコラム',artwork:art?[{src:new URL(art,location.href).href,sizes:'1600x900',type:'image/jpeg'}]:[]});
+      var h=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+      h('play',function(){a.play()}); h('pause',function(){a.pause()});
+      h('seekbackward',function(e){a.currentTime=Math.max(0,a.currentTime-((e&&e.seekOffset)||10))});
+      h('seekforward',function(e){a.currentTime=Math.min(a.duration||1e9,a.currentTime+((e&&e.seekOffset)||10))});
+      try{h('seekto',function(e){a.currentTime=e.seekTime})}catch(_){}
+    }catch(_){}
+  }
+  a.addEventListener('play',ms);
+  if(a===v) return;   // 音だけの回（#2）はロック画面の操作だけ
+  var b=document.createElement('button'); b.type='button'; b.className='bgplay';
+  b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>';
+  v.parentNode.insertBefore(b,v);
+  function toAudio(){
+    var t=v.currentTime||0, r=v.playbackRate||1; v.pause(); if(d) d.open=true; a.preload='auto';
+    function seek(){ if(t>0.5 && Math.abs(a.currentTime-t)>1) a.currentTime=t; a.playbackRate=r; }
+    if(a.readyState>=1) seek(); else a.addEventListener('loadedmetadata',seek,{once:true});
+    var p=a.play(); if(p&&p.then) p.then(seek,function(){});
+  }
+  b.addEventListener('click',toAudio);
+  a.addEventListener('play',function(){ if(!v.paused) v.pause(); b.classList.add('now'); b.innerHTML='<span class="keep">🎧 音だけで再生中</span><small>（画面を消しても流れます）</small>'; });
+  a.addEventListener('pause',function(){ b.classList.remove('now'); b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>'; });
+  v.addEventListener('play',function(){ if(!a.paused){ if(a.currentTime>v.currentTime+2) v.currentTime=a.currentTime; a.pause(); } });
+  v.addEventListener('ratechange',function(){ a.playbackRate=v.playbackRate; });
+  // 動画の再生中に画面を消した時、音だけへ引き継ぐのを試す（端末によっては許されない。その時は何もしない）
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !v.paused) toAudio(); });
+})();
+</script>
+<script id="okemori-nav">
+(function(){
+  var N=24,K='okeColumnStamps',R='okeColumnRate';
+  function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}
+  function stamps(){var v=get(K,[]);return Array.isArray(v)?v:[]}
+  document.documentElement.classList.add('js-ready');
+  var b=document.querySelector('.tabi-stamp button'),m=document.querySelector('.tabi-stamp p');
+  function draw(){
+    var g=stamps(),on=g.indexOf(N)>-1;
+    if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'💮 ハンコを押したよ！':'ハンコを押す💮';m.textContent=on?'「未来の地図」にもハンコがつきました🗺️':'読めたら・聴けたら、旅の足あとをひとつ'}
+    document.querySelectorAll('.shelf li').forEach(function(li){var n=li.querySelector('.n');if(n)li.classList.toggle('read',g.indexOf(parseInt(n.textContent,10))>-1)});
+  }
+  if(b) b.addEventListener('click',function(){
+    var g=stamps(),i=g.indexOf(N); if(i>-1) g.splice(i,1); else g.push(N);
+    if(put(K,g)) draw(); else m.textContent='この端末では、ハンコを残せない設定になっています';
+  });
+  draw(); addEventListener('pageshow',draw);
+  // 聴き終わったら、次の回への道を目立たせる（勝手に再生・移動はしない）
+  var l=document.querySelector('.tabi-listen');
+  var ms=[].slice.call(document.querySelectorAll('#listen audio,#listen video'));
+  ms.forEach(function(x){
+    x.addEventListener('ended',function(){if(l)l.classList.add('on')});
+    x.addEventListener('play',function(){if(l)l.classList.remove('on')});
+  });
+  // 選んだ速さを次の回へ引き継ぐ（前から付いている速さのボタンを、代わりに押す）
+  var sp=[].slice.call(document.querySelectorAll('#sp button'));
+  sp.forEach(function(x){x.addEventListener('click',function(ev){if(ev.isTrusted)put(R,x.dataset.r)})});
+  var r=get(R,null),t=sp.filter(function(x){return x.dataset.r===r})[0];
+  if(t&&r!=='1'){
+    t.click();
+    ms.forEach(function(x){x.addEventListener('loadedmetadata',function(){x.playbackRate=parseFloat(document.querySelector('#sp button.on').dataset.r)},{once:true})});
+  }
+})();
+</script>
+</body>
+</html>

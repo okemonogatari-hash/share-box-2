@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
+<title>未来の地図｜おけもんのジャーナリングコラム</title>
+<meta name="description" content="毎朝のコラムが冒険の地図になったよ。カピバラとインコと最高の未来へ出かけよ🌈">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#FFFBF1;--card:#fff;--ink:#4A3426;--soft:#755C49;--mint:#6FCFAE;--mint-d:#1F7F63;--coral:#CF3346;--orange:#FF9A3D;--sun:#FFD45C;--sky:#D8F0FB;--line:#EFE0C6}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;font-size:16.5px;line-height:1.85;letter-spacing:.02em;overflow-x:clip;
+background-color:var(--paper);background-image:radial-gradient(#E9D9BD 1.2px,transparent 1.3px);background-size:22px 22px}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+h1,h2,h3,.place,.sub,.lead,.todo,.about p,.join p,footer,.spot p,.latest p,.qb,.capbox p{word-break:auto-phrase}h2,h3{text-wrap:balance}
+.wrap{width:min(100% - 32px,1040px);margin-inline:auto}
+html[data-t=evening]{--paper:#FFF4E6}html[data-t=night]{--paper:#F4F1FB}html[data-t=day]{--paper:#FCFCEF}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;font-weight:900;font-size:14px}
+.top .tag{background:var(--ink);color:#fff;border-radius:999px;padding:3px 13px;font-size:12.5px;letter-spacing:.08em}
+.count{background:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 12px;font-size:13px;white-space:nowrap}.count b{color:var(--coral);font-size:16px}
+/* ヒーロー */
+.hero{perspective:1500px;position:relative;border-radius:26px;overflow:hidden;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--mint);background:var(--sky)}
+.hero .art{width:100%;aspect-ratio:3/2;object-fit:cover}
+.title{position:relative;margin:-34px 12px 0;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:18px 18px 20px;text-align:center;box-shadow:0 7px 0 var(--sun);z-index:2}
+h1{margin:0;font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.28;font-size:clamp(34px,10.4vw,74px);letter-spacing:.01em}
+h1 span{display:block}h1 .b{color:var(--coral)}
+.sub{margin:10px auto 14px;max-width:32em;font-weight:700}
+.go{display:inline-block;text-decoration:none;background:var(--coral);color:#fff;font-weight:900;font-size:18px;padding:11px 28px;border-radius:999px;box-shadow:0 5px 0 #96202F;transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(2px);box-shadow:0 3px 0 #96202F}
+section{margin-top:64px}
+h2{font-size:clamp(23px,6.2vw,34px);line-height:1.4;font-weight:900;margin:0 0 8px}
+.lead{margin:0 0 20px;color:var(--soft);font-weight:700}
+/* ピン */
+.pin{position:relative;background:var(--card);border:3px dashed var(--orange);border-radius:24px;padding:22px 18px}
+.pin form{display:flex;gap:10px;flex-wrap:wrap}
+.pin input{flex:1 1 230px;min-width:0;font:inherit;font-weight:700;color:var(--ink);background:#FFF8E5;border:3px solid var(--ink);border-radius:14px;padding:10px 14px}
+.pin input::placeholder{color:#7C6653}
+.pin button,.cap button{min-height:46px;flex:0 0 auto;font:inherit;font-weight:900;color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:9px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.pin button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pin .ok{margin:12px 0 0;font-weight:900;color:var(--mint-d);min-height:1.8em}
+/* 最新 */
+.latest{display:grid;text-decoration:none;background:var(--card);border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--sun);transition:transform .15s}
+.latest:hover{transform:translateY(-3px)}.latest img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.latest .b{padding:16px 18px 20px}.latest h3{font-size:clamp(23px,6vw,32px);line-height:1.4;margin:6px 0;font-weight:900}.latest p{margin:0;font-weight:700;color:var(--soft)}
+.meta{display:flex!important;align-items:center;gap:9px;margin:0;font-size:13px;font-weight:700;color:var(--soft)}.meta b{background:var(--coral);color:#fff;border-radius:999px;padding:0 11px;font-size:13px}
+.play{display:inline-block;margin-top:12px;background:var(--mint-d);color:#fff;border-radius:999px;padding:5px 16px;font-weight:900;font-size:15px}
+/* 地図 */
+.progress{display:inline-flex;gap:6px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:900;margin-bottom:14px}.progress b{color:var(--coral);font-size:18px}
+.done{font-weight:900;color:var(--coral);margin:0 0 12px;min-height:1.8em}
+.map{position:relative;padding:8px 0 0}
+.road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0;display:none}
+html.js-ready .road{display:block}
+.road .base{fill:none;stroke:#FFE7A3;stroke-width:24;stroke-linecap:round}.road .dash{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:12 12}.road .walked{fill:none;stroke:var(--orange);stroke-width:6;stroke-linecap:round}
+.walker{position:absolute;left:0;top:0;width:54px;height:54px;z-index:0;pointer-events:none;display:none;will-change:transform;filter:drop-shadow(0 4px 3px rgba(74,52,38,.3))}
+html.js-ready .walker{display:block}
+.stops{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:grid;gap:38px}
+.stop{position:relative;display:flex;justify-content:flex-end}
+.mark{position:absolute;top:26px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-weight:900;font-size:20px;border:4px solid #fff;box-shadow:0 0 0 3px var(--ink);z-index:3}
+.mark{left:3px}
+.spot,.fogcard{width:calc(100% - 62px);background:var(--card);border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--mint)}
+.ph{position:relative;display:block}.ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.inked{position:absolute;right:10px;bottom:8px;width:84px;height:84px;display:grid;place-items:center;border:5px double var(--coral);border-radius:50%;background:rgba(255,255,255,.88);color:var(--coral);font-weight:900;font-size:19px;transform:rotate(-13deg) scale(0);opacity:0;transition:transform .22s cubic-bezier(.3,1.7,.5,1),opacity .1s}
+.spot.is-stamped .inked{transform:rotate(-13deg) scale(1);opacity:1}
+.tx{padding:12px 15px 16px}.place{margin:4px 0 0;font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-size:21px;line-height:1.4;color:var(--mint-d)}
+.spot h3{font-size:17px;line-height:1.55;margin:4px 0 8px;font-weight:900}.spot h3 a{text-decoration:none}.spot h3 a:hover{text-decoration:underline}
+.todo{margin:0 0 10px;background:#FFF5D6;border-radius:12px;padding:7px 11px;font-size:14.5px;line-height:1.65;font-weight:700}.todo b{display:block;font-size:12.5px;color:#9A4B12}
+.stamp{min-height:44px;font:inherit;font-weight:900;color:var(--coral);background:#fff;border:3px solid var(--coral);border-radius:999px;padding:3px 17px;cursor:pointer;transition:transform .12s}
+.stamp:active{transform:scale(.94)}.stamp[aria-pressed=true]{background:var(--coral);color:#fff}
+.fogcard{position:relative;padding:16px;background:linear-gradient(135deg,#F2F5F7,#fff);border-style:dashed;box-shadow:none}.fogcard h3{font-size:18px;line-height:1.5;margin:6px 0 2px}.fogcard p:last-child{margin:0;color:var(--soft);font-weight:700}
+.fogstop .mark{background:#5F6D75}
+.goal{position:relative;z-index:1;margin:40px auto 0;max-width:520px;text-align:center;background:linear-gradient(180deg,#FFF3C4,#fff);border:4px solid var(--ink);border-radius:24px;padding:18px;box-shadow:0 7px 0 var(--orange)}
+.goal small{display:block;font-weight:900;color:#9A4B12}.goal strong{display:block;font-size:clamp(21px,5.6vw,28px);line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+/* 表紙 */
+.cover{display:none;position:absolute;inset:0;z-index:3;width:100%;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 3px,transparent 3px 9px),linear-gradient(135deg,#2C9C7B,#1F7F63);transform-origin:left center;transition:transform 1s cubic-bezier(.5,.05,.2,1),opacity .35s .65s,visibility 0s 1s}
+html.js-ready .cover{display:block}.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:rgba(74,52,38,.34)}.cover::after{content:"";position:absolute;right:11%;top:0;bottom:0;width:13px;background:var(--sun)}
+.cover .lab{position:absolute;left:50%;top:40%;width:min(66%,430px);transform:translate(-50%,-50%);background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 7px 0 rgba(74,52,38,.45)}
+.cover img{width:64px;height:64px;margin:0 auto 2px}.cover b{display:block;font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:clamp(22px,6.4vw,42px);line-height:1.25;color:var(--coral)}.cover small{display:block;margin-top:4px;font-size:14px;font-weight:900}
+.hero.is-open .cover{transform:rotateY(-118deg);opacity:0;visibility:hidden;pointer-events:none}
+/* 今日の問い */
+.qcard{perspective:1200px;max-width:560px;margin:0 auto}.qin{position:relative;min-height:236px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.5,1)}.qcard.is-on .qin{transform:rotateY(180deg)}
+.qf,.qb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;border:4px solid var(--ink);border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:6px 6px 0 var(--orange)}
+.qf{background:repeating-linear-gradient(45deg,#FFE8A6 0 12px,#FFF4CF 12px 24px)}.qf i{font-style:normal;font-family:"Dela Gothic One",sans-serif;font-size:62px;line-height:1;color:var(--coral)}
+.qf button{min-height:46px;font:inherit;font-weight:900;color:#fff;background:var(--coral);border:0;border-radius:999px;padding:8px 24px;cursor:pointer;box-shadow:0 4px 0 #96202F}
+.qb{background:#fff;transform:rotateY(180deg)}.qb strong{font-size:clamp(21px,5.8vw,27px);line-height:1.5}.qb span{font-weight:700;color:var(--soft);font-size:15px}
+html:not(.js-ready) .qf{display:none}html:not(.js-ready) .qb{transform:none}
+/* 旅じたく */
+.bag{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;margin:0 0 22px;display:grid;gap:14px}.buddy{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 4px}
+.buddy button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}.buddy img{width:92px;height:92px}.buddy .ik img{width:64px;height:64px}.hop{animation:hop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{40%{transform:translateY(-22px) rotate(-7deg)}}
+.say{flex:0 0 100%;margin:0;min-height:46px;display:block;background:#FFF5D6;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;font-weight:900;font-size:15px;line-height:1.45}
+.bag h3{margin:0;font-size:20px;line-height:1.4}.bag p{margin:0;color:var(--soft);font-weight:700;font-size:14.5px;line-height:1.6}.items{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.items li{min-height:46px;display:flex;align-items:center;gap:5px;white-space:nowrap;background:#F6EFE2;border-radius:12px;padding:3px 7px;font-size:13.5px;font-weight:700;line-height:1.3;color:#6B5443}.items li i{font-style:normal;font-size:22px;line-height:1.2}.items li.got{background:#E3F7EE;color:var(--ink);animation:pop .35s cubic-bezier(.3,1.7,.5,1)}@keyframes pop{0%{transform:scale(.6)}}
+.feet{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#FFF5D6;border-radius:14px;padding:6px 12px;font-weight:900}.feet b{color:var(--coral);font-size:22px}.feet small{font-size:13.5px;font-weight:700;color:var(--soft)}
+/* 霧 */
+.veil{display:none;position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:17px;cursor:pointer;font:inherit;font-weight:900;color:var(--ink);background:radial-gradient(circle at 20% 30%,#fff 0 22%,transparent 45%),radial-gradient(circle at 75% 65%,#fff 0 25%,transparent 50%),rgba(226,234,239,.97);transition:opacity .35s}html.js-ready .veil{display:grid;place-items:center}.veil.gone{opacity:0;pointer-events:none;visibility:hidden}
+/* タイムカプセル */
+.cap{background:linear-gradient(180deg,#FFF1F1,#fff);border:3px solid var(--coral);border-radius:24px;padding:22px 18px}.cap form{display:flex;gap:10px;flex-wrap:wrap}.cap input{flex:1 1 230px;min-width:0;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px}.cap input::placeholder{color:#7C6653}
+.cap button{font:inherit;font-weight:900;color:#fff;background:var(--coral);border:3px solid var(--ink);border-radius:14px;padding:9px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}.capbox{display:none;text-align:center;background:#fff;border:3px dashed var(--coral);border-radius:16px;padding:16px;margin-top:14px}.capbox.on{display:block}.capbox p{margin:0;font-weight:900}.capbox .days{font-size:clamp(24px,7vw,34px);color:var(--coral);line-height:1.4}.capbox .msg{margin-top:6px;font-size:19px;overflow-wrap:anywhere}
+.nb{white-space:nowrap}.pin .ok:empty,.qm:empty{display:none}
+.pin input::placeholder,.cap input::placeholder,.qw input::placeholder{font-weight:500}
+.qw{display:none;gap:10px;flex-wrap:wrap;max-width:560px;margin:20px auto 0}.qcard.is-on+.qw{display:flex}.qw input{flex:1 1 220px;min-width:0;font:inherit;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px}.qw input::placeholder{color:#7C6653}.qw button{min-height:46px;font:inherit;font-weight:900;color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:9px 16px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.qm{max-width:560px;margin:10px auto 0;text-align:center;font-weight:900;color:var(--mint-d);min-height:1.8em}.more{margin-top:8px!important}.veil b{color:var(--coral);font-size:17px}
+/* について */
+.about{display:grid;gap:20px;align-items:center}.about img{border-radius:22px;border:4px solid var(--ink);width:100%;aspect-ratio:3/2;object-fit:cover}.about p{margin:0 0 12px}
+.join{margin-top:42px;text-align:center;background:var(--mint-d);color:#fff;border-radius:26px;padding:26px 18px}.join h2{color:#fff}.join p{margin:0 0 16px;font-weight:700}
+.join a{display:inline-block;text-decoration:none;background:#fff;color:var(--mint-d);font-weight:900;font-size:18px;border-radius:999px;padding:10px 26px;box-shadow:0 5px 0 #0F4D3B}
+footer{text-align:center;margin:44px 0 0;padding-bottom:50px;font-weight:700;color:var(--soft);font-size:15px}footer b{display:block;color:var(--ink);font-size:17px}
+.conf{position:fixed;top:-20px;width:10px;height:15px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg)}}
+html.js-ready .rv{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}html.js-ready .rv.in{opacity:1;transform:none}
+@media(min-width:760px){
+ .title{margin:-58px auto 0;width:min(90%,860px);padding:18px 24px 20px}
+ .latest{grid-template-columns:1.25fr 1fr;align-items:center}.about{grid-template-columns:1fr 1fr}
+ .hero .art{aspect-ratio:2.15/1;object-position:center 17%}h1{font-size:clamp(44px,5.2vw,60px)}h1 span{display:inline}h1 .b{margin-left:.35em}.stop{pointer-events:none}.spot,.fogcard{pointer-events:auto}
+ .bag{grid-template-columns:auto 1fr;align-items:center;column-gap:24px}.buddy{width:300px}.items{grid-template-columns:repeat(4,minmax(0,1fr))}.bag .feet{grid-column:1/-1}
+ .walker{width:76px;height:76px}.stops{gap:0}.stop+.stop{margin-top:-250px}.stop.fogstop{margin-top:-170px}.goal{margin-top:72px}.spot,.fogcard{width:calc(50% - 56px)}.stop.l{justify-content:flex-start}.stop.r{justify-content:flex-end}
+ .mark{left:auto}.stop.l .mark{left:calc(50% - 40px)}.stop.r .mark{left:calc(50% - 4px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}html.js-ready .rv{opacity:1;transform:none}}
+.firstnote{display:flex;align-items:center;gap:12px;background:#fff6c6;color:#48301f;border:2.5px solid;border-radius:18px;box-shadow:0 4px #543522;text-decoration:none;padding:7px 15px 7px 7px;margin:8px 0 23px;line-height:1.4;transition:transform .18s}.firstnote:hover{transform:translateY(-3px)}.firstnote img{width:clamp(61px,11vw,105px);border-radius:12px}.firstnote small{display:block;color:#a13338;font-weight:900;font-size:13px}.firstnote strong{font-size:clamp(15px,3.9vw,23px);font-weight:900;letter-spacing:0}.firstnote i{margin-left:auto;font-style:normal;background:var(--ink);color:white;border-radius:50%;padding:2px 9px}.firstnote span{word-break:auto-phrase}
+.hj{background:var(--card);border:4px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--mint);padding:clamp(20px,4vw,40px);color:var(--ink)}
+.hj h2{color:var(--ink)}.hj p{margin:0 0 12px;line-height:1.9}.hj b{font-weight:900}
+.hj-intro{color:var(--soft);font-weight:700;margin-bottom:8px}
+.hj h3,.hj summary{font-size:clamp(19px,4.6vw,24px);font-weight:900;line-height:1.45;margin:28px 0 10px}
+.hj h4{font-size:17px;font-weight:900;margin:18px 0 6px;padding-left:10px;border-left:5px solid var(--sun)}
+.hj ul{margin:0 0 12px;padding-left:1.3em;line-height:1.9}
+.hj-open{border-top:2.5px dashed var(--line);padding-top:4px}
+.hj-fold{border-top:2.5px dashed var(--line)}
+.hj summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;padding:18px 0}
+.hj summary::-webkit-details-marker{display:none}
+.hj summary::after{content:"ひらく ▾";flex:none;font-size:14px;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:3px 12px}
+.hj details[open] summary::after{content:"とじる ▴"}
+.hj-fold>div{padding-bottom:12px}
+.hj-sub{border-top:0}.hj .hj-sub summary{font-size:16px;color:var(--soft);justify-content:center;padding:8px 0 14px}.hj .hj-sub summary::after{content:"ひらく ▾"}
+.hj-more{font-size:14px;font-weight:900;color:var(--mint-d);margin:16px 0 6px!important}
+.hj-go{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);background:#fff6c6;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;margin:0 0 8px;font-weight:700;line-height:1.5}
+.hj-go b{flex:none;color:var(--coral)}
+.hj-go:hover{transform:translateY(-1px)}
+.hj-img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:18px;margin:6px 0 18px;background:var(--sky)}
+.hj-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.hj-cmp>div{border:3px solid var(--ink);border-radius:16px;padding:12px 14px;min-width:0}
+.hj-cmp span{display:inline-block;font-size:13px;font-weight:900;border-radius:999px;padding:1px 10px;margin-bottom:4px}
+.hj-cmp b{display:block;font-size:18px;margin-bottom:4px}.hj-cmp p{margin:0;font-size:15px;line-height:1.8}
+.hj-c1{background:#f4f1ea}.hj-c1 span{background:#ddd5c6}
+.hj-c2{background:#e6f7ef;box-shadow:4px 4px 0 var(--mint)}.hj-c2 span{background:var(--mint);color:#08392b}
+.hj-flow{list-style:none;padding:0;margin:4px 0 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hj-flow li{background:#fff6c6;border:2.5px solid var(--ink);border-radius:14px;padding:10px 8px;text-align:center;font-size:14px;font-weight:900;line-height:1.45}
+.hj-flow i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:var(--coral);color:#fff;font-style:normal}
+@media(max-width:640px){.hj-cmp{grid-template-columns:1fr}.hj-flow{grid-template-columns:1fr}.hj-flow li{display:flex;align-items:center;gap:10px;text-align:left}.hj-flow i{margin:0;flex:none}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top"><span class="tag">JOURNALING COLUMN</span><span class="count">立ち寄り地 <b>28</b></span></div>
+<a class="firstnote" href="assets/start/index.html"><img src="assets/start/cafe.jpg" width="150" height="100" alt=""><span><small>はじめての方へ　✎ １分体験</small><strong>ジャーナリングって、なに？</strong></span><i aria-hidden="true">→</i></a>
+<header>
+  <div class="hero" id="hero"><button class="cover" id="cv" type="button" aria-label="ノートをひらく"><span class="lab"><img src="assets/capy.png" alt="" width="64" height="64"><b>未来の地図</b><small>タップしてひらいてな📓</small></span></button><img class="art" src="assets/H.jpg" alt="開いたノートから道が飛び出し、虹とお城へ続く世界を、鉛筆を持ったカピバラとインコが進んでいる" width="1600" height="1067"></div>
+  <div class="title"><h1><span>書いて進もう</span><span class="b">未来の地図</span></h1><p class="sub">毎朝の<span class="nb">コラム</span>が冒険の地図になったよ。<span class="nb">カピバラ</span>と<span class="nb">インコ</span>と<span class="nb">最高の未来</span>へ出かけ<span class="nb">よ🌈</span></p><a class="go" href="#pin">ノートをひらく📓</a></div>
+</header>
+<main>
+<section id="pin" class="rv"><div class="pin">
+  <h2>まずは目的地にピンを立ててみ<span class="nb">よ📍</span></h2><p class="lead">やりたいことを1行だけ書いてみて。この端末の中だけに残り、誰にも送られへんから本音で大丈夫やよ</p>
+  <form id="pf"><input id="pi" maxlength="40" placeholder="毎朝ごきげんな私" aria-label="あなたの目的地"><button type="submit">ピンを立てる📍</button></form>
+  <p class="ok" id="pok" role="status"></p>
+</div></section>
+<section class="rv"><h2>今朝の最新<span class="nb">コラム</span>☀️</h2>
+  <a class="latest" href="028/"><img src="028/images/T.jpg" alt="最新回のサムネイル" width="1400" height="933"><div class="b"><p class="meta"><b>#28</b><span>2026.12.18</span></p><h3>自己理解は、自己満足でいい</h3><p>「私が楽しいだけでいいの？」に、自己理解は自己満足でいいと答えるお話。シャンパンタワーの一番上のグラスは、<span class="nb">自分</span>です。🎧音声つき</p><span class="play">▶ 読む・聴く</span></div></a>
+</section>
+<section id="hajimete" class="rv"><h2>そもそも、ジャーナリングって？📓</h2><p class="lead">オフ会でいちばん聞かれる質問に、おけもんの言葉で答えたよ。読み終わったら、5分だけ書いてみてな</p>
+  <div class="hj">
+<div class="hj-intro"><p>オフ会やリベシティの「ゆるっとジャーナリング実験室」で、いちばんよく聞かれる質問があります。それが、「そもそも、ジャーナリングって何なんですか？」というもの。</p>
+<p>たしかに横文字でちょっと難しそうですし、「書くだけで変わるって、ほんまに？」と身構える気持ち、すごくわかります。じつは私自身、日記は三日坊主、年の初めに立てた目標すらきれいさっぱり忘れてしまうタイプなんです。いまこうして語っている私も、立派な先生なんかではなくて、みんなと一緒にゆるっと続けている最中です。</p>
+<p>このページでは、そんな私が見つけた「今日から5分で始められるジャーナリング」をまとめました。読み終わるころに「なんや、それなら今日できるやん」と思ってもらえたら、最高にうれしいです。</p></div>
+<article class="hj-open"><h3>🧭 ひとことで言うと</h3><p>ジャーナリングとは、<b>いま頭と心の中にあることを、そのまま紙に書き出す習慣のこと</b>です。</p>
+<p>人は決めたことをすぐ忘れる生き物。だからこそ書くことは、脳の「カーナビ」に目的地を入れ直すような時間でもあります。きれいな文章はいりませんし、今日から5分あれば誰でも始められます。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="001/"><b>#1</b>なぜ書くと願いが叶うの？ 脳の「カーナビ」に目的地を入れよう</a></article>
+<article class="hj-open"><h3>☕ 日記とどう違うの？</h3><p>「ジャーナリング（journaling）」の語源は、英語で日々の記録を意味する「journal」。日本語では「書く瞑想」とも呼ばれます。</p>
+<p>よく「日記と何が違うの？」と聞かれるのですが、違いはシンプルです。日記が<b>出来事の記録</b>だとしたら、ジャーナリングは<b>そのときの心の声</b>をそのまま出す時間。私も参考にしている菊地大樹さんの本『すごいジャーナリング』でも、上手に書くことより正直に外へ出すことが大切にされています。</p>
+<p>たとえば、初めてオフ会に参加した日の書き方はこんな感じです。</p><div class="hj-cmp"><div class="hj-c1"><span>できごとの記録</span><b>日記</b><p>カフェのオフ会に参加した。隣の人とコーヒーを飲みながら1時間ほど話した。</p></div><div class="hj-c2"><span>そのときの心の声</span><b>ジャーナリング</b><p>行く前は帰りたいくらい緊張してた。でも隣の人が「私も初めてなんです」って笑ってくれて、あの一言で一気に肩の力が抜けたなぁ。私、うまく話すことより「一緒やね」って安心したかったんやな。</p></div></div><p>出来事には、もともと「いい」も「悪い」もありません。ラベルを外して「私はいま、こう感じてるんやな」と眺めてみるだけで、ちいさな本音が見えてきます。日記に気持ちを混ぜて書いていたことがあるなら、もう半分できているようなものですよ。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="002/"><b>#2</b>書くと、「なぜそこへ向かいたいのか」が見えてくる</a>
+<a class="hj-go" href="015/"><b>#15</b>物事に、いいも悪いもない</a></article>
+<details class="hj-fold"><summary>🎒 準備するもの</summary><div><p>特別な道具はなにもいりません。今すぐ家にあるもので始められます。</p>
+<h4>ノート</h4>
+<p>100円ショップのノートでも、コピー用紙の裏でも十分です。サイズも罫線も自由。「これに書く」と1冊だけ決めておくと、迷わず開けます。</p>
+<h4>ペン</h4>
+<p>書き心地がよくて、スルスル手が動くお気に入りの1本を。途中でインクがかすれると気分が止まってしまうので、自分が気持ちよく書けるペンがいちばんです。</p>
+<h4>タイマー</h4>
+<p>スマホのタイマーで大丈夫です。ただ、通知が目に入ると一気に気が散るので、セットしたら画面を伏せておくのがおすすめです。</p>
+<p>お気に入りのカフェなど、いつもと少し違う場所にノートを持っていくのも楽しいですよ。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="014/"><b>#14</b>移動すると、心に羽が生える</a></div></details>
+<article class="hj-open"><h3>✍️ おけもん流 5ステップ</h3><ol class="hj-flow"><li><i>1</i><span>ノートとペンを机に出す</span></li><li><i>2</i><span>タイマーを5分にセットする</span></li><li><i>3</i><span>テーマをひとつだけ決める</span></li><li><i>4</i><span>5分間、思うがままに手を動かす</span></li><li><i>5</i><span>ざっと見返して、ひとこと添える</span></li></ol><p>やり方はとてもシンプルです。私が開いているオフ会でも、最初にみんなで5分間書く時間をとっています。まずはこの5ステップを、肩の力を抜いて試してみてください。</p>
+<h4>ステップ1：ノートとペンを机に出す</h4>
+<ul>
+<li><b>目安時間</b>：約1分</li>
+<li><b>書き出しの例文</b>：「12/14 朝。よし、とりあえずノート開いたで〜」</li>
+<li><b>つまずいたら</b>：「すてきなノートを買ってから始めよう」と思うと、いつまでも始まりません。まずは手元にある紙に日付だけ書けたら、それで合格です。</li>
+</ul>
+<h4>ステップ2：タイマーを5分にセットする</h4>
+<ul>
+<li><b>目安時間</b>：約30秒</li>
+<li><b>書き出しの例文</b>：「いまから5分。ちょっと眠いけど、このままスタート」</li>
+<li><b>つまずいたら</b>：最初から30分もやろうとすると、2日目にはしんどくなります。「えっ、もう5分？ ちょっと物足りないな」くらいが、ちょうどいい長さです。</li>
+</ul>
+<h4>ステップ3：テーマをひとつだけ決める（決めなくてもOK）</h4>
+<ul>
+<li><b>目安時間</b>：約30秒</li>
+<li><b>書き出しの例文</b>：「テーマ：いま頭の中で一番モヤッとしてること」</li>
+<li><b>つまずいたら</b>：1分考えて浮かばなければ、テーマなしで大丈夫。「テーマ決められへん」と書くところから始めてしまいましょう。</li>
+</ul>
+<h4>ステップ4：5分間、思うがままに手を動かす</h4>
+<ul>
+<li><b>目安時間</b>：5分（タイマーが鳴るまで）</li>
+<li><b>書き出しの例文</b>：「今日もバタバタやったなぁ。洗濯物まだたたんでないし、あの返信も返してない。なんかずっと焦ってる気がするけど、ほんまに急ぎなんかな……」</li>
+<li><b>つまずいたら</b>：きれいにまとめなくて大丈夫です。パンパンに詰まった鞄の荷物を、机の上にバサッと全部出すイメージで。私は字が汚すぎて、あとから自分でも読めないことがよくありますが、それでええねん。</li>
+</ul>
+<h4>ステップ5：ざっと見返して、ひとこと添える</h4>
+<ul>
+<li><b>目安時間</b>：約1〜2分</li>
+<li><b>書き出しの例文</b>：「書き出してみたら、事実より『怒られるかも』っていう推測ばっかりやった。今日はまず早く寝よ」</li>
+<li><b>つまずいたら</b>：読み返して「しょうもないこと書いたな」と落ち込まなくて大丈夫。「あ、私いま疲れてるんやな」と1行気づけたら、それだけで大成功です。</li>
+</ul>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="011/"><b>#11</b>5分間、思うがままに書いてみよう</a>
+<a class="hj-go" href="018/"><b>#18</b>事実と推測を、分けて書き出そう</a></article>
+<details class="hj-fold"><summary>🫧 やりがちな「もったいない」3つ</summary><div><p>せっかく始めたのに続かなくなってしまう人には、いくつか共通するパターンがあります。この3つだけ、そっと手放してみてください。</p>
+<h4>1. きれいに書こうとする</h4>
+<p>誤字脱字を直したり、いい感じのまとめを書こうとしたりすると、とたんに本音にフタをしてしまいます。誰かに提出する作文ではありません。単語だけでも、愚痴のままでも、ぐちゃぐちゃの字でもOKです。</p>
+<h4>2. 出てきた気持ちをダメ出しする</h4>
+<p>「こんなネガティブなこと書いたらあかん」「私ってほんまにダメやな」と、自分の気持ちに×をつけてしまうのはもったいないです。物事にいいも悪いもありません。まずは「そう思ったんやね」とラベルを外して、紙の上にそのまま置いておいてあげてください。</p>
+<h4>3. 最初から100点を目指す</h4>
+<p>「毎朝かならず15分書く！」と決めると、1日抜けただけで「もうええわ」となりがちです。0か100かじゃなく、「1行でも書けたら花マル」くらいのゆるさで。それに、途中で書いた目標が変わったって大丈夫。前言撤回も方向転換もありです。変えないのは、自分が本当に向かいたい「北極星」だけでいいんです。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="005/"><b>#5</b>書いた目標は、変わっても大丈夫。</a>
+<a class="hj-go" href="012/"><b>#12</b>自分を決めつけている思い込みって何だろう？</a></div></details>
+<details class="hj-fold"><summary>🗺️ 慣れてきたら：テーマを広げてみよう</summary><div><p>5分書くことに少しずつ慣れてきたら、時間帯や向き合いたいことに合わせて、問いを変えてみるのもおもしろいですよ。「正しい答え」を探さなくて大丈夫。正しいより楽しい、で選んでみてください。</p>
+<h4>朝に書くとき</h4>
+<ul>
+<li>今日、ひとつだけ楽しみにしていることは？</li>
+<li>今日の夜、「あーよかった」と笑って寝るために、何をしてみる？</li>
+<li>いま、ちょっとワクワクして浮かんできたことは？（ワクワクには鮮度があります）</li>
+</ul>
+<h4>夜に書くとき</h4>
+<ul>
+<li>今日、ちょっとでも動けた「0.1」は何だった？</li>
+<li>今日、心がホッとした瞬間や、逆にザワッと動いた瞬間は？</li>
+<li>いま頭に残っているモヤモヤを全部出すとしたら、どんな言葉になる？</li>
+</ul>
+<h4>未来をのぞくとき</h4>
+<ul>
+<li>1年後の最高の自分が「いや〜、あのときこれ始めてよかったわ」と笑っているとしたら、何を始めた？</li>
+<li>お金も時間も気にしなくていいなら、誰とどこで何をしていたい？</li>
+</ul>
+<h4>過去をふり返るとき</h4>
+<ul>
+<li>子どものころ、頼まれてもいないのに夢中でやっていたことは？</li>
+<li>最近、まわりの人から「ありがとう」「すごいね」と言われたことは？</li>
+</ul>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="013/"><b>#13</b>人生が加速する直感の見分け方</a>
+<a class="hj-go" href="024/"><b>#24</b>未来の自分を、体験しよう</a></div></details>
+<details class="hj-fold"><summary>🌱 書くと、何が起きるの？</summary><div><p>「続けると、ほんまに何か変わるの？」と気になりますよね。難しい話ではなく、私自身やオフ会のみんなに起きたことを3つだけお話しします。</p>
+<h4>1. モヤモヤがほどけて、頭が軽くなる</h4>
+<p>頭の中だけで考えていると、同じ不安がぐるぐる回ってどんどん大きくなります。紙にバサッと出してしまうと、「あ、事実と推測がごっちゃになってたな」「私、ただ寝不足やっただけやん」と正体が見えて、すっと肩の力が抜けていきます。</p>
+<h4>2. 自分の才能や強みが見つかる</h4>
+<p>ストレングスファインダーのコーチとしてたくさんの人と話していて実感するのですが、才能って自分では当たり前すぎて気づきにくいんです。でも、感情が動いた出来事や、人から言われた言葉を書いていくと、「私ってこういうときに一番うれしいんやな」「これ、頑張らんでもできることやな」と、自分の才能の輪郭がじんわり浮かび上がってきます。</p>
+<h4>3. 現実がふっと動き出す</h4>
+<p>私がジャーナリングを始めて1〜2か月ほどたったころ、不思議なことが立て続けに起きました。ずっと会いたいと思っていた人に会えたり、入りたかったチームに参加できたり、久しぶりに連絡を取りたいと思っていた人と自然につながれたりしたんです。オフ会の仲間からも、同じような声をよく聞きます。書いて脳のカーナビに目的地が入ると、目の前のチャンスに気づいて、自然と一歩踏み出せるようになるんですよね。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="003/"><b>#3</b>「書いたら引き寄せるってほんとだなぁ」と思った日</a>
+<a class="hj-go" href="006/"><b>#6</b>書けば、あなたの才能が見つかる。</a></div></details>
+<details class="hj-fold"><summary>🦫 ゆるっと続けるコツ</summary><div><p>継続力がないと思っていた私が、気づけばオフ会を約200回も続けてこられました。コツは、気合を入れすぎないことです。</p>
+<h4>1. 1行で花マルにする</h4>
+<p>忙しい日や眠い日は、「今日は眠い。おわり」の1行だけでOK。0か100かじゃなく、「1行書けた自分、花マルやで」と、動けた0.1を見つけてあげてください。</p>
+<h4>2. 「かもしれない」でゆるめる</h4>
+<p>「どうせ私には続かない」と決めつけずに、「5分だけなら書けるかもしれない」「3日空いても、また戻ってこられるかもしれない」と考えてみる。それだけで心がぐっと軽くなります。</p>
+<h4>3. いつもの習慣にくっつける</h4>
+<p>「朝コーヒーをいれたらノートを開く」「寝る前にスマホを充電するついでに1行書く」など、すでにある毎日の流れに乗せてしまうと忘れにくくなります。</p>
+<h4>4. 仲間とゆるく楽しむ</h4>
+<p>ひとりで黙々と頑張るより、誰かと一緒にやるほうが圧倒的に楽しいです。オフ会の最初にみんなで5分書いて、「書いてみてどうだった？」だけシェアすると、書く時間そのものがちょっとしたエンタメになりますよ。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="010/"><b>#10</b>0か100かじゃなく、「かもしれない」で考えよう</a>
+<a class="hj-go" href="017/"><b>#17</b>シェアすると、毎日がエンタメになる</a></div></details>
+<details class="hj-fold"><summary>❓ よくある質問</summary><div><h4>Q. スマホやパソコンで書いてもいい？</h4>
+<p><b>A.</b> もちろん大丈夫です！ 私も散歩しながらAIに喋って書き出したりします。ただ、最初は紙とペンがおすすめ。スマホだと通知が気になってしまいますし、手を動かして書くほうが頭の中のモヤモヤが外に出やすい感覚があります。自分が続けやすいほうを選んでみてくださいね。</p>
+<h4>Q. 何も浮かばない日はどうしたらいい？</h4>
+<p><b>A.</b> 「何も浮かばない」「書くことないわ」「あ、コーヒー冷めてきたな」と、そのまま書いてみてください。不思議なもので、そうやって手を動かしているうちに、ぽろっと本音が出てくることがよくあります。本当に何も出ない日は、その1行だけで閉じて花マルです。</p>
+<h4>Q. 書いたノートは、見返したほうがいい？</h4>
+<p><b>A.</b> 毎回見返さなくても大丈夫です。ただ、月に1回くらいパラパラめくってみると、「あ、この悩みもう解決してるやん」「私、同じことばっかり書いてるな」と面白い発見があります。自分の変化に気づけるのが、見返すいちばんの楽しみです。</p>
+<h4>Q. 書いたものを人に見せるの？</h4>
+<p><b>A.</b> 見せなくて大丈夫です！ 誰にも見せない前提だからこそ、カッコつけずに本音が出せます。オフ会でもノートの中身は見せ合いません。もしシェアしたくなったら、書けた内容の3割くらい、話したいところだけ「今日こんな気づきがあってね」と共有するくらいがちょうどいいですよ。</p>
+<h4>Q. 書いていたら、逆にモヤモヤが強くなったら？</h4>
+<p><b>A.</b> そんな日もあります。頭の中でぐるぐるしているときは、まず「どれが事実で、どれが自分の推測？」と分けて書いてみてください。それでも苦しいときは、<b>「もし大切な友達が同じことで悩んでいたら、なんて声をかける？」</b>と自分に聞いてみるのがおすすめです。自分のことには厳しくなりがちですが、友達にかける言葉なら、すっとやさしい言葉が出てきますよ。</p>
+<p class="hj-more">もっと読みたい人へ</p>
+<a class="hj-go" href="019/"><b>#19</b>大切な友達なら、なんて声をかける？</a>
+<a class="hj-go" href="016/"><b>#16</b>アウトプットは、3割で共有しよう</a></div></details>
+<article class="hj-open"><h3>🕊️ まずは、今日の1行から</h3><p>ここまで読んでくださって、ありがとうございます。</p>
+<p>ジャーナリングは、自分を厳しく鍛える修行ではなくて、自分と仲良くなるための時間です。きれいに書かなくていいし、三日坊主になっても、思い出した日にまた戻ってくればそれで大丈夫。</p>
+<p>よかったら今、肩の力をふっと抜いて、手元にある紙かスマホのメモを開いてみてください。タイマーを5分にセットして、いま頭に浮かんでいることを、そのまま1行だけ書いてみませんか？</p>
+<p>その1行が、あなたの「未来の地図」の最初の一歩になりますように。</p></article></div>
+</section>
+<section id="q" class="rv"><h2>今日の問いをめくってみ<span class="nb">よ🃏</span></h2><p class="lead">1日1枚めくってみてな。うまく書かんでええよ、1行だけで<span class="nb">花マル</span>やで</p>
+  <div class="qcard" id="qc"><div class="qin"><div class="qf"><i aria-hidden="true">？</i><button id="qbt" type="button">1枚めくる🃏</button></div><div class="qb"><strong id="qt"></strong><span>あ、これ私も書こ！浮かんだ1行だけでええ<span class="nb">よ✨</span></span></div></div></div>
+  <form class="qw" id="qw"><input id="qi" maxlength="60" placeholder="ここに1行、書いてみよ" aria-label="今日の問いへのひとこと"><button type="submit">残しとく</button></form><p class="qm" id="qm" role="status"></p>
+</section>
+<section id="map"><h2>毎朝ふえる冒険の地<span class="nb">図🗺️</span></h2><p class="lead">毎朝の<span class="nb">コラム</span>が立ち寄り地として増えていくよ。読んだらラジオ体操みたいに<span class="nb">ハンコ</span>を押して遊んでな</p>
+  <div class="bag"><div class="buddy"><p class="say" id="say" role="status"></p><button id="cp" type="button" aria-label="カピバラをつつく"><img src="assets/capy.png" alt="" width="92" height="92"></button><button class="ik" id="ik" type="button" aria-label="インコをつつく"><img src="assets/inko.png" alt="" width="64" height="64"></button></div>
+    <div><h3>冒険の旅じた<span class="nb">く🎒</span></h3><p><span class="nb">ハンコ</span>を押すたびに持ち物が増えるよ。<span class="nb">インコ</span>も何が出るか<span class="nb">ワクワク</span>やて</p><ul class="items" id="its"></ul><p class="more"><span class="nb">コラム</span>は毎朝増えるよ。のんびり埋めて<span class="nb">いこな</span>🎒</p></div>
+    <div class="feet"><span>あなたの足あと🐾</span><b id="ft">1</b><span>日</span><small>休んでも消えへんよ。継続力ない私の<span class="nb">こだわり</span>やから<span class="nb">な🤣</span></small></div></div>
+  <div class="progress">ハンコ <b id="sn">0</b> / 28</div><p class="done" id="sd" role="status"></p>
+  <div class="map" id="mp"><svg class="road" id="rd" aria-hidden="true"><path class="base"/><path class="dash"/><path class="walked"/></svg><img class="walker" id="wk" src="assets/capy.png" alt="" width="76" height="76">
+    <ol class="stops" id="st"><li class="stop l" data-num="1">
+  <span class="mark" aria-hidden="true">1</span>
+  <article class="spot">
+    <a class="ph" href="001/"><img src="001/images/T.jpg" alt="第1回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#1</b><span>2026.11.21</span></p>
+      <p class="place">カーナビの港</p>
+      <h3><a href="001/"><span class="nb">なぜ</span>書くと願いが叶うの？ 脳の「カーナビ」に目的地を入れよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>「やりたいこと」「<span class="nb">どうなりたいか</span>」を紙に書いて、<span class="nb">見えやすい</span>所に置く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="1">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="2">
+  <span class="mark" aria-hidden="true">2</span>
+  <article class="spot">
+    <a class="ph" href="002/"><img src="002/images/T.jpg" alt="第2回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#2</b><span>2026.11.22</span></p>
+      <p class="place">北極星の天文台</p>
+      <h3><a href="002/">書くと、「<span class="nb">なぜ</span>そこへ<span class="nb">向かいたい</span>のか」が見えてくる</a></h3>
+      <p class="todo"><b>この回の一歩</b>感情が動いたことに、「<span class="nb">なぜ</span>そうだったんやろ？」と1つ<span class="nb">問いかけて</span>書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="2">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="3">
+  <span class="mark" aria-hidden="true">3</span>
+  <article class="spot">
+    <a class="ph" href="003/"><img src="003/images/T.jpg" alt="第3回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#3</b><span>2026.11.23</span></p>
+      <p class="place">アンテナの丘</p>
+      <h3><a href="003/">「書いたら引き寄せるってほんとだなぁ」と思った日</a></h3>
+      <p class="todo"><b>この回の一歩</b>「もし何の制約もなかったら、<span class="nb">どんな</span>ことをしたい？」と<span class="nb">自分</span>に<span class="nb">聞いて</span>、1つ書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="3">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="4">
+  <span class="mark" aria-hidden="true">4</span>
+  <article class="spot">
+    <a class="ph" href="004/"><img src="004/images/T.jpg" alt="第4回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#4</b><span>2026.11.24</span></p>
+      <p class="place">小さな旗の広場</p>
+      <h3><a href="004/">決めれば、叶う。</a></h3>
+      <p class="todo"><b>この回の一歩</b>今日、小さなことを1つ<span class="nb">自分</span>で決めて、「これを決めた！」とジャーナルに書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="4">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="5">
+  <span class="mark" aria-hidden="true">5</span>
+  <article class="spot">
+    <a class="ph" href="005/"><img src="005/images/T.jpg" alt="第5回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#5</b><span>2026.11.25</span></p>
+      <p class="place">コンパスの分岐点</p>
+      <h3><a href="005/">書いた目標は、変わっても大丈夫。</a></h3>
+      <p class="todo"><b>この回の一歩</b>今日、いつもと違う小さなことを1つやって、感じたことをジャーナルに書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="5">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="6">
+  <span class="mark" aria-hidden="true">6</span>
+  <article class="spot">
+    <a class="ph" href="006/"><img src="006/images/T.jpg" alt="第6回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#6</b><span>2026.11.26</span></p>
+      <p class="place">宝石の洞くつ</p>
+      <h3><a href="006/">書けば、あなたの才能が見つかる。</a></h3>
+      <p class="todo"><b>この回の一歩</b>あなたの周りの人（友達・家族・パートナー）は、<span class="nb">なぜ</span>あなたと一緒にいるんだろう？と考えて、1行書く。できたら、<span class="nb">聞いて</span>みる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="6">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="7">
+  <span class="mark" aria-hidden="true">7</span>
+  <article class="spot">
+    <a class="ph" href="007/"><img src="007/images/T.jpg" alt="第7回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#7</b><span>2026.11.27</span></p>
+      <p class="place">ひだまりのリビング</p>
+      <h3><a href="007/">私が、<span class="nb">自分</span>の才能に気づいた日</a></h3>
+      <p class="todo"><b>この回の一歩</b>いつも書いていることに1つだけ足して、「なんか知らんけど、周りの人からよく言われること」を書き留めてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="7">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="8">
+  <span class="mark" aria-hidden="true">8</span>
+  <article class="spot">
+    <a class="ph" href="008/"><img src="008/images/T.jpg" alt="第8回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#8</b><span>2026.11.28</span></p>
+      <p class="place">プレゼントの広場</p>
+      <h3><a href="008/"><span class="nb">自分</span>を褒められへん日は、人のいいところを伝えてみよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>お世話になった人に、「あなたのここが素敵」を具体的なエピソードつきで1つ伝えてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="8">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="9">
+  <span class="mark" aria-hidden="true">9</span>
+  <article class="spot">
+    <a class="ph" href="009/"><img src="009/images/T.jpg" alt="第9回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#9</b><span>2026.11.29</span></p>
+      <p class="place">お豆腐のカフェ</p>
+      <h3><a href="009/">強みは尊敬、弱みは愛されポイント</a></h3>
+      <p class="todo"><b>この回の一歩</b><span class="nb">自分</span>の弱み・苦手なところを、紙に1つ書いてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="9">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="10">
+  <span class="mark" aria-hidden="true">10</span>
+  <article class="spot">
+    <a class="ph" href="010/"><img src="010/images/T.jpg" alt="第10回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#10</b><span>2026.11.30</span></p>
+      <p class="place">好奇心の小道</p>
+      <h3><a href="010/">0か100かじゃなく、「かもしれない」で考えよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>今月の私、<span class="nb">どんな</span>時に「0.1」できていた？</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="10">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="11">
+  <span class="mark" aria-hidden="true">11</span>
+  <article class="spot">
+    <a class="ph" href="011/"><img src="011/images/T.jpg" alt="第11回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#11</b><span>2026.12.01</span></p>
+      <p class="place">荷ほどき広場</p>
+      <h3><a href="011/">5分間、思うがままに書いてみよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>5分間、思うがままに書いてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="11">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="12">
+  <span class="mark" aria-hidden="true">12</span>
+  <article class="spot">
+    <a class="ph" href="012/"><img src="012/images/T.jpg" alt="第12回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#12</b><span>2026.12.02</span></p>
+      <p class="place">めがねの丘</p>
+      <h3><a href="012/"><span class="nb">自分</span>を決めつけている思い込みって何だろう？</a></h3>
+      <p class="todo"><b>この回の一歩</b><span class="nb">自分</span>の思い込みを、1つ書いてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="12">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="13">
+  <span class="mark" aria-hidden="true">13</span>
+  <article class="spot">
+    <a class="ph" href="013/"><img src="013/images/T.jpg" alt="第13回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#13</b><span>2026.12.03</span></p>
+      <p class="place">ワクワクの浜辺</p>
+      <h3><a href="013/">人生が加速する直感の見分け方</a></h3>
+      <p class="todo"><b>この回の一歩</b>湧いてきた<span class="nb">ワクワク</span>を、1つやってみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="13">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="14">
+  <span class="mark" aria-hidden="true">14</span>
+  <article class="spot">
+    <a class="ph" href="014/"><img src="014/images/T.jpg" alt="第14回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#14</b><span>2026.12.04</span></p>
+      <p class="place">羽の生える駅</p>
+      <h3><a href="014/">移動すると、心に羽が生える</a></h3>
+      <p class="todo"><b>この回の一歩</b>いつもと違う所へ、1つ行ってみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="14">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="15">
+  <span class="mark" aria-hidden="true">15</span>
+  <article class="spot">
+    <a class="ph" href="015/"><img src="015/images/T.jpg" alt="第15回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#15</b><span>2026.12.05</span></p>
+      <p class="place">色のない空港</p>
+      <h3><a href="015/">物事に、いいも悪いもない</a></h3>
+      <p class="todo"><b>この回の一歩</b>いい・悪いを決めずに、今の気持ちを紙に書き出す</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="15">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="16">
+  <span class="mark" aria-hidden="true">16</span>
+  <article class="spot">
+    <a class="ph" href="016/"><img src="016/images/T.jpg" alt="第16回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#16</b><span>2026.12.06</span></p>
+      <p class="place">3割の滑走路</p>
+      <h3><a href="016/">アウトプットは、3割で共有しよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>温めているものを、3割のまま1つ誰かに見せる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="16">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="17">
+  <span class="mark" aria-hidden="true">17</span>
+  <article class="spot">
+    <a class="ph" href="017/"><img src="017/images/T.jpg" alt="第17回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#17</b><span>2026.12.07</span></p>
+      <p class="place">夜行バスの窓</p>
+      <h3><a href="017/">シェアすると、毎日がエンタメになる</a></h3>
+      <p class="todo"><b>この回の一歩</b>最近の体験と、その時感じたことを1つ書いてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="17">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="18">
+  <span class="mark" aria-hidden="true">18</span>
+  <article class="spot">
+    <a class="ph" href="018/"><img src="018/images/T.jpg" alt="第18回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#18</b><span>2026.12.08</span></p>
+      <p class="place">張り紙の玄関</p>
+      <h3><a href="018/">事実と推測を、分けて書き出そう</a></h3>
+      <p class="todo"><b>この回の一歩</b>不安を書き出して、事実と推測に分けてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="18">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="19">
+  <span class="mark" aria-hidden="true">19</span>
+  <article class="spot">
+    <a class="ph" href="019/"><img src="019/images/T.jpg" alt="第19回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#19</b><span>2026.12.09</span></p>
+      <p class="place">雨の日のカフェ</p>
+      <h3><a href="019/">大切な友達なら、なんて声をかける？</a></h3>
+      <p class="todo"><b>この回の一歩</b>友達に声をかけるように、<span class="nb">自分</span>に書いてみる</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="19">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="20">
+  <span class="mark" aria-hidden="true">20</span>
+  <article class="spot">
+    <a class="ph" href="020/"><img src="020/images/T.jpg" alt="第20回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#20</b><span>2026.12.10</span></p>
+      <p class="place">エメラルドの海が見えるテラス</p>
+      <h3><a href="020/">夢が叶う、ビジョンボードの作り方</a></h3>
+      <p class="todo"><b>この回の一歩</b>1年後の「最高の1日」を書いて、写真を1枚探す</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="20">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="21">
+  <span class="mark" aria-hidden="true">21</span>
+  <article class="spot">
+    <a class="ph" href="021/"><img src="021/images/T.jpg" alt="第21回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#21</b><span>2026.12.11</span></p>
+      <p class="place">ひと息つける窓辺のカフェ</p>
+      <h3><a href="021/">おせっかいって、才能？それとも迷惑？</a></h3>
+      <p class="todo"><b>この回の一歩</b>最近したくなったおせっかいを1つ書いて、その理由を探す</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="21">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="22">
+  <span class="mark" aria-hidden="true">22</span>
+  <article class="spot">
+    <a class="ph" href="022/"><img src="022/images/T.jpg" alt="第22回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#22</b><span>2026.12.12</span></p>
+      <p class="place">木漏れ日の分かれ道</p>
+      <h3><a href="022/">頑張ることを、やめましょう</a></h3>
+      <p class="todo"><b>この回の一歩</b>ついやってしまうことを、ノートに1つ書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="22">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="23">
+  <span class="mark" aria-hidden="true">23</span>
+  <article class="spot">
+    <a class="ph" href="023/"><img src="023/images/T.jpg" alt="第23回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#23</b><span>2026.12.13</span></p>
+      <p class="place">ぷかぷか流れるプール</p>
+      <h3><a href="023/">人生は、流れるプール</a></h3>
+      <p class="todo"><b>この回の一歩</b>自由な時間にしたいことを、ノートに１つ書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="23">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="24">
+  <span class="mark" aria-hidden="true">24</span>
+  <article class="spot">
+    <a class="ph" href="024/"><img src="024/images/T.jpg" alt="第24回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#24</b><span>2026.12.14</span></p>
+      <p class="place">海の見えるホテルの朝ごはん</p>
+      <h3><a href="024/">未来の<span class="nb">自分</span>を、体験しよう</a></h3>
+      <p class="todo"><b>この回の一歩</b>AIに、1年後の<span class="nb">自分</span>へインタビューしてもらう</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="24">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="25">
+  <span class="mark" aria-hidden="true">25</span>
+  <article class="spot">
+    <a class="ph" href="025/"><img src="025/images/T.jpg" alt="第25回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#25</b><span>2026.12.15</span></p>
+      <p class="place">お片づけしたての屋根裏部屋</p>
+      <h3><a href="025/"><span class="nb">ジャーナリング</span>は、頭の中のお部屋の片づけ</a></h3>
+      <p class="todo"><b>この回の一歩</b>5分だけ書きなぐって、最後に1行「本当はどうしたい？」</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="25">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="26">
+  <span class="mark" aria-hidden="true">26</span>
+  <article class="spot">
+    <a class="ph" href="026/"><img src="026/images/T.jpg" alt="第26回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#26</b><span>2026.12.16</span></p>
+      <p class="place">はじめて降りる、小さな駅</p>
+      <h3><a href="026/">人の目が気になって動けないあなたへ</a></h3>
+      <p class="todo"><b>この回の一歩</b>「みんなが応援してくれたら、何をしたい？」と1行書く</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="26">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop l" data-num="27">
+  <span class="mark" aria-hidden="true">27</span>
+  <article class="spot">
+    <a class="ph" href="027/"><img src="027/images/T.jpg" alt="第27回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#27</b><span>2026.12.17</span></p>
+      <p class="place">天井の高い、ホテルのラウンジ</p>
+      <h3><a href="027/"><span class="nb">自分</span>だけの、ご機嫌習慣をつくろう</a></h3>
+      <p class="todo"><b>この回の一歩</b>「<span class="nb">自分</span>がご機嫌になれる時って、<span class="nb">どんな</span>時？」と書き出す</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="27">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+<li class="stop r" data-num="28">
+  <span class="mark" aria-hidden="true">28</span>
+  <article class="spot">
+    <a class="ph" href="028/"><img src="028/images/T.jpg" alt="第28回のサムネイル" width="1400" height="933" loading="lazy"><span class="inked" aria-hidden="true">読んだ!</span></a>
+    <div class="tx">
+      <p class="meta"><b>#28</b><span>2026.12.18</span></p>
+      <p class="place">梅田の、朝の道</p>
+      <h3><a href="028/">自己理解は、自己満足でいい</a></h3>
+      <p class="todo"><b>この回の一歩</b>「ほっといてもやりたいことって何だろう？」と書き出す</p>
+      <button class="stamp" type="button" aria-pressed="false" data-num="28">ハンコを押す💮</button>
+    </div>
+  </article>
+</li>
+</ol>
+    <div class="goal" id="gl"><small>この道のゴール</small><strong id="gt">最高の未来</strong></div>
+  </div>
+</section>
+<section id="capsule" class="rv"><div class="cap"><h2>30日後の私へ<span class="nb">タイムカプセル</span>💌</h2><p class="lead" id="capl">30日後の私へ1行だけ書いて封をしよ。この端末の中だけに眠るから、誰にも見られへん<span class="nb">よ✨</span></p>
+  <form id="cf"><input id="ci" maxlength="60" placeholder="たとえば、あの願い叶った？" aria-label="30日後の自分へのひとこと"><button type="submit">封をする💌</button></form>
+  <div class="capbox" id="cb" role="status"></div></div></section>
+<section class="rv"><div class="about"><img src="assets/A.jpg" alt="野原でカピバラとインコ、動物たちが輪になって、それぞれのノートに書いている" width="1600" height="1067" loading="lazy"><div><h2><span class="nb">おけもん</span>の朝<span class="nb">コラム</span>って<span class="nb">？📖</span></h2><p><span class="nb">ストレングスファインダー</span><span class="nb">認定コーチ</span>の<span class="nb">おけもん</span>が、毎朝しゃべった話を<span class="nb">コラム</span>とラジオで届けてるよ。<span class="nb">自分</span>のことも強みも分かって、<span class="nb">最高の未来</span>が叶う連載をめざして、<span class="nb">ゆるーく</span>更新中で<span class="nb">す☕</span></p><p>一人やと続かへんけど書く習慣をつけたいな、って人に来てほしいよ。偉そうに語ってる私も、じつはみんなと一緒に続けてる最中やから安心してな🤣 うまく書かんで大丈夫、今日ひとこと書いてみよ！</p></div></div>
+  <div class="join"><h2><span class="nb">実験室</span>にも遊びにきて<span class="nb">な🌈</span></h2><p>リベシティのゆるっと<span class="nb">ジャーナリング</span><span class="nb">実験室</span>で、共同管理人の<span class="nb">ちょるさん</span>と待ってるよ。読むだけの参加も大歓迎やから、気軽に<span class="nb">のぞいて</span><span class="nb">な📓</span></p><a href="https://libecity.com/room_list?room_id=QOnKvJHeXGIr6x5xOVAK" target="_blank" rel="noopener">実験室をのぞいてみる</a></div>
+</section>
+</main>
+<footer><b>今日もひとこと書けたら<span class="nb">花マル</span>やで。また明日の朝に<span class="nb">ね🌈</span></b>書いた人：おけもん（ストレングスファインダー認定コーチ）</footer>
+</div>
+<script>
+(function(){
+var R=document.documentElement,X={"q": ["今日のごはん、何食べたらごきげん？", "半年後、ニヤニヤしてる私は何してる？", "今すぐピンを立てたい願いはなに？", "最近「ええな」と思ったの、なんでやろ？", "つい語ってしまう好きなことって何？", "昨日ちょっと嬉しかったこと、1個教えて！", "誰にも見られへんなら、何がしたい？", "今日ひとつサボっていいなら何やめる？", "ぶっちゃけ今いちばん会いたい人は誰？", "今日これだけできたら<span class=\"nb\">花マル<\/span>ってことは？", "5分でできる小さな一歩、何にしよっか？", "今日の<span class=\"nb\">自分<\/span>に甘いごほうび、何あげる？", "最近「うわ最高やん」って思った瞬間は？", "今日の心の天気をひとことで言うと？"], "items": ["冒険ノート", "相棒えんぴつ", "心のコンパス", "朝のコーヒー", "目的地ピン", "花マルハンコ", "ごほうびおやつ", "小さなランタン", "勇気のバッジ", "雨の日の傘", "ひみつの地図", "星のかけら", "友だちの手紙", "朝日の双眼鏡"], "poke": ["わっ、くすぐったいや<span class=\"nb\">ん🤣<\/span>", "今日も来たな、えらいで〜", "今日のごはん迷うてるねん", "そんなに押したら寝てまうで"], "secret": "見つけてくれてありがとな。ここに来ただけで、もう未来へ一歩<span class=\"nb\">進んでるよ<\/span>🌈", "greet": {"morning": "おはよ！今日もゆるっとい<span class=\"nb\">こ☀️<\/span>", "day": "こんにちは！ひと息ついて<span class=\"nb\">な☕<\/span>", "evening": "今日もおつかれさまや<span class=\"nb\">で🌇<\/span>", "night": "おやすみ前にひとこと書<span class=\"nb\">こ🌙<\/span>"}, "sealed": "しっかり封したよ！開く日を楽しみに<span class=\"nb\">待っとこな<\/span>✨", "open": "おかえり！30日前の私から手紙が届いた<span class=\"nb\">よ💌<\/span>", "fogOpen": "おお晴れた！明日の朝もここで待ってる<span class=\"nb\">な☀️<\/span>", "capLead": "30日後の私へ1行だけ書いて封をしよ。この端末の中だけに眠るから、誰にも見られへん<span class=\"nb\">よ✨<\/span>", "capLeadSealed": "<span class=\"nb\">タイムカプセル<\/span>、開く日までここで大事に預かっとく<span class=\"nb\">ね📮<\/span>", "qSaved": "残したよ！この端末の中だけや<span class=\"nb\">で✨<\/span>"},now=new Date(),hr=now.getHours(),tz=hr<5||hr>=20?'night':hr<11?'morning':hr<17?'day':'evening';R.dataset.t=tz;R.classList.add('js-ready');
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(i){return document.getElementById(i)};
+function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
+document.querySelectorAll('.rv').forEach(function(x){io?io.observe(x):x.classList.add('in')});
+function pop(n){if(calm)return;var c=['#E8505F','#FFD45C','#6FCFAE','#FF9A3D','#8EC9F0'];for(var i=0;i<n;i++){var s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%5];s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.animationDuration=(1.5+Math.random()*1.2)+'s';s.addEventListener('animationend',function(){this.remove()});document.body.appendChild(s)}}
+/* ピン：書いた言葉はこの端末の中だけ */
+var DONE="おお、ピンが立ったよ！もう脳のカーナビが動き始めてる<span class=\"nb\">で✨</span>",pv=get('okeColumnPin','');function showPin(v){if(v){$('gt').textContent=v;$('pi').value=v;$('pok').innerHTML=DONE}}showPin(pv);
+$('pf').addEventListener('submit',function(ev){ev.preventDefault();var v=$('pi').value.trim();if(!v){$('pi').focus();return}put('okeColumnPin',v);showPin(v);pop(36)});
+/* ハンコ */
+var ALL="全部押したんすごい！もう立派な冒険家、<span class=\"nb\">カピバラ</span>も拍手や<span class=\"nb\">で👏</span>",btn=[].slice.call(document.querySelectorAll('.stamp')),got=get('okeColumnStamps',[]),label=btn.length?btn[0].textContent:'';
+function draw(){btn.forEach(function(b){var on=got.indexOf(+b.dataset.num)>-1;b.setAttribute('aria-pressed',on);b.textContent=on?'押したよ！':label;b.closest('.spot').classList.toggle('is-stamped',on)});var n=btn.filter(function(b){return got.indexOf(+b.dataset.num)>-1}).length;$('sn').textContent=n;var I=['📓','✏️','🧭','☕','📍','💮','🍪','🏮','🎖️','☂️','🗺️','⭐','💌','🔭'];$('its').innerHTML='';X.items.forEach(function(t,i){var l=document.createElement('li'),g=i<n,e=document.createElement('i');e.textContent=g?I[i]:'？';l.appendChild(e);l.appendChild(document.createTextNode(g?t:'まだ'));if(g)l.className='got';$('its').appendChild(l)});$('sd').innerHTML=n===btn.length?ALL:''}
+btn.forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.num,i=got.indexOf(k),was=btn.filter(function(x){return got.indexOf(+x.dataset.num)>-1}).length;if(i>-1)got.splice(i,1);else got.push(k);put('okeColumnStamps',got);draw();if(i<0&&was+1===btn.length)pop(70)})});draw();
+/* 表紙 */
+var HE=$('hero'),opened=false;function openBook(){if(opened)return;opened=true;HE.classList.add('is-open');setTimeout(lay,1100)}$('cv').addEventListener('click',openBook);if(calm)openBook();else setTimeout(openBook,3200);
+/* 今日の問い：1日1枚 */
+var dayNo=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),todayKey=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();$('qt').innerHTML=X.q[dayNo%X.q.length];var notes=get('okeColumnNotes',{});if(notes[todayKey]){$('qi').value=notes[todayKey];$('qm').innerHTML=X.qSaved}$('qw').addEventListener('submit',function(ev){ev.preventDefault();var v=$('qi').value.trim();if(!v){$('qi').focus();return}notes[todayKey]=v;put('okeColumnNotes',notes);$('qm').innerHTML=X.qSaved;pop(24)});$('qbt').addEventListener('click',function(){$('qc').classList.add('is-on');put('okeColumnQ',todayKey)});if(get('okeColumnQ','')===todayKey)$('qc').classList.add('is-on');
+/* 足あと：休んでも減らない */
+var days=get('okeColumnDays',[]);if(days.indexOf(todayKey)<0){days.push(todayKey);put('okeColumnDays',days)}$('ft').textContent=days.length;
+/* カピバラをつつく */
+var pk=0,say=$('say');say.innerHTML=X.greet[tz];function poke(b){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');pk++;if(pk%5===0){say.innerHTML=X.secret;pop(46)}else say.innerHTML=X.poke[(pk%5)-1]}$('cp').addEventListener('click',function(){poke(this)});$('ik').addEventListener('click',function(){poke(this)});
+/* 霧 */
+var fg=$('veil'),fn=0;if(fg)fg.addEventListener('click',function(){fn++;fg.style.opacity=1-fn*.22;if(fn<3)$('fogn').textContent='あと'+(3-fn)+'回';if(fn>=3){fg.classList.add('gone');fg.style.opacity='';$('fogmsg').innerHTML=X.fogOpen;pop(20)}});
+/* タイムカプセル：この端末の中だけ */
+var DAY=864e5,cb=$('cb');function drawCap(){var c=get('okeColumnCapsule',null);cb.textContent='';cb.classList.toggle('on',!!c);$('cf').style.display=c&&Date.now()<c.at+30*DAY?'none':'';var sealedNow=c&&Date.now()<c.at+30*DAY;$('capl').innerHTML=sealedNow?X.capLeadSealed:X.capLead;if(!c)return;var left=Math.ceil((c.at+30*DAY-Date.now())/DAY),a=document.createElement('p'),b=document.createElement('p');if(left>0){a.innerHTML=X.sealed;b.className='days';b.textContent='あと '+left+' 日';cb.appendChild(a);cb.appendChild(b)}else{a.innerHTML=X.open;b.className='msg';b.textContent=c.t;cb.appendChild(a);cb.appendChild(b)}}
+$('cf').addEventListener('submit',function(ev){ev.preventDefault();var v=$('ci').value.trim();if(!v){$('ci').focus();return}put('okeColumnCapsule',{t:v,at:Date.now()});$('ci').value='';drawCap();pop(30)});drawCap();
+/* 道とカピバラ */
+var M=$('mp'),S=$('rd'),P=S.querySelectorAll('path'),W=$('wk'),len=0,tick=false;
+function lay(){var r=M.getBoundingClientRect();S.setAttribute('viewBox','0 0 '+r.width+' '+r.height);var pts=[].map.call(M.querySelectorAll('.mark'),function(m){var b=m.getBoundingClientRect();return[b.left-r.left+b.width/2,b.top-r.top+b.height/2]});var g=$('gl').getBoundingClientRect(),wide=innerWidth>=760;pts.push([wide?g.left-r.left+g.width/2:25,g.top-r.top-30]);var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],h=(b[1]-a[1])*.5;var q=wide?0:(i%2?13:-13);d+=' C'+(a[0]+q)+' '+(a[1]+h)+' '+(b[0]+q)+' '+(b[1]-h)+' '+b[0]+' '+b[1]}P.forEach(function(p){p.setAttribute('d',d)});len=P[2].getTotalLength();P[2].style.strokeDasharray=len;move()}
+function move(){tick=false;if(!len)return;var r=M.getBoundingClientRect(),v=innerHeight*.55,t=calm?1:Math.max(0,Math.min(1,(v-r.top)/r.height)),p=P[2].getPointAtLength(len*t);P[2].style.strokeDashoffset=len*(1-t);W.style.transform='translate3d('+(p.x-W.offsetWidth/2)+'px,'+(p.y-W.offsetHeight*.72)+'px,0)'}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(move)}},{passive:true});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(lay,120)});addEventListener('load',lay);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lay);M.querySelectorAll('img').forEach(function(i){i.addEventListener('load',lay)});lay();
+})();
+</script>
+</body></html>

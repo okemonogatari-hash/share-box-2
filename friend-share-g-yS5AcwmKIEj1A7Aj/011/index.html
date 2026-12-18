@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>【ジャーナリングコラム #11】5分間、思うがままに書いてみよう｜おけもん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFF8EC; --paper:#FFFFFF; --ink:#4A3426; --soft:#8A6F5C;
+  --mint:#6FCFAE; --mint-pale:#E3F7EE; --mint-deep:#2E9E7C;
+  --coral:#FF6B7F; --orange:#FF9A3D; --sun:#FFD45C; --sun-pale:#FFF3C9;
+  --line:#F0E2CC;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  font-weight:500; font-size:17px; line-height:2; letter-spacing:.02em;
+  background-image:radial-gradient(circle at 12% 8%, #FFE9B8 0 90px, transparent 91px),
+                   radial-gradient(circle at 92% 3%, #CFF1E2 0 120px, transparent 121px);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:720px; margin:0 auto; padding:20px 16px 72px}
+/* 連載の帯 */
+.series{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0 14px}
+.badge{
+  background:var(--ink); color:#fff; font-weight:900; font-size:13px;
+  padding:5px 14px; border-radius:999px; letter-spacing:.08em;
+}
+.num{
+  background:linear-gradient(135deg,var(--orange),var(--coral)); color:#fff; font-weight:900;
+  font-size:13px; padding:5px 12px; border-radius:999px;
+}
+.date{color:var(--soft); font-size:13px; font-weight:700}
+h1{
+  font-size:clamp(27px,7.4vw,42px); line-height:1.35; font-weight:900; margin:0 0 16px;
+  letter-spacing:.01em;
+}
+h1 .hl{
+  background:linear-gradient(transparent 62%, var(--sun) 62%); padding:0 2px;
+}
+h1 .pop{color:var(--coral)}
+.hero{
+  border-radius:22px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 10px 0 var(--mint), 0 22px 40px rgba(74,52,38,.14);
+  margin:6px 0 30px; transform:rotate(-.6deg);
+}
+img{display:block; width:100%; height:auto}
+.lead{
+  background:var(--paper); border-radius:18px; padding:16px 18px; border:2px dashed var(--mint);
+  font-weight:700; line-height:1.85; margin-bottom:26px;
+}
+.lead b{color:var(--mint-deep)}
+/* 吹き出し */
+.voices{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:6px 0 18px}
+.voice{
+  position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:18px;
+  padding:10px 16px 10px 46px; font-weight:700; line-height:1.6; width:fit-content; max-width:100%;
+  box-shadow:4px 4px 0 var(--sun);
+}
+.voice::before{content:"🗣️"; position:absolute; left:14px; top:9px}
+.voice:nth-child(2){margin-left:auto; box-shadow:4px 4px 0 var(--mint)}
+.me{
+  position:relative; background:var(--mint-pale); border-radius:16px; padding:12px 16px 12px 52px;
+  font-weight:700; line-height:1.7; margin:16px 0;
+}
+.me::before{
+  content:"🦫"; position:absolute; left:12px; top:9px; font-size:24px;
+}
+.dots{text-align:center; color:var(--mint); letter-spacing:.6em; font-weight:900; margin:22px 0}
+p{margin:0 0 1.15em}
+h2{
+  font-size:clamp(21px,5.6vw,27px); line-height:1.45; font-weight:900;
+  margin:54px 0 18px; padding:12px 16px; background:var(--paper); border-radius:16px;
+  border-left:10px solid var(--mint); box-shadow:0 4px 0 var(--line);
+}
+h2 .e{margin-right:.35em}
+figure{margin:24px 0 26px}
+figure .pic{
+  border-radius:20px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 8px 24px rgba(74,52,38,.13);
+}
+figcaption{font-size:13.5px; color:var(--soft); font-weight:700; text-align:center; margin-top:10px; line-height:1.6}
+.big{
+  font-size:clamp(20px,5.4vw,25px); font-weight:900; line-height:1.6; text-align:center;
+  margin:28px 0; padding:22px 14px; border-radius:20px;
+  background:linear-gradient(135deg,#FFF1D6,#FFE3E8);
+}
+.big em{font-style:normal; color:var(--coral)}
+mark{background:linear-gradient(transparent 60%, var(--sun) 60%); color:inherit; font-weight:700}
+/* 今日のアクション */
+.action{
+  margin:34px 0 10px; background:var(--paper); border:3px solid var(--ink); border-radius:22px;
+  padding:22px 18px 18px; position:relative; box-shadow:6px 6px 0 var(--mint);
+}
+.action .tag{
+  position:absolute; top:-16px; left:16px; background:var(--coral); color:#fff; font-weight:900;
+  padding:3px 16px; border-radius:999px; font-size:14px; border:3px solid var(--ink);
+}
+.action label{display:flex; gap:12px; align-items:flex-start; font-weight:900; font-size:18.5px; line-height:1.6; cursor:pointer}
+.action input{appearance:none; flex:none; width:30px; height:30px; margin-top:2px; border:3px solid var(--ink); border-radius:9px; background:#fff; display:grid; place-items:center}
+.action input:checked{background:var(--mint)}
+.action input:checked::after{content:"✓"; color:#fff; font-weight:900; font-size:20px; line-height:1}
+.action .sub{color:var(--soft); font-size:14.5px; font-weight:700; margin:8px 0 0 42px; line-height:1.7}
+.done{margin:12px 0 0 42px; font-weight:900; color:var(--mint-deep)}
+.js-ready .done{display:none}
+.js-ready .action:has(input:checked) .done{display:block}
+/* 明日の予告 */
+.next{
+  margin-top:44px; border-radius:22px; padding:22px 18px; color:#fff;
+  background:linear-gradient(135deg,#4BB893,#2E9E7C); position:relative; overflow:hidden;
+}
+.next::after{content:"✨"; position:absolute; right:14px; top:8px; font-size:44px; opacity:.5}
+.next .k{font-size:13px; font-weight:900; letter-spacing:.14em; background:rgba(255,255,255,.22); display:inline-block; padding:2px 12px; border-radius:999px}
+.next .t{font-size:clamp(20px,5.2vw,24px); font-weight:900; line-height:1.5; margin:10px 0 6px}
+.next p{margin:0; line-height:1.8; font-weight:700; opacity:.96}
+/* 連載の並び */
+.shelf{margin-top:34px}
+.shelf h3{font-size:15px; font-weight:900; color:var(--soft); margin:0 0 10px; letter-spacing:.08em}
+.shelf ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.shelf li{display:flex; gap:12px; align-items:center; background:var(--paper); border-radius:14px; padding:10px 14px; font-weight:700; line-height:1.5; border:2px solid var(--line)}
+.shelf li.now{border-color:var(--coral)}
+.shelf li.soon{color:var(--soft); border-style:dashed}
+.shelf .n{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; background:var(--coral)}
+.shelf li.soon .n{background:#D9CBB6}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mint-deep);font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--mint);border-radius:999px;padding:3px 14px}
+.homebtn{display:block;text-align:center;text-decoration:none;margin:26px auto 0;max-width:340px;background:var(--ink);color:#fff;font-weight:900;padding:12px 18px;border-radius:999px;box-shadow:0 5px 0 var(--mint)}
+.sign{margin-top:40px; text-align:center; color:var(--soft); font-weight:700; font-size:14.5px; line-height:1.9}
+.sign b{color:var(--ink); font-size:17px}
+/* 音声 */
+.audio{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:16px 16px 14px;margin:0 0 26px;box-shadow:6px 6px 0 var(--sun)}
+.audio .ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:16.5px;line-height:1.5;margin-bottom:4px}
+.audio .ttl small{font-weight:700;color:var(--soft);font-size:13.5px}
+.audio .note{font-size:13.5px;color:var(--soft);font-weight:700;line-height:1.7;margin:0 0 10px}
+.audio audio{display:block;width:100%;height:44px}
+.audio{container-type:inline-size}
+.audio video{display:block;width:100%;height:calc(56.25cqw + 68px);object-fit:contain;object-position:top;border-radius:14px;background:#26231f;border:2px solid var(--ink)}
+.audio .oto{margin:12px 0 0}.audio .oto summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--soft);padding:6px 0}.audio .oto audio{margin-top:6px}
+.speed{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700;color:var(--soft)}
+.speed button{font:inherit;font-weight:900;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 13px;cursor:pointer;min-height:34px}
+.speed button.on{background:var(--mint);border-color:var(--mint-deep);color:#fff}
+/* 図書館記事へのリンク */
+.libwrap{margin:22px 0 26px}
+.libwrap .pre{font-weight:900;margin:0 0 8px;line-height:1.7}
+a.lib{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--sun);line-height:1.6}
+a.lib .k{display:inline-block;background:var(--sun);color:var(--ink);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+a.lib .t{display:block;font-weight:900;font-size:17.5px;line-height:1.6;color:#1F6FB2;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a.lib .btn{display:block;text-align:center;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.book{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--mint);line-height:1.6}
+.book .k{display:inline-block;background:var(--sun);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.book .row{display:flex;gap:14px;align-items:flex-start}
+.book .cv{position:relative;flex:none;width:36%;max-width:150px;aspect-ratio:376/600;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(74,52,38,.25);border:1px solid var(--line);background:var(--sun-pale)}
+.book .cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.book .cv .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-weight:900;font-size:13px;line-height:1.5}
+.book .t{font-weight:900;font-size:18px;line-height:1.5;margin:0}
+.book .by{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.book .say{font-weight:700;font-size:14.5px;margin:10px 0 0;background:var(--mint-pale);border-radius:12px;padding:8px 10px;line-height:1.6}
+.book a.btn{display:block;text-align:center;text-decoration:none;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.quote{background:var(--paper);border-radius:16px;border-left:8px solid var(--orange);padding:12px 16px;font-weight:700;line-height:1.8;margin:14px 0 18px}
+ul.pop{list-style:none;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:18px;border:2px dashed var(--mint);display:grid;gap:6px;font-weight:700;line-height:1.7}
+ul.pop li::before{content:"💭 "}
+ul.ask{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:8px}
+ul.ask li{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;width:fit-content;max-width:100%;box-shadow:4px 4px 0 var(--mint);line-height:1.6}
+.next a.go,.shelf a{color:inherit}
+.next a.go{display:inline-block;margin-top:12px;background:#fff;color:var(--mint-deep);font-weight:900;text-decoration:none;padding:6px 18px;border-radius:999px}
+.shelf li a{text-decoration:none;display:flex;gap:12px;align-items:center;width:100%}
+/* おまけ（補足） */
+.omake{background:var(--paper);border-radius:22px;border:3px dashed var(--orange);padding:18px 16px 8px;margin:18px 0 26px}
+.omake .who{display:grid;gap:12px;margin:14px 0 16px;padding:0;list-style:none}
+.omake .who li{display:flex;gap:12px;align-items:flex-start;background:var(--sun-pale);border-radius:16px;padding:12px 14px;line-height:1.75;font-weight:500}
+.omake .who .ic{flex:none;font-size:26px;line-height:1.3}
+.omake .who{grid-template-columns:minmax(0,1fr)}
+.omake .who li{min-width:0}
+.omake .who li>span:last-child{min-width:0;flex:1}
+main>p a{color:var(--mint-deep);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.omake .who b{display:block;font-weight:900;font-size:17px}
+a.lib .t{font-size:16.5px}
+.omake .src{font-size:12.5px;color:var(--soft);line-height:1.9;margin-top:4px}
+.omake .src a{color:var(--mint-deep);font-weight:700}
+.omake .who b{margin-bottom:4px}
+h1,h2,.lead,.omake p,.who span,.lib .t,.book .say,figcaption,main>p,.me,.voice,ul.ask li,.next .t,.next p,.shelf li,.sign,.action span,.book .by span{word-break:auto-phrase}
+
+/* もっと辿りたい人へ（#7〜） */
+.guide{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px 16px 8px;margin:10px 0 30px;box-shadow:6px 6px 0 var(--mint)}
+.guide .gintro{margin:0 0 6px;font-weight:700;color:var(--soft);font-size:14.5px;line-height:1.8}
+.guide h3{font-size:16.5px;font-weight:900;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.guide ul{list-style:none;margin:0;padding:0}
+.guide li{border-top:1.5px dashed var(--line)}
+.guide li:first-child{border-top:0}
+.guide a{display:block;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.guide a b{display:block;font-weight:900;font-size:15.5px;line-height:1.55;color:var(--mint-deep);word-break:auto-phrase}
+.guide a span{display:block;font-size:13.5px;font-weight:700;color:var(--soft);line-height:1.7;margin-top:2px;word-break:auto-phrase}
+.guide a small{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:0 9px;margin-left:4px;vertical-align:2px}
+.guide a:hover b{text-decoration:underline}
+/* 道しるべのカード（2026-12-01 本人「動画のりんくとか本はサムネとかもっとわかりやすい表示」）。.guide a span は灰色の block なので、中の部品は div を使う */
+.guide li.card{border-top:0;margin:0 0 14px}
+.guide li.card>a{padding:0;background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--line)}
+.guide .ph{position:relative;background:#26231f;border-bottom:2.5px solid var(--ink)}
+.guide .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.guide .ph .play{position:absolute;left:8px;bottom:8px;width:42px;height:30px;border-radius:9px;background:#e62117;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.guide .ph .play::after{content:"";position:absolute;left:16px;top:8px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.guide .ph .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);color:#fff;font-size:12.5px;font-weight:900;line-height:1.6;border-radius:6px;padding:0 7px}
+.guide .tx{padding:11px 14px 13px;min-width:0}
+.guide .tx .ch{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.6;margin-top:3px}
+.guide .tx .go{display:inline-block;margin-top:9px;background:var(--coral);color:#fff;font-size:13.5px;font-weight:900;line-height:1.5;border-radius:999px;padding:4px 14px}
+.guide li.bk>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+.guide li.bk .cv{padding:12px 0 12px 12px;width:auto}
+.guide li.bk .cv img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 10px rgba(74,52,38,.3)}
+.guide li.back>a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center}
+.guide li.back .cv{padding:10px 0 10px 10px;width:auto}
+.guide li.back .cv img{display:block;width:100%;height:auto;border-radius:10px}
+@media(min-width:640px){.guide li.vid>a{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}.guide li.vid .ph{border-bottom:0}.guide li.vid .ph img{height:100%}}
+</style>
+<style>.keep{white-space:nowrap}.bgplay{flex-wrap:wrap}.bgplay small{white-space:normal}</style>
+<style id="okemori-nav-css">
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.tabi-k{white-space:nowrap}
+.tabi-top{margin:14px 0 20px}
+.tabi-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.tabi-row a,.tabi-row .off{display:flex;align-items:center;min-height:44px;padding:4px 13px;border-radius:999px;font-weight:900;font-size:14px;line-height:1.3;white-space:nowrap;text-decoration:none;width:fit-content}
+.tabi-row a{background:#fff;border:2.5px solid var(--ink);color:var(--ink)}
+.tabi-row .nx{justify-self:end}.tabi-row a.nx{background:var(--mint-deep);border-color:var(--mint-deep);color:#fff}
+.tabi-row .off{color:var(--soft,#8A6F5C);padding:4px 2px;font-size:12.5px}
+.tabi-row .now{font-weight:900;font-size:14px;color:var(--ink);white-space:nowrap}.tabi-row .now b{font-size:20px;color:var(--coral)}
+.tabi-road{position:relative;height:26px;margin:8px 14px 0}
+.tabi-road::before,.tabi-road i{content:"";position:absolute;left:0;top:15px;height:7px;border-radius:9px}
+.tabi-road::before{right:0;background:var(--line,#F0E2CC)}.tabi-road i{background:var(--mint)}
+.tabi-road em{position:absolute;top:0;font-style:normal;font-size:20px;line-height:26px;transform:translateX(-50%) scaleX(-1)}
+.tabi-listen{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:9px 12px;min-height:44px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}
+.tabi-listen img{flex:none;width:84px;height:56px;object-fit:cover;border-radius:9px}
+.tabi-listen div{min-width:0;font-weight:900;font-size:14.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-listen small{display:block;font-size:12.5px;color:var(--mint-deep);font-weight:900}
+.tabi-listen .fin{display:none}
+.tabi-listen.on{background:var(--sun-pale,#FFF3C9);border-color:var(--coral);box-shadow:4px 4px 0 var(--coral)}
+.tabi-listen.on .yet{display:none}.tabi-listen.on .fin{display:block;color:#C8324A}
+.tabi-end{margin:38px 0 34px}
+.tabi-stamp{display:none;text-align:center;margin:0 0 18px}.js-ready .tabi-stamp{display:block}
+.tabi-stamp button{min-height:48px;font:inherit;font-weight:900;font-size:16px;color:#C8324A;background:#fff;border:3px solid var(--coral);border-radius:999px;padding:6px 24px;cursor:pointer}
+.tabi-stamp button[aria-pressed=true]{background:#C8324A;border-color:#C8324A;color:#fff}
+.tabi-stamp p{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft,#8A6F5C);line-height:1.7}
+.tabi-next{display:block;overflow:hidden;border:3px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--mint)}
+.tabi-next .k{display:block;padding:9px 16px;background:var(--mint-deep);color:#fff;font-weight:900;font-size:14.5px;line-height:1.6}
+.tabi-next img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tabi-next .b{padding:13px 16px 17px}
+.tabi-next .t{font-weight:900;font-size:clamp(19px,5.2vw,23px);line-height:1.5;word-break:auto-phrase}
+.tabi-next .d{margin:6px 0 0;font-weight:700;font-size:14px;line-height:1.75;color:var(--soft,#8A6F5C);word-break:auto-phrase}
+.tabi-next .go{display:block;margin-top:13px;padding:11px 14px;border-radius:999px;background:#C8324A;color:#fff;text-align:center;font-weight:900;font-size:16px;line-height:1.5}
+.tabi-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.tabi-sub a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:9px 13px;border:2.5px solid var(--line,#F0E2CC);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-sub span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tabi-sub small{font-size:12px;color:var(--mint-deep);font-weight:900}
+.tabi-end+.shelf .read .n::after{content:"💮";position:absolute;right:-9px;top:-10px;font-size:15px;line-height:1}
+.tabi-end+.shelf .n{position:relative}
+.tabi-end+.shelf ol,.who{grid-template-columns:minmax(0,1fr)}
+.tabi-end+.shelf li span:last-child,.who li>span:last-child{min-width:0;overflow-wrap:anywhere}
+#listen{scroll-margin-top:14px}
+.tabi-top a:focus-visible,.tabi-listen:focus-visible,.tabi-end a:focus-visible,.tabi-end button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(min-width:640px){.tabi-next .in{display:grid;grid-template-columns:48% 1fr;align-items:center}}
+@media(max-width:350px){.tabi-row a,.tabi-row .off{padding-left:10px;padding-right:10px;font-size:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <a class="home" href="../index.html">🗺️ 未来の地図（コラム一覧）</a>
+  <nav class="tabi-top" aria-label="前後の回">
+    <div class="tabi-row"><a class="pv" href="../010/" rel="prev" aria-label="前の回 #10 0か100かじゃなく、「かもしれない」で考えよう">← 前の回</a><span class="now"><b>11</b> / 28</span><a class="nx" href="../012/" rel="next" aria-label="次の回 #12 自分を決めつけている思い込みって何だろう？">次の回 →</a></div>
+    <div class="tabi-road" aria-hidden="true"><i style="width:37.0%"></i><em style="left:37.0%">🦫</em></div>
+  </nav>
+
+  <div class="series">
+    <span class="badge">ジャーナリングコラム</span>
+    <span class="num">#11</span>
+    <span class="date">2026.12.01 ／ 読むのに5分・聴くのは約7分</span>
+  </div>
+
+  <h1>5分間、<br><span class="pop">思うがままに</span><br><span class="hl">書いてみよう</span>🎒</h1>
+
+  <div class="hero"><img src="images/T.jpg" alt="ジャーナリングコラム第11回「5分間、思うがまま書いてみよう」。カピバラがリュックを逆さにして、枕やカップや丸めた紙や電球を勢いよく全部出して笑っている" width="1400" height="933"></div>
+
+  <div class="audio" id="listen">
+    <div class="ttl">📻 今朝の声をラジオで <small>約7分・テロップつき</small></div>
+    <p class="note">12月最初の朝、何を喋るか決めずに録音スイッチを押しました🦫 見ても聴いても、どっちでもどうぞ😊</p>
+    <video id="au" controls playsinline preload="metadata" poster="video/poster.jpg" src="https://okemonogatari-hash.github.io/share-box-media-2/friend-share-g-yS5AcwmKIEj1A7Aj/011/video/column011_radio.mp4" width="1280" height="720"></video>
+    <div class="speed" id="sp">速さ
+      <button type="button" data-r="1" class="on">1.0</button><button type="button" data-r="1.25">1.25</button><button type="button" data-r="1.5">1.5</button><button type="button" data-r="2">2.0</button>
+    </div>
+    <details class="oto"><summary>🎧 音だけで聴く<wbr>（画面を消しても<wbr>流れます）</summary><audio controls preload="none" src="https://okemonogatari-hash.github.io/share-box-media-2/friend-share-g-yS5AcwmKIEj1A7Aj/011/audio/column011_bgm.m4a"></audio></details>
+    <p class="note" style="margin:10px 0 0;font-size:12px">♪ BGM：Morning／しゃろう</p>
+    <a class="tabi-listen" href="../012/#listen"><img src="../012/images/T.jpg" alt="" width="84" height="56" loading="lazy"><div><small class="yet">🎧 つぎの回を聴く（#12・約7分）</small><small class="fin">🎉 おつかれさま！ つぎは #12・約7分</small>自分を決めつけている<bdi class="tabi-k">思い込み</bdi>って何だろう？</div></a>
+  </div>
+
+  <div class="lead">きれいに書かなくていい。人に見せるものでもありません。<b>5分間だけ、思うがままに紙に出してみる</b>と、意外とスッキリして気持ちまで動き出します。ノートを開くだけでOK、というお話です🦫</div>
+
+  <div class="voices">
+    <div class="voice">ジャーナリングって、ちゃんと書かないといけない気がする…</div>
+    <div class="voice">何を書いたらいいかわからへん💦</div>
+  </div>
+
+  <p>大丈夫です。きれいに書かなくていいんです😊</p>
+
+  <div class="dots">・・・・・・</div>
+
+  <p>みなさん、おはようございます！<br>12月1日、火曜日。おけもんです🦫</p>
+
+  <p>まずはひとつ、お詫びを🙏<br>昨日のコラムでは、<b>次回の予告ができていませんでした</b>。楽しみにしてくださっていた方、ごめんなさい！今日は、録りながら決めたテーマでお届けします。<br>明日のテーマは、ちゃんと最後に載せていますね😊</p>
+
+  <p>今日からいよいよ<b>12月</b>ですね。11月はどんなひと月だったでしょうか？<br>今日のテーマは、<mark>「5分間、思うがままに書いてみよう」</mark>です。</p>
+
+  <h2><span class="e">☕</span>昨日のジャーナリングオフ会</h2>
+
+  <p>昨日、梅田オフィスで<b>ジャーナリングオフ会</b>を開きました。<br>共同管理人の<b>ちょるさん</b>も来てくださって、すごくいい時間になったんです😊</p>
+  <p>最近はコラムは録れているものの、日々のジャーナルを書いて自分と向き合う時間はなかなか取れていなくて。<br>ジャーナリングに興味のあるみんなと時間をとって一緒にやることで、<mark>改めて自分を見直す時間</mark>が生まれるなと感じました。</p>
+  <p>今月も積極的にオフ会をやっていきますので、気になる方はぜひご参加くださいね。</p>
+
+  <h2><span class="e">📝</span>きれいに書かなくていい。まずはブレインダンプ</h2>
+
+  <p>オフ会の最初にやったのが、チェックインとしての<b>「ブレインダンプ」</b>。<br>いいか悪いかは考えず、5分間くらい、自分の気持ちをそのまま書き出してみる時間です。</p>
+  <p>「ジャーナリング」って大層な名前がついているので、ちゃんと書かないとと思いがちですよね。<br>でも本来は<mark>自分の感情をそのまま書き出すこと</mark>。人に見せるものではなく、自分と向き合い、仲良くなるための時間です。</p>
+  <p>私の字も汚すぎて、後から読み返せないレベルです🤣<br>取り留めない言葉で大丈夫。</p>
+  <ul class="ask">
+    <li>今日はなんか眠たいな</li>
+    <li>あれやってないな、これやってないな</li>
+    <li>先月はこんなことしとったな</li>
+  </ul>
+
+  <figure>
+    <div class="pic"><img src="images/S1.jpg" alt="左は暗い部屋で、白紙を前に羽根ペンを持って汗だくで固まるカピバラ。右は明るい部屋で、寝ころんでノートいっぱいにぐるぐると書きなぐり、笑っているカピバラ" width="1400" height="933" loading="lazy"></div>
+    <figcaption>⇧ ちゃんと書こうとすると固まる。<wbr>書きなぐると、<wbr><span class="keep">のびのび🖍</span></figcaption>
+  </figure>
+
+  <p>こんなふうに、ただバーッと書き殴るだけでいいんです😊</p>
+
+  <h2><span class="e">💡</span>ペンが走ると、やりたいことも動き出す</h2>
+
+  <p>私も書いてみると、「眠たいな」という一言から、</p>
+  <div class="me">やっぱ寝不足やな。最近お風呂にも入れてないから、睡眠が乱れてるんやな</div>
+  <p>と気づいたり。<br>先月は毎日オフ会を企画して途中で頓挫したんですが、振り返ってみれば<b>数えてないけど20回ぐらい</b>はできたのかな、と改めて見えてきました。</p>
+  <p>そして、ペンが走り出すと<b>頭も動き出す</b>んですよね。<br>昨日のオフ会でも、シェアするうちにやりたいことがどんどん広がっていきました。</p>
+  <ul class="ask">
+    <li>ちょるさんがハマっている、<b>リベマップ</b>のお店を回るオフ会やご飯会</li>
+    <li>スマホを置いて紙とペンだけで1泊2日、自分と向き合う<b><span class="keep">デジタルデトックスの旅</span></b></li>
+  </ul>
+  <p>旅の話をしたら「私もやりたい！」と盛り上がり、健康系の方も「じゃあ私、健康について喋るわ」と乗ってくださって😊</p>
+
+  <figure>
+    <div class="pic"><img src="images/S2.jpg" alt="テーブルを囲むカピバラ・うさぎ・くま・きつね。みんなの上の大きな雲に、星空の宿、ノートとペン、かごで休むスマホ、おいしそうなおやつが浮かんでいる" width="1400" height="933" loading="lazy"></div>
+    <figcaption>⇧ ひとつ話すと、<wbr>「私もやりたい！」が<wbr>広がっていく</figcaption>
+  </figure>
+
+  <p>書くことがなくても、まず手を動かすだけでアイデアが動き出します。</p>
+
+  <h2><span class="e">🚶</span>書くのが難しければ、歩きながらAIに話す</h2>
+
+  <p>11月の振り返りがまだの方も、きれいに書こうとせずまずペンを走らせてみてください。<br>書くのが難しければ、<b>スマホでAIに喋りかける</b>のもおすすめです📱</p>
+  <p>私は普段、散歩しながら音声対話をオンにして、<b>ChatGPT</b>や<b>dots</b>とよく喋っています。<br>歩いていると脳も活性化して、アイデアが湧きやすいんです。</p>
+  <p>何を喋るか決めずに声に出していると、</p>
+  <div class="me">そういや、こんなん出てくるな。あんなこともしたいな</div>
+  <p>友達と喋っている時みたいに、自然とアイデアがつながっていきますよ。</p>
+
+  <figure>
+    <div class="pic"><img src="images/S3.jpg" alt="マフラーを巻いたカピバラが、冬の水辺を歩きながらスマホに話しかけている。口から出たもじゃもじゃの線が、電球や花や星に変わっていく" width="1400" height="933" loading="lazy"></div>
+    <figcaption>⇧ 歩きながら喋ると、<wbr>もやもやがアイデアに💡</figcaption>
+  </figure>
+
+  <h2><span class="e">🎒</span>鞄の荷物を全部出すように、外に出してみる</h2>
+
+  <p>頭の中に溜めたものの不安は、<bdi class="keep">もやもやして</bdi>わかりづらく、そのまま留まりがちです。<br>解決するかせえへんかは一回別にして、とにかく外に出してみる。</p>
+
+  <div class="big"><em>鞄の中の荷物</em>を、<wbr><bdi class="keep">いったん</bdi><wbr><bdi class="keep">バサッと</bdi>全部出すイメージ。</div>
+
+  <p>それだけでも、意外とスッキリするんです。</p>
+  <p>私の大好きなオタクの<b>岡田斗司夫さん</b>も、私の記憶では「朝、A4の紙に3ページぐらい書き殴ったら人生幸せになるよ」とか、<mark>「不安はできるかできへんか、解決するかせえへんかを1回置いといて、とりあえず書け」</mark>と話されていて、すごく印象に残っています。<br>動画は記事の最後に置いておきますね。</p>
+
+  <p>岡田さんが動画で紹介しているのが、ジュリア・キャメロンさんの<b>「モーニングページ」</b>。やり方を1枚にまとめてみました👇</p>
+
+  <figure>
+    <div class="pic"><img src="images/M.jpg" alt="図解「モーニングページのやり方」1 A4ノートとペンを用意（スマホではなく、紙に書く） 2 朝起きてすぐ、3ページ（スマホを見る前に） 3 内容は、なんでもOK（「書くことがない」でもいい） 4 誰にも見せない（自分との対話だから）。目的は、頭に溜まったものの「排水」。カピバラの頭についた蛇口から、もやもやがバケツに流れ出ている" width="1400" height="933" loading="lazy"></div>
+    <figcaption>⇧ モーニングページのやり方<wbr>（<bdi class="keep">岡田斗司夫ゼミ #362</bdi>の<wbr>お話をもとに作成）</figcaption>
+  </figure>
+
+  <p>3ページはハードルが高いな…という方は、<mark>今日は5分だけ</mark>で大丈夫です😊</p>
+
+
+  <h2><span class="e">✍️</span>今日のアクション｜5分間、思うがままに書いてみよう</h2>
+
+  <p>平日の火曜日でお忙しいと思いますが、12月のスタートに少しだけ、自分と向き合う時間を取ってみませんか？</p>
+  <p>タスクリストを書くための時間ではないんですが、<mark>タスクリストになってもOK。気づいたら、またペンを走らせる</mark>、で大丈夫です。</p>
+  <div class="me">あ、タスクリストになってんな。私、これだけやりたいことが出てきてんねんな</div>
+  <p>と気づいた上で、また思うがままに書いてみてください😊</p>
+  <p>私もこれから、ジャーナリング会をもっと開きたいですし、アフタヌーンティーや美味しいもの、ちょっと美味しいお酒を飲みながら夢を語り合う会も形にしていきたいなと思っています。</p>
+
+  <figure>
+    <div class="pic"><img src="images/Z.jpg" alt="図解「頭の中を、バサッと出してみよう」1 きれいに書かなくていい 2 解決は、いったん置いておく 3 タスクになったら、気づいて続ける。今日のアクション：5分間、思うがままに書いてみる" width="1400" height="933" loading="lazy"></div>
+    <figcaption>⇧ 今日のお話を1枚で</figcaption>
+  </figure>
+
+  <div class="action">
+    <span class="tag">📝 今日のアクション</span>
+    <label><input type="checkbox"><span>5分間、思うがままに書いてみる</span></label>
+    <div class="sub">「今日はなんか眠たいな」からでOK。きれいに書かなくて大丈夫です😊<br>書くのが難しければ、スマホでAIに<wbr><bdi class="keep">喋りかけて</bdi>みてください。</div>
+    <div class="done">ナイスー！！頭の中の荷物、ちょっと軽くなっていたら嬉しいです🎒✨</div>
+  </div>
+
+  <h2><span class="e">📚</span>おまけ｜菊地大樹<wbr>『すごい<wbr><span class="keep">ジャーナリング』の</span><wbr><span class="keep">グルグルワーク</span></h2>
+
+  <div class="libwrap">
+    <article class="book">
+      <span class="k">📖 今日のお話とつながる1冊</span>
+      <div class="row">
+        <div class="cv">
+          <img src="images/sugoi.jpg" alt="『すごいジャーナリング』の表紙" loading="lazy">
+          <div class="fb">すごいジャーナリング</div>
+        </div>
+        <div class="info">
+          <h3 class="t">すごい<br><span class="keep">ジャーナ</span><wbr><span class="keep">リング</span></h3>
+          <div class="by"><span>菊地大樹</span><span>サンクチュアリ出版</span></div>
+          <p class="say">昨日に続いて、もう一度この本から。今日の「ただ書き出す」とぴったりのワークがあるんです🦫</p>
+        </div>
+      </div>
+      <a class="btn" href="https://www.sanctuarybooks.jp/press/pdf/978-4-8014-0166-2.pdf" target="_blank" rel="noopener">出版社の資料を見る（PDF）</a>
+    </article>
+  </div>
+
+  <div class="omake">
+    <p>この本に出てくるのが<b>「グルグルワーク」</b>。やることは、<mark>「ただ思いつくまま紙に感情を書き出す」</mark>だけ。同じことを何回書いてもOKです。</p>
+    <p>「書くことがない」と思った時も、ペンを動かすきっかけになりそうですね😊</p>
+    <p class="src">参考にした資料：菊地大樹『すごいジャーナリング　うまくいっている人は紙に何を書いているのか？』（サンクチュアリ出版）pp.172–173</p>
+  </div>
+
+  <h2><span class="e">🧭</span>もっと辿りたい人へ｜書き出す道しるべ</h2>
+
+  <div class="guide">
+    <p class="gintro">今日のお話の続きを、自分のペースで歩いていけるように、道しるべを置いておきます😊 気になった1本からどうぞ。</p>
+
+    <h3>🎤 今朝お話しした、岡田斗司夫さん</h3>
+    <ul>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=rWZW6d7OnrY&t=2795s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_rWZW6d7OnrY.jpg" alt="動画「岡田斗司夫ゼミ #362」のサムネイル" width="640" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">1:05:35</div></div>
+        <div class="tx"><b>岡田斗司夫ゼミ #362</b><div class="ch"><bdi class="keep">📺 OTAKING / Toshio Okada</bdi><wbr><bdi class="keep">（36万回再生）</bdi></div><span>毎朝起きてすぐ、A4のノートに3ページ。「書くことがない」と書き続けてもOK。目的は中身ではなく、頭に溜まったものの「排水」なんだそう。「モーニングページ」のお話です</span><div class="go">▶ 46:35から見る</div></div></a></li>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=6EJAsMfsTn4" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_6EJAsMfsTn4.jpg" alt="動画「【整理整頓】思考がうまい人ほどこの考え方ができる」のサムネイル" width="640" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">2:31</div></div>
+        <div class="tx"><b>【整理整頓】思考がうまい人ほどこの考え方ができる</b><div class="ch"><bdi class="keep">📺 岡田斗司夫マインド</bdi><wbr><bdi class="keep">（21万回再生）</bdi><br><bdi class="keep">※切り抜きです。</bdi><wbr><bdi class="keep">公式ではありません</bdi></div><span>頭の中のごちゃごちゃを、1個ずつテーブルの上に出していくお話。今日の「鞄の荷物を全部出す」とそっくりなんです🎒</span><div class="go">▶ 動画を見る</div></div></a></li>
+    </ul>
+
+    <h3>🌸 「やることリストにしない」なら、浅見帆帆子さん</h3>
+    <ul>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=NYmbL5cel-g&t=542s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_NYmbL5cel-g.jpg" alt="動画「【ジャーナリング完全ガイド】書くだけで変わる！」のサムネイル" width="640" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">15:59</div></div>
+        <div class="tx"><b>【ジャーナリング完全ガイド】書くだけで変わる！</b><div class="ch"><bdi class="keep">📺 浅見帆帆子 HOHOKO CLUB</bdi><wbr><bdi class="keep">（10万回再生）</bdi></div><span>ルールはなく、感じていることをそのまま書く。目標やこれからのToDoを書き出す時間ではない、というお話。今日のアクションのヒントになります</span><div class="go">▶ 9:02から見る</div></div></a></li>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=__FnM-YXN6U&t=301s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt___FnM-YXN6U.jpg" alt="動画「【神アクション】書けば叶う」のサムネイル" width="640" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">18:57</div></div>
+        <div class="tx"><b>【神アクション】書けば叶う</b><div class="ch"><bdi class="keep">📺 浅見帆帆子 HOHOKO CLUB</bdi><wbr><bdi class="keep">（9万回再生）</bdi></div><span>こちらは「やりたいこと」を書き出す回。「何をすべきか」ではなく「何をやりたいか」のリストなんだそう</span><div class="go">▶ 5:01から見る</div></div></a></li>
+    </ul>
+
+    <h3>📺 頭の中を書き出してみたい人へ</h3>
+    <ul>
+      <li class="card vid"><a href="https://www.youtube.com/watch?v=OhyPDxrkWjk&t=462s" target="_blank" rel="noopener">
+        <div class="ph"><img src="images/yt_OhyPDxrkWjk.jpg" alt="動画「5分でできる！「言語化ノート」の書き方」のサムネイル" width="640" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">15:44</div></div>
+        <div class="tx"><b>5分でできる！「言語化ノート」の書き方</b><div class="ch"><bdi class="keep">📺 たくみ_セルフコーチングカフェ</bdi><wbr><bdi class="keep">（37万回再生）</bdi></div><span>いい悪いを判断せず、思いついたまま本音を書き出すコツが聴けます。今日の「ただ出す」から、もう一歩進みたい人に</span><div class="go">▶ 7:42から見る</div></div></a></li>
+    </ul>
+
+    <h3>📚 書き出す本</h3>
+    <ul>
+      <li class="card bk"><a href="https://bookstore.sunmark.co.jp/products/9784763136039" target="_blank" rel="noopener">
+        <div class="cv"><img src="images/zutto.jpg" alt="『新版 ずっとやりたかったことを、やりなさい。』の表紙" width="500" height="766" loading="lazy"></div>
+        <div class="tx"><b>新版 ずっとやりたかったことを、やりなさい。</b><div class="ch"><bdi class="keep">ジュリア・キャメロン</bdi><wbr><bdi class="keep">菅靖彦 訳</bdi><wbr><bdi class="keep">（サンマーク出版）</bdi></div><span>岡田さんが動画で紹介している「モーニングページ」の本</span><div class="go">📖 本のページを見る</div></div></a></li>
+      <li class="card bk"><a href="https://www.sanctuarybooks.jp/press/pdf/978-4-8014-0166-2.pdf" target="_blank" rel="noopener">
+        <div class="cv"><img src="images/sugoi.jpg" alt="『すごいジャーナリング』の表紙" width="341" height="500" loading="lazy"></div>
+        <div class="tx"><b>すごいジャーナリング</b><div class="ch"><bdi class="keep">菊地大樹</bdi><wbr><bdi class="keep">（サンクチュアリ出版）</bdi></div><span>おまけで紹介した、グルグルワークの本</span><div class="go">📖 PDFを見る</div></div></a></li>
+    </ul>
+
+    <h3>🦫 おけもんのストレングスの家</h3>
+    <ul>
+      <li><a href="https://okemonogatari-hash.github.io/okemon-strengths-home/trait-tasseiyoku.html" target="_blank" rel="noopener"><b>達成欲</b><span>ToDoを書き足しては消す、あるあるも載っています。「書いていたらタスクリストになってた！」という人は、<bdi class="keep">のぞいて</bdi>みてください</span></a></li>
+    </ul>
+
+    <h3>✍️ このコラムで、つながる回</h3>
+    <ul>
+      <li class="card back"><a href="../002/"><div class="cv"><img src="images/back_002.jpg" alt="第2回のサムネイル" width="640" height="426" loading="lazy"></div><div class="tx"><b>#2 書くと、<wbr><bdi class="keep">「なぜそこへ</bdi><wbr><bdi class="keep">向かいたいのか」</bdi>が見えてくる</b><span>「うまく書かなくていい」と話した回</span></div></a></li>
+      <li class="card back"><a href="../003/"><div class="cv"><img src="images/back_003.jpg" alt="第3回のサムネイル" width="640" height="426" loading="lazy"></div><div class="tx"><b>#3 「書いたら引き寄せるってほんとだなぁ」と思った日</b><span>AIと散歩しながら喋ったお話も出てきます</span></div></a></li>
+    </ul>
+  </div>
+
+  <h2><span class="e">☘️</span>今日も、ゆるっと書いてみよう</h2>
+
+  <p>ご自身のペースで大丈夫です。5分が長ければ、1行だけでも🙌<br>みなさんにとって、とっても素敵な12月のスタートになりますように🌈</p>
+
+  <div class="action">
+    <span class="tag">👍 スタンプで答えてね</span>
+    <div class="sub" style="margin-top:6px">5分間、書けたら✍️<br>AIに喋ってみたら🎙️</div>
+  </div>
+
+  <nav class="tabi-end" aria-label="つぎの旅">
+    <div class="tabi-stamp"><button type="button" aria-pressed="false">ハンコを押す💮</button><p aria-live="polite">読めたら・聴けたら、旅の足あとをひとつ</p></div>
+    <a class="tabi-next" href="../012/" rel="next"><span class="k">🗺️ つぎの立ち寄り地　めがねの丘</span>
+      <div class="in"><img src="../012/images/T.jpg" alt="第12回のサムネイル" width="1400" height="933" loading="lazy">
+      <div class="b"><div class="t">#12 自分を決めつけている<bdi class="tabi-k">思い込み</bdi>って何だろう？</div><p class="d">「それって、ほんまにそうなんかな？」いい悪いではなく、自分の中の思い込みに書いて気づいてみるお話。🎧音声つき</p><span class="go">つぎの回へ進む →</span></div></div></a>
+    <div class="tabi-sub"><a href="../010/" rel="prev"><small>← 前の回 #10</small><span>0か100かじゃなく、「<bdi class="tabi-k">かもしれない</bdi>」で考えよう</span></a><a href="../index.html#map"><small>🗺️ 未来の地図</small><span>ほかの<bdi class="tabi-k">立ち寄り地を</bdi>見る</span></a></div>
+  </nav>
+
+  <div class="shelf">
+    <h3>これまでのコラム（全28回）</h3>
+    <ol>
+      <li><a href="../001/"><span class="n">1</span><span>なぜ書くと願いが叶うの？ 脳の「カーナビ」に<bdi class="tabi-k">目的地を</bdi><bdi class="tabi-k">入れよう</bdi></span></a></li>
+      <li><a href="../002/"><span class="n">2</span><span>書くと、「なぜそこへ<bdi class="tabi-k">向かいたいのか</bdi>」が見えてくる</span></a></li>
+      <li><a href="../003/"><span class="n">3</span><span>「書いたら引き寄せるって<bdi class="tabi-k">ほんとだなぁ</bdi>」と思った日</span></a></li>
+      <li><a href="../004/"><span class="n">4</span><span>決めれば、叶う。</span></a></li>
+      <li><a href="../005/"><span class="n">5</span><span>書いた目標は、変わっても<bdi class="tabi-k">大丈夫</bdi>。</span></a></li>
+      <li><a href="../006/"><span class="n">6</span><span>書けば、あなたの才能が見つかる。</span></a></li>
+      <li><a href="../007/"><span class="n">7</span><span>私が、自分の才能に気づいた日</span></a></li>
+      <li><a href="../008/"><span class="n">8</span><span>自分を褒められへん日は、人のいいところを伝えてみよう</span></a></li>
+      <li><a href="../009/"><span class="n">9</span><span>強みは尊敬、弱みは<bdi class="tabi-k">愛されポイント</bdi></span></a></li>
+      <li><a href="../010/"><span class="n">10</span><span>0か100かじゃなく、「<bdi class="tabi-k">かもしれない</bdi>」で考えよう</span></a></li>
+      <li class="now" aria-current="page"><span class="n">11</span><span>5分間、思うがままに書いてみよう</span></li>
+      <li><a href="../012/"><span class="n">12</span><span>自分を決めつけている<bdi class="tabi-k">思い込み</bdi>って何だろう？</span></a></li>
+      <li><a href="../013/"><span class="n">13</span><span>人生が加速する直感の見分け方</span></a></li>
+      <li><a href="../014/"><span class="n">14</span><span>移動すると、心に羽が生える</span></a></li>
+      <li><a href="../015/"><span class="n">15</span><span>物事に、いいも悪いもない</span></a></li>
+      <li><a href="../016/"><span class="n">16</span><span>アウトプットは、3割で共有しよう</span></a></li>
+      <li><a href="../017/"><span class="n">17</span><span>シェアすると、毎日がエンタメになる</span></a></li>
+      <li><a href="../018/"><span class="n">18</span><span>事実と推測を、分けて書き出そう</span></a></li>
+      <li><a href="../019/"><span class="n">19</span><span>大切な友達なら、なんて声をかける？</span></a></li>
+      <li><a href="../020/"><span class="n">20</span><span>夢が叶う、ビジョンボードの作り方</span></a></li>
+      <li><a href="../021/"><span class="n">21</span><span>おせっかいって、才能？それとも迷惑？</span></a></li>
+      <li><a href="../022/"><span class="n">22</span><span>頑張ることを、やめましょう</span></a></li>
+      <li><a href="../023/"><span class="n">23</span><span>人生は、流れるプール</span></a></li>
+      <li><a href="../024/"><span class="n">24</span><span>未来の自分を、体験しよう</span></a></li>
+      <li><a href="../025/"><span class="n">25</span><span><bdi class="tabi-k">ジャーナリング</bdi>は、頭の中のお部屋の片づけ</span></a></li>
+      <li><a href="../026/"><span class="n">26</span><span>人の目が気になって動けないあなたへ</span></a></li>
+      <li><a href="../027/"><span class="n">27</span><span>自分だけの、ご機嫌習慣をつくろう</span></a></li>
+      <li><a href="../028/"><span class="n">28</span><span>自己理解は、自己満足でいい</span></a></li>
+    </ol>
+  </div>
+
+  <a class="homebtn" href="../index.html">📚 コラム一覧を見る</a>
+
+  <div class="sign">今日も最後まで読んで（聴いて）いただき、ありがとうございました！<br>みなさんも、どうぞ素敵な火曜日になりますように🌈<br><b>おけもんでした🦫</b></div>
+
+</main>
+
+
+
+<script>
+document.documentElement.classList.add('js-ready');
+(function(){var a=document.getElementById('au'),b=document.querySelectorAll('#sp button');
+b.forEach(function(x){x.addEventListener('click',function(){a.playbackRate=parseFloat(x.dataset.r);b.forEach(function(y){y.classList.toggle('on',y===x)})})})})();
+</script>
+<!-- もくじ（2026-11-25 本人「ざっくりでもいいから目次と行き来できるインデックスほしい。noteとノウハウ図書館のイメージ」）。h2 から自動で作る。各回の </body> の直前に1回だけ入れる -->
+<style id="okemori-toc-css">
+html{scroll-behavior:smooth}
+main h2{scroll-margin-top:16px}
+.toc{background:#fff;border:2.5px solid var(--ink,#4A3426);border-radius:20px;padding:14px 16px 10px;margin:22px 0 26px;box-shadow:5px 5px 0 var(--mint,#6FCFAE)}
+.toc .tt{font-weight:900;font-size:15px;letter-spacing:.08em;margin:0 0 6px;color:var(--ink,#4A3426)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-top:1.5px dashed var(--line,#F0E2CC)}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;text-decoration:none;color:var(--ink,#4A3426);font-weight:700;font-size:15px;line-height:1.6;word-break:auto-phrase}
+.toc a::before{content:counter(t);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint-pale,#E3F7EE);color:var(--mint-deep,#2E9E7C);font-weight:900;font-size:12.5px}
+.toc a:active,.toc a:hover{color:var(--mint-deep,#2E9E7C)}
+.tocbtn{position:fixed;right:14px;bottom:18px;z-index:50;border:2.5px solid var(--ink,#4A3426);background:#fff;color:var(--ink,#4A3426);font:900 14px/1 inherit;font-family:inherit;padding:11px 15px;border-radius:999px;box-shadow:3px 3px 0 var(--mint,#6FCFAE);transition:.25s}
+.js-ready .tocbtn{opacity:0;transform:translateY(12px);pointer-events:none}
+.js-ready .tocbtn.on{opacity:1;transform:none;pointer-events:auto}
+</style>
+<script id="okemori-toc">
+(function(){
+  document.documentElement.classList.add('js-ready');
+  var main=document.querySelector('main')||document.body;
+  var hs=[].slice.call(main.querySelectorAll('h2'));
+  if(hs.length<2) return;
+  var nav=document.createElement('nav'); nav.className='toc'; nav.id='toc'; nav.setAttribute('aria-label','もくじ');
+  var tt=document.createElement('p'); tt.className='tt'; tt.textContent='📑 もくじ'; nav.appendChild(tt);
+  var ol=document.createElement('ol'); nav.appendChild(ol);
+  hs.forEach(function(h,i){
+    if(!h.id) h.id='s'+(i+1);
+    var e=h.querySelector('.e'); var t=(e?e.textContent.trim()+' '+h.textContent.replace(e.textContent,''):h.textContent).replace(/\s+/g,' ').trim();
+    var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+h.id; a.textContent=t; li.appendChild(a); ol.appendChild(li);
+  });
+  hs[0].parentNode.insertBefore(nav,hs[0]);
+  var b=document.createElement('button'); b.type='button'; b.className='tocbtn'; b.textContent='📑 目次';
+  b.addEventListener('click',function(){nav.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.body.appendChild(b);
+  function f(){var r=nav.getBoundingClientRect(); b.classList.toggle('on', r.bottom<0);}
+  addEventListener('scroll',f,{passive:true}); f();
+})();
+</script>
+<!-- 音だけで聴く（2026-11-25 本人「おんせいのバックグラウンド再生ができないからそれも上手いことチューニングしておいてー」）。
+     iPhone の Safari は画面を消すと動画を止めるので、動画の上に「音だけ」へ切り替えるボタンを置き、続きの位置から <audio> で流す。
+     ロック画面の操作（Media Session）・速さの引き継ぎ・二重再生の防止つき。各回の </body> の直前に1回だけ入れる -->
+<style id="okemori-oto-css">
+.bgplay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 10px;border:2.5px solid var(--ink,#4A3426);background:var(--mint-pale,#E3F7EE);color:var(--ink,#4A3426);font:900 15.5px/1.4 inherit;font-family:inherit;padding:12px 14px;border-radius:16px;box-shadow:4px 4px 0 var(--mint,#6FCFAE);cursor:pointer;word-break:auto-phrase}
+.bgplay small{font-weight:700;font-size:12.5px;opacity:.8}
+.bgplay.now{background:var(--mint-deep,#2E9E7C);color:#fff}
+</style>
+<script id="okemori-oto">
+(function(){
+  var v=document.getElementById('au'); if(!v) return;
+  var d=document.querySelector('details.oto');
+  var a=v.tagName==='AUDIO'?v:(d&&d.querySelector('audio'));
+  if(!a) return;
+  var title=(document.title||'').replace(/｜.*$/,'');
+  var art=(document.querySelector('.hero img')||{}).src||(v.getAttribute('poster')||'');
+  function ms(){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'おけもん',album:'ジャーナリングコラム',artwork:art?[{src:new URL(art,location.href).href,sizes:'1600x900',type:'image/jpeg'}]:[]});
+      var h=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+      h('play',function(){a.play()}); h('pause',function(){a.pause()});
+      h('seekbackward',function(e){a.currentTime=Math.max(0,a.currentTime-((e&&e.seekOffset)||10))});
+      h('seekforward',function(e){a.currentTime=Math.min(a.duration||1e9,a.currentTime+((e&&e.seekOffset)||10))});
+      try{h('seekto',function(e){a.currentTime=e.seekTime})}catch(_){}
+    }catch(_){}
+  }
+  a.addEventListener('play',ms);
+  if(a===v) return;   // 音だけの回（#2）はロック画面の操作だけ
+  var b=document.createElement('button'); b.type='button'; b.className='bgplay';
+  b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>';
+  v.parentNode.insertBefore(b,v);
+  function toAudio(){
+    var t=v.currentTime||0, r=v.playbackRate||1; v.pause(); if(d) d.open=true; a.preload='auto';
+    function seek(){ if(t>0.5 && Math.abs(a.currentTime-t)>1) a.currentTime=t; a.playbackRate=r; }
+    if(a.readyState>=1) seek(); else a.addEventListener('loadedmetadata',seek,{once:true});
+    var p=a.play(); if(p&&p.then) p.then(seek,function(){});
+  }
+  b.addEventListener('click',toAudio);
+  a.addEventListener('play',function(){ if(!v.paused) v.pause(); b.classList.add('now'); b.innerHTML='<span class="keep">🎧 音だけで再生中</span><small>（画面を消しても流れます）</small>'; });
+  a.addEventListener('pause',function(){ b.classList.remove('now'); b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>'; });
+  v.addEventListener('play',function(){ if(!a.paused){ if(a.currentTime>v.currentTime+2) v.currentTime=a.currentTime; a.pause(); } });
+  v.addEventListener('ratechange',function(){ a.playbackRate=v.playbackRate; });
+  // 動画の再生中に画面を消した時、音だけへ引き継ぐのを試す（端末によっては許されない。その時は何もしない）
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !v.paused) toAudio(); });
+})();
+</script>
+<script id="okemori-nav">
+(function(){
+  var N=11,K='okeColumnStamps',R='okeColumnRate';
+  function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}
+  function stamps(){var v=get(K,[]);return Array.isArray(v)?v:[]}
+  document.documentElement.classList.add('js-ready');
+  var b=document.querySelector('.tabi-stamp button'),m=document.querySelector('.tabi-stamp p');
+  function draw(){
+    var g=stamps(),on=g.indexOf(N)>-1;
+    if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'💮 ハンコを押したよ！':'ハンコを押す💮';m.textContent=on?'「未来の地図」にもハンコがつきました🗺️':'読めたら・聴けたら、旅の足あとをひとつ'}
+    document.querySelectorAll('.shelf li').forEach(function(li){var n=li.querySelector('.n');if(n)li.classList.toggle('read',g.indexOf(parseInt(n.textContent,10))>-1)});
+  }
+  if(b) b.addEventListener('click',function(){
+    var g=stamps(),i=g.indexOf(N); if(i>-1) g.splice(i,1); else g.push(N);
+    if(put(K,g)) draw(); else m.textContent='この端末では、ハンコを残せない設定になっています';
+  });
+  draw(); addEventListener('pageshow',draw);
+  // 聴き終わったら、次の回への道を目立たせる（勝手に再生・移動はしない）
+  var l=document.querySelector('.tabi-listen');
+  var ms=[].slice.call(document.querySelectorAll('#listen audio,#listen video'));
+  ms.forEach(function(x){
+    x.addEventListener('ended',function(){if(l)l.classList.add('on')});
+    x.addEventListener('play',function(){if(l)l.classList.remove('on')});
+  });
+  // 選んだ速さを次の回へ引き継ぐ（前から付いている速さのボタンを、代わりに押す）
+  var sp=[].slice.call(document.querySelectorAll('#sp button'));
+  sp.forEach(function(x){x.addEventListener('click',function(ev){if(ev.isTrusted)put(R,x.dataset.r)})});
+  var r=get(R,null),t=sp.filter(function(x){return x.dataset.r===r})[0];
+  if(t&&r!=='1'){
+    t.click();
+    ms.forEach(function(x){x.addEventListener('loadedmetadata',function(){x.playbackRate=parseFloat(document.querySelector('#sp button.on').dataset.r)},{once:true})});
+  }
+})();
+</script>
+</body>
+</html>
