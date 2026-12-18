@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>シシツトーク🌈 第2回「個別化」｜みんなの資料</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf3;--ink:#2d2a32;--sub:#6b6474;--line:#eadfce;--card:#fff;
+--blue:#3d8bd9;--blueS:#e6f1fc;--pink:#e8679a;--pinkS:#fdebf2;--mint:#2fa88a;--mintS:#e3f6f0;--sun:#f2a93b;--sunS:#fff3dc;--lav:#8a6fd1;--lavS:#efeafb}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic",system-ui,sans-serif;line-height:1.85;font-size:16px}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+header{background:linear-gradient(135deg,#ffe3ef 0%,#e3f1ff 50%,#e5f8ee 100%);padding:44px 18px 36px;text-align:center;border-bottom:3px dashed #fff}
+.badge{display:inline-block;background:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--pink);box-shadow:0 2px 0 #f6c9da}
+header h1{font-size:clamp(30px,7vw,48px);margin:14px 0 6px;font-weight:900;letter-spacing:.02em}
+header h1 span{color:var(--blue)}
+.catch{font-size:clamp(17px,3.6vw,21px);font-weight:700;margin:0}
+.meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:14px}
+.meta span{background:#ffffffcc;border-radius:10px;padding:4px 12px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0 4px}
+nav.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 11px}
+section{margin-top:40px}
+.num{display:inline-block;font-family:"Zen Maru Gothic";font-weight:900;color:#fff;background:var(--blue);border-radius:10px;padding:0 10px;margin-right:8px;font-size:15px}
+h2{font-size:clamp(22px,4.6vw,28px);margin:0 0 14px;font-weight:900;display:flex;align-items:center;flex-wrap:wrap}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.big{font-size:clamp(18px,3.8vw,22px);font-weight:700;font-family:"Zen Maru Gothic";line-height:1.6}
+.hl{background:linear-gradient(transparent 60%,#ffe08a 60%)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps .card{text-align:center}
+.steps .ico{font-size:36px}
+.quote{font-size:14px;color:var(--sub);border-left:4px solid var(--line);padding-left:10px;margin-top:8px}
+.bn{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:baseline}
+.bn b{font-family:"Zen Maru Gothic";color:var(--blue)}
+.aru{background:var(--sunS);border:2px solid #f6dca8}
+.aru h3::before{content:"🙋 ";}
+.aru p{margin:4px 0 0;font-size:15px}
+.aru .deep{font-size:14px;color:#8a5a12;margin-top:6px}
+.bal{background:var(--mintS);border-color:#bfe8da}
+.base{background:var(--lavS);border-color:#d9cdf5}
+ul.chk{list-style:none;padding:0;margin:8px 0 0}
+ul.chk li{padding-left:1.6em;position:relative;margin:4px 0}
+ul.chk li::before{content:"□";position:absolute;left:0;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:#f8f1e6;font-family:"Zen Maru Gothic"}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr.me td{background:var(--blueS);font-weight:700}
+.scroll{overflow-x:auto}
+.mix .card h3{color:var(--pink)}
+.flip{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:center;font-size:15px}
+.flip .l{color:var(--sub)} .flip .r{font-weight:700}
+.oke{background:linear-gradient(135deg,#fff 0%,#fff6e6 100%);border:2.5px solid var(--sun)}
+.oke .tag{display:inline-block;background:var(--sun);color:#fff;border-radius:8px;padding:0 8px;font-size:13px;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.p{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.p .rk{font-family:"Zen Maru Gothic";font-weight:900;font-size:24px;color:var(--blue);line-height:1.2}
+.p .nm{font-weight:700}
+.p .nt{font-size:12.5px;color:var(--sub);line-height:1.5}
+.try .card{border-color:#f6c9da;background:var(--pinkS)}
+.try h3::before{content:"🌱 "}
+.q{background:#fff;border:2px dashed var(--blue);border-radius:16px;padding:14px 18px;margin:10px 0}
+.q b{color:var(--blue)}
+.src{font-size:13px;color:var(--sub);margin-top:46px;border-top:1px dashed var(--line);padding-top:14px}
+a{color:var(--blue)}
+@media print{header{background:#fdf0f5}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">シシツトーク🌈 第2回</span>
+  <h1>テーマは <span>個別化</span></h1>
+  <p class="catch">「この人には、これだ」が見えてしまう人たちの話</p>
+  <div class="meta"><span>📅 12/19（土）5:00〜6:30</span><span>📍 oVice 4階</span><span>🎤 主催 かなさん × 解説 おけもん</span></div>
+  <nav class="toc">
+    <a href="#s1">ひとことで</a><a href="#s2">公式の2行</a><a href="#s3">あるある</a><a href="#s4">日なたと地下室</a><a href="#s5">似ている4資質</a><a href="#s6">掛け合わせ</a><a href="#s7">言われがち</a><a href="#s8">おけもんの場合</a><a href="#s9">今日の顔ぶれ</a><a href="#s10">今日から</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+<section id="s1">
+  <h2><span class="num">01</span>個別化って、こんな力</h2>
+  <div class="card"><p class="big">一人ひとりの持ち味や好みの違いに目を向け、<span class="hl">その人らしく力を出せる形を選ぶ</span>ことを大切にする資質。</p>
+  <p style="margin:6px 0 0">動き出す合図は<b>「この人には、これだ」</b>。人間関係構築力の資質のひとつです。</p></div>
+  <div class="grid g3 steps">
+    <div class="card"><div class="ico">👀</div><h3>違いに気づく</h3><p style="margin:0;font-size:15px">同じ筆でも、握り方はそれぞれ</p></div>
+    <div class="card"><div class="ico">🖌️</div><h3>合う形を選ぶ</h3><p style="margin:0;font-size:15px">「こっちの太い筆、使ってみる？」</p></div>
+    <div class="card"><div class="ico">🎨</div><h3>良さを合わせる</h3><p style="margin:0;font-size:15px">並べると、線だけで誰の絵かわかる</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>Gallup公式の2行（Bring／Need）</h2>
+  <div class="card">
+    <div class="bn">
+      <b>もたらすもの</b><div>配置に活きる、人への理解<div class="quote">an understanding of people that is valuable for placement</div></div>
+      <b>必要とするもの</b><div>その人に合わせて作られた、個別の期待<div class="quote">individual expectations that are created to fit a person</div></div>
+    </div>
+  </div>
+  <div class="card" style="background:var(--blueS);border-color:#c8def5">
+    <p style="margin:0">💡 <b>Needの欄が空のまま</b>だと元気が出にくい。たとえば一律の目標と一律の評価しか無い場所。<br>「最近しんどいな」の時は、行動を直すより先に<b>一人ずつ違う期待をかけていい場所が手元にあるか</b>を見てみてね。</p>
+  </div>
+  <p class="quote">出典：Gallup公式 Bring and Need Statements for All 34 Themes（Individualization）</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>こんなこと、ある？</h2>
+  <p style="margin-top:0">当てはまったら「私も！」って手を挙げてね🙋</p>
+  <div class="grid g2">
+    <div class="card aru"><h3>同じ話を、相手で別の順番にしている</h3><p>この人には結論から、この人には経緯から。切り替えた覚えはないのに、口が勝手に変える。</p><p class="deep">→ 相手の「効く形」をつかむのが早い</p></div>
+    <div class="card aru"><h3>プレゼント選びに2時間かかる</h3><p>商品券で済ませられない。その人が使っている場面まで浮かんで、合う1個を探し続ける。</p><p class="deep">→ 迷いじゃなくて、没入してる</p></div>
+    <div class="card aru"><h3>「人によるよね」が口から出る</h3><p>「みんな」「普通は」で話が進むと、なぜか口が止まる。会議で少し浮く。</p><p class="deep">→ 優柔不断じゃなく、平均に乗れないだけ</p></div>
+    <div class="card aru"><h3>名前を出してお礼を言いたい</h3><p>「みなさんありがとう」より「◯◯さんがあれをやってくれて助かった」。</p><p class="deep">→ 言えた日の手応えが「深い満足」</p></div>
+    <div class="card aru"><h3>全員同じ台本、がもやっとする</h3><p>この人に届く形が見えているのに、使えない時に反応してる。</p><p class="deep">→ ほんとは、相手ごとに届けたかった</p></div>
+    <div class="card aru"><h3>「マニュアルなので」にもやっ</h3><p>決まりを破ってほしいんじゃなくて、目の前の一人を見てほしかった。</p><p class="deep">→ 大事にしてるのは「その人らしさ」</p></div>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>調子がいいとき、疲れたとき</h2>
+  <p style="margin-top:0">よく見えていること自体は同じ。それが相手まで渡る日がバルコニー（日なた側）、心の中に閉じたままの日がベースメント（地下室側）。変わるのは資質じゃなくて、その日の出方です。</p>
+  <div class="grid g2">
+    <div class="card bal"><h3>☀️ 日なた側（バルコニー）</h3>
+      <ul class="chk"><li>相手によって言い方を変えたら、前より伝わった</li><li>「この役はこの人」がうまくはまった</li><li>本人も気づいていなかった良さを、言葉にして渡した</li><li>自分と違うやり方の人を、いらだたずに見ていられた</li></ul></div>
+    <div class="card base"><h3>🌙 地下室側（ベースメント）</h3>
+      <ul class="chk"><li>合わないと感じる人を、なんとなく避けていた</li><li>一人ずつに合わせるうちに、全体が前に進まなかった</li><li>「ひいきしてる」と受け取られて、説明できなかった</li><li>「この人はこういう人」と決めたまま、更新しなかった</li></ul></div>
+  </div>
+  <div class="card"><h3>ちょっと疲れたら</h3>
+    <p style="margin:0">① 満たされていないNeedを先に見る（一人ずつ違う期待をかけていい場所はある？）<br>② 別の資質のバルコニーを出す。公式の処方は <i>“To avoid the basement of one theme, lean into another theme!”</i> 個別化を抑えなくていい。上位の別の資質を1つ先に動かす。</p></div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>似ていると言われやすい4資質</h2>
+  <p style="margin-top:0">かなさんの告知の4つ。<b>見ているもの</b>が1つずれるだけで、隣の資質になります。</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>資質</th><th>見ているもの</th><th>動き出す合図</th></tr>
+    <tr class="me"><td>個別化</td><td>一人ひとりの違い</td><td>「この人には、これだ」</td></tr>
+    <tr><td>共感性</td><td>相手の感情</td><td>「いま、しんどそう」</td></tr>
+    <tr><td>調和性</td><td>全員が立てる床</td><td>「そこ、たぶん同じこと言ってる」</td></tr>
+    <tr><td>公平性</td><td>人によって変わる差</td><td>「それ、みんな同じ？」</td></tr>
+    <tr><td>親密性</td><td>長く続く関係</td><td>「もっとこの人を知りたい」</td></tr>
+  </table></div>
+  <div class="card" style="background:var(--sunS);border-color:#f6dca8"><p style="margin:0">⚖️ <b>いちばん遠く見えて、いちばん近いのが公平性。</b><br>同じ物差しで配るのが公平性、一人ずつ形を変えるのが個別化。やり方は正反対でも、行き先は「みんなにちゃんと届く」という同じ場所です。</p></div>
+</section>
+
+<section id="s6" class="mix">
+  <h2><span class="num">06</span>掛け合わせると、味が変わる</h2>
+  <div class="grid g2">
+    <div class="card"><h3>× 共感性</h3><p style="margin:0">感情を読み取ったうえで、合う言い方を選べる。押してほしい人には押し、そっとしてほしい人にはそっと。</p><p class="quote">今日の持ち主：つむぎさん・クニさん・ヒビさん</p></div>
+    <div class="card"><h3>× 調和性</h3><p style="margin:0">全員が立てる床を作りながら、その上で一人ずつの居場所を用意できる。前回のテーマとつながるところ。</p><p class="quote">今日の持ち主：はほっちさん（調和性1位）・つむぎさん・クニさん</p></div>
+    <div class="card"><h3>× 慎重さ</h3><p style="margin:0">急いで型に当てはめず、相手のペースで距離を詰める。1回目で決めつけないから、見え方が更新されていく。</p><p class="quote">今日の持ち主：なおとさん（慎重さ1位）</p></div>
+    <div class="card"><h3>× 戦略性</h3><p style="margin:0">違いを並べて、いちばん力が出る並べ方を作れる。誰にどの楽器を持たせるかで、同じ人数でも音が変わる。</p></div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>言われがちな言葉、裏返すと</h2>
+  <div class="card"><div class="flip">
+    <span class="l">えこひいきだね</span><span>→</span><span class="r">同じだけ届くように、変えている</span>
+    <span class="l">優柔不断だね</span><span>→</span><span class="r">「人による」が、いちばん正確</span>
+    <span class="l">手間かけすぎ</span><span>→</span><span class="r">その人に効くやり方を探している</span>
+    <span class="l">まとまりがない</span><span>→</span><span class="r">一人ずつ見ているから、平均が出せない</span>
+  </div></div>
+  <div class="card"><p style="margin:0">もやっとした時の問い：<b>「ほんとは、あの人にどんな形で届けたかった？」</b><br>ノートに1行なら「もやっ → ほんとは＿＿＿したかった。反応してたのは個別化かも」。</p></div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>特別編：おけもんの場合は？</h2>
+  <div class="card oke">
+    <span class="tag">おけもんの個別化は22位</span>
+    <p class="big" style="margin:10px 0 6px">今日のおけもんは、<span class="hl">教えてもらう側</span>です。</p>
+    <p style="margin:0">上位5は ①調和性 ②共感性 ③アレンジ ④親密性 ⑤最上志向。<b>公平性は8位</b>。<br>共感性2位で「この人いま、しんどそう」はすぐ分かる。でも「この人には、これだ」は22位。<b>気持ちは分かるのに、渡し方は自然には変わらない</b>側です。</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>👀 上位の人に聞いてみたいこと</h3><p style="margin:0">「この人にはこれ」って、どこを見て、いつ分かるの？ 初対面の何分くらいで見えてる？</p></div>
+    <div class="card"><h3>⚖️ 公平性8位から見ると</h3><p style="margin:0">つい「同じ物差しで配る」ほうに手が伸びる。個別化の人の「変えて渡す」は、外からはどう見えてるか話せます。</p></div>
+  </div>
+  <div class="card" style="font-size:15px"><p style="margin:0">💬 セッションで出た、個別化が下のほうの方の一言：<b>「自分ができるから、相手もできると思っていた」</b>。軽く見ていたんじゃなくて、違いに目が向く配線が入っていなかっただけ。34位のそばの資質は壊れている場所じゃなく、放っておくと出てこないだけです。</p></div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>今日の顔ぶれ（個別化の順位）</h2>
+  <p style="margin-top:0">かなさんの告知とチャットの書き込みから。当日の無茶振りの参考に🎤</p>
+  <div class="people">
+    <div class="p"><div class="rk">1位</div><div class="nm">つむぎさん</div><div class="nt">今回のテーマの言い出しっぺ。調和性・共感性も4位以内</div></div>
+    <div class="p"><div class="rk">4位</div><div class="nm">しみさん</div><div class="nt">前回から連続参加</div></div>
+    <div class="p"><div class="rk">5位</div><div class="nm">クニさん</div><div class="nt">親密性・調和性・共感性が上位3つ</div></div>
+    <div class="p"><div class="rk">5位</div><div class="nm">なおとさん</div><div class="nt">公平性3位と個別化5位が同居！</div></div>
+    <div class="p"><div class="rk">6位</div><div class="nm">mamiさん</div><div class="nt">前回から連続参加</div></div>
+    <div class="p"><div class="rk">9位</div><div class="nm">はほっちさん</div><div class="nt">調和性1位</div></div>
+    <div class="p"><div class="rk">10位</div><div class="nm">まめだいさん</div><div class="nt">前回から連続参加</div></div>
+    <div class="p"><div class="rk">17位</div><div class="nm">ヒビさん</div><div class="nt">共感性・調和性・親密性が上位</div></div>
+    <div class="p"><div class="rk">22位</div><div class="nm">おけもん</div><div class="nt">今日は教わる側</div></div>
+  </div>
+  <div class="q"><b>今日の山場になりそうなところ</b><br>・なおとさんに「公平性と個別化、自分の中でどっちが先に動きますか？」<br>・個別化1位のつむぎさんと、22位のおけもんで「見えてる世界」比べ</div>
+</section>
+
+<section id="s10" class="try">
+  <h2><span class="num">10</span>今日から、どれか1つ</h2>
+  <div class="grid g3">
+    <div class="card"><h3>名前を出してお礼を言う</h3><p style="margin:0;font-size:15px">「みなさん」を「◯◯さんが先に動いてくれて助かりました」に。心の中の見立てが、その場で本人に届く。</p></div>
+    <div class="card"><h3>「人による」の次を1つ言う</h3><p style="margin:0;font-size:15px">「あなたの場合はこっちが効きそう」まで続ける。優柔不断が提案に変わる。</p></div>
+    <div class="card"><h3>見立てを1件だけ更新する</h3><p style="margin:0;font-size:15px">半年前に「この人はこういう人」と決めたままの相手を1人。地下室は、見えた違いを固定するほうにある。</p></div>
+  </div>
+  <div class="card" style="background:#fff;border-color:var(--line)"><p class="big" style="margin:0;text-align:center">才能のテーマは、人に貼るラベルじゃない。<br>見立ては相手を決める札じゃなくて、<span class="hl">相手が使える材料</span>。</p></div>
+  <p style="text-align:center">もっと読みたい人へ 👉 <a href="https://okemonogatari-hash.github.io/okemon-strengths-home/trait-kobetsuka.html" target="_blank" rel="noopener">おけもん式ストレングス入門「個別化」</a>（あるある診断・作戦会議シートつき）</p>
+</section>
+
+<p class="src">出どころ：おけもん式ストレングス入門「個別化」／Gallup公式 Bring and Need Statements・Balcony and Basement・What Is a Weakness?／シシツトークのチャット（12/8・12/16・12/18 かなさん告知と参加者の書き込み）。順位は各自がチャットに書いたものと、かなさんの告知から。セッションの声は個人が特定できない形で載せています。<br>作成 2026-12-19 おけもん</p>
+</div>
+</body>
+</html>
