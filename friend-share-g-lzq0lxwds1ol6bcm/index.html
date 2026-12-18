@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>推し秘書づくりのしおり｜dots体験会＠梅田</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* 組み方：遠足のしおり。上に「今日もって帰る物」、時間割の線路に沿って4つの駅（STEP）を降りていく。主役は押してコピーできるお願い文の札 */
+:root{
+  color-scheme:light;
+  --bg:#F2F7F4; --paper:#FFFFFF; --ink:#15302A; --sub:#4C655E; --line:#CFDDD7;
+  --yuzu:#F4B81A; --yuzu-soft:#FFF3CC; --moss:#17523F; --moss-soft:#DDEFE7; --aka:#AD3622;
+  --r:18px;
+  --f:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:500;font-size:17px;line-height:1.85;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,li,.say{word-break:auto-phrase;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance}
+a{color:var(--moss);font-weight:700}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* 表紙 */
+.cover{background:var(--moss);color:#fff;padding-block:36px 44px;border-bottom:8px solid var(--yuzu)}
+.cover .tag{display:inline-block;background:var(--yuzu);color:var(--ink);font-weight:900;font-size:14px;padding:3px 14px;border-radius:99px}
+.cover h1{font-size:clamp(30px,7.4vw,52px);font-weight:900;margin-top:14px;letter-spacing:.01em}
+.cover h1 em{font-style:normal;color:var(--yuzu)}
+.cover p{text-wrap:balance;margin:12px 0 0;font-size:18px;color:#E6F3EE}
+.cover .when{margin-top:18px;font-weight:700;font-size:15px;color:#CFE6DD}
+
+/* 目次の帯 */
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:6px 13px;border-radius:99px;background:var(--moss-soft);color:var(--ink);white-space:nowrap}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--aka);outline-offset:2px}
+
+section{padding-block:38px 6px}
+.eyebrow{font-size:14px;font-weight:900;color:var(--moss);letter-spacing:.08em}
+h2{font-size:clamp(24px,5.6vw,34px);font-weight:900;margin:2px 0 14px}
+h3{font-size:20px;font-weight:900}
+.lead{margin:0 0 16px;color:var(--sub)}
+
+/* もって帰る物 */
+.omiyage{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.omiyage li{background:var(--yuzu-soft);border:2px solid var(--yuzu);border-radius:var(--r);padding:14px 16px}
+.omiyage b{display:block;font-size:19px;font-weight:900}
+.omiyage span{font-size:15px;color:var(--sub)}
+
+/* 時間割 */
+.rail{list-style:none;margin:0;padding:0;border-left:4px solid var(--line);margin-left:8px}
+.rail li{position:relative;padding:7px 0 7px 22px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rail li::before{content:"";position:absolute;left:-11px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:4px solid var(--moss)}
+.rail time{font-weight:900;font-variant-numeric:tabular-nums;min-width:108px}
+.rail .what{flex:1;min-width:200px}
+.rail small{color:var(--sub);font-size:14px;display:block}
+.rail li.now{background:var(--yuzu-soft);border-radius:0 14px 14px 0}
+.rail li.now::before{background:var(--yuzu);border-color:var(--aka)}
+.rail li.now time::after{content:"いまここ";margin-left:8px;font-size:12px;background:var(--aka);color:#fff;padding:1px 8px;border-radius:99px}
+
+/* STEP */
+.step{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:20px 18px 18px;margin-bottom:18px}
+.step .no{display:inline-block;background:var(--moss);color:#fff;font-weight:900;font-size:14px;padding:2px 14px;border-radius:99px;margin-bottom:8px}
+.step ol{margin:10px 0 0;padding-left:1.3em}
+.step li{margin-bottom:4px}
+.done{display:flex;gap:10px;align-items:center;margin-top:14px;padding:10px 14px;border-radius:14px;background:var(--moss-soft);font-weight:700;cursor:pointer}
+.done input{width:24px;height:24px;accent-color:var(--moss);flex:none}
+
+/* お願い文の札 */
+.fuda{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);margin-top:14px;overflow:hidden}
+.fuda .say{margin:0;padding:16px 16px 12px;font-size:17px;font-weight:700;white-space:pre-wrap;user-select:all;-webkit-user-select:all}
+.fuda .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--yuzu-soft);border-top:2px dashed var(--ink);padding:10px 14px}
+.fuda .hint{font-size:14px;color:var(--sub);flex:1;min-width:180px}
+button{font-family:inherit;font-weight:900;font-size:16px;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;background:var(--ink);color:#fff}
+button.ok{background:var(--moss)}
+.big{display:inline-block;text-decoration:none;background:var(--yuzu);color:var(--ink);font-weight:900;font-size:18px;padding:12px 26px;border-radius:99px;border:2px solid var(--ink);margin:6px 8px 6px 0}
+
+/* メニュー */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.menu article{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;min-width:0}
+.menu .top{display:flex;justify-content:space-between;align-items:center}
+.menu .emo{font-size:34px;line-height:1}
+.menu .kind{font-size:13px;font-weight:900;background:var(--moss-soft);color:var(--moss);padding:2px 12px;border-radius:99px}
+.menu h3{margin:6px 0 4px}
+.menu .scene{font-size:15px;color:var(--sub);margin:0}
+.menu .fuda{margin-top:12px;flex:1;display:flex;flex-direction:column}
+.menu .fuda .say{flex:1;font-size:16px}
+.menu .next{font-size:14px;margin:10px 0 0;color:var(--sub)}
+.menu .next b{color:var(--ink)}
+.hot{display:inline-block;font-size:13px;margin-right:6px;font-weight:900;background:var(--aka);color:#fff;padding:1px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+
+/* 推し秘書カード */
+.maker{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
+.form label{display:block;font-weight:700;font-size:15px;margin-top:10px}
+.form input,.form select{width:100%;font:inherit;font-weight:500;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.card{background:var(--moss);color:#fff;border-radius:22px;padding:22px 20px;border:6px solid var(--yuzu);min-width:0}
+.card .t{font-size:13px;font-weight:900;color:var(--yuzu);letter-spacing:.1em}
+.card .name{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.3;margin:4px 0 10px}
+.card dl{margin:0;display:grid;gap:8px}
+.card dt{font-size:13px;color:#CFE6DD;font-weight:700}
+.card dd{margin:0;font-weight:700;font-size:17px;border-bottom:1px dashed #6FA893;padding-bottom:6px}
+.card .foot{margin-top:12px;font-size:13px;color:#CFE6DD}
+
+/* 質問 */
+details{background:var(--paper);border:2px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:900;padding:13px 16px;list-style:none;display:flex;gap:10px}
+summary::before{content:"Q";color:var(--aka);font-weight:900}
+summary::-webkit-details-marker{display:none}
+details p{margin:0;padding:0 16px 14px 40px}
+.note{background:var(--yuzu-soft);border-left:6px solid var(--yuzu);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.links li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.links small{display:block;color:var(--sub);font-size:14px}
+footer{padding-block:34px 60px;color:var(--sub);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="cover"><div class="wrap">
+  <span class="tag">🔰 はじめてさん大歓迎</span>
+  <h1>あなただけの<em>推し秘書</em>を<br>つくろう🦫</h1>
+  <p>dotsの初期設定から、最初の「これお願い！」まで。上から順に進めると、2時間で自分の秘書ができあがります。</p>
+  <div class="when">12月18日（金）14:00〜16:00　大阪・梅田オフィス</div>
+</div></header>
+
+<nav class="nav" aria-label="目次"><div class="wrap">
+  <a href="#omiyage">もって帰る物</a><a href="#jikan">時間割</a><a href="#step1">①ひらく</a><a href="#step2">②名前をつける</a><a href="#step3">③これお願い！</a><a href="#menu">④お願いメニュー</a><a href="#card">推し秘書カード</a><a href="#faq">よくある質問</a><a href="#motto">もっと遊ぶ</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="omiyage">
+  <div class="eyebrow">きょうのおみやげ</div>
+  <h2>帰るときには、この3つが手元にあります</h2>
+  <ul class="omiyage">
+    <li><b>🦫 名前のついた秘書</b><span>あなたが名付けて、話し方も決めた、世界にひとりの相棒です。</span></li>
+    <li><b>💌 最初のお願いの返事</b><span>明日がひとつラクになる提案を、その場でもらいます。</span></li>
+    <li><b>🎫 推し秘書カード</b><span>名前と得意なことを1枚にして、チャットでみんなに紹介します。</span></li>
+  </ul>
+</section>
+
+<section id="jikan">
+  <div class="eyebrow">2時間の時間割</div>
+  <h2>ゆっくり進みます。遅れても大丈夫</h2>
+  <ol class="rail" id="rail">
+    <li data-s="14:00" data-e="14:10"><time>14:00〜14:10</time><div class="what">はじめまして<small>ひとり30秒で「今日やってみたいこと」を教えてください。</small></div></li>
+    <li data-s="14:10" data-e="14:20"><time>14:10〜14:20</time><div class="what">まず見てみよう<small>公式の2分半の動画を見てから、おけもんが相棒の春ちゃんにその場でお願いしてみます。</small></div></li>
+    <li data-s="14:20" data-e="14:40"><time>14:20〜14:40</time><div class="what">① dotsをひらく<small>自分のスマホかパソコンで、最初の設定を一緒に進めます。</small></div></li>
+    <li data-s="14:40" data-e="14:55"><time>14:40〜14:55</time><div class="what">② 名前と話し方を決める<small>ここがいちばん楽しいところです。</small></div></li>
+    <li data-s="14:55" data-e="15:10"><time>14:55〜15:10</time><div class="what">③ 最初の「これお願い！」<small>返事が来たら、となりの人と見せ合いっこしましょう。</small></div></li>
+    <li data-s="15:10" data-e="15:20"><time>15:10〜15:20</time><div class="what">ひとやすみ<small>お茶を飲みながら、返ってきた答えを自慢する時間です。</small></div></li>
+    <li data-s="15:20" data-e="15:40"><time>15:20〜15:40</time><div class="what">④ お願いメニューで遊ぶ<small>気になった札を選んで、どんどん試します。</small></div></li>
+    <li data-s="15:40" data-e="15:50"><time>15:40〜15:50</time><div class="what">推し秘書カードをつくる<small>できたカードをオフ会チャットに貼ります。</small></div></li>
+    <li data-s="15:50" data-e="16:00"><time>15:50〜16:00</time><div class="what">質問タイムと、明日のお願い<small>明日の朝いちばんに頼むことを、ひとつ決めて帰ります。</small></div></li>
+  </ol>
+</section>
+
+<section id="step1">
+  <div class="eyebrow">STEP 1｜14:20ごろ</div>
+  <h2>dotsをひらいて、相棒に会いに行こう</h2>
+  <div class="step">
+    <span class="no">やること</span>
+    <ol>
+      <li><b>スマホの人</b>は、ChatGPTのアプリをいちばん新しい版にして、下に並ぶ「dot」のタブを押します。スマホのブラウザー（SafariやChrome）からは開けないので、アプリを使ってください。</li>
+      <li><b>パソコンの人</b>は、下のボタンから chatgpt.com/dots をひらきます。</li>
+      <li>名前とキャラクターを選ぶ画面が出ます。直感で選んで大丈夫です。あとから変えられます。</li>
+      <li>メールや予定表とつなぐ画面は、今日は<b>あとで</b>を選びます。</li>
+      <li>迷ったら、その画面のまま手を挙げてください。</li>
+    </ol>
+    <p><a class="big" href="https://chatgpt.com/dots" target="_blank" rel="noopener">dotsをひらく</a><a class="big" href="https://help.openai.com/ja-jp/articles/20001530" target="_blank" rel="noopener">公式スタートガイド</a></p>
+    <div class="note" id="plan-note"><b>使えるプランについて</b><br>dotsは、ChatGPTのPlus・Pro・Business・Enterpriseで使えます（公式の機能ページより）。追加の料金はかかりません。Plusは順番に使えるようになっている途中なので、タブが見当たらない人は、となりの人の画面で一緒に体験しましょう。</div>
+    <label class="done"><input type="checkbox" id="d1">入力欄が見えたら、ここにチェック ✅</label>
+  </div>
+</section>
+
+<section id="step2">
+  <div class="eyebrow">STEP 2｜14:40ごろ</div>
+  <h2>名前と話し方を決めて、推しにする</h2>
+  <p class="lead">画面で名前とキャラクターを選んだら、話し方と呼び名を伝えます。【　】の中だけ、自分の言葉に変えて送ってください。</p>
+  <div class="step">
+    <span class="no">コピーして、【　】を変えて送る</span>
+    <div class="fuda"><p class="say">はじめまして！これからよろしくね。
+あなたのことは【はるちゃん】と呼びます。
+わたしのことは【おけちゃん】と呼んでください。
+話し方は【やさしくて、ちょっと関西弁】でお願いします。
+まず3行で自己紹介をして、そのあと、わたしに質問を1つだけしてください。</p>
+      <div class="bar"><span class="hint">話し方の例：元気な後輩／落ち着いた執事／ほめ上手なお姉さん</span><button type="button" data-copy>コピーする</button></div></div>
+    <h3 style="margin-top:22px">つづけて、お約束も伝えておこう</h3>
+    <p class="lead" style="margin:4px 0 0">最初に「ここまではやっていいよ」を伝えると、あとで安心して任せられます。</p>
+    <div class="fuda"><p class="say">これからのお約束です。
+調べること、まとめること、下書きを作ることは、どんどん進めてください。
+送信、予約、買い物は、必ず先にわたしに見せて、OKをもらってからにしてください。</p>
+      <div class="bar"><span class="hint">公式のガイドでも、最初に「やってよい事」と「確認が要る事」を伝えるようにすすめています。</span><button type="button" data-copy>コピーする</button></div></div>
+    <label class="done"><input type="checkbox" id="d2">名前を呼んでもらえたら、ここにチェック ✅</label>
+  </div>
+</section>
+
+<section id="step3">
+  <div class="eyebrow">STEP 3｜14:55ごろ</div>
+  <h2>最初の「これお願い！」を送ろう</h2>
+  <p class="lead">むずかしい頼み方は要りません。この一言をそのまま送ると、秘書のほうから聞いてくれます。</p>
+  <div class="step">
+    <span class="no">そのまま送ってOK</span>
+    <div class="fuda"><p class="say">明日ひとつだけラクにできることを提案して。
+予定が見えなければ、私に1つ聞いて。</p>
+      <div class="bar"><span class="hint">返事が来たら「もっと小さくして」と続けると、今夜できる一歩になります。</span><button type="button" data-copy>コピーする</button></div></div>
+    <div class="note"><b>返事を見たら、この2つだけ確かめます。</b><br>自分の話と合っているか。明日ほんとうにやれそうな大きさか。ちがっていたら「そこ違うよ」と言えば直してくれます。</div>
+    <label class="done"><input type="checkbox" id="d3">返事をとなりの人に見せたら、ここにチェック ✅</label>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="eyebrow">STEP 4｜15:20ごろ</div>
+  <h2>お願いメニュー。気になった札から、どうぞ</h2>
+  <p class="lead">【　】を自分の言葉に変えて送ります。返事が来たら「つぎの一言」で、もう一歩遊べます。<br>お願いには4つの種類があります。<b>今すぐ調べる・毎朝届く・見張ってもらう・前の日に届く</b>。右上の札が目印です。</p>
+  <div class="menu" id="menuList"></div>
+  <div class="note"><b>安心して遊ぶための3つの合言葉</b><br>「送らずに、まず見せて」／「注文はしないで、私がやるから」／ パスワードと銀行の話は、秘書に渡さない。</div>
+</section>
+
+<section id="card">
+  <div class="eyebrow">持ち帰り｜15:40ごろ</div>
+  <h2>推し秘書カードをつくって、みんなに紹介しよう</h2>
+  <p class="lead">左に書くと、右のカードがその場で変わります。できたらスクショして、オフ会チャットに貼ってください。</p>
+  <div class="maker">
+    <div class="form">
+      <label for="cName">秘書の名前</label><input id="cName" maxlength="14" placeholder="例：はるちゃん">
+      <label for="cTone">話し方</label><input id="cTone" maxlength="24" placeholder="例：やさしい関西弁">
+      <label for="cFirst">今日お願いしたこと</label><input id="cFirst" maxlength="34" placeholder="例：クリスマスプレゼントを選んでもらった">
+      <label for="cWow">返事でびっくりしたこと</label><input id="cWow" maxlength="34" placeholder="例：理由までちゃんと書いてくれた">
+      <label for="cNext">明日の朝、お願いすること</label><input id="cNext" maxlength="34" placeholder="例：今日の予定を3つに絞ってもらう">
+    </div>
+    <div>
+      <div class="card" aria-live="polite">
+        <div class="t">MY OSHI HISHO ｜ 2026.12.18 UMEDA</div>
+        <div class="name" id="oName">はるちゃん</div>
+        <dl>
+          <dt>話し方</dt><dd id="oTone">やさしい関西弁</dd>
+          <dt>今日お願いしたこと</dt><dd id="oFirst">クリスマスプレゼントを選んでもらった</dd>
+          <dt>びっくりしたこと</dt><dd id="oWow">理由までちゃんと書いてくれた</dd>
+          <dt>明日の朝、お願いすること</dt><dd id="oNext">今日の予定を3つに絞ってもらう</dd>
+        </dl>
+        <div class="foot">あなただけの推し秘書をつくろう🦫 dots体験会＠梅田</div>
+      </div>
+      <div class="fuda"><p class="say" id="postText"></p>
+        <div class="bar"><span class="hint">チャットに貼る紹介文です。カードのスクショと一緒にどうぞ。</span><button type="button" data-copy>コピーする</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="eyebrow">よくある質問</div>
+  <h2>気になることは、先に聞いてしまおう</h2>
+  <div id="faqList"></div>
+</section>
+
+<section id="motto">
+  <div class="eyebrow">おうちに帰ってから</div>
+  <h2>もっと遊びたくなった人へ</h2>
+  <ul class="links" id="linkList"></ul>
+  <div class="note"><b>明日の朝の宿題は、ひとつだけ。</b><br>起きたら秘書の名前を呼んで「おはよう。今日ひとつだけラクにできること、教えて」と送ってみてください。</div>
+</section>
+
+</main>
+<footer class="wrap">dots体験会＠梅田のしおり　2026年12月18日<br>お願い文は、自由にコピーして使ってください。</footer>
+
+<script>
+const MENU=[
+ {e:"🔔",k:"見張ってもらう",t:"値下がりを見張ってもらう",s:"会話していない間も調べ続けて、動きがあった時だけ知らせてくれます。dotsのいちばん得意なお願いです。",
+  p:"【ほしい物の名前】が今いくらで売っているか調べて、いちばん安いお店を教えて。\nそのあとも見張っておいて、【1,000円】以上安くなったら知らせてください。\n注文はしないでね。",n:"いま見張っている物を一覧で見せて"},
+ {e:"🗓",k:"前の日に届く",t:"おでかけの前の日に、持ち物を届けてもらう",s:"予定の前日に、天気と持ち物をまとめて知らせてくれます。",
+  p:"【12月25日】に【京都】へ出かけます。\n前の日の夜に、天気と、持って行くとよい物と、電車が止まっていないかを知らせてください。",n:"当日の朝にも、ひとこと送って"},
+ {e:"🎁",k:"今すぐ調べる",t:"プレゼントを選んできてもらう",hot:"いま大人気",s:"交流チャットで、1日のうちに10人以上が結果を見せ合った実験です。実際に売っている商品を探してきてくれます。",
+  p:"予算【3,000円】で、今年がんばった自分へのクリスマスプレゼントを、実際に売っている商品から3つ探してきて。\n選んだ理由と、売っているページも教えて。\n注文はしないでね。買うのは私がやるから。",n:"1番目を、もっと私らしくして"},
+ {e:"🍪",k:"今すぐ",t:"今日のおやつを決めてもらう",s:"迷う時間がなくなります。理由を聞くと、ちょっと笑えます。",
+  p:"いまの私にぴったりのおやつを、コンビニで買える物から1つ選んで。\n気分は【ちょっと疲れてる】です。選んだ理由も一言ちょうだい。",n:"飲み物も合わせて選んで"},
+ {e:"🛏",k:"今すぐ",t:"30秒の一歩にしてもらう",s:"腰が重い用事を、布団の中でできる大きさまで小さくしてくれます。",
+  p:"【年賀状の準備】、腰が重いねん。\n今夜、布団の中でスマホだけでできる30秒の一歩にして。",n:"それができたら、次の30秒は？"},
+ {e:"📔",k:"声で話す",t:"しゃべったことを日記にする",s:"マイクのボタンで話すだけ。書かなくても日記が残ります。",
+  p:"今から今日あったことを話すね。\n最後に3行の日記にまとめて、よかったことを1つ見つけてほめてください。",n:"明日の私へ、一言そえて"},
+ {e:"👋",k:"つくる",t:"30秒の自己紹介をつくる",s:"次のオフ会で、そのまま使えます。",
+  p:"オフ会で使う30秒の自己紹介を作りたいです。\n私に質問を3つしてください。その答えから作ってね。",n:"もう少しくだけた感じにして"},
+ {e:"🧵",k:"つくる",t:"作品やサービスの紹介文をつくる",s:"ハンドメイド、フリマ、ココナラ。売りたい物がある人におすすめです。",
+  p:"私の【手作りポーチ】の紹介文を作りたいです。\nまず特徴を3つ質問してください。\n答えをもとに、フリマに載せる200字くらいの文にしてね。",n:"題名を3つ考えて"},
+ {e:"🗺",k:"今すぐ調べる",t:"旅くじを引く",s:"次のお休みの行き先を、おみくじみたいに出してもらいます。",
+  p:"次の休みに【大阪】から日帰りで行ける場所を、おみくじみたいに3つ出して。\n大吉・中吉・小吉で、それぞれ楽しみ方も一言つけてね。",n:"大吉の1日のしおりを作って"},
+ {e:"🎍",k:"つくる",t:"絵馬に書く目標を決める",s:"来年の目標が、ひとことの言葉になります。",
+  p:"来年の目標を絵馬に書きたいです。\n私に質問を2つして、絵馬に書く一言を3つ考えてください。",n:"いちばん私らしいのはどれ？"},
+ {e:"🧹",k:"つくる",t:"お金の大掃除リストをもらう",s:"年末に見直したい固定費を、チェックリストにしてくれます。",
+  p:"年末に見直すとよい固定費を、チェックリストにしてください。\n私の契約のことは聞かずに、まずはよくある項目でお願いします。",n:"5分でできる物だけに絞って"},
+ {e:"☀️",k:"毎朝届く",t:"毎朝のひとことを頼んでみる",s:"毎日話しかけるきっかけができます。できるかどうかも、秘書に聞いてみましょう。",
+  p:"毎朝、がんばりすぎないための一言がほしいです。\nあなたから届けることはできる？\nできるなら、登録する前に見本を1つ見せてください。",n:"もう少し短くして"}
+];
+const FAQ=[
+ ["何をお願いしたらいいか、思いつきません。","だいじょうぶです。「明日ひとつだけラクにできることを提案して」と送ると、秘書のほうから質問してくれます。このページのお願いメニューも、そのまま使えます。"],
+ ["お金はかかりますか？","dotsは、ChatGPTのPlus・Pro・Business・Enterpriseに入っている人が使えます。dotsのための追加料金はありません。無料プランで使えるという案内は、公式のページには出ていません。金額は、ChatGPTの料金ページで今の表示を確かめてください。"],
+ ["スマホだけでもできますか？","できます。ChatGPTのアプリをいちばん新しい版にして「dot」のタブを押してください。スマホのブラウザーからは開けません。声で話しかけたり、通話したりもできます。"],
+ ["AIもパソコンも苦手です。ついていけますか？","今日やるのは、コピーして貼って送ることだけです。となりの人と画面を見せ合いながら、ゆっくり進めます。"],
+ ["ふつうのChatGPTと、何がちがうのですか？","ふつうのChatGPTは、聞いた時に答えてくれます。dotsは、会話していない間も自分のパソコンで作業を続けて、判断が必要な時だけ向こうから知らせてくれます。名前のついた相棒なので、前の話の続きから話せます。"],
+ ["勝手に買い物をしたり、メッセージを送ったりしませんか？","送信や買い物の前には、確認を求めるしくみになっています。「ここまではやってよい」「ここは必ず確認して」を自分で決めることもできます。お願い文にも「注文はしないで」を入れてあります。"],
+ ["パスワードや個人情報は、だいじょうぶですか？","パスワードを秘書に教える必要はありません。パスワードの変更は、必ず本人がやる決まりです。今日はメールや予定表をつながずに試します。心配な時は、架空の話で練習してみてください。"],
+ ["話した内容は、AIの学習に使われますか？","個人のプランでは、学習に使うかどうかを設定で選べます。気になる人は、会の中で一緒に設定の画面を見ましょう。"],
+ ["AIの答えは、いつも正しいですか？","まちがえることもあります。「終わりました」と言っているのに終わっていなかった、という例もあります。お店の情報や日付は、自分の目で一度確かめてください。ちがっていたら「そこ違うよ」と伝えると直してくれます。"],
+ ["途中で止めたい時は、どうしますか？","進み具合を見る画面から、一時停止ができます。「いったん止めて」と話しかけても大丈夫です。"],
+ ["返事が来ない、新しい作業が始まらない時はどうしたらいいですか？","Plusには1日に頼める作業の量に上限があり、届くと新しい作業は次の日まで待つことになります（おしゃべりは続けられます）。12月17日の夜からは、新しい作業が始まりにくいという声も出ています。少し待ってからもう一度送るか、短いお願いに変えてみてください。会場では、動いている人の画面を一緒に見ながら進めます。"],
+ ["メールや予定表とつないだほうがいいですか？","今日はつながなくて大丈夫です。慣れてきて「予定を見てほしいな」と思った時に、あとからつなげます。つなぎを外しても、すでに読んだ情報は残る点だけ、先に知っておいてください。"],
+ ["Museとは、どうちがいますか？","おけもんは、声でおしゃべりしながら相談する時はdots、毎朝のお知らせや日々の記録、Instagramの発信はMuse、と使い分けています。Museは無料でも始められます（使える量に上限があります）。まずはひとつ、好きになれたほうから始めるのがおすすめです。"],
+ ["三日坊主になりそうです。","毎朝届くお願いを、ひとつだけ頼んでおくのがおすすめです。自分から開かなくても、秘書のほうから声をかけてくれます。"]
+];
+const LINKS=[
+ ["https://www.youtube.com/watch?v=uXspbC2srEQ","▶ dotsの紹介動画（OpenAI公式・2分28秒）","会の最初に見た動画です。できることがひと目で分かります。"],
+ ["https://www.youtube.com/watch?v=HyOg_PdrvGg","▶ Getting started with dots（OpenAI公式・5分16秒）","設定から最初のお願いまでの公式の手順です。英語ですが、画面を見るだけで流れが分かります。"],
+ ["https://www.youtube.com/watch?v=8LTRpGtDst4","▶ dotsの使い方20個（AI速報メルおじ・7分35秒）","毎朝届く・見張る・前の日に1回・今すぐ調べる、の4種類で20個の使い方を紹介しています。"],
+ ["https://www.youtube.com/watch?v=g6UA_VEAEIc","▶ 気が利きすぎるAI秘書「dots」（本気AI・28分）","ふだんの暮らしでの使い方を、たっぷり見られます。"],
+ ["https://www.youtube.com/watch?v=azx8Up-cSWA","▶ dotsでAI秘書革命（中田敦彦のYouTube大学・41分）","家事をしながら聞くのにちょうどいい解説です。"],
+ ["https://help.openai.com/ja-jp/articles/20001530","dot スタートガイド（OpenAI公式ヘルプ）","設定で迷った時は、まずここです。"],
+ ["https://library.libecity.com/articles/01M4AK99SRZBRQBHYEEW6JXWGV","dots徹底正直レビュー（ノウハウ図書館）","おけもんが12日で73万文字しゃべって分かったことを書いています。"],
+ ["https://library.libecity.com/articles/01M4TQBTGK4MGNBDDGTJTFDJMY","【かわいいは正義】Museで、動く“推し秘書”を作ろう！（ノウハウ図書館）","推し秘書づくりの、Museでのやり方です。"],
+ ["https://www.youtube.com/watch?v=oVB-yTwV8X8","▶ Museの使い方 完全ガイド（次の一手・30分）","Museも試したい人へ。3分36秒からの「最初の10分」が分かりやすいです。"],
+ ["https://yotsubashi-muse-dots-1212.okemon.chatgpt.site/","Muse活用の虎の巻","12月12日の四ツ橋の会で配った見本帳です。絵を押すと作り方をコピーできます。"]
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("menuList").innerHTML=MENU.map(m=>`<article><div class="top"><span class="emo" aria-hidden="true">${m.e}</span><span>${m.hot?`<span class="hot">${esc(m.hot)}</span>`:""}<span class="kind">${esc(m.k||"")}</span></span></div><h3>${esc(m.t)}</h3><p class="scene">${esc(m.s)}</p><div class="fuda"><p class="say">${esc(m.p)}</p><div class="bar"><span class="hint"></span><button type="button" data-copy>コピーする</button></div></div><p class="next">つぎの一言：<b>「${esc(m.n)}」</b></p></article>`).join("");
+document.getElementById("faqList").innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+document.getElementById("linkList").innerHTML=LINKS.map(l=>`<li><a href="${l[0]}" target="_blank" rel="noopener">${esc(l[1])}</a><small>${esc(l[2])}</small></li>`).join("");
+
+// コピー
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const say=b.closest(".fuda").querySelector(".say"); const text=say.textContent;
+  const ok=()=>{b.textContent="コピーできた！";b.classList.add("ok");setTimeout(()=>{b.textContent="コピーする";b.classList.remove("ok")},1800)};
+  const fb=()=>{const r=document.createRange();r.selectNodeContents(say);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(_){b.textContent="長押しでコピーしてね"}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
+});
+
+// いまここ
+function tick(){
+  const d=new Date(), m=d.getHours()*60+d.getMinutes();
+  const today=d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===18;
+  document.querySelectorAll("#rail li").forEach(li=>{
+    const f=t=>{const[a,b]=t.split(":");return a*60+ +b};
+    li.classList.toggle("now",today&&m>=f(li.dataset.s)&&m<f(li.dataset.e));
+  });
+}
+tick(); setInterval(tick,30000);
+
+// カード
+const pairs=[["cName","oName","はるちゃん"],["cTone","oTone","やさしい関西弁"],["cFirst","oFirst","クリスマスプレゼントを選んでもらった"],["cWow","oWow","理由までちゃんと書いてくれた"],["cNext","oNext","今日の予定を3つに絞ってもらう"]];
+function draw(){
+  const v={};
+  pairs.forEach(([i,o,d])=>{const x=document.getElementById(i).value.trim()||d;v[o]=x;document.getElementById(o).textContent=x});
+  document.getElementById("postText").textContent=`わたしの推し秘書ができました🦫\n名前は「${v.oName}」。話し方は、${v.oTone}です。\n今日は「${v.oFirst}」をお願いしました。\nびっくりしたのは、${v.oWow}こと。\n明日の朝は「${v.oNext}」をお願いしてみます😊`;
+}
+pairs.forEach(([i])=>document.getElementById(i).addEventListener("input",draw)); draw();
+</script>
+</body>
+</html>
