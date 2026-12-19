@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>月のとびら帖｜いっしょにひらく、サロンの楽しみ方ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#FAF7F2;--lav:#F2EEF7;--ink:#2D2B4E;--sub:#615e86;--gold:#D6B26E;--pink:#E9B7BC;--pinkd:#b9707a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+#ways .pic{max-width:760px;margin:0 auto}
+a{color:var(--ink)}
+.band{padding-block:clamp(32px,6vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1040px;margin:0 auto}
+h2{font-family:"Shippori Mincho",serif;font-size:clamp(25px,3.6vw,34px);margin:0 0 6px;font-weight:800;line-height:1.25}
+h2::before{content:"✦";color:var(--gold);font-size:.55em;margin-right:.5em;vertical-align:.3em}
+.lead{color:var(--sub);margin:0 0 22px}
+.pic{border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(45,43,78,.10);background:var(--lav)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:#fff;border-bottom:1px solid #eee8f2;position:sticky;top:0;z-index:5}
+nav a{flex:none;text-decoration:none;font-size:14px;background:var(--lav);border-radius:99px;padding:8px 14px}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--lav),var(--paper));text-align:center;padding-top:clamp(20px,4vw,40px)}
+.hero .pic{max-width:960px;margin:0 auto}
+.hero h1{font-family:"Shippori Mincho",serif;font-size:clamp(32px,6vw,52px);line-height:1.1;margin:26px 0 6px}
+.hero p.s{font-family:"Shippori Mincho",serif;color:var(--sub);margin:0}
+.hero .intro{max-width:36em;margin:18px auto 0;text-align:left}
+/* about */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,44px);align-items:center}
+.catch{font-family:"Shippori Mincho",serif;font-size:clamp(20px,3vw,26px);font-weight:700;background:#fff;border-left:4px solid var(--gold);border-radius:0 16px 16px 0;padding:14px 18px;margin:0 0 16px}
+.about p{margin:.5em 0}
+/* ways */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.way{background:#fff;border-radius:20px;padding:18px 20px;border:1px solid #eee8f2}
+.way .ic{font-size:26px}
+.way b{font-family:"Shippori Mincho",serif;font-size:19px;display:block}
+.way p{margin:.3em 0;font-size:15px}
+.way small{color:var(--pinkd);font-size:13px}
+/* duo */
+.duo{background:var(--ink);color:#f4f0fb}
+.duo h2::before{color:var(--gold)}
+.duo .lead{color:#cdc8e6}
+.ideas{display:grid;gap:12px;counter-reset:i}
+.idea{background:rgba(255,255,255,.08);border:1px solid rgba(214,178,110,.4);border-radius:18px;padding:14px 18px 14px 60px;position:relative}
+.idea::before{counter-increment:i;content:counter(i);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;display:grid;place-items:center}
+.idea b{font-family:"Shippori Mincho",serif;font-size:18px;display:block}
+.idea p{margin:.2em 0 0;font-size:15px;color:#e6e1f4}
+/* week */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin-top:20px}
+.day{background:#fff;border-radius:16px;padding:14px;border:1px dashed var(--gold)}
+.day b{font-family:"Shippori Mincho",serif;color:var(--pinkd)}
+.day p{margin:.3em 0 0;font-size:14px}
+/* roadmap */
+.rm-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-radius:20px;padding:16px 20px;border:1px solid #eee8f2;margin-bottom:18px}
+.rm-moon{width:64px;height:64px;flex:none}
+.rm-bar{flex:1 1 200px;height:12px;background:var(--lav);border-radius:99px;overflow:hidden}
+.rm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .4s}
+.rm-num{font-family:"Shippori Mincho",serif;font-weight:800;font-size:20px}
+.rm-done{width:100%;margin:0;text-align:center;font-family:"Shippori Mincho",serif;font-weight:700;color:var(--pinkd);font-size:18px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.stage{background:#fff;border-radius:20px;padding:18px 18px 10px;border:1px solid #eee8f2}
+.stage h3{margin:0;font-family:"Shippori Mincho",serif;font-size:19px}
+.stage .when{font-size:13px;color:var(--pinkd);margin:2px 0 0}
+.stage .one{font-size:14px;color:var(--sub);margin:4px 0 10px}
+.stage .cnt{float:right;font-size:13px;color:var(--sub)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed #eee3e6;cursor:pointer}
+.task input{appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff}
+.task input:checked{background:var(--gold)}
+.task input:checked::after{content:"✦";color:#fff;font-size:13px}
+.task input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.task span{font-size:15px;line-height:1.5}
+.task small{display:block;color:var(--sub);font-size:12px}
+.task small a{color:var(--sub)}
+.task input:checked+span{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--pink)}
+.rm-reset{background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:12px;min-height:44px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:640px){.faq{grid-template-columns:1fr}.faq .pic{max-width:180px;margin:0 auto}}
+details{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:10px;border:1px solid #eee8f2}
+summary{font-weight:700;cursor:pointer;list-style:none;min-height:28px}
+summary::before{content:"Q. ";color:var(--gold);font-family:"Shippori Mincho",serif;font-weight:800}
+details p{margin:.5em 0 0;color:var(--sub)}
+/* keys */
+.keys{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.keys a{background:var(--ink);color:#fff;text-decoration:none;border-radius:14px;padding:12px 20px;min-height:44px}
+.keys a+a{background:#fff;color:var(--ink);border:1px solid var(--gold)}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:28px 16px 40px}
+</style>
+</head>
+<body>
+
+<nav>
+ <a href="#about">どんなサロン？</a><a href="#ways">楽しみ方5つ</a><a href="#duo">仲間と</a><a href="#road">ロードマップ</a><a href="#week">はじめの1週間</a><a href="#faq">よくあるはてな</a>
+</nav>
+
+<header class="band hero">
+ <div class="pic"><img src="img/hero2.jpg" alt="アーチ型の月の扉を、手帖を持った女の子たちが笑いながら開けている絵" width="1600" height="900"></div>
+ <h1>月のとびら帖</h1>
+ <p class="s">〜いっしょにひらく、サロンの楽しみ方ガイド〜</p>
+ <p class="intro">浅見帆帆子さんのオンラインサロン「Well-being 本当の自分を生きるサロン」の楽しみ方ガイドだよ。中でどんなふうに遊べるのか、最初にどこを開けばいいのかを、この1枚にまとめました。自分のペースで、ゆっくり扉をくぐってね。</p>
+</header>
+
+<section class="band" id="about">
+ <div class="in two about">
+  <div class="pic"><img src="img/about.jpg" alt="三日月の見える窓辺に、開いた手帖と羽ペンと紅茶が並ぶアトリエ" width="1600" height="1067" loading="lazy"></div>
+  <div>
+   <h2>そもそも、どんなサロン？</h2>
+   <p class="catch">宇宙のサインと引き寄せを、心地よいペースで遊べる実験室</p>
+   <p>引き寄せや宇宙からのサインの受け取り方、手放しなどを、毎日の暮らしで楽しく実験してみるための場所です。</p>
+   <p>「こうあるべき」で頑張らなくて大丈夫。読むだけの日も、ふとシェアしたくなった日も、あなたの心地よいペースを大切にしてくれます。</p>
+   <p>帆帆子さんはコメントにすべて目を通してくれて、朝のカードや日常の実験シェア、音声回答、食事会などで等身大の気づきを届けてくれます。この近い距離感が魅力です。</p>
+   <p>仲間同士で「できた！」「起こった！」をやさしく応援し合える、あたたかくて自由な空気が流れています。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ways" style="background:var(--lav)">
+ <div class="in">
+  <h2>このサロンの楽しみ方 5つ</h2>
+  <p class="lead">左のメニューには15の小部屋があるよ。まずはこの5つの遊び方から。</p>
+  <div class="pic"><img src="img/ways.jpg" alt="封筒・三日月のノート・金の鍵・ギフト箱・光の輪が点線でつながる宝の地図" width="1600" height="1067" loading="lazy"></div>
+  <div class="ways" id="wayList"></div>
+ </div>
+</section>
+
+<section class="band duo" id="duo">
+ <div class="in two">
+  <div>
+   <h2>仲間と楽しむアイデア 5つ</h2>
+   <p class="lead">投稿しなくてもOK。仲間とゆるく遊ぶ5つのヒント。</p>
+   <div class="ideas" id="ideaList"></div>
+  </div>
+  <div class="pic"><img src="img/duo.jpg" alt="夜明け前の窓辺で、女の子2人が手帖とスマホを見せ合いながらお茶している絵" width="1600" height="1067" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="band" id="road" style="background:var(--lav)">
+ <div class="in">
+  <h2>月が満ちるロードマップ</h2>
+  <p class="lead">できる所からゆるっと。チェックが増えるほど月が満ちるよ。<span style="font-size:13px">（チェックはこの端末のこのブラウザに残るよ）</span></p>
+  <div class="rm-top">
+   <svg class="rm-moon" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="mc"><circle cx="32" cy="32" r="26"/></clipPath></defs><circle cx="32" cy="32" r="26" fill="#2D2B4E"/><rect id="mfill" x="6" y="6" width="0" height="52" fill="#D6B26E" clip-path="url(#mc)"/><circle cx="32" cy="32" r="26" fill="none" stroke="#D6B26E" stroke-width="2"/></svg>
+   <span class="rm-num" id="rmNum">0 / 20</span>
+   <div class="rm-bar"><i id="rmBar"></i></div>
+   <p class="rm-done" id="rmDone" hidden>満月おめでとう🌕 これからも自分のペースで宇宙と遊ぼう！</p>
+  </div>
+  <div class="stages" id="stages"></div>
+  <button class="rm-reset" id="rmReset" type="button">チェックを全部はずす</button>
+ </div>
+</section>
+
+<section class="band" id="week">
+ <div class="in">
+  <h2>はじめての1週間</h2>
+  <p class="lead">新月から満月へ、1日ひとつずつ。</p>
+  <div class="pic"><img src="img/week.jpg" alt="満ちていく7つの月の上を、星と羽根つきの封筒が跳ねていく絵" width="1600" height="533" loading="lazy"></div>
+  <div class="week" id="weekList"></div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in faq">
+  <div class="pic"><img src="img/faq.jpg" alt="三日月に腰かけた小さな星のキャラと、鍵つきの封筒" width="1254" height="1254" loading="lazy"></div>
+  <div>
+   <h2>よくあるはてな</h2>
+   <div id="faqList"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="text-align:center">
+ <h2 style="display:inline-block">さあ、扉をあけよう</h2>
+ <p class="lead">サロンの中はログインした人だけが読めるよ。</p>
+ <div class="keys">
+  <a href="https://salon.dmm.com/1882/posts/619587">ようこそ記事</a>
+  <a href="https://salon.dmm.com/1882/posts">サロンのホーム</a>
+  <a href="https://salon.dmm.com/1882/topics/19580/posts">朝のカード</a>
+ </div>
+</section>
+
+<footer>サロンの記事の中身は書き写さず、遊び方だけをまとめた、みんなで楽しむメモです。</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ways=[
+ ["✉️","毎朝のサインを受け取る","月・水・金の朝に届くカードから、今日を軽やかにするヒントをもらえます。過去のカードも読み放題。","朝の星便り（インスピカード）","19580"],
+ ["🌑","新月に願いをノートへ","毎月1回の新月案内に合わせて、始まってから48時間以内に願いを10個書き出します。","新月の願い帖（新月のパワー）","23083"],
+ ["🔑","迷ったら宇宙に聞く","先着4名のコメントQ&A、抽選の音声回答、月2回の個別アファメーション。聞き方は3つから選べます。","質問＆回答コーナー","20512"],
+ ["🎁","ときめく企画に参加する","食事会や海外ツアーの報告、日常の動画、お土産や新刊の抽選、特別講座まで楽しみがもりだくさん。","イベント＆お楽しみ","38570"],
+ ["🌟","仲間と「できた」を祝う","テーマ別のクラブ活動やメンバー広場で、体験シェアや今週できたことをゆるく分かち合えます。","交流＆学び（メンバー広場）","56564"]];
+document.getElementById('wayList').innerHTML=ways.map(w=>`<a class="way" href="https://salon.dmm.com/1882/topics/${w[4]}/posts" style="text-decoration:none;color:inherit"><span class="ic">${w[0]}</span><b>${esc(w[1])}</b><p>${esc(w[2])}</p><small>${esc(w[3])} →</small></a>`).join('');
+const ideas=[
+ ["朝のカード、ひとこと交換","月・水・金の朝、同じカードを読んで「今日ピンと来たひとこと」だけメッセージで送り合おう。"],
+ ["新月の夜、同時ノート会","新月の案内が来たら時間を合わせ、お茶を飲みながらそれぞれのノートに願いを10個書いてみよう。"],
+ ["金曜の「できたよ」乾杯","メンバー広場の流れに合わせて、金曜の夜に仲間と「今週できたこと3つ」をほめ合おう。"],
+ ["推し記事のブックマーク交換","過去の記事から「これ効いた！」をブックマークして、週末に1本ずつおすすめし合うと宝探しみたい。"],
+ ["暮らしの実験、同時チャレンジ","気になるワークを1つ決めて、みんなで1週間試してみよう。小さなサインが起きたらすぐ報告会！"]];
+document.getElementById('ideaList').innerHTML=ideas.map(i=>`<div class="idea"><b>${esc(i[0])}</b><p>${esc(i[1])}</p></div>`).join('');
+const week=["ようこそ記事を読んで、ホーム上部の固定投稿をざっと眺める。","直近のカードを1枚開いて、今日のひとことを受け取る。","左メニューの15部屋をのぞいて、気になる小部屋を1つ見つける。","引き寄せや浄化の過去記事を読んで、響いた1本をブックマーク。","響いたワークを暮らしで1つ実験。気づきを楽しくシェアしよう。","動画や音声回答をラジオ感覚で流して、ゆるくエネルギーを整える。","メンバー広場をのぞくだけ。コメントは書きたい時だけでOK。"];
+document.getElementById('weekList').innerHTML=week.map((w,i)=>`<div class="day"><b>${i+1}日目</b><p>${esc(w)}</p></div>`).join('');
+const faq=[
+ ["コメントは義務？","義務ではありません。3年以上いて初コメントの人もいます。読むだけでも大丈夫、あなたの心地よいペースで楽しんでね。"],
+ ["過去の記事は読める？","過去の記事も動画もすべて見られます。残したい記事は自分で「ブックマーク」を付けておくと、いつでも見返せますよ。"],
+ ["お金はいつかかる？","月額4,400円で、入った日を基準に毎月更新されます（12/19に入ったら毎月19日ごろ）。DMMポイントで払う人は、前日までに4,400pt以上あるか確かめておくと安心。"],
+ ["有料の個別アファメーションって？","第2・第4火曜の19時から受け付ける個別の回答です。税込3,600円・カード決済のみ・先着20名で、月1回1質問・返金はできません。"]];
+document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+const T={"ホーム":"https://salon.dmm.com/1882/posts","インスピカード":19580,"浄化&手放し":44483,"新月のパワー":23083,"願いを叶える引き寄せの部屋":44481,"目に見えない宇宙からのサイン":44482,"帆帆子の Open Door":19582,"未来の解決法":38025,"メンバー広場":56564,"質問＆回答コーナー":20512,"クラブ活動":30041,"スペシャル講座&セミナー":29550};
+const link=r=>r.split('／').map(n=>{const k=n.replace(/（.*）/,'');const v=T[k];if(!v)return esc(n);const u=typeof v==='string'?v:`https://salon.dmm.com/1882/topics/${v}/posts`;return `<a href="${u}">${esc(n)}</a>`}).join('／');
+const stages=[
+ ["🌑 新月・とびらを開く","はじめの1週間","まずは中をのぞくだけ。心地よい部屋を見つけよう。",[["ようこそ記事を読み、ホーム固定を眺める","ホーム"],["朝のインスピカードを1枚読んでみる","インスピカード"],["左メニューの15部屋をざっと散歩する",""],["響いた過去記事にブックマークを付ける",""],["気になる記事を暮らしで小さく実験する",""]]],
+ ["🌒 三日月・リズムにのる","1か月目","朝カードと新月・月初め。星のリズムを暮らしへ。",[["月・水・金の朝カードを1週間味わう","インスピカード"],["毎月1日・11日に目標ジャーナリングを書く","浄化&手放し"],["新月から48時間以内に願いを10個書く","新月のパワー"],["節分までに「今年やりたいこと100」を書く","願いを叶える引き寄せの部屋"],["朝カードのひとことを仲間と交換してみる","インスピカード"]]],
+ ["🌓 半月・実験して遊ぶ","2〜3か月目","書く・試す・手放す。引き寄せの実験を楽しむ時期。",[["引き寄せの部屋で「決めれば叶う」を読む","願いを叶える引き寄せの部屋"],["A4の紙2枚で内観ワークを試してみる","浄化&手放し"],["日常の小さなサインをノートに3つ書く","目に見えない宇宙からのサイン"],["動画や音声回答をラジオ感覚で聴く","帆帆子の Open Door／未来の解決法"],["金曜に「今週できたこと」をメモや広場へ","メンバー広場（今週の自分メモ）"]]],
+ ["🌕 満月・ひかりを巡らす","それ以降","マイペースに満喫しつつ、気が向いたら輪にも参加。",[["メンバー広場の体験シェアをのぞいてみる","メンバー広場"],["気が向いたら好きな記事に初コメントする","メンバー広場"],["質問コーナーや有料アファメの説明を知る","質問＆回答コーナー"],["クラブ活動や講座アーカイブを1本楽しむ","クラブ活動／スペシャル講座&セミナー"],["ブックマーク集を見返して変化を味わう",""]]]];
+const KEY='tsukitobira-roadmap-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const total=stages.reduce((a,s)=>a+s[3].length,0);
+document.getElementById('stages').innerHTML=stages.map((st,i)=>`<div class="stage"><span class="cnt" id="c${i}"></span><h3>${esc(st[0])}</h3><p class="when">${esc(st[1])}</p><p class="one">${esc(st[2])}</p>${st[3].map((t,j)=>`<label class="task"><input type="checkbox" id="t${i}_${j}" data-k="${i}_${j}"><span>${esc(t[0])}${t[1]?`<small>${link(t[1])}</small>`:''}</span></label>`).join('')}</div>`).join('');
+const boxes=[...document.querySelectorAll('.task input')];
+boxes.forEach(b=>{b.checked=!!done[b.dataset.k]});
+const draw=()=>{const n=boxes.filter(b=>b.checked).length;document.getElementById('rmNum').textContent=`${n} / ${total}`;document.getElementById('rmBar').style.width=(n/total*100)+'%';document.getElementById('mfill').setAttribute('width',String(52*n/total));document.getElementById('rmDone').hidden=n!==total;stages.forEach((st,i)=>{const c=boxes.filter(b=>b.dataset.k.startsWith(i+'_')&&b.checked).length;document.getElementById('c'+i).textContent=`${c}/${st[3].length}`})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+boxes.forEach(b=>b.addEventListener('change',()=>{if(b.checked)done[b.dataset.k]=1;else delete done[b.dataset.k];save();draw()}));
+document.getElementById('rmReset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);done={};save();draw()});
+document.querySelectorAll('.task small a').forEach(a=>a.addEventListener('click',e=>e.stopPropagation()));
+draw();
+}
+</script>
+</body>
+</html>
