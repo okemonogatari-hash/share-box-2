@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>document.documentElement.classList.add("js-ready")</script>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="moderne">
+  <title>『人生は38歳までに差がつく！』読書会ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Moderne) */
+      --background: #f4ecdc;
+      --surface-container-low: #fbf6ea;
+      --surface-container: #e9dcc0;
+      --surface-container-high: #e0cfaa;
+
+      /* Ink */
+      --on-surface: #2b2a26;
+      --on-surface-variant: #55524a;
+
+      /* Rules */
+      --outline: #2b2a26;
+      --outline-variant: #d9cdb3;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #bcd9d2;
+      --on-primary-container: #17504d;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Derived flat ink washes */
+      --leaf-mustard: color-mix(in srgb, var(--tertiary) 45%, var(--background));
+      --leaf-mustard-soft: color-mix(in srgb, var(--tertiary) 24%, var(--background));
+      --leaf-sage-soft: color-mix(in srgb, var(--primary-container) 55%, var(--background));
+      --orange-tint: color-mix(in srgb, var(--secondary) 14%, var(--background));
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #d9572b;
+      --data-3: #a87710;
+      --data-4: #6b4a2e;
+      --data-context: #a39880;
+
+      /* Fonts (Japanese first + Moderne display/body pairing) */
+      --font-headline: 'Noto Serif JP', 'DM Serif Display', serif;
+      --font-body: 'Noto Sans JP', 'Lexend', sans-serif;
+      --font-label: 'Noto Sans JP', 'Lexend', sans-serif;
+      --font-numeral: 'DM Serif Display', 'Noto Serif JP', serif;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-lg: 2.25rem 0.5rem 2.25rem 0.5rem;
+      --leaf-mirror: 0.5rem 2.25rem 0.5rem 2.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --ink-border: 2px solid var(--outline);
+      --sand-rule: 1px solid var(--outline-variant);
+      --orb-r: 2.5rem;
+      --orb-r-small: 1.9rem;
+      --orb-clearance: 11rem;
+      --orbs:
+        radial-gradient(circle at calc(100% - 4.375rem) 4.75rem, color-mix(in srgb, var(--data-2) 90%, transparent) var(--orb-r-small), transparent calc(var(--orb-r-small) + 1px)),
+        radial-gradient(circle at calc(100% - 6.75rem) 3.75rem, color-mix(in srgb, var(--primary) 85%, transparent) var(--orb-r), transparent calc(var(--orb-r) + 1px)),
+        radial-gradient(circle at calc(100% - 9.25rem) 4.75rem, var(--tertiary) var(--orb-r), transparent calc(var(--orb-r) + 1px));
+
+      /* Shared semantic & focus tokens */
+      --positive: #1f6f6b;
+      --warning: #a87710;
+      --focus: #1f6f6b;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    p { margin: 0; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--background);
+      background: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .kicker-accent {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Title block with Moderne multiplied orbs */
+    .title-block {
+      background-color: var(--background);
+      background-image: var(--orbs);
+      background-blend-mode: multiply;
+      background-repeat: no-repeat;
+      border-bottom: var(--ink-border);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-lg);
+    }
+    .title-block-inner {
+      padding-inline-end: var(--orb-clearance);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.22;
+      max-width: 24ch;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--secondary);
+    }
+    .hero-sub {
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-weight: 500;
+      max-width: 58ch;
+      line-height: 1.55;
+    }
+
+    /* Navigation pills */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .jump-pill:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    /* Section scaffold */
+    .section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--sand-rule);
+    }
+    .section-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.28;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--secondary);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.98rem;
+    }
+
+    /* Pill buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background: var(--on-surface); border-color: var(--on-surface); }
+    .btn-sand {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sand:hover { background: var(--surface-container-high); }
+
+    /* Section 1: One-line summary */
+    .summary-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+    .lead-statement {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .lead-statement mark {
+      background: var(--leaf-mustard);
+      color: var(--on-surface);
+      padding: 0.1em 0.35em;
+      border-radius: 0.35rem;
+    }
+    .leaf {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--leaf-mustard);
+      color: var(--on-surface);
+    }
+    .leaf-sage {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .leaf-cream {
+      background: var(--surface-container-low);
+    }
+    .motto-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .motto-quote {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .motto-note {
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Book-club quick status bar */
+    .club-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-xs);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .chip-teal {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .chip-sand {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--sand-rule);
+    }
+
+    /* Section 2: 7 Lies Grid */
+    .lies-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .dropped-counter {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lie-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--leaf-mustard);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+    }
+    .lie-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+      background: var(--primary-container);
+    }
+    .lie-card.is-wide {
+      grid-column: span 2;
+      background: var(--surface-container-low);
+    }
+    .lie-card.is-dropped {
+      background: var(--surface-container-low);
+      opacity: 0.94;
+    }
+    .lie-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-numeral);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--on-surface);
+      color: var(--background);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.75rem;
+    }
+    .lie-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .lie-drop-btn:hover { background: var(--surface-container-high); }
+    .lie-drop-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lie-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.38;
+    }
+    .lie-card.is-dropped .lie-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--secondary);
+    }
+    .lie-chapter-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .lie-summary {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .lie-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .lie-toggle-btn:hover { background: var(--surface-container); }
+    .lie-toggle-btn svg {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .lie-toggle-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    .lie-detail {
+      border-top: var(--sand-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    html.js-ready .lie-detail[hidden] { display: none; }
+    .homework-box {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+    }
+    .homework-label {
+      font-weight: 700;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Section 3: Core Messages Tab Stage + Summary Table */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .pill-tab:hover { background: var(--surface-container-high); }
+    .pill-tab[aria-selected="true"] {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .tab-num {
+      font-family: var(--font-numeral);
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .core-stage {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .core-stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .core-stage-title {
+      font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem);
+      line-height: 1.3;
+    }
+    .core-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+    @container (max-width: 580px) {
+      .core-compare { grid-template-columns: 1fr; }
+    }
+    .compare-box {
+      padding: var(--space-md);
+      border-radius: var(--leaf-mirror);
+      border: var(--ink-border);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .compare-before {
+      background: var(--surface-container);
+    }
+    .compare-after {
+      background: var(--primary-container);
+    }
+    .compare-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .compare-after .compare-tag {
+      color: var(--on-primary-container);
+    }
+    .core-evidence {
+      background: var(--leaf-mustard-soft);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+      line-height: 1.68;
+    }
+    .core-stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--sand-rule);
+    }
+    .stage-nav-group {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    /* Moderne clean table for all 7 core shifts */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .moderne-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .moderne-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .moderne-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--sand-rule);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .moderne-table tr.is-active-row {
+      background: var(--leaf-mustard);
+    }
+    .table-jump-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      font-size: 0.94rem;
+      min-height: 36px;
+    }
+    .table-jump-btn:hover { color: var(--secondary); }
+
+    /* Section 4: 5 Discussion Questions */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-short) var(--ease-out);
+    }
+    .q-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .q-card.is-spotlight {
+      background: var(--leaf-mustard);
+      transform: translateY(-2px);
+    }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-numeral);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.9rem;
+    }
+    html.js-ready .q-spotlight-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.75rem;
+      display: none;
+    }
+    .q-card.is-spotlight .q-spotlight-tag {
+      display: inline-block;
+    }
+    .q-title {
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      line-height: 1.4;
+    }
+    .q-context {
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Q4: 3-friend Stance Voter */
+    .vote-panel {
+      background: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--leaf-mirror);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .vote-topic {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .vote-topic + .vote-topic {
+      padding-top: var(--space-md);
+      border-top: var(--sand-rule);
+    }
+    .vote-topic-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .friends-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .friend-box {
+      background: var(--surface-container-low);
+      border: var(--sand-rule);
+      border-radius: 1rem;
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .friend-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stance-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .stance-btn {
+      flex: 1;
+      min-height: 38px;
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .stance-btn[aria-pressed="true"][data-stance="yes"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .stance-btn[aria-pressed="true"][data-stance="maybe"] {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .stance-btn[aria-pressed="true"][data-stance="no"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Q5: 3-line manual scratchpad */
+    .manual-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .manual-hints {
+      background: var(--primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    html.js-ready .manual-hints[hidden] { display: none; }
+    .manual-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+
+    /* Section 5: Small Steps */
+    .steps-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .step-status-banner {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-status-banner.is-warn {
+      background: var(--leaf-mustard);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .step-card:nth-child(even) {
+      border-radius: var(--leaf-mirror);
+    }
+    .step-card:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .step-card[aria-pressed="true"] {
+      background: var(--primary-container);
+    }
+    html.js-ready .step-card[hidden] { display: none; }
+    .step-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .step-num-tag {
+      font-family: var(--font-numeral);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .step-check-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      background: var(--background);
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .step-card[aria-pressed="true"] .step-check-mark {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .step-desc {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--ink-border);
+      padding: var(--space-lg) 0 var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-source {
+      max-width: 65ch;
+      line-height: 1.6;
+    }
+
+    /* Scroll reveal */
+    html.js-ready .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .summary-layout { grid-template-columns: 1fr; }
+      .lie-card.is-wide { grid-column: span 1; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-block {
+        padding: var(--space-lg) var(--space-md);
+        background-position: top -1.5rem right -2rem;
+      }
+      .title-block-inner {
+        padding-inline-end: 0;
+        padding-top: 3.75rem;
+      }
+      .core-stage { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-block">
+    <div class="page-grid" style="padding-block: 0; gap: var(--space-md);">
+      <div class="title-block-inner">
+        <div>
+          <span class="kicker kicker-accent">3人読書会・画面共有ガイド</span>
+        </div>
+        <h1 class="hero-title">『人生は38歳までに差がつく！』<br>正解探しをやめて、<em>選択を最善</em>にする</h1>
+        <p class="hero-sub">長倉顕太 著（イースト・プレス、2026年刊）／ 30代で背負いすぎた「7つの嘘」を降ろして、軽やかに動き出すための要約と5つの問い</p>
+        <nav class="jump-nav" aria-label="ページ内セクション移動">
+          <a class="jump-pill" href="#sec-summary">① 一言まとめ</a>
+          <a class="jump-pill" href="#sec-lies">② 7つの嘘</a>
+          <a class="jump-pill" href="#sec-core">③ 核心メッセージ</a>
+          <a class="jump-pill" href="#sec-questions">④ 話す問い5つ</a>
+          <a class="jump-pill" href="#sec-steps">⑤ 明日からの一歩</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- ① 一言まとめ -->
+    <section id="sec-summary" class="section reveal" aria-labelledby="h-summary">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">① 一言まとめ</span>
+          <h2 id="h-summary" class="section-title">30代が重いのは、能力不足ではなく<em>「7つの嘘」</em>のせい</h2>
+        </div>
+      </div>
+
+      <div class="summary-layout">
+        <div class="prose-col">
+          <p class="lead-statement">
+            30代になって「以前より生きるのが重い」「人生が無理ゲーに感じる」のは、責任が増えたからでも自分の意志が弱いからでもない。<mark>子どもの頃から刷り込まれてきた7つの嘘を、真面目に背負い続けているだけ</mark>だ。
+          </p>
+          <p>
+            親・学校・会社・SNSが教えてきた「安定こそ正解」「失敗は致命傷」「段取り八分」「目標を持て」といった思い込みを1つずつ降ろしていくと、人生の隙間から思いがけない偶然と出会いが入り込み、自分のペースで軽やかに動き出せるようになる。
+          </p>
+          <div class="club-meta-row">
+            <span class="chip">全7章 ＋ アクションプラン30</span>
+            <span class="chip chip-teal">合言葉：選択を最善に</span>
+            <span class="chip chip-sand">音楽モチーフ：ニーナ・シモン『Ain't Got No, Got Life』</span>
+          </div>
+        </div>
+
+        <aside class="leaf leaf-sage" aria-label="本書の合言葉">
+          <p class="motto-label">本書のモットー</p>
+          <p class="motto-quote">「最善の選択ではなく、<br>選択を最善に」</p>
+          <p class="motto-note">
+            『Ain't Got No, Got Life』の主人公のように、「持っていないもの」を数えるのをやめて「今持っている人生」に目を向けたとき、完璧な選択探しから降りられる。選んだ一手を、自分の手で後から最善に育てていけばいい。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ② 著者が言う「7つの嘘」 -->
+    <section id="sec-lies" class="section reveal" aria-labelledby="h-lies">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">② 著者が言う「7つの嘘」</span>
+          <h2 id="h-lies" class="section-title">真面目な人ほど潰れていく<em>7つの刷り込み</em></h2>
+          <p class="section-lead">各章の要点（1〜2行）を並べました。カードを開くと根拠エピソードや宿題が見られます。「これ思い込んでたかも」という嘘は、右上のボタンで降ろしてみてください。</p>
+        </div>
+      </div>
+
+      <div class="lies-toolbar">
+        <div class="dropped-counter" aria-live="polite">
+          <span>いま降ろした嘘：</span>
+          <strong id="dropped-count">0</strong>
+          <span>/ 7 個</span>
+        </div>
+        <div class="stage-nav-group">
+          <button type="button" class="btn btn-sand" onclick="toggleAllLies(true)">すべてひらく</button>
+          <button type="button" class="btn btn-sand" onclick="toggleAllLies(false)">すべてとじる</button>
+        </div>
+      </div>
+
+      <div id="lies-grid" class="lies-grid"></div>
+    </section>
+
+    <!-- ③ 核心メッセージ -->
+    <section id="sec-core" class="section reveal" aria-labelledby="h-core">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">③ 核心メッセージ</span>
+          <h2 id="h-core" class="section-title">人生の難易度を一段下げる<em>7つの切り替え</em></h2>
+          <p class="section-lead">タブを押して1つずつ眺めながら話す用です。下の表では7つの切り替えを一覧で確認できます。</p>
+        </div>
+      </div>
+
+      <div class="pill-tabs" role="tablist" aria-label="核心メッセージの切り替え" id="core-tabs"></div>
+
+      <article class="core-stage" role="tabpanel" id="core-stage" aria-live="polite">
+        <div class="core-stage-header">
+          <span class="chip" id="core-badge">01 / 07</span>
+          <span class="chip chip-sand" id="core-chapter-tag">第2章・全編の合言葉</span>
+        </div>
+        <h3 class="core-stage-title" id="core-title">最善の選択ではなく、選択を最善に</h3>
+        <div class="core-compare">
+          <div class="compare-box compare-before">
+            <span class="compare-tag">手放す思い込み（Before）</span>
+            <p id="core-before"></p>
+          </div>
+          <div class="compare-box compare-after">
+            <span class="compare-tag">これからの構え（After）</span>
+            <p id="core-after"></p>
+          </div>
+        </div>
+        <div class="core-evidence" id="core-evidence"></div>
+        <div class="core-stage-footer">
+          <span class="section-lead" id="core-talk-cue" style="font-size: 0.9rem;"></span>
+          <div class="stage-nav-group">
+            <button type="button" class="btn btn-sand" onclick="stepCoreTab(-1)">前のメッセージ</button>
+            <button type="button" class="btn btn-primary" onclick="stepCoreTab(1)">次のメッセージ</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="table-wrap">
+        <table class="moderne-table" aria-label="7つの核心メッセージ一覧">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>核心メッセージ</th>
+              <th>手放す思い込み</th>
+              <th>新しい構え</th>
+            </tr>
+          </thead>
+          <tbody id="core-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ④ 読書会で話す問い5つ -->
+    <section id="sec-questions" class="section reveal" aria-labelledby="h-questions">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker kicker-accent">④ 読書会で話す問い5つ</span>
+          <h2 id="h-questions" class="section-title">3人で画面を見ながら話す<em>トークテーマ</em></h2>
+          <p class="section-lead">順番に話しても、シャッフルボタンで1問だけ選んで話してもOK。問い4は3人分のスタンプ投票、問い5は3行メモが使えます。</p>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="pickRandomQuestion()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>今日の1問をシャッフル</span>
+        </button>
+      </div>
+
+      <div class="questions-list">
+        <!-- Q1 -->
+        <article class="q-card" id="q-card-1">
+          <div class="q-head">
+            <span class="q-num">問い 01</span>
+            <span class="q-spotlight-tag">いま話すテーマに選択中</span>
+          </div>
+          <h3 class="q-title">あなたの「やらないことリスト」1位は？</h3>
+          <p class="q-context">
+            第3章・第7章より。著者の例は「電話に出ない」「満員電車に乗らない」「スーツを着る生活はしない」「若造りはしない」。100点を狙うのをやめて「ここはゼロでいい」と決めると、エネルギーが一気に戻ってきます。いま一番手放したいことは何ですか？
+          </p>
+        </article>
+
+        <!-- Q2 -->
+        <article class="q-card" id="q-card-2">
+          <div class="q-head">
+            <span class="q-num">問い 02</span>
+            <span class="q-spotlight-tag">いま話すテーマに選択中</span>
+          </div>
+          <h3 class="q-title">今期、100点を取りにいく「1つ」は何？（残り9つは10点で流すとして）</h3>
+          <p class="q-context">
+            第1章・第4章より。仕事・家族・健康・貯蓄・人脈を「同時並列」で全部100点にしようとすると壊れます。「覚悟は全方向、質は集中」。この数ヶ月で100点を狙う1つと、あえて10点で流すものをセットで話してみましょう。
+          </p>
+        </article>
+
+        <!-- Q3 -->
+        <article class="q-card" id="q-card-3">
+          <div class="q-head">
+            <span class="q-num">問い 03</span>
+            <span class="q-spotlight-tag">いま話すテーマに選択中</span>
+          </div>
+          <h3 class="q-title">「望まなかった選択」が、あとから最善になった経験はある？</h3>
+          <p class="q-context">
+            第2章より。長倉さんは42歳で予期せず会社を離れ、望んでいなかった独立とハワイ移住をきっかけに教育事業へたどり着きました。配属・転職・人間関係など、「当時はイヤだったけれど、結果として良い方につながった」出来事を持ち寄ってみましょう。
+          </p>
+        </article>
+
+        <!-- Q4 -->
+        <article class="q-card" id="q-card-4">
+          <div class="q-head">
+            <span class="q-num">問い 04</span>
+            <span class="q-spotlight-tag">いま話すテーマに選択中</span>
+          </div>
+          <h3 class="q-title">「自己評価は低くていい」「人間関係は浅く長く」に賛成？反対？</h3>
+          <p class="q-context">
+            第3章・第5章より。自己評価が低いと「周りに感謝できる・失敗しても凹まない」、人間関係は「狭く深いと維持コストが高く切れた時の後遺症も大きい」という著者の持論。3人それぞれスタンスを選んで理由を話してみてください。
+          </p>
+          <div class="vote-panel">
+            <div class="vote-topic">
+              <div class="vote-topic-title">テーマA：自己評価は低いままでいい（自分は失敗作の前提でいく）</div>
+              <div class="friends-row" id="vote-topic-a"></div>
+            </div>
+            <div class="vote-topic">
+              <div class="vote-topic-title">テーマB：人間関係は「広く・浅く・長く」がいい</div>
+              <div class="friends-row" id="vote-topic-b"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Q5 -->
+        <article class="q-card" id="q-card-5">
+          <div class="q-head">
+            <span class="q-num">問い 05</span>
+            <span class="q-spotlight-tag">いま話すテーマに選択中</span>
+          </div>
+          <h3 class="q-title">自分の「取扱説明書」を3行で言うと？</h3>
+          <p class="q-context">
+            第5章より。ピーター・ドラッカー「自己マネジメント」＆クリステンセン「自分の人生を何で測るか」。最初は10点でOK。話しながら出た3人の特徴を、下のメモ欄にざっくり書いてみるのもおすすめです。
+          </p>
+          <div class="manual-grid">
+            <div>
+              <button type="button" class="btn btn-sand" id="btn-toggle-hints" aria-expanded="false" onclick="toggleManualHints()">
+                本の中の問いかけヒントをひらく
+              </button>
+            </div>
+            <div class="manual-hints" id="manual-hints" hidden>
+              <strong>取扱説明書のヒント（第5章より）：</strong><br>
+              ・1行目（条件）：何時ごろ／どんな場所だと自然に動ける？<br>
+              ・2行目（地雷）：どんな人といると帰宅後にぐったりする？ 何を頼まれると後悔する？<br>
+              ・3行目（核）：お金にならなくてもやりたいこと・機嫌が良くなる時間は？
+            </div>
+            <div class="manual-fields">
+              <div class="field-group">
+                <label class="field-label" for="manual-line-1">1行目：ご機嫌・集中できる条件</label>
+                <input class="pill-input" id="manual-line-1" type="text" placeholder="例：午前中に1人で考える時間が必要" oninput="handleManualInput(0, this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="manual-line-2">2行目：消耗するパターン・地雷</label>
+                <input class="pill-input" id="manual-line-2" type="text" placeholder="例：予定を詰め込みすぎると週末に動けない" oninput="handleManualInput(1, this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="manual-line-3">3行目：大事にしたい時間・軸</label>
+                <input class="pill-input" id="manual-line-3" type="text" placeholder="例：年下の人と話す時間・月1の書店散歩" oninput="handleManualInput(2, this.value)">
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ⑤ 明日からの小さな一歩 -->
+    <section id="sec-steps" class="section reveal" aria-labelledby="h-steps">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">⑤ 明日からの小さな一歩</span>
+          <h2 id="h-steps" class="section-title">今週は<em>たった1つ</em>だけ選べば十分</h2>
+          <p class="section-lead">第7章「30のアクションプラン」から、5分で始められる小さな動作を厳選しました。全部やろうとすると「全部100点バグ」が発動します。まずは1つクリックして選んでみてください。</p>
+        </div>
+      </div>
+
+      <div class="steps-toolbar">
+        <div class="pill-tabs" role="tablist" aria-label="一歩のカテゴリ絞り込み" id="step-filter-tabs">
+          <button type="button" class="pill-tab" role="tab" aria-selected="true" data-cat="all" onclick="filterSteps('all')">すべて (12)</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="mind" onclick="filterSteps('mind')">思考を軽くする</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="cut" onclick="filterSteps('cut')">手放す・減らす</button>
+          <button type="button" class="pill-tab" role="tab" aria-selected="false" data-cat="chance" onclick="filterSteps('chance')">偶然・出会い</button>
+        </div>
+      </div>
+
+      <div class="step-status-banner" id="step-status-banner" aria-live="polite">
+        <div>
+          <strong>今週選んだ一歩：<span id="selected-step-count">0</span> 個</strong>
+          <span id="selected-step-msg"> — 「今週はこれだけやる」を1つだけ選んでみましょう。</span>
+        </div>
+      </div>
+
+      <div class="steps-grid" id="steps-grid"></div>
+    </section>
+  </main>
+
+  <div class="page-grid" style="padding-top: 0;">
+    <footer class="doc-footer">
+      <p class="footer-source">
+        出典：長倉顕太『人生は38歳までに差がつく！ 正解を探すことをやめた人から、人生はうまくいく』（イースト・プレス、2026年7月刊）。本書内で引用されている主な研究・書籍：シーナ・アイエンガー『選択の科学』／バリー・シュワルツ／ダニエル・カーネマン／ダニエル・ギルバート／マイケル・サンデル『実力も運のうち』／エピクテトス／エレン・ランガー／P・F・ドラッカー／クレイトン・クリステンセン『イノベーション・オブ・ライフ』／タル・ベン＝シャハー／ジョン・クランボルツ／サラス・サラスバシー。
+      </p>
+      <button type="button" class="btn btn-sand" id="btn-reset-all" onclick="handleResetClick(this)">読書会メモをリセット</button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LIES_DATA = [
+      {
+        id: 1,
+        chapter: `第1章`,
+        chapterTitle: `なぜ30代で「人生無理ゲー感」が強まるのか`,
+        lie: `「安定した人生こそ、良い人生だ」`,
+        summary: `かつての「就職・結婚・持ち家」という安定の型はすでに消滅している。選択肢過多と24時間続くSNS比較から距離を置き、責任は「順次処理（1勝して残りは10点で流す）」に切り替える。`,
+        evidence: `生涯未婚率は1980年から2020年にかけて急増し、30代の持ち家率も大きく低下している。シーナ・アイエンガーのジャム実験では選択肢が多い（24種）ほど買わなくなり、ルソー『エミール』は欲望と能力のギャップが不幸を生むと説く。さらにペンシルベニア大学メリッサ・ハントらの研究では、SNSを1日30分以内に制限したグループは抑うつ感と孤独感が下がった。失敗の「コンティニューコスト」も半分は想像上の誇張（ギルバートの感情予測）。`,
+        homework: `しんどくなるSNSアカウントを1つだけミュートする、またはやらなくていい予定を1つだけ断る。`
+      },
+      {
+        id: 2,
+        chapter: `第2章`,
+        chapterTitle: `正解探しが人生を止めてしまう理由`,
+        lie: `「人生にも、テストのように正解がある」`,
+        summary: `テストと違い、人生には出題者がいない。正解探しや大人の完璧主義・情報収集は「決断の重さ」から逃げる防衛装置であり、選んだ後の数年間の行動で自分の手をかけて最善にしていく。`,
+        evidence: `バリー・シュワルツは全選択肢を吟味する「マキシマイザー」より、ある程度で決める「サティスファイサー」の方が選択後の満足度が高いと示した。カーネマンらの「損失回避バイアス」により、失う痛みは得る喜びの約2倍重く感じるため、人は「間違えない無難な選択」に偏る。だがジェフ・ベゾスは100%の情報を待たずに十分な段階で決断し、ザッカーバーグは「Done is better than perfect（完璧より完了）」を掲げた。`,
+        homework: `「もう少し調べてから」と先送りしている小さな案件（本を買う、誘いに返事するなど）を、調べずに1つ決める。`
+      },
+      {
+        id: 3,
+        chapter: `第3章`,
+        chapterTitle: `30代で信じると人生が重くなる思い込み`,
+        lie: `「失敗は、悪いことだ」`,
+        summary: `脳科学的に脳が最も更新されるのは失敗して「予測との誤差」を検知した瞬間。ほとんどの失敗は致命傷ではなく「かすり傷」であり、自分を「失敗作」と認めてプロデューサー視点で眺めると楽になる。`,
+        evidence: `長倉さん自身、大学受験全校不合格・フリーター・編集者入社後2年不発を経て、3年目に初の10万部を突破。『ハリー・ポッター』も12社に断られた後、次の出版社社長が8歳の娘に読ませたことで世に出た。また「自由には責任がともなう」のように辞書にない通説を疑い、正解テンプレートの代わりに「毎日機嫌良く生きる」を人生のベースに置くことを提案している。`,
+        homework: `頭の中の思い込みを「私は〇〇と思い込んでいる。だが、それは本当だろうか」と紙に2行だけ書き出す。`
+      },
+      {
+        id: 4,
+        chapter: `第4章`,
+        chapterTitle: `人生をハードモードにしている「設定」を外す`,
+        lie: `「努力すれば、必ず報われる」`,
+        summary: `努力するかどうかは自分次第だが、報われるかどうかは「運」の領域。他人と自分への一方的な期待を外し、覚悟は広く「全部自分の責任」と引き受けつつ、質は絞った領域に集中させる。`,
+        evidence: `ハーバード大のマイケル・サンデル教授は『実力も運のうち』で、成功の多くが家庭環境や時代などの「運」に乗っていると指摘。古代ローマのエピクテトスも「コントロールできるもの（行動・態度）とできないもの（結果・他人の評価）を分けよ」と説いた。他人基準は「参考」にとどめ、「目指す」を「向かう」に変え、出た結果を受け入れて次に進むのが最強の構え。`,
+        homework: `誰かへの「こうしてくれるはず」という期待や、背負いすぎていたゴールを今週1つだけ取り下げる。`
+      },
+      {
+        id: 5,
+        chapter: `第5章`,
+        chapterTitle: `人生の難易度を下げる判断基準`,
+        lie: `「段取り八分。計画してから動け」`,
+        summary: `完璧な段取りを待つ人は時間に追い越される。「10点」見えた段階で動き出して試行回数を増やし、「10年後も続くか」「広く・浅く・長く」「自分の取扱説明書」の3つのものさしで数秒で判断する。`,
+        evidence: `エレン・ランガーの1976年老人ホーム実験では、家具配置などの小さな決定権を持つだけで健康度・幸福度が上がり、死亡率が半分になった。判断軸の2つ目はバフェットと同じ「10年続くか」、人間関係は維持コストの低い「広く・浅く・長く」。3つ目はドラッカー『Managing Oneself』やクリステンセン『イノベーション・オブ・ライフ』に通じる「自分の取扱説明書」。著者の最優先項目は「次世代のための活動」。`,
+        homework: `エネルギーが湧く時間帯・集中できる環境・得意な仕事のタイプなど、自分の取扱説明書の最初の3項目を書く。`
+      },
+      {
+        id: 6,
+        chapter: `第6章`,
+        chapterTitle: `40代で不幸になる生き方`,
+        lie: `「人生には、目標が必要だ」`,
+        summary: `目標を達成しても脳はすぐ慣れて幸福は続かない（快楽順応）。計画で隙間を埋めるのではなく、「意味がわからないこと」に手を出し、社会貢献・年下との関わり・本を書くことで偶然と良い出会いを呼び込む。`,
+        evidence: `ハーバード大タル・ベン＝シャハーの「アライバル・ファラシー（到達の錯覚）」や快楽順応が示すように、目標達成と幸福は別物。スタンフォード大クランボルツの「計画的偶発性理論」ではキャリアの約80%が偶然で決まり、サラスバシーの「エフェクチュエーション」は手元の資源から動く起業家思考を示す。お金が発生しない社会貢献活動は「つながり・自己有能感・自発性」を同時に満たす。本書のラスト・キーフレーズは「会いに来てほしい」。`,
+        homework: `月500円の寄付、1時間のボランティア、後輩への無償相談など、社会貢献につながる行動を今週1つ起こす。`
+      },
+      {
+        id: 7,
+        chapter: `第7章`,
+        chapterTitle: `30代でやるべきアクションプラン30`,
+        lie: `「変わるには、大きな決断が必要だ」（＋「読めば変わる」の罠）`,
+        summary: `人生を本当に変えるのは、起業や移住のような派手な大決断ではなく「毎日の小さな動作を1つだけ変えること」。本を読んで納得して終わりにせず、30の小さなアクションから「今週やる1つ」だけ選ぶ。`,
+        evidence: `著者が20年以上見てきた「本当に人生を変えた人」は、SNSを1つミュートした、目的なく書店に寄った、誘いに1回乗ったという小さな動作を続けた人たち。第7章では5分で始められる30のアクションを提示しているが、全部やろうとすると第3章の「全部100点バグ」が発動するため、「やらなければいけないこと」を増やさず1つだけ選んで動くのが鉄則。`,
+        homework: `30のアクションから「今週はこれだけやる」を1つだけ選び、10点で動き出してみる。`
+      }
+    ];
+
+    const CORE_DATA = [
+      {
+        shortTitle: `選択を最善に`,
+        title: `最善の選択ではなく、選択を最善に`,
+        chapterTag: `全編の合言葉（第2章）`,
+        before: `選ぶ前に100%の情報を集め、結婚・転職・住まいの「正解」を当てようとして動けなくなる。`,
+        after: `選ぶ前の検討より「選んだ後の数年間」にエネルギーを使う。どの道を選んでも自分の手で最善に育てられる。`,
+        evidence: `ジェフ・ベゾスは「十分な情報が揃う前の段階で意思決定し、遅れるコストを回避する」と語っています。長倉さん自身、42歳で予期せず会社を離れハワイへ移住した「望まなかった選択」を、現地での教育への関心と出会いを通じて教育事業という最善に変えました。`,
+        talkCue: `読書会ヒント：選んだ後に「面白くできた」経験はどれ？`
+      },
+      {
+        shortTitle: `10点主義`,
+        title: `10点主義（着手の敷居は10点、動き出したら100）`,
+        chapterTag: `第1章・第4章・第5章`,
+        before: `仕事・家庭・健康・貯蓄を同時並列で「全部100点」でこなそうとし、準備が整うまで動けない。`,
+        after: `今期1勝する「1つ」に100を注ぎ、残り9つは「10点」で流す。10点見えたらすぐ動き、試行回数を増やす。`,
+        evidence: `0点はサボりですが、10点は「最低限流して次に進む」構え。完璧な企画ほど競合に先を越され、「まず10点で動いた企画」の中から、運に拾われた100点（ベストセラー）が生まれるのが長倉さんの20年の実感です。`,
+        talkCue: `読書会ヒント：いま10点で流していい項目は何だろう？`
+      },
+      {
+        shortTitle: `不安は行動で消す`,
+        title: `不安は情報ではなく、行動でしか消えない`,
+        chapterTag: `第2章・第7章`,
+        before: `「もう少し調べてから決めよう」と検索や比較を重ねるほど安心できると思っている。`,
+        after: `調べるほど「知らない領域」と「選択肢」が増えて不安は増幅する。小さく動いて未知を既知に変える。`,
+        evidence: `転職や独立など価値観で決める選択は、情報量が増えるほど決められなくなります（選択のパラドックス）。「買おうか迷った本を調べずに買う」といった小さな決断を重ねて決断の筋肉を鍛えることが、不安の特効薬になります。`,
+        talkCue: `読書会ヒント：「もう少し調べてから」で止まっていることは？`
+      },
+      {
+        shortTitle: `致命傷はない`,
+        title: `人生に致命傷はない（ほとんどがかすり傷）`,
+        chapterTag: `第3章・第7章`,
+        before: `「転職に失敗したら終わり」「離婚や独立の失敗は取り返しがつかない」と頭が凍りつく。`,
+        after: `失敗のほとんどは時間が解決する「かすり傷」。致命傷ではないと腹をくくると、挑戦のスピードが上がる。`,
+        evidence: `ハーバード大ダニエル・ギルバートの「感情予測」研究では、人は将来のネガティブなダメージを実際よりはるかに大きく見積もります。受験全敗・フリーター・入社2年不発を経験した長倉さんも、「当時の終わりだは一つも終わりではなかった」と振り返っています。`,
+        talkCue: `読書会ヒント：当時は「終わった」と思ったけど今は笑える失敗は？`
+      },
+      {
+        shortTitle: `自己評価は低く`,
+        title: `自己評価は低いままでいい`,
+        chapterTag: `第3章・第7章`,
+        before: `「自分をもっと高く評価しよう」「自分はこれくらいできるはず」とプライドを守ろうとする。`,
+        after: `「凡人は生まれたときから失敗作」と認める。自分を「プロデューサー視点」で観察し、淡々と作戦を立てる。`,
+        evidence: `自己評価が高いと、成功時は傲慢になり、失敗時はプライドが折れて動けなくなります。低いままでいれば、うまくいった時は「周囲のおかげ」と感謝でき、失敗しても「失敗作だから当然」と凹まずに次の打席に立てます。`,
+        talkCue: `読書会ヒント：自分を「主役」でなく「担当タレント」と見るとどう見える？`
+      },
+      {
+        shortTitle: `目指すより向かう`,
+        title: `「目指す」をやめて、「向かう」に切り替える`,
+        chapterTag: `第4章・第6章`,
+        before: `5年後の目標やキャリアプランを緻密に立てて、達成できないと自分を責め続ける。`,
+        after: `方向だけ決めて進める範囲で進む。計画にない誘いや興味なさそうなことにも手を出し、偶然を呼び込む。`,
+        evidence: `スタンフォード大の「計画的偶発性理論」ではキャリアの約80%が偶然で決まり、起業家研究「エフェクチュエーション」でも成功者は目的からの逆算ではなく「手元にある資源」から動き出します。目標に固執しない人ほど、予測を超えた場所に運ばれます。`,
+        talkCue: `読書会ヒント：計画外だったけど面白かった最近の寄り道は？`
+      },
+      {
+        shortTitle: `機嫌良く・出会い`,
+        title: `機嫌良く生きる。結局、人生は出会いがすべて`,
+        chapterTag: `第3章・第6章・あとがき`,
+        before: `年収・地位・条件が揃ったら機嫌が良くなるはずだと考え、毎日の機嫌や出会いを後回しにする。`,
+        after: `順序は逆。機嫌良くいる人のところに仕事もチャンスも人も集まる。無償の貢献や年下との対話、発信で良い出会いを増やす。`,
+        evidence: `機嫌の悪さは性格ではなく「時間がない・嫌いな人と会いすぎ」という設計の問題。嫌いな人とは距離を置き、第3のコミュニティや後輩への無償の関わり、本を書く（note等でも可）ことを通じて、人生を動かす出会いが向こうからやってきます。`,
+        talkCue: `読書会ヒント：最近「この人と会ってよかった」と思った出会いは？`
+      }
+    ];
+
+    const STEPS_DATA = [
+      { id: `s1`, num: `#01`, cat: `mind`, title: `「自分は失敗作だ」と思って1日を始める`, desc: `100点を狙う立ち位置にいないと認めるだけでハードルが下がり、失敗に凹まなくなる。` },
+      { id: `s4`, num: `#04`, cat: `mind`, title: `「機嫌良く生きる」を人生のベースに置く`, desc: `条件が揃うのを待たず、まず今日の機嫌を良くする。機嫌の良さは最強の社会的資本。` },
+      { id: `s6`, num: `#06`, cat: `cut`, title: `「やらないことリスト」を10個書き出して月1見直す`, desc: `「ここはやらない」と決めた領域からエネルギーが解放される。` },
+      { id: `s8`, num: `#08`, cat: `cut`, title: `1日に1時間、誰にも邪魔されない時間を確保する`, desc: `朝の30分でも夜の30分でも、自分だけの考える時間を生活の中に物理的に確保する。` },
+      { id: `s10`, num: `#10`, cat: `mind`, title: `10点で動き出す（昼食を2秒で決める練習から）`, desc: `着手の敷居は10点。日々の小さな決断が「決断の筋肉」を鍛え、不安を減らす。` },
+      { id: `s14`, num: `#14`, cat: `chance`, title: `年に1〜2回の軽い近況連絡を、多数の相手と続ける`, desc: `人間関係は「広く・浅く・長く」。年末や誕生日の短い挨拶が10年後のネットワークになる。` },
+      { id: `s15`, num: `#15`, cat: `cut`, title: `嫌いな人と無理に付き合わない`, desc: `会わない・誘いを断ることは、自分の機嫌を守るための正当な防衛策。` },
+      { id: `s22`, num: `#22`, cat: `cut`, title: `SNSの利用時間を、1日30分以内に制限する`, desc: `24時間続く同窓会から降りて「他人基準」の流入経路を物理的に絞る。` },
+      { id: `s23`, num: `#23`, cat: `mind`, title: `「もう少し情報を集めてから」と言ったら自分にツッコむ`, desc: `不確実性は情報では消えない。調べずに小さく決める感覚を取り戻す。` },
+      { id: `s24`, num: `#24`, cat: `chance`, title: `興味のないジャンルの本を、月に1冊だけ読む`, desc: `ネットのアルゴリズム外の棚に手を伸ばすと、予想を超えた世界が入ってくる。` },
+      { id: `s26`, num: `#26`, cat: `chance`, title: `後輩や次の世代に、何かしらを「無償で」渡す`, desc: `お金が発生しない活動では「やらされ感」がなく、心が満たされ価値観でつながる出会いが生まれる。` },
+      { id: `s28`, num: `#28`, cat: `chance`, title: `書店に、目的なく行く時間を月1回つくる`, desc: `書店は最大の偶然装置。普段通らない棚の前に立つ時間をつくる。` }
+    ];
+
+    const FRIENDS = [`Aさん`, `Bさん`, `Cさん`];
+
+    let appState = {
+      droppedLies: [],
+      expandedLies: [],
+      activeCoreIndex: 0,
+      spotlightQuestion: null,
+      votes: {
+        a: [null, null, null],
+        b: [null, null, null]
+      },
+      manualHintsOpen: false,
+      manualLines: [``, ``, ``],
+      stepFilter: `all`,
+      selectedSteps: []
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState);
+      }
+    }
+
+    function renderLies() {
+      const grid = document.getElementById(`lies-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = LIES_DATA.map((item) => {
+        const isDropped = appState.droppedLies.indexOf(item.id) !== -1;
+        const isExpanded = appState.expandedLies.indexOf(item.id) !== -1;
+        const wideClass = item.id === 7 ? ` is-wide` : ``;
+        const droppedClass = isDropped ? ` is-dropped` : ``;
+        return `
+          <article class="lie-card${wideClass}${droppedClass}" id="lie-card-${item.id}">
+            <div class="lie-card-top">
+              <span class="chapter-badge">${item.chapter}</span>
+              <button
+                type="button"
+                class="lie-drop-btn"
+                aria-pressed="${isDropped ? `true` : `false`}"
+                onclick="toggleDropLie(${item.id})"
+              >
+                ${isDropped ? `この嘘を降ろした` : `この嘘を降ろす`}
+              </button>
+            </div>
+            <div>
+              <h3 class="lie-title">${item.lie}</h3>
+              <p class="lie-chapter-sub">${item.chapterTitle}</p>
+            </div>
+            <p class="lie-summary">${item.summary}</p>
+            <button
+              type="button"
+              class="lie-toggle-btn"
+              aria-expanded="${isExpanded ? `true` : `false`}"
+              aria-controls="lie-detail-${item.id}"
+              onclick="toggleExpandLie(${item.id})"
+            >
+              <span>${isExpanded ? `根拠と宿題をとじる` : `根拠と宿題をひらく`}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="lie-detail" id="lie-detail-${item.id}" ${isExpanded ? `` : `hidden`}>
+              <p>${item.evidence}</p>
+              <div class="homework-box">
+                <span class="homework-label">今週の宿題</span>
+                <span>${item.homework}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      const countEl = document.getElementById(`dropped-count`);
+      if (countEl) {
+        countEl.textContent = String(appState.droppedLies.length);
+      }
+    }
+
+    function toggleDropLie(id) {
+      const idx = appState.droppedLies.indexOf(id);
+      if (idx === -1) {
+        appState.droppedLies.push(id);
+      } else {
+        appState.droppedLies.splice(idx, 1);
+      }
+      renderLies();
+      persistState();
+    }
+
+    function toggleExpandLie(id) {
+      const idx = appState.expandedLies.indexOf(id);
+      if (idx === -1) {
+        appState.expandedLies.push(id);
+      } else {
+        appState.expandedLies.splice(idx, 1);
+      }
+      renderLies();
+      persistState();
+    }
+
+    function toggleAllLies(expand) {
+      if (expand) {
+        appState.expandedLies = LIES_DATA.map((item) => item.id);
+      } else {
+        appState.expandedLies = [];
+      }
+      renderLies();
+      persistState();
+    }
+
+    function renderCoreTabs() {
+      const tabsEl = document.getElementById(`core-tabs`);
+      const tableBody = document.getElementById(`core-table-body`);
+      if (!tabsEl || !tableBody) return;
+
+      tabsEl.innerHTML = CORE_DATA.map((item, idx) => {
+        const selected = idx === appState.activeCoreIndex;
+        return `
+          <button
+            type="button"
+            class="pill-tab"
+            role="tab"
+            aria-selected="${selected ? `true` : `false`}"
+            onclick="selectCoreTab(${idx})"
+          >
+            <span class="tab-num">0${idx + 1}</span>
+            <span>${item.shortTitle}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const current = CORE_DATA[appState.activeCoreIndex] || CORE_DATA[0];
+      const badgeEl = document.getElementById(`core-badge`);
+      const chapterTagEl = document.getElementById(`core-chapter-tag`);
+      const titleEl = document.getElementById(`core-title`);
+      const beforeEl = document.getElementById(`core-before`);
+      const afterEl = document.getElementById(`core-after`);
+      const evidenceEl = document.getElementById(`core-evidence`);
+      const cueEl = document.getElementById(`core-talk-cue`);
+
+      if (badgeEl) badgeEl.textContent = `0${appState.activeCoreIndex + 1} / 0${CORE_DATA.length}`;
+      if (chapterTagEl) chapterTagEl.textContent = current.chapterTag;
+      if (titleEl) titleEl.textContent = current.title;
+      if (beforeEl) beforeEl.textContent = current.before;
+      if (afterEl) afterEl.textContent = current.after;
+      if (evidenceEl) evidenceEl.textContent = current.evidence;
+      if (cueEl) cueEl.textContent = current.talkCue;
+
+      tableBody.innerHTML = CORE_DATA.map((item, idx) => {
+        const activeClass = idx === appState.activeCoreIndex ? ` class="is-active-row"` : ``;
+        return `
+          <tr${activeClass}>
+            <td>0${idx + 1}</td>
+            <td>
+              <button type="button" class="table-jump-btn" onclick="selectCoreTab(${idx})">${item.title}</button>
+            </td>
+            <td>${item.before}</td>
+            <td>${item.after}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function selectCoreTab(index) {
+      if (index < 0 || index >= CORE_DATA.length) return;
+      appState.activeCoreIndex = index;
+      renderCoreTabs();
+      persistState();
+    }
+
+    function stepCoreTab(delta) {
+      const next = (appState.activeCoreIndex + delta + CORE_DATA.length) % CORE_DATA.length;
+      selectCoreTab(next);
+    }
+
+    function renderSpotlightQuestion() {
+      for (let i = 1; i <= 5; i += 1) {
+        const card = document.getElementById(`q-card-${i}`);
+        if (!card) continue;
+        if (appState.spotlightQuestion === i) {
+          card.classList.add(`is-spotlight`);
+        } else {
+          card.classList.remove(`is-spotlight`);
+        }
+      }
+    }
+
+    function pickRandomQuestion() {
+      const pool = [1, 2, 3, 4, 5].filter((n) => n !== appState.spotlightQuestion);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      appState.spotlightQuestion = chosen;
+      renderSpotlightQuestion();
+      const target = document.getElementById(`q-card-${chosen}`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      persistState();
+    }
+
+    function renderVotes() {
+      [`a`, `b`].forEach((topicKey) => {
+        const container = document.getElementById(`vote-topic-${topicKey}`);
+        if (!container) return;
+        const arr = appState.votes[topicKey] || [null, null, null];
+        container.innerHTML = FRIENDS.map((friend, fIdx) => {
+          const val = arr[fIdx];
+          return `
+            <div class="friend-box">
+              <span class="friend-name">${friend}</span>
+              <div class="stance-pills">
+                <button type="button" class="stance-btn" data-stance="yes" aria-pressed="${val === `yes` ? `true` : `false`}" onclick="setVote('${topicKey}', ${fIdx}, 'yes')">賛成</button>
+                <button type="button" class="stance-btn" data-stance="maybe" aria-pressed="${val === `maybe` ? `true` : `false`}" onclick="setVote('${topicKey}', ${fIdx}, 'maybe')">場合による</button>
+                <button type="button" class="stance-btn" data-stance="no" aria-pressed="${val === `no` ? `true` : `false`}" onclick="setVote('${topicKey}', ${fIdx}, 'no')">反対</button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      });
+    }
+
+    function setVote(topicKey, friendIdx, stance) {
+      if (!appState.votes[topicKey]) return;
+      const current = appState.votes[topicKey][friendIdx];
+      appState.votes[topicKey][friendIdx] = current === stance ? null : stance;
+      renderVotes();
+      persistState();
+    }
+
+    function renderManualArea() {
+      const hintsEl = document.getElementById(`manual-hints`);
+      const btnEl = document.getElementById(`btn-toggle-hints`);
+      if (hintsEl && btnEl) {
+        if (appState.manualHintsOpen) {
+          hintsEl.removeAttribute(`hidden`);
+          btnEl.setAttribute(`aria-expanded`, `true`);
+          btnEl.textContent = `本の中の問いかけヒントをとじる`;
+        } else {
+          hintsEl.setAttribute(`hidden`, ``);
+          btnEl.setAttribute(`aria-expanded`, `false`);
+          btnEl.textContent = `本の中の問いかけヒントをひらく`;
+        }
+      }
+      for (let i = 0; i < 3; i += 1) {
+        const input = document.getElementById(`manual-line-${i + 1}`);
+        if (input && input.value !== (appState.manualLines[i] || ``)) {
+          input.value = appState.manualLines[i] || ``;
+        }
+      }
+    }
+
+    function toggleManualHints() {
+      appState.manualHintsOpen = !appState.manualHintsOpen;
+      renderManualArea();
+      persistState();
+    }
+
+    function handleManualInput(idx, val) {
+      appState.manualLines[idx] = val;
+      persistState();
+    }
+
+    function renderSteps() {
+      const tabs = document.querySelectorAll(`#step-filter-tabs .pill-tab`);
+      tabs.forEach((tab) => {
+        const isMatch = tab.dataset.cat === appState.stepFilter;
+        tab.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+
+      const grid = document.getElementById(`steps-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = STEPS_DATA.map((step) => {
+        const isSelected = appState.selectedSteps.indexOf(step.id) !== -1;
+        const isVisible = appState.stepFilter === `all` || appState.stepFilter === step.cat;
+        return `
+          <button
+            type="button"
+            class="step-card"
+            aria-pressed="${isSelected ? `true` : `false`}"
+            ${isVisible ? `` : `hidden`}
+            onclick="toggleStep('${step.id}')"
+          >
+            <div class="step-card-head">
+              <span class="step-num-tag">Action ${step.num}</span>
+              <span class="step-check-mark" aria-hidden="true">
+                ${isSelected ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ``}
+              </span>
+            </div>
+            <span class="step-title">${step.title}</span>
+            <span class="step-desc">${step.desc}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const countEl = document.getElementById(`selected-step-count`);
+      const msgEl = document.getElementById(`selected-step-msg`);
+      const bannerEl = document.getElementById(`step-status-banner`);
+      const count = appState.selectedSteps.length;
+
+      if (countEl) countEl.textContent = String(count);
+      if (bannerEl) {
+        if (count >= 3) {
+          bannerEl.classList.add(`is-warn`);
+        } else {
+          bannerEl.classList.remove(`is-warn`);
+        }
+      }
+      if (msgEl) {
+        if (count === 0) {
+          msgEl.textContent = ` — 「今週はこれだけやる」を1つだけ選んでみましょう。`;
+        } else if (count === 1) {
+          msgEl.textContent = ` — ちょうどいい！まずはこの1つを10点で動かしてみよう。`;
+        } else if (count === 2) {
+          msgEl.textContent = ` — 2つ選べました。まずはどちらから試すか決めておくともっと軽くなります。`;
+        } else {
+          msgEl.textContent = ` — ちょっと欲張りかも？（全部100点バグに注意）まずは1〜2個に絞るのがこの本のコツです。`;
+        }
+      }
+    }
+
+    function filterSteps(cat) {
+      appState.stepFilter = cat;
+      renderSteps();
+      persistState();
+    }
+
+    function toggleStep(id) {
+      const idx = appState.selectedSteps.indexOf(id);
+      if (idx === -1) {
+        appState.selectedSteps.push(id);
+      } else {
+        appState.selectedSteps.splice(idx, 1);
+      }
+      renderSteps();
+      persistState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセットされます`;
+        btn.classList.remove(`btn-sand`);
+        btn.classList.add(`btn-secondary`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `読書会メモをリセット`;
+            btn.classList.remove(`btn-secondary`);
+            btn.classList.add(`btn-sand`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `読書会メモをリセット`;
+      btn.classList.remove(`btn-secondary`);
+      btn.classList.add(`btn-sand`);
+
+      appState = {
+        droppedLies: [],
+        expandedLies: [],
+        activeCoreIndex: 0,
+        spotlightQuestion: null,
+        votes: {
+          a: [null, null, null],
+          b: [null, null, null]
+        },
+        manualHintsOpen: false,
+        manualLines: [``, ``, ``],
+        stepFilter: `all`,
+        selectedSteps: []
+      };
+      renderAll();
+      persistState();
+    }
+
+    function renderAll() {
+      renderLies();
+      renderCoreTabs();
+      renderSpotlightQuestion();
+      renderVotes();
+      renderManualArea();
+      renderSteps();
+    }
+
+    function setupRevealObserver() {
+      const items = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              droppedLies: Array.isArray(saved.droppedLies) ? saved.droppedLies : [],
+              expandedLies: Array.isArray(saved.expandedLies) ? saved.expandedLies : [],
+              activeCoreIndex: typeof saved.activeCoreIndex === `number` ? saved.activeCoreIndex : 0,
+              spotlightQuestion: typeof saved.spotlightQuestion === `number` ? saved.spotlightQuestion : null,
+              votes: saved.votes && saved.votes.a && saved.votes.b ? saved.votes : { a: [null, null, null], b: [null, null, null] },
+              manualHintsOpen: Boolean(saved.manualHintsOpen),
+              manualLines: Array.isArray(saved.manualLines) ? saved.manualLines : [``, ``, ``],
+              stepFilter: typeof saved.stepFilter === `string` ? saved.stepFilter : `all`,
+              selectedSteps: Array.isArray(saved.selectedSteps) ? saved.selectedSteps : []
+            };
+          }
+        } catch (err) {
+          /* ignore malformed saved state */
+        }
+      }
+
+      renderAll();
+      setupRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<a id="hubback" href="index.html" style="position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;background:#ff8fab;color:#fff;font:700 15px sans-serif;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.18)">← 読書会のページへ</a>
+<!-- reveal-guard v1 (2026-09-14): 演出で隠した本文が出てこない事故の保険。
+     閾値0の第二観測＋直リンク時は演出を諦めて即表示＋1.5秒/6秒の保険タイマー。
+     起源＝ますまるさん取説が横2000pxの画面で真っ白（TOP10章11,862px×閾値0.08＝949px必要）。
+     正本＝ゆいCPO/コーチング事業/【コンポーネントカタログ】取説機能の系譜.md §フェードイン -->
+<script>
+(function(){
+  var SEL='.fade-in,.reveal,.stagger';
+  var cls={};
+  try{
+    for(var i=0;i<document.styleSheets.length;i++){
+      var rules; try{rules=document.styleSheets[i].cssRules}catch(e){continue}
+      if(!rules) continue;
+      for(var j=0;j<rules.length;j++){
+        var st=rules[j].selectorText; if(!st) continue;
+        var re=/\.(?:fade-in|reveal|stagger)\.([a-zA-Z_-]+)/g, m;
+        while((m=re.exec(st))){ if(m[1]!=='stagger'&&m[1]!=='fade-in'&&m[1]!=='reveal') cls[m[1]]=1 }
+      }
+    }
+  }catch(e){}
+  var names=Object.keys(cls); if(!names.length) names=['is-visible','visible'];
+  function show(el){ for(var k=0;k<names.length;k++) el.classList.add(names[k]) }
+  function all(){ var els=document.querySelectorAll(SEL); for(var k=0;k<els.length;k++) show(els[k]) }
+  if(location.hash){ all() }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target) } }) },{threshold:0});
+    var els=document.querySelectorAll(SEL); for(var k=0;k<els.length;k++) io.observe(els[k]);
+  } else { all() }
+  setTimeout(function(){ var els=document.querySelectorAll(SEL), vh=window.innerHeight; for(var k=0;k<els.length;k++){ var r=els[k].getBoundingClientRect(); if(r.top<vh*1.5) show(els[k]) } },1500);
+  setTimeout(all,6000);
+  window.addEventListener('hashchange',all);
+})();
+</script>
+</body>
+</html>

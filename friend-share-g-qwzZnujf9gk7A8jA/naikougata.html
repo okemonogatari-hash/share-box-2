@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script>document.documentElement.classList.add("js-ready")</script>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>『内向型のすごい覚醒論』3人の読書会ガイド — 西村悠貴 著</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Noto+Sans+JP:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy earth-stratum surfaces & inks */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-card-pure: #fdfbf7;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Japanese families first per Non-Latin rules) */
+      --font-headline: 'Shippori Mincho', 'Literata', serif;
+      --font-body: 'Noto Sans JP', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Canopy effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-primary-soft: 1px solid rgb(54 105 72 / 0.25);
+      --border-tertiary-soft: 1px solid rgb(143 88 34 / 0.28);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared tokens */
+      --positive: #2e6b45;
+      --warning: #a16207;
+      --focus: #366948;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    h1 { font-size: var(--display-size); line-height: 1.18; }
+    h2 { font-size: var(--headline-size); }
+    h3 { font-size: var(--subhead-size); }
+    p { margin: 0; max-width: 65ch; }
+
+    /* Hero & Navigation strip */
+    .hero-header {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      max-width: 58ch;
+      line-height: 1.55;
+    }
+    .hero-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+    }
+    .meta-pill.is-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Quick jump nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .nav-jump-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .nav-jump-btn .num {
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8125rem;
+    }
+
+    /* Canopy Almanac Cycle Strip (Chapters map) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 38px;
+      height: 36px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 0;
+      cursor: pointer;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell:hover { transform: translateY(-1px); }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Section wrapper */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      font-size: 0.96875rem;
+      max-width: 62ch;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-2px);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+
+    /* Section 1: One-line summary & interactive lens switcher */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .summary-thesis {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
+      line-height: 1.45;
+      font-weight: 600;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .summary-fact-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-primary-soft);
+    }
+    .fact-tile .fact-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--on-primary-container);
+    }
+    .fact-tile .fact-cap {
+      font-size: 0.84375rem;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Interactive Lens Card */
+    .lens-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .segmented-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--surface-container);
+      padding: 4px;
+      border-radius: var(--rounded);
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .lens-panel {
+      background: var(--surface-card-pure);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lens-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .lens-badge.is-old {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .lens-badge.is-new {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .lens-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9125rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Section 2: Chapters */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(305px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chapter-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      scroll-margin-top: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chapter-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft-hover);
+    }
+    html.js-ready .chapter-card.is-hidden {
+      display: none;
+    }
+    .chapter-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .chapter-tag.is-outer {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chapter-phase {
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .chapter-title {
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .chapter-core {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.55;
+    }
+    .chapter-bullets {
+      margin: 4px 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 6px;
+    }
+    .chapter-details {
+      margin-top: var(--space-xs);
+      border-top: var(--border-soft);
+      padding-top: var(--space-sm);
+    }
+    .chapter-details summary {
+      cursor: pointer;
+      font-size: 0.84375rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .chapter-details summary::-webkit-details-marker { display: none; }
+    .chapter-details-body {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-card-pure);
+      padding: 10px 12px;
+      border-radius: var(--rounded);
+      line-height: 1.6;
+    }
+
+    /* Section 3: 7 Core Messages */
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(295px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .core-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .core-card.is-wide {
+      grid-column: span 2;
+    }
+    .core-num {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .core-title {
+      font-size: 1.1875rem;
+      margin-top: 4px;
+      margin-bottom: var(--space-xs);
+    }
+    .core-desc {
+      font-size: 0.925rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .core-quote {
+      margin-top: var(--space-sm);
+      padding: 8px 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.84375rem;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .core-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      gap: var(--space-sm);
+    }
+    .vote-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.84375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .vote-btn:hover { background: var(--surface-container-high); }
+    .vote-btn.has-votes {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .vote-count {
+      font-family: var(--font-label);
+      font-weight: 700;
+    }
+
+    /* Section 4: 3-Person Self Check */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .member-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .member-tab {
+      min-height: 48px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: 8px 12px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .member-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .member-tab .tab-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card-pure);
+      color: var(--on-surface);
+    }
+    .member-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: 6px;
+      flex: 1 1 220px;
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-card-pure);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .text-area { min-height: 76px; resize: vertical; line-height: 1.55; }
+
+    .quiz-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .check-list {
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-card-pure);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 12px 14px;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--background);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item-text {
+      font-size: 0.925rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .check-item-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-left: 6px;
+    }
+
+    .quiz-result-panel {
+      background: var(--surface-card-pure);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-rows {
+      display: grid;
+      gap: 12px;
+    }
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.t-overthink { background: var(--data-1); }
+    .bar-fill.t-perfection { background: var(--data-2); }
+    .bar-fill.t-avoidance { background: var(--data-3); }
+
+    .result-prescription {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: 8px;
+    }
+    .result-prescription h4 {
+      color: var(--on-primary-container);
+      font-size: 1.0625rem;
+    }
+    .result-prescription p {
+      font-size: 0.8875rem;
+      line-height: 1.6;
+    }
+
+    .group-compare-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .compare-mini {
+      background: var(--surface-card-pure);
+      border-radius: var(--rounded);
+      padding: 12px 14px;
+      border: var(--border-soft);
+      display: grid;
+      gap: 4px;
+    }
+    .compare-mini-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .compare-mini-type {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .compare-mini-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 5: 5 Book Club Discussion Prompts */
+    .club-toolbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface-card-pure);
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      min-width: 84px;
+      text-align: center;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+
+    .prompts-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .prompt-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prompt-card.is-discussed {
+      background: var(--surface-container);
+    }
+    .prompt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .prompt-num-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .prompt-done-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-card-pure);
+      color: var(--on-surface);
+      font-size: 0.84375rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .prompt-done-btn.is-checked {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .prompt-context {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Prompt 1 interactive intro maker */
+    .chuyo-builder {
+      background: var(--surface-card-pure);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    .builder-inputs-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .builder-connector {
+      padding-bottom: 10px;
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: 0.9375rem;
+    }
+    .intro-cards-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .intro-trio-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+    }
+    .intro-trio-tile .who {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .intro-trio-tile .sentence {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Prompt 5 action board */
+    .action-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .action-box {
+      background: var(--surface-card-pure);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .inline-status {
+      font-size: 0.84375rem;
+      color: var(--positive);
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .summary-grid,
+      .quiz-columns,
+      .builder-inputs-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .core-card.is-wide { grid-column: span 1; }
+      .intro-cards-trio,
+      .action-trio,
+      .group-compare-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .member-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .summary-fact-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & ① 一言まとめ -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div>
+          <p class="kicker">
+            <i data-lucide="book-open" style="width:15px;height:15px;" aria-hidden="true"></i>
+            BOOK CLUB GUIDE ・ 西村悠貴 著（2026）
+          </p>
+          <h1>内向型のすごい覚醒論</h1>
+          <p class="hero-subtitle">
+            友だち3人で画面を見ながら話すための要約ガイド。「静かな人」という檻を出て、内面の深さをそのまま外の価値に変えるヒントをまとめました。
+          </p>
+        </div>
+        <div class="hero-meta-badges">
+          <span class="meta-pill is-ochre">全302画面・全7章を凝縮</span>
+          <span class="meta-pill">3人読書会モード</span>
+        </div>
+      </div>
+
+      <!-- Jump Navigation -->
+      <nav class="section-nav" aria-label="ページ内セクション移動">
+        <button type="button" class="nav-jump-btn" onclick="jumpToSection('sec-summary')"><span class="num">01</span>一言まとめ</button>
+        <button type="button" class="nav-jump-btn" onclick="jumpToSection('sec-chapters')"><span class="num">02</span>章ごとの要点</button>
+        <button type="button" class="nav-jump-btn" onclick="jumpToSection('sec-core')"><span class="num">03</span>核心メッセージ</button>
+        <button type="button" class="nav-jump-btn" onclick="jumpToSection('sec-check')"><span class="num">04</span>3タイプ診断</button>
+        <button type="button" class="nav-jump-btn" onclick="jumpToSection('sec-prompts')"><span class="num">05</span>読書会の問い5つ</button>
+      </nav>
+
+      <!-- Canopy Almanac Strip: Chapters Map -->
+      <div class="season-strip" aria-label="本の構成マップ">
+        <span class="season-strip-label">
+          <i data-lucide="compass" style="width:15px;height:15px;" aria-hidden="true"></i>
+          CHAPTER MAP（序〜3章：整える / 4章〜終：外へ出す）
+        </span>
+        <div class="season-cells">
+          <button type="button" class="season-cell is-prep" onclick="focusChapter('ch-0')">序</button>
+          <button type="button" class="season-cell is-prep" onclick="focusChapter('ch-1')">1章</button>
+          <button type="button" class="season-cell is-prep" onclick="focusChapter('ch-2')">2章</button>
+          <button type="button" class="season-cell is-prep" onclick="focusChapter('ch-3')">3章</button>
+          <button type="button" class="season-cell is-peak" onclick="focusChapter('ch-4')">4章</button>
+          <button type="button" class="season-cell is-peak" onclick="focusChapter('ch-5')">5章</button>
+          <button type="button" class="season-cell is-peak" onclick="focusChapter('ch-6')">6章</button>
+          <button type="button" class="season-cell is-peak" onclick="focusChapter('ch-7')">7章</button>
+          <button type="button" class="season-cell is-peak" onclick="focusChapter('ch-8')">終</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ① 一言まとめ -->
+    <section id="sec-summary" class="story-section" aria-labelledby="heading-summary">
+      <div class="summary-grid">
+        <article class="card is-leaf-highlight">
+          <p class="kicker" style="color: var(--on-primary-container);">01 ・ この本を一言でいうと</p>
+          <h2 id="heading-summary" class="summary-thesis">
+            「内向型＝静かな人」というラベルをはがし、二択の外の「中庸」で、内側の深さを外に出す本。
+          </h2>
+          <p>
+            内向型が静かにしがちなのは、「おとなしい性格」だからではありません。脳の皮質覚醒レベルがもともと高く、ドーパミン受容体遺伝子（DRD4）が短いため、<strong>わずかな刺激で脳が「満腹」になる超高性能なシステム</strong>を持っているからです。
+          </p>
+          <p style="margin-top: var(--space-sm);">
+            だから「静かなまま自分を守ろう」と閉じこもる必要も、逆に無理して陽気な外向型になる必要もありません。<strong>自分の繊細さ・深さを100%保ったまま、少しだけ外向的な行動を足す「中庸」の生き方</strong>へ踏み出す実践書です。
+          </p>
+          <div class="summary-fact-row">
+            <div class="fact-tile">
+              <div class="fact-num">51%</div>
+              <div class="fact-cap">日本人の内向型の割合。しかし「静かな人」という誤解で才能を活かしきれていない。</div>
+            </div>
+            <div class="fact-tile">
+              <div class="fact-num">150名+</div>
+              <div class="fact-cap">著者のコーチング実績から見えた「頭では分かっているのに動けない」構造の正体。</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Interactive Lens Switcher -->
+        <aside class="lens-card" aria-label="ラベルの書き換え体験">
+          <div>
+            <p class="kicker">INTERACTIVE LENS ・ 解釈を切り替えよう</p>
+            <h3>同じ「刺激に敏感な脳」でも、解釈で未来が変わる</h3>
+            <p style="font-size:0.8875rem; color:var(--on-surface-variant); margin-top:4px;">
+              ボタンを押して、「これまでの思い込み」と「中庸の覚醒」を比べてみましょう。
+            </p>
+          </div>
+          <div class="segmented-toggle" role="group" aria-label="解釈モード切り替え">
+            <button type="button" id="lens-btn-label" class="seg-btn is-active" onclick="setHeroMode('label')">これまでのラベル</button>
+            <button type="button" id="lens-btn-chuyo" class="seg-btn" onclick="setHeroMode('chuyo')">中庸の解釈</button>
+          </div>
+          <div id="lens-output" class="lens-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ② 章ごとの要点カード -->
+    <section id="sec-chapters" class="story-section" aria-labelledby="heading-chapters">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 ・ CHAPTERS SUMMARY</p>
+          <h2 id="heading-chapters">章ごとの要点カード（はじめに〜おわりに）</h2>
+          <p class="section-lead">
+            前半（序〜3章）は「思い込みとブレーキの仕組みを知って整える」パート、後半（4章〜終）は「目標・視点・発信で外の世界とつながる」パートです。気になる章の「キーワードと具体例」を開いて話のタネにできます。
+          </p>
+        </div>
+        <div class="filter-pills" role="group" aria-label="章の絞り込み">
+          <button type="button" id="flt-all" class="pill-btn is-active" onclick="filterChapters('all')">すべて (9)</button>
+          <button type="button" id="flt-inner" class="pill-btn" onclick="filterChapters('inner')">内面を整える (序〜3章)</button>
+          <button type="button" id="flt-outer" class="pill-btn" onclick="filterChapters('outer')">外へ踏み出す (4章〜終)</button>
+        </div>
+      </div>
+
+      <div id="chapter-grid" class="chapter-grid">
+        <!-- Rendered by JS from grounded book content -->
+      </div>
+    </section>
+
+    <!-- ③ 核心メッセージ -->
+    <section id="sec-core" class="story-section" aria-labelledby="heading-core">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 ・ CORE MESSAGES</p>
+          <h2 id="heading-core">この本を貫く7つの核心メッセージ</h2>
+          <p class="section-lead">
+            読書会で「ここ刺さった！」と盛り上がりやすい7つの柱です。3人で画面を見ながら、共感したもの・話したいものに「話したい！」をタップしてみてください。
+          </p>
+        </div>
+      </div>
+
+      <div id="core-grid" class="core-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ④ 自分はどのタイプ？ 3タイプセルフチェック -->
+    <section id="sec-check" class="story-section" aria-labelledby="heading-check">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 ・ SELF CHECK FOR 3 FRIENDS</p>
+          <h2 id="heading-check">自分はどのタイプ？ 3つの思考の偏りセルフチェック</h2>
+          <p class="section-lead">
+            第3章で紹介される「内向型が止まりやすい3つの思考のクセ」を、3人それぞれのタブに切り替えてチェックできます。当てはまる項目が多いほど、脳が懸命にあなたを守ってきた証拠です。
+          </p>
+        </div>
+      </div>
+
+      <div class="quiz-shell">
+        <!-- 3-Friend Switcher -->
+        <div class="member-bar" role="tablist" aria-label="チェックするメンバーを選択">
+          <button type="button" id="tab-member-A" class="member-tab is-active" role="tab" aria-selected="true" onclick="switchMember('A')">
+            <span id="tab-name-A">Aさん（わたし）</span>
+            <span id="tab-badge-A" class="tab-badge">0/9</span>
+          </button>
+          <button type="button" id="tab-member-B" class="member-tab" role="tab" aria-selected="false" onclick="switchMember('B')">
+            <span id="tab-name-B">Bさん</span>
+            <span id="tab-badge-B" class="tab-badge">0/9</span>
+          </button>
+          <button type="button" id="tab-member-C" class="member-tab" role="tab" aria-selected="false" onclick="switchMember('C')">
+            <span id="tab-name-C">Cさん</span>
+            <span id="tab-badge-C" class="tab-badge">0/9</span>
+          </button>
+        </div>
+
+        <div class="member-name-row">
+          <div class="field-group">
+            <label for="active-member-name" class="field-label">いま入力中の人のニックネーム（自由に変更できます）</label>
+            <input type="text" id="active-member-name" class="text-input" maxlength="20" oninput="updateMemberName(this.value)">
+          </div>
+          <button type="button" class="btn-secondary" onclick="clearCurrentMemberChecks()">この人のチェックを戻す</button>
+        </div>
+
+        <div class="quiz-columns">
+          <div id="quiz-checklist" class="check-list">
+            <!-- 9 checkboxes rendered by JS -->
+          </div>
+
+          <div class="quiz-result-panel" aria-live="polite">
+            <div>
+              <p class="kicker">DIAGNOSIS ・ 今の傾向バランス</p>
+              <h3 id="result-headline">チェックを入れると傾向が見えてきます</h3>
+            </div>
+            <div class="bar-rows">
+              <div>
+                <div class="bar-row-head">
+                  <span>思考過多型（スタートで考えすぎる）</span>
+                  <span id="score-overthink">0 / 3</span>
+                </div>
+                <div class="bar-track"><div id="bar-overthink" class="bar-fill t-overthink" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>完璧主義型（ゴール直前で出せない）</span>
+                  <span id="score-perfection">0 / 3</span>
+                </div>
+                <div class="bar-track"><div id="bar-perfection" class="bar-fill t-perfection" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head">
+                  <span>傷つき回避型（本音を飲み込む）</span>
+                  <span id="score-avoidance">0 / 3</span>
+                </div>
+                <div class="bar-track"><div id="bar-avoidance" class="bar-fill t-avoidance" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div id="result-prescription" class="result-prescription">
+              <!-- Dynamic prescription -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-person side-by-side comparison -->
+        <div class="group-compare-strip" aria-label="3人の診断まとめ">
+          <div class="compare-mini">
+            <span id="cmp-name-A" class="compare-mini-name">Aさん（わたし）</span>
+            <span id="cmp-type-A" class="compare-mini-type">未チェック</span>
+            <span id="cmp-sub-A" class="compare-mini-sub">チェックすると表示されます</span>
+          </div>
+          <div class="compare-mini">
+            <span id="cmp-name-B" class="compare-mini-name">Bさん</span>
+            <span id="cmp-type-B" class="compare-mini-type">未チェック</span>
+            <span id="cmp-sub-B" class="compare-mini-sub">チェックすると表示されます</span>
+          </div>
+          <div class="compare-mini">
+            <span id="cmp-name-C" class="compare-mini-name">Cさん</span>
+            <span id="cmp-type-C" class="compare-mini-type">未チェック</span>
+            <span id="cmp-sub-C" class="compare-mini-sub">チェックすると表示されます</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 読書会で話す問い5つ -->
+    <section id="sec-prompts" class="story-section" aria-labelledby="heading-prompts">
+      <div class="section-head">
+        <div>
+          <p class="kicker">05 ・ BOOK CLUB DIALOGUE</p>
+          <h2 id="heading-prompts">3人の読書会で話す問い 5つ</h2>
+          <p class="section-lead">
+            順番に話しても、気になる問いから開いても大丈夫です。右上のタイマーは「1人1分半×3人＝約5分」の目安に使えます。
+          </p>
+        </div>
+      </div>
+
+      <!-- Book Club Timer & Progress Toolbar -->
+      <div class="club-toolbar">
+        <div class="timer-box">
+          <span class="meta-pill">
+            <i data-lucide="clock" style="width:15px;height:15px;" aria-hidden="true"></i>
+            1トピック目安タイマー
+          </span>
+          <span id="timer-display" class="timer-readout">05:00</span>
+          <button type="button" id="timer-toggle-btn" class="btn-primary" onclick="toggleTimer()">スタート</button>
+          <button type="button" class="btn-secondary" onclick="resetTimer()">5分に戻す</button>
+        </div>
+        <div class="meta-pill is-ochre" id="discussed-progress">話した問い：0 / 5</div>
+      </div>
+
+      <div class="prompts-stack">
+
+        <!-- 問い1 -->
+        <article id="prompt-card-q1" class="prompt-card">
+          <div class="prompt-header">
+            <div>
+              <span class="prompt-num-tag">QUESTION 01 ・ アイスブレイク</span>
+              <h3>「〇〇なのに××できる人」で自己紹介してみよう</h3>
+            </div>
+            <button type="button" id="done-btn-q1" class="prompt-done-btn" onclick="toggleDiscussed('q1')">話したらチェック</button>
+          </div>
+          <p class="prompt-context">
+            第2章・第4章のキーワード「中庸」は、今の強み（100%）を捨てずに、反対の性質を少しだけ足すこと。ヒートテックが「薄いのに暖かい」ように、自分を表す「〇〇なのに××」を3人それぞれ作ってみましょう。
+          </p>
+          <div class="chuyo-builder">
+            <div style="font-size:0.84375rem; font-weight:700; color:var(--secondary);">ヒント（押すと選択中のメンバーに入力されます）：</div>
+            <div class="preset-chips">
+              <button type="button" class="chip-btn" onclick="applyIntroPreset('共感性が高い', '静かにNOを言える')">共感性が高いのに、静かにNOを言える</button>
+              <button type="button" class="chip-btn" onclick="applyIntroPreset('深く考え抜ける', '60点でまず出せる')">深く考え抜けるのに、60点でまず出せる</button>
+              <button type="button" class="chip-btn" onclick="applyIntroPreset('ひとりが大好き', '必要な縁とはつながれる')">ひとりが大好きなのに、必要な縁とはつながれる</button>
+              <button type="button" class="chip-btn" onclick="applyIntroPreset('緊張しやすい', '場を和ませられる')">緊張しやすいのに、場を和ませられる</button>
+            </div>
+            <div class="builder-inputs-row">
+              <div class="field-group">
+                <label for="intro-input-a" class="field-label"><span id="intro-who-label">Aさん（わたし）</span>の「〇〇（そのままの強み・気質）」</label>
+                <input type="text" id="intro-input-a" class="text-input" placeholder="例：慎重に考えられる" oninput="updateIntroField('A', this.value)">
+              </div>
+              <span class="builder-connector">なのに</span>
+              <div class="field-group">
+                <label for="intro-input-b" class="field-label">「××（少し足したい行動・姿）」</label>
+                <input type="text" id="intro-input-b" class="text-input" placeholder="例：まず小さく試せる" oninput="updateIntroField('B', this.value)">
+              </div>
+              <span class="builder-connector">できる人</span>
+            </div>
+            <div class="intro-cards-trio">
+              <div class="intro-trio-tile">
+                <span id="trio-who-A" class="who">Aさん（わたし）</span>
+                <span id="trio-text-A" class="sentence">まだ未入力です</span>
+              </div>
+              <div class="intro-trio-tile">
+                <span id="trio-who-B" class="who">Bさん</span>
+                <span id="trio-text-B" class="sentence">まだ未入力です</span>
+              </div>
+              <div class="intro-trio-tile">
+                <span id="trio-who-C" class="who">Cさん</span>
+                <span id="trio-text-C" class="sentence">まだ未入力です</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 問い2 -->
+        <article id="prompt-card-q2" class="prompt-card">
+          <div class="prompt-header">
+            <div>
+              <span class="prompt-num-tag">QUESTION 02 ・ 思考のクセ</span>
+              <h3>3つのタイプ（思考過多・完璧主義・傷つき回避）のうち、自分はどれが強い？</h3>
+            </div>
+            <button type="button" id="done-btn-q2" class="prompt-done-btn" onclick="toggleDiscussed('q2')">話したらチェック</button>
+          </div>
+          <p class="prompt-context">
+            上のセルフチェックを見ながら、「最近ブレーキがかかった場面」を1つずつシェアしてみましょう。著者は「どれも意志が弱いせいではなく、あなたの脳が痛みから守ろうとした防衛反応」だと語ります。他の2人から見ると「実はそこが長所に見えているよ」と伝え合うのもおすすめです（ジョハリの窓の「盲点の窓」をひらく時間！）。
+          </p>
+          <div class="field-group">
+            <label for="note-q2" class="field-label">読書会メモ（3人で出た話や気づき）</label>
+            <textarea id="note-q2" class="text-area" placeholder="例：〇〇さんは完璧主義だけど、そのおかげで丁寧さが伝わっている話になった…" oninput="updateNote('q2', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- 問い3 -->
+        <article id="prompt-card-q3" class="prompt-card">
+          <div class="prompt-header">
+            <div>
+              <span class="prompt-num-tag">QUESTION 03 ・ 目的（北極星）</span>
+              <h3>人生の目的は「まだ知らない、もっと大きな嬉しいを知ること」——いま、何を知りたい？</h3>
+            </div>
+            <button type="button" id="done-btn-q3" class="prompt-done-btn" onclick="toggleDiscussed('q3')">話したらチェック</button>
+          </div>
+          <p class="prompt-context">
+            第4章では「年収や順位などの目標（点）」の前に「知るという目的（方向）」を置こうと提案されます。ホモ・サピエンスが知力で生き延びてきたように、「知る」には終わりがないから虚しくなりません。これまで興味がないと決めつけていたけれど、少し覗いてみたい世界・味わってみたい感情は何ですか？
+          </p>
+          <div class="field-group">
+            <label for="note-q3" class="field-label">3人の「いま知りたいこと」メモ</label>
+            <textarea id="note-q3" class="text-area" placeholder="例：一人旅で知らない街の朝を歩いてみたい、発信した人の反応を知ってみたい…" oninput="updateNote('q3', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- 問い4 -->
+        <article id="prompt-card-q4" class="prompt-card">
+          <div class="prompt-header">
+            <div>
+              <span class="prompt-num-tag">QUESTION 04 ・ 本音ディスカッション</span>
+              <h3>「ありのままでいい」を否定するスタンスに共感した？ モヤっとした？</h3>
+            </div>
+            <button type="button" id="done-btn-q4" class="prompt-done-btn" onclick="toggleDiscussed('q4')">話したらチェック</button>
+          </div>
+          <p class="prompt-context">
+            著者は「『そのままでいいんだよ』系の発信を読んで現実が変わらなかった」「だからあえて厳しい現実も書く」と言いつつ、同時に「人は弱い（性弱説）」「止まっても自分を責めないで」とも語ります。あなたにとって心地よい優しさと、背中を押してくれる厳しさのバランスはどこにありますか？
+          </p>
+          <div class="field-group">
+            <label for="note-q4" class="field-label">3人の意見・モヤっと＆スッキリメモ</label>
+            <textarea id="note-q4" class="text-area" placeholder="例：「ありのまま」に救われた時期もあったけど、動くには『仕組み』が要るのに納得…" oninput="updateNote('q4', this.value)"></textarea>
+          </div>
+        </article>
+
+        <!-- 問い5 -->
+        <article id="prompt-card-q5" class="prompt-card">
+          <div class="prompt-header">
+            <div>
+              <span class="prompt-num-tag">QUESTION 05 ・ たった一つの約束</span>
+              <h3>今日ひとつだけ「外に出す」なら、何をする？</h3>
+            </div>
+            <button type="button" id="done-btn-q5" class="prompt-done-btn" onclick="toggleDiscussed('q5')">話したらチェック</button>
+          </div>
+          <p class="prompt-context">
+            終盤の「たった一つだけ、約束してほしい」からの問い。条件はただ一つ、<strong>「頭の中で考えるだけで終わらせず、受け取り手のいる外へ出すこと」</strong>。下書きの1行を送る、身近な人に感謝を伝える、60点の案を相談してみる。今日中にできそうな「5%の一歩」を3人で宣言してみましょう。
+          </p>
+          <div class="action-trio">
+            <div class="action-box">
+              <label for="action-input-A" class="field-label"><span id="action-who-A">Aさん（わたし）</span>の今日のひと出し</label>
+              <input type="text" id="action-input-A" class="text-input" placeholder="例：下書きのメモを友だちに1行送る" oninput="updateMemberAction('A', this.value)">
+            </div>
+            <div class="action-box">
+              <label for="action-input-B" class="field-label"><span id="action-who-B">Bさん</span>の今日のひと出し</label>
+              <input type="text" id="action-input-B" class="text-input" placeholder="例：次の会議で一言だけ質問する" oninput="updateMemberAction('B', this.value)">
+            </div>
+            <div class="action-box">
+              <label for="action-input-C" class="field-label"><span id="action-who-C">Cさん</span>の今日のひと出し</label>
+              <input type="text" id="action-input-C" class="text-input" placeholder="例：親や仲間にありがとうを伝える" oninput="updateMemberAction('C', this.value)">
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div>
+        <strong>出典</strong>：西村悠貴『内向型のすごい覚醒論』（クロスメディア・パブリッシング、2026年10月初版）の要約・読書会ガイド
+      </div>
+      <div class="footer-actions">
+        <span id="footer-status" class="inline-status" aria-live="polite"></span>
+        <button type="button" class="btn-secondary" onclick="exportClubNotes()">読書会メモを保存 (.txt)</button>
+        <button type="button" id="reset-all-btn" class="btn-secondary" onclick="resetAllState(this)">入力をすべてリセット</button>
+      </div>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAPTERS_DATA = [
+      {
+        id: `ch-0`,
+        group: `inner`,
+        tag: `はじめに`,
+        phase: `序章・前提の書き換え`,
+        title: `檻の中から出たくないわたしたち`,
+        core: `内向型は「静かな性格」ではなく、刺激への許容量が小さい「敏感な脳」。`,
+        bullets: [
+          `アイゼンク博士の定義：内向型は皮質覚醒レベルがもともと高く、少量の刺激で満腹になりやすい。`,
+          `「静かだからひとりでいる」という自己像に閉じこもると、社会との接点が減りしんどくなる。`,
+          `「ありのままでいい」ではなく、敏感なまま外へ拡張し成果を出す視点を手に入れる。`
+        ],
+        detail: `例：カフェで「INFP＝おとなしくて静かなタイプ？」と決めつけられた場面から物語が始まる。ノエル・M・ティシーの3ゾーンモデル（コンフォートゾーン→ラーニングゾーン→パニックゾーン）を用い、安全領域を一歩出る大切さを説く。`
+      },
+      {
+        id: `ch-1`,
+        group: `inner`,
+        tag: `第1章`,
+        phase: `ラベルをはがす`,
+        title: `内向型というラベルをはがせ`,
+        core: `性格は「変える」のではなく神経可塑性で「選べる」ようになる。意志より環境。`,
+        bullets: [
+          `2万年前のサバンナ由来の脳は生存のために即座にラベルを貼りたがる（単純化された解釈の罠）。`,
+          `MBTIの4文字に逃げない。51%対49%でも「I」を貼ると残りの外向性を切り捨ててしまう。`,
+          `「性弱説」に立ち、頼りにならない意志力ではなく「場所・人・ルール」の環境を設計する。`
+        ],
+        detail: `例：毎日てりやきバーガーを頼む脳の習慣（お決まりの神経回路）を、意識してベーコンレタスに変えてみる。アドラーの目的論では、過去の原因ではなく未来の目的が行動を決める。高校デビューのような「大人のデビュー戦」を肯定する。`
+      },
+      {
+        id: `ch-2`,
+        group: `inner`,
+        tag: `第2章`,
+        phase: `中庸の実装`,
+        title: `二択を捨てた人だけがたどり着ける場所へ`,
+        core: `「AかBか」の線から降りて、第三の答え「〇〇なのに××」を見つけるのが中庸。`,
+        bullets: [
+          `ヒートテック（薄いのに暖かい）やiPhone（高機能なのに簡単）のように、矛盾を100%のまま両立する。`,
+          `考えすぎ（DMNの暴走）をネガティブな反芻ではなく、第三の選択肢探しに転用する。`,
+          `「感情の借金」が脳のフィルター（RAS）を動かし、負のループと認知バイアスを強化してしまう。`
+        ],
+        detail: `例：スーパーで車にぶつけられた時、「怒るか落ち込むか」の二択ではなく「逃げずに警察へ連絡してくれた誠実な人だ」と解釈を選んだ体験。負のループを抜ける4軸は①他者のフィードバック②事実と解釈の分離③小さな「やった！」④言葉を変えること。`
+      },
+      {
+        id: `ch-3`,
+        group: `inner`,
+        tag: `第3章`,
+        phase: `思考のクセを解く`,
+        title: `頑張らなくても動ける思考術`,
+        core: `内向型のブレーキは「思考過多・完璧主義・傷つき回避」の3つ。防衛反応を責めない。`,
+        bullets: [
+          `思考過多型はアウトプット前提でインプットする（テスト効果・60秒以内の吐き出し）。`,
+          `完璧主義型は「市場はかけた時間を知らない」と知り、60点で出して磨き、完了させる。`,
+          `傷つき回避型・他者優先は「言わないコスト」を知り、「5%の自己開示」と「わたしは」主語で扁桃体を再教育。`
+        ],
+        detail: `自己肯定感の章末コラム的テーマ：ただ自分を好きになろうとしても難しい。小さな成功体験の積み重ねによる「自己皇帝感」と、誰かの役に立つ「他者貢献感」の両輪が本物の自己肯定感を育てる。`
+      },
+      {
+        id: `ch-4`,
+        group: `outer`,
+        tag: `第4章`,
+        phase: `目的と目標の設計`,
+        title: `内向型の目標・目的設定`,
+        core: `目標（点）の前に「まだ見ぬ嬉しいを知る」という目的（方向）を置く。`,
+        bullets: [
+          `「外へ知る（外的成果目標）」と「内へ知る（内的成長目標＝あり方）」の2つのエンジンを積む。`,
+          `内的成長目標は、強みを100%残したまま反対の性質を少し足す（例：動きながら考える人）。`,
+          `目標に火をつけるのは過去の痛みから掘る「動機」。すでに達成した人の環境に飛び込み、FLOWに入る。`
+        ],
+        detail: `SMARTの法則のうち「Achievable（達成可能）」だけは壊す。できるかどうかの判断を外すとRASがチャンスを拾い始める。内向型は静かに没頭する「アセチルコリン」が優位なため、条件が揃えばFLOWに入りやすい。`
+      },
+      {
+        id: `ch-5`,
+        group: `outer`,
+        tag: `第5章`,
+        phase: `解像度を上げる`,
+        title: `自分を取り巻く世界の解像度を上げる`,
+        core: `怖さの正体は「分からない」こと。視座（高さ）と視点（角度）で視野を広げる。`,
+        bullets: [
+          `立場が上がると構造が見え（視座）、別の文脈を想像すると恐怖が情報に変わる（視点）。`,
+          `知識だけでは地図止まり、行動だけでも迷子。知識×行動の往復で「腑に落ちる」理解へ。`,
+          `曖昧なまま言葉にする練習と、服装や姿勢から自信を作る「ハッタリのすすめ（被服認知効果）」。`
+        ],
+        detail: `例：高圧的だった上司の恐怖が、自分が管理する立場になり（視座）、家庭の事情という文脈を知った（視点）ことで薄れた話。1日250件の電話営業で「ご体調は100点中何点ですか？」の一言でトップになった体験も紹介。`
+      },
+      {
+        id: `ch-6`,
+        group: `outer`,
+        tag: `第6章`,
+        phase: `外へ発信する`,
+        title: `たった一言の発信が世界を変える`,
+        core: `発信は「動詞になった中庸」。非同期で刺激を管理できる内向型こそ勝てる舞台。`,
+        bullets: [
+          `発信とはYouTuberになることだけではない。会議の一言やチャット1行も立派な発信。`,
+          `グラノヴェッターの「弱い紐帯理論」：人生を変える縁は親しい5人ではなく薄いつながりから来る。`,
+          `「仕組み」で出し、通知を切る「見ない勇気」で刺激を守り、「出した事実」を感情の貯金にする。`
+        ],
+        detail: `例：渾身の動画に「責められているように感じます」とコメントが届き、自分が「0→プラス」の視点だけで「マイナスの人」を見落としていたと気づいた体験。発信は自分では見えない死角を映す「鏡」になる。`
+      },
+      {
+        id: `ch-7`,
+        group: `outer`,
+        tag: `第7章`,
+        phase: `深さと社会の接合`,
+        title: `あなたの「深さ」が、誰かを救う`,
+        core: `「あり方」に沿って「量」を出した先に、自己の内面と社会が重なる接合点が現れる。`,
+        bullets: [
+          `自分がいちばん言いたいことと、社会が求めているものが重なる一点は、出した数（量質転化）の先に立つ。`,
+          `また動けなくなる日は必ず来る。生存本能なので壊れていない。「また」小さく動き出せばいい。`,
+          `父の病という動かせない事実も、「内向型の苦しさを骨の髄から知る贈り物」へと解釈を選び直せる。`
+        ],
+        detail: `終盤の「たった一つだけ、約束してほしい」：本を閉じたら今日のうちに、頭の中だけでなく受け取り手のいる外へ、たった一つだけ出してみること。`
+      },
+      {
+        id: `ch-8`,
+        group: `outer`,
+        tag: `おわりに`,
+        phase: `覚醒のイメージ`,
+        title: `覚醒する漫画の主人公のように生きよう`,
+        core: `相反する二つの力を、どちらか捨てずに統合した瞬間に、人は覚醒する。`,
+        bullets: [
+          `少年漫画の主人公たちは、矛盾する性質を両方抱えたまま統合し、その力を「外」へ発揮している。`,
+          `静かな内面を否定せず、そのまま深めながら、外の世界に向かって解き放つのが内向型の覚醒。`
+        ],
+        detail: `例：『東京喰種』の金木研（人間と喰種）、『BLEACH』の黒崎一護（死神・ホロウ・クインシー）、『NARUTO』のうずまきナルト（内なる化け物と里への貢献）。`
+      }
+    ];
+
+    const CORE_MESSAGES = [
+      {
+        id: `m1`,
+        num: `01`,
+        title: `MBTIで思考停止しない`,
+        desc: `スコアが51%対49%の僅差でも、「I（内向型）」の4文字を貼った瞬間に、残りの49%の外向性を無意識に切り捨ててしまいます。「右利きだから左手は一切使わない」と宣言するのと同じ。ラベルは今の重心の目安にとどめ、両手を使える自由を取り戻そう。`,
+        quote: `「内向型だから〇〇しない」は、可能性を狭める呪文でしかない。`,
+        wide: false
+      },
+      {
+        id: `m2`,
+        num: `02`,
+        title: `性弱説：意志より環境・人・ルール`,
+        desc: `人は善でも悪でもなく、肉体的にも精神的にも弱い存在（性弱説）。「やるぞ！」という意志力は脳の生存本能の前では「ゾウとノミの綱引き」で3秒で負けます。変えるべきは気合ではなく、「場所」「かかわる人」「約束や罰ゲームなどのルール」です。`,
+        quote: `川の流れには抗えない。ただし「どの川に飛び込むか」だけは自分で選べる。`,
+        wide: false
+      },
+      {
+        id: `m3`,
+        num: `03`,
+        title: `何度でもデビューしていい`,
+        desc: `「高校デビュー」はダサいどころか最高のライフハック。過去の自分を知っている人がいない場では、誰も「前のあなた」を求めてきません。転職、引っ越し、新しいコミュニティへの参加——大人になってからも何度でも「大人のデビュー戦」をしていいのです。`,
+        quote: `誰もあなたを知らない場所は、不安ではなく「新しい自分を始める余白」。`,
+        wide: false
+      },
+      {
+        id: `m4`,
+        num: `04`,
+        title: `中庸は「足して2で割るぬるま湯」ではない`,
+        desc: `内向性を半分削って外向性を半分足すのは、熱湯と冷水を混ぜたぬるま湯。そうではなく、ヒートテック（薄さ100%×暖かさ100%）のように、今ある強みや繊細さを100%保ったまま、反対の性質を足して「AかBかの線」の外に出るのが中庸です。`,
+        quote: `矛盾する「〇〇なのに××」を同居させた時、新しい境地がひらく。`,
+        wide: true
+      },
+      {
+        id: `m5`,
+        num: `05`,
+        title: `完璧主義へ「市場はかけた時間を知らない」`,
+        desc: `著者が3週間かけてこだわり抜いた動画は500回再生、体調不良で30分台本・1テイクで出した動画が大きく伸びた実体験から得た真理。どれだけ頭の中で100点に磨いても、相手の求める方向とズレていれば作り直し。完璧になるためにこそ、60点で出して磨き、完了させよう。`,
+        quote: `完璧は「出す前」には存在しない。出した後のフィードバックの先にしかない。`,
+        wide: false
+      },
+      {
+        id: `m6`,
+        num: `06`,
+        title: `自己肯定感＝小さな「やった」＋他者貢献感`,
+        desc: `「ありのままの自分を好きになろう」は、溺れかけている人に「泳げ」と言うようなもの。本物の自己肯定感は、小さな約束を守って積み上げる「自己皇帝感（やれた！）」と、誰かの役に立った時に湧く「他者貢献感（ありがとう）」の2つの車輪で育ちます。`,
+        quote: `自己の内面ばかり見る「自己の監視」から、相手を見る「深い共感」へ。`,
+        wide: false
+      },
+      {
+        id: `m7`,
+        num: `07`,
+        title: `発信は内向型にこそ向く・見ない勇気`,
+        desc: `大人数の交流会はリアルタイムの刺激が多すぎて消耗しますが、発信は「非同期」。ひとりでじっくり言葉を練って出し、反応も自分のペースで受け取れます。通知を切る・反応を見る時間を決めるという「見ない勇気」を設計すれば、弱い紐帯から新しい縁が広がります。`,
+        quote: `出す勇気と同じくらい、「見ない勇気」が内向型の発信を守ってくれる。`,
+        wide: false
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id: `q_o1`, type: `overthink`, typeLabel: `思考過多型`, text: `本や動画をたくさんインプットして充実感はあるのに、いざ動くのが後回しになりがち` },
+      { id: `q_o2`, type: `overthink`, typeLabel: `思考過多型`, text: `頭の中で「うまくいった未来」や「最悪の展開」をリアルに想像して満足・消耗してしまう` },
+      { id: `q_o3`, type: `overthink`, typeLabel: `思考過多型`, text: `「まだ知識や準備が足りない」と感じて、最初の一歩（スタート地点）で足が止まる` },
+      { id: `q_p1`, type: `perfection`, typeLabel: `完璧主義型`, text: `企画書や文章を書き始めても、「もう少し直してから」と提出や公開の直前で手が止まる` },
+      { id: `q_p2`, type: `perfection`, typeLabel: `完璧主義型`, text: `自分の合格ラインが高く、60点の未完成な状態で人に見せることに強い抵抗がある` },
+      { id: `q_p3`, type: `perfection`, typeLabel: `完璧主義型`, text: `手を抜きたくない誠実さゆえに細部の粗ばかり目につき、気づくと時間が過ぎている` },
+      { id: `q_a1`, type: `avoidance`, typeLabel: `傷つき回避型`, text: `会話や会議で本音を飲み込み、「どっちでもいいよ」「なるほど」と相手に合わせてしまう` },
+      { id: `q_a2`, type: `avoidance`, typeLabel: `傷つき回避型`, text: `ひとりになった後、「あの時こう言えばよかった」「変に思われたかも」と一人反省会をする` },
+      { id: `q_a3`, type: `avoidance`, typeLabel: `傷つき回避型`, text: `周りが好意的でも、たった1人の渋い顔や批判的な一言がずっと頭から離れない` }
+    ];
+
+    const TYPE_PROFILES = {
+      overthink: {
+        name: `思考過多型`,
+        shield: `危険を事前に察知して、群れと自分を守ってきた「慎重さ」の現れです。`,
+        strength: `深くしつこく考え抜き、第三の選択肢を掘り当てられる力（100%残す武器）`,
+        chuyo: `動きながら、考える人`,
+        firstStep: `インプットする前に「誰かに話す／メモを1行送る」と先に決め、考えたことを60秒以内に外へ吐き出してみましょう。`
+      },
+      perfection: {
+        name: `完璧主義型`,
+        shield: `受け取る人に最高のものを届けたい誠実さと、評価で傷つきたくない防衛の現れです。`,
+        strength: `高い審美眼と、物事の粗や改善点を見抜く緻密さ（100%残す武器）`,
+        chuyo: `出しながら、仕上げる人`,
+        firstStep: `「まだ途中なのですが…」と添えて、60点の段階で信頼できる1人に方向性だけ見せてみましょう。`
+      },
+      avoidance: {
+        name: `傷つき回避型`,
+        shield: `扁桃体の警報感度が高く、他人のわずかな表情や声色まで拾える繊細さの現れです。`,
+        strength: `相手の痛みや場の空気を細やかに察する共感力（100%残す武器）`,
+        chuyo: `思いやりながら、伝える人`,
+        firstStep: `「わたしは〇〇と思う」と自分を主語にした一文だけ（5%の自己開示）を、安全な相手に送ってみましょう。`
+      }
+    };
+
+    const DEFAULT_STATE = {
+      heroMode: `label`,
+      chapterFilter: `all`,
+      activeMember: `A`,
+      members: {
+        A: { name: `Aさん（わたし）`, checks: {}, introA: ``, introB: ``, action: `` },
+        B: { name: `Bさん`, checks: {}, introA: ``, introB: ``, action: `` },
+        C: { name: `Cさん`, checks: {}, introA: ``, introB: ``, action: `` }
+      },
+      messageVotes: { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0, m6: 0, m7: 0 },
+      discussed: { q1: false, q2: false, q3: false, q4: false, q5: false },
+      notes: { q2: ``, q3: ``, q4: `` }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function focusChapter(chId) {
+      filterChapters('all');
+      const cards = document.querySelectorAll('.chapter-card');
+      cards.forEach(function(c) { c.classList.remove('is-highlighted'); });
+      const target = document.getElementById(chId);
+      if (target) {
+        target.classList.add('is-highlighted');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function setHeroMode(mode) {
+      appState.heroMode = mode;
+      const btnLabel = document.getElementById('lens-btn-label');
+      const btnChuyo = document.getElementById('lens-btn-chuyo');
+      const panel = document.getElementById('lens-output');
+      if (!btnLabel || !btnChuyo || !panel) return;
+
+      btnLabel.classList.toggle('is-active', mode === 'label');
+      btnChuyo.classList.toggle('is-active', mode === 'chuyo');
+
+      if (mode === 'label') {
+        panel.innerHTML = `
+          <span class="lens-badge is-old">これまでの解釈：内向型＝静かな人</span>
+          <p style="font-weight:700; font-size:0.98rem;">「人とかかわるのが苦手だから、ひとり静かに才能を磨こう」</p>
+          <ul class="lens-list">
+            <li>自分の安全領域（コンフォートゾーン）に留まり、動けなくなる</li>
+            <li>発言しないたびに「やらなかった感情の借金」が積み上がる</li>
+            <li>「ありのままでいい」が、現状維持の免罪符に変わってしまう</li>
+          </ul>
+        `;
+      } else {
+        panel.innerHTML = `
+          <span class="lens-badge is-new">中庸の解釈：内向型＝高反応で深い脳</span>
+          <p style="font-weight:700; font-size:0.98rem;">「刺激の量を調整しながら、自分の深さを外へ差し出そう」</p>
+          <ul class="lens-list">
+            <li>人と会った後はひとりで充電する、と刺激をコントロールできる</li>
+            <li>考え抜く力100%のまま、60点のアウトプットや5%の開示を足す</li>
+            <li>ラーニングゾーンへ半歩出て、「やった！」の感情の貯金が増える</li>
+          </ul>
+        `;
+      }
+      saveState();
+    }
+
+    function renderChapters() {
+      const grid = document.getElementById('chapter-grid');
+      if (!grid) return;
+      grid.innerHTML = CHAPTERS_DATA.map(function(ch) {
+        const tagClass = ch.group === 'outer' ? 'chapter-tag is-outer' : 'chapter-tag';
+        const bulletsHtml = ch.bullets.map(function(b) {
+          return `<li>${b}</li>`;
+        }).join('');
+        return `
+          <article id="${ch.id}" class="chapter-card" data-group="${ch.group}">
+            <div class="chapter-card-top">
+              <span class="${tagClass}">${ch.tag}</span>
+              <span class="chapter-phase">${ch.phase}</span>
+            </div>
+            <h3 class="chapter-title">${ch.title}</h3>
+            <p class="chapter-core">${ch.core}</p>
+            <ul class="chapter-bullets">${bulletsHtml}</ul>
+            <details class="chapter-details">
+              <summary>キーワードと具体例をひらく</summary>
+              <div class="chapter-details-body">${ch.detail}</div>
+            </details>
+          </article>
+        `;
+      }).join('');
+      applyChapterFilter(appState.chapterFilter);
+    }
+
+    function filterChapters(group) {
+      appState.chapterFilter = group;
+      applyChapterFilter(group);
+      saveState();
+    }
+
+    function applyChapterFilter(group) {
+      const buttons = {
+        all: document.getElementById('flt-all'),
+        inner: document.getElementById('flt-inner'),
+        outer: document.getElementById('flt-outer')
+      };
+      Object.keys(buttons).forEach(function(k) {
+        if (buttons[k]) buttons[k].classList.toggle('is-active', k === group);
+      });
+      const cards = document.querySelectorAll('.chapter-card');
+      cards.forEach(function(card) {
+        const cardGroup = card.getAttribute('data-group');
+        const show = (group === 'all') || (cardGroup === group);
+        card.classList.toggle('is-hidden', !show);
+      });
+    }
+
+    function renderCoreMessages() {
+      const grid = document.getElementById('core-grid');
+      if (!grid) return;
+      grid.innerHTML = CORE_MESSAGES.map(function(msg) {
+        const votes = (appState.messageVotes && appState.messageVotes[msg.id]) ? appState.messageVotes[msg.id] : 0;
+        const wideClass = msg.wide ? 'core-card is-wide' : 'core-card';
+        const btnClass = votes > 0 ? 'vote-btn has-votes' : 'vote-btn';
+        const labelText = votes === 0 ? '話したい！' : '話したい！';
+        return `
+          <article class="${wideClass}">
+            <div>
+              <span class="core-num">CORE ${msg.num}</span>
+              <h3 class="core-title">${msg.title}</h3>
+              <p class="core-desc">${msg.desc}</p>
+              <div class="core-quote">${msg.quote}</div>
+            </div>
+            <div class="core-footer">
+              <span style="font-size:0.78rem; color:var(--secondary);">3人の共感カウント（押すごとに0〜3で切替）</span>
+              <button type="button" class="${btnClass}" onclick="cycleMessageVote('${msg.id}')">
+                <span>${labelText}</span>
+                <span class="vote-count">${votes}/3</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function cycleMessageVote(msgId) {
+      if (!appState.messageVotes) appState.messageVotes = {};
+      const current = appState.messageVotes[msgId] || 0;
+      appState.messageVotes[msgId] = (current + 1) % 4;
+      renderCoreMessages();
+      saveState();
+    }
+
+    function switchMember(memberKey) {
+      appState.activeMember = memberKey;
+      ['A', 'B', 'C'].forEach(function(k) {
+        const tab = document.getElementById(`tab-member-${k}`);
+        if (tab) {
+          tab.classList.toggle('is-active', k === memberKey);
+          tab.setAttribute('aria-selected', k === memberKey ? 'true' : 'false');
+        }
+      });
+      renderQuizSection();
+      renderIntroBuilderInputs();
+      saveState();
+    }
+
+    function updateMemberName(val) {
+      const k = appState.activeMember;
+      if (!appState.members[k]) return;
+      appState.members[k].name = val.trim() ? val : `${k}さん`;
+      syncMemberNamesEverywhere();
+      saveState();
+    }
+
+    function syncMemberNamesEverywhere() {
+      ['A', 'B', 'C'].forEach(function(k) {
+        const m = appState.members[k];
+        if (!m) return;
+        const tabName = document.getElementById(`tab-name-${k}`);
+        const cmpName = document.getElementById(`cmp-name-${k}`);
+        const trioWho = document.getElementById(`trio-who-${k}`);
+        const actionWho = document.getElementById(`action-who-${k}`);
+        if (tabName) tabName.textContent = m.name;
+        if (cmpName) cmpName.textContent = m.name;
+        if (trioWho) trioWho.textContent = m.name;
+        if (actionWho) actionWho.textContent = m.name;
+      });
+      const activeM = appState.members[appState.activeMember];
+      const introWho = document.getElementById('intro-who-label');
+      if (introWho && activeM) introWho.textContent = activeM.name;
+    }
+
+    function toggleQuizCheck(qId, checked) {
+      const k = appState.activeMember;
+      if (!appState.members[k].checks) appState.members[k].checks = {};
+      appState.members[k].checks[qId] = checked;
+      updateQuizResults();
+      saveState();
+    }
+
+    function clearCurrentMemberChecks() {
+      const k = appState.activeMember;
+      appState.members[k].checks = {};
+      renderQuizSection();
+      saveState();
+    }
+
+    function computeMemberScores(memberObj) {
+      const counts = { overthink: 0, perfection: 0, avoidance: 0 };
+      const checks = (memberObj && memberObj.checks) ? memberObj.checks : {};
+      QUIZ_QUESTIONS.forEach(function(q) {
+        if (checks[q.id]) counts[q.type] += 1;
+      });
+      return counts;
+    }
+
+    function getTopTypes(counts) {
+      const max = Math.max(counts.overthink, counts.perfection, counts.avoidance);
+      if (max === 0) return [];
+      const winners = [];
+      if (counts.overthink === max) winners.push('overthink');
+      if (counts.perfection === max) winners.push('perfection');
+      if (counts.avoidance === max) winners.push('avoidance');
+      return winners;
+    }
+
+    function renderQuizSection() {
+      const activeKey = appState.activeMember;
+      const member = appState.members[activeKey];
+      const nameInput = document.getElementById('active-member-name');
+      if (nameInput && member) nameInput.value = member.name;
+
+      const listEl = document.getElementById('quiz-checklist');
+      if (listEl && member) {
+        listEl.innerHTML = QUIZ_QUESTIONS.map(function(q) {
+          const isChecked = !!(member.checks && member.checks[q.id]);
+          return `
+            <label class="check-item">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleQuizCheck('${q.id}', this.checked)">
+              <span class="check-item-text">
+                ${q.text}
+                <span class="check-item-type">[${q.typeLabel}]</span>
+              </span>
+            </label>
+          `;
+        }).join('');
+      }
+      syncMemberNamesEverywhere();
+      updateQuizResults();
+    }
+
+    function updateQuizResults() {
+      ['A', 'B', 'C'].forEach(function(k) {
+        const m = appState.members[k];
+        const counts = computeMemberScores(m);
+        const total = counts.overthink + counts.perfection + counts.avoidance;
+        const badge = document.getElementById(`tab-badge-${k}`);
+        if (badge) badge.textContent = `${total}/9`;
+
+        const cmpType = document.getElementById(`cmp-type-${k}`);
+        const cmpSub = document.getElementById(`cmp-sub-${k}`);
+        const tops = getTopTypes(counts);
+        if (cmpType && cmpSub) {
+          if (tops.length === 0) {
+            cmpType.textContent = `未チェック`;
+            cmpSub.textContent = `上のチェックを入れると表示されます`;
+          } else {
+            cmpType.textContent = tops.map(function(t) { return TYPE_PROFILES[t].name; }).join(' × ');
+            cmpSub.textContent = `思考過多${counts.overthink} / 完璧主義${counts.perfection} / 傷つき回避${counts.avoidance}`;
+          }
+        }
+      });
+
+      const activeMember = appState.members[appState.activeMember];
+      const counts = computeMemberScores(activeMember);
+      const tops = getTopTypes(counts);
+
+      const sO = document.getElementById('score-overthink');
+      const sP = document.getElementById('score-perfection');
+      const sA = document.getElementById('score-avoidance');
+      const bO = document.getElementById('bar-overthink');
+      const bP = document.getElementById('bar-perfection');
+      const bA = document.getElementById('bar-avoidance');
+
+      if (sO) sO.textContent = `${counts.overthink} / 3`;
+      if (sP) sP.textContent = `${counts.perfection} / 3`;
+      if (sA) sA.textContent = `${counts.avoidance} / 3`;
+      if (bO) bO.style.width = `${(counts.overthink / 3) * 100}%`;
+      if (bP) bP.style.width = `${(counts.perfection / 3) * 100}%`;
+      if (bA) bA.style.width = `${(counts.avoidance / 3) * 100}%`;
+
+      const headline = document.getElementById('result-headline');
+      const rx = document.getElementById('result-prescription');
+      if (!headline || !rx) return;
+
+      if (tops.length === 0) {
+        headline.textContent = `${activeMember.name}：チェックを入れると傾向が見えてきます`;
+        rx.innerHTML = `
+          <h4>3タイプは「悪」ではなく「守り」</h4>
+          <p>どれか1つだけでなく複数併せ持つのが自然です。当てはまる項目にチェックを入れて、今のブレーキと「中庸の処方箋」を見てみましょう。</p>
+        `;
+      } else {
+        const primaryType = tops[0];
+        const profile = TYPE_PROFILES[primaryType];
+        const labelStr = tops.map(function(t) { return TYPE_PROFILES[t].name; }).join(' ＋ ');
+        headline.textContent = `${activeMember.name}は「${labelStr}」寄り`;
+        rx.innerHTML = `
+          <h4>今日から掲げる中庸のあり方：「${profile.chuyo}」</h4>
+          <p><strong>脳のやさしさ：</strong>${profile.shield}</p>
+          <p><strong>100%残す武器：</strong>${profile.strength}</p>
+          <p><strong>最初の5%の一歩：</strong>${profile.firstStep}</p>
+        `;
+      }
+    }
+
+    function renderIntroBuilderInputs() {
+      const m = appState.members[appState.activeMember];
+      const inA = document.getElementById('intro-input-a');
+      const inB = document.getElementById('intro-input-b');
+      if (inA && m) inA.value = m.introA || '';
+      if (inB && m) inB.value = m.introB || '';
+      syncMemberNamesEverywhere();
+      renderIntroTrio();
+    }
+
+    function applyIntroPreset(partA, partB) {
+      const m = appState.members[appState.activeMember];
+      if (!m) return;
+      m.introA = partA;
+      m.introB = partB;
+      renderIntroBuilderInputs();
+      saveState();
+    }
+
+    function updateIntroField(part, val) {
+      const m = appState.members[appState.activeMember];
+      if (!m) return;
+      if (part === 'A') m.introA = val;
+      if (part === 'B') m.introB = val;
+      renderIntroTrio();
+      saveState();
+    }
+
+    function renderIntroTrio() {
+      ['A', 'B', 'C'].forEach(function(k) {
+        const m = appState.members[k];
+        const el = document.getElementById(`trio-text-${k}`);
+        if (!el || !m) return;
+        const a = (m.introA || '').trim();
+        const b = (m.introB || '').trim();
+        if (!a && !b) {
+          el.textContent = `まだ未入力です`;
+        } else {
+          el.textContent = `${a || '〇〇'}なのに、${b || '××'}できる人`;
+        }
+      });
+    }
+
+    function toggleDiscussed(qKey) {
+      if (!appState.discussed) appState.discussed = {};
+      appState.discussed[qKey] = !appState.discussed[qKey];
+      renderDiscussedStates();
+      saveState();
+    }
+
+    function renderDiscussedStates() {
+      let doneCount = 0;
+      ['q1', 'q2', 'q3', 'q4', 'q5'].forEach(function(qKey) {
+        const isDone = !!(appState.discussed && appState.discussed[qKey]);
+        if (isDone) doneCount += 1;
+        const card = document.getElementById(`prompt-card-${qKey}`);
+        const btn = document.getElementById(`done-btn-${qKey}`);
+        if (card) card.classList.toggle('is-discussed', isDone);
+        if (btn) {
+          btn.classList.toggle('is-checked', isDone);
+          btn.textContent = isDone ? '話した！（済）' : '話したらチェック';
+        }
+      });
+      const prog = document.getElementById('discussed-progress');
+      if (prog) prog.textContent = `話した問い：${doneCount} / 5`;
+    }
+
+    function updateNote(qKey, val) {
+      if (!appState.notes) appState.notes = {};
+      appState.notes[qKey] = val;
+      saveState();
+    }
+
+    function updateMemberAction(memberKey, val) {
+      if (appState.members[memberKey]) {
+        appState.members[memberKey].action = val;
+        saveState();
+      }
+    }
+
+    function renderNotesAndActions() {
+      ['q2', 'q3', 'q4'].forEach(function(qKey) {
+        const el = document.getElementById(`note-${qKey}`);
+        if (el) el.value = (appState.notes && appState.notes[qKey]) ? appState.notes[qKey] : '';
+      });
+      ['A', 'B', 'C'].forEach(function(k) {
+        const el = document.getElementById(`action-input-${k}`);
+        if (el && appState.members[k]) el.value = appState.members[k].action || '';
+      });
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      const disp = document.getElementById('timer-display');
+      if (!btn || !disp) return;
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = `再開する`;
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 300;
+        btn.textContent = `一時停止`;
+        timerInterval = setInterval(function() {
+          timerSeconds -= 1;
+          disp.textContent = formatTimer(Math.max(0, timerSeconds));
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = `時間です（再開）`;
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 300;
+      const disp = document.getElementById('timer-display');
+      const btn = document.getElementById('timer-toggle-btn');
+      if (disp) disp.textContent = `05:00`;
+      if (btn) btn.textContent = `スタート`;
+    }
+
+    function exportClubNotes() {
+      const lines = [
+        `『内向型のすごい覚醒論』3人の読書会メモ`,
+        `========================================`,
+        ``,
+        `【1. 3タイプ診断＆「〇〇なのに××」自己紹介】`
+      ];
+      ['A', 'B', 'C'].forEach(function(k) {
+        const m = appState.members[k];
+        const counts = computeMemberScores(m);
+        const tops = getTopTypes(counts);
+        const topLabel = tops.length ? tops.map(function(t) { return TYPE_PROFILES[t].name; }).join('×') : `未チェック`;
+        const intro = (m.introA || m.introB) ? `${m.introA || '〇〇'}なのに、${m.introB || '××'}できる人` : `未入力`;
+        lines.push(`- ${m.name}｜傾向: ${topLabel}（思考過多${counts.overthink}/完璧主義${counts.perfection}/傷つき回避${counts.avoidance}）`);
+        lines.push(`  自己紹介: ${intro}`);
+        lines.push(`  今日のひと出し: ${m.action || '未入力'}`);
+      });
+      lines.push(``);
+      lines.push(`【2. 問いのメモ】`);
+      lines.push(`- 問い2（タイプの背景）: ${appState.notes.q2 || 'なし'}`);
+      lines.push(`- 問い3（知りたいこと）: ${appState.notes.q3 || 'なし'}`);
+      lines.push(`- 問い4（ありのままでいいへの感想）: ${appState.notes.q4 || 'なし'}`);
+
+      const content = lines.join('\n');
+      const status = document.getElementById('footer-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'introvert-awakening-bookclub.txt'
+        });
+        if (status) status.textContent = `メモを書き出しました`;
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'introvert-awakening-bookclub.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `メモを保存しました`;
+      }
+    }
+
+    function resetAllState(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すとリセット`;
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `入力をすべてリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `入力をすべてリセット`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyFullStateToUI();
+      saveState();
+      const status = document.getElementById('footer-status');
+      if (status) status.textContent = `初期状態に戻しました`;
+    }
+
+    function applyFullStateToUI() {
+      setHeroMode(appState.heroMode || 'label');
+      renderChapters();
+      renderCoreMessages();
+      switchMember(appState.activeMember || 'A');
+      renderDiscussedStates();
+      renderNotesAndActions();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            if (!appState.members || !appState.members.A) {
+              appState.members = JSON.parse(JSON.stringify(DEFAULT_STATE.members));
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+
+      applyFullStateToUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+<a id="hubback" href="index.html" style="position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9999;background:#ff8fab;color:#fff;font:700 15px sans-serif;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.18)">← 読書会のページへ</a></body>
+</html>

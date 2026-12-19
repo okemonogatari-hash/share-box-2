@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>今日の本紹介 読書会</title>
+<meta name="claude:search" content="3人でひらく小さな読書会のイベントページ兼ハブページ。『人生は38歳までに差がつく！』と『内向型のすごい覚醒論』の2冊を、かわいいイラストの表紙サムネ、2冊のつながりの図解、当日の進め方、話す問いで紹介し、それぞれの要約ガイドへ移動できる。パステルのピンクとミントの、ポスターのような明るい見た目。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6f8,#24152b);--ink:light-dark(#3a2340,#fbeef3);--soft:light-dark(#7a5a80,#d9bfd9);
+--pink:light-dark(#ff8fab,#ff7d9c);--pinkbg:light-dark(#ffe1ea,#3a2140);--mint:light-dark(#62c9b2,#5cc7ae);--mintbg:light-dark(#dcf5ee,#1d3335);
+--sun:#ffc94a;--card:light-dark(#ffffff,#311d39);--line:light-dark(#f3cdd9,#4b3054);--table:light-dark(#f6b98a,#8a5a45);--tabled:light-dark(#e29a68,#6d4535)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:.4em}
+h3{font-size:21px;font-weight:700}
+p{margin:.4em 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);font-size:17px;max-width:46em}
+
+/* hero */
+.hero{background:var(--pinkbg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1 .sub{display:block;font-size:.55em;margin-top:.3em;color:var(--soft)}
+.date{display:inline-flex;gap:.5em;align-items:center;background:var(--card);border:2px solid var(--pink);border-radius:99px;padding:.3em 1em;font-weight:700;font-size:15px}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:900;margin:.35em 0 .3em;line-height:1.08}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0}
+.who span{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-weight:700;font-size:15px}
+.who i{width:30px;height:30px;border-radius:50%;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--pink);color:#fff;box-shadow:0 4px 0 light-dark(#e0708e,#c4506e)}
+.btn.m{background:var(--mint);box-shadow:0 4px 0 light-dark(#3fa58e,#36917c)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero svg{width:100%;height:auto;display:block}
+
+/* books */
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.book{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;border:2px solid var(--line)}
+.book svg{display:block;width:100%;height:auto}
+.book .tx{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.book small{color:var(--soft);font-size:14px}
+.book .one{font-weight:700;font-size:17px;margin:.6em 0}
+.book ul{padding-left:1.2em;margin:.2em 0 1.2em}
+.book li{margin:.25em 0}
+.book .btn{margin-top:auto;align-self:flex-start}
+
+/* venn */
+.venn{background:var(--card);border-radius:28px;padding:clamp(16px,3vw,32px);border:2px solid var(--line)}
+.venn svg{width:100%;height:auto;display:block}
+.vt{font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.trio div{border-radius:20px;padding:16px 18px}
+.trio b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px;margin-bottom:.3em}
+.trio ul{margin:0;padding-left:1.1em}
+.t1{background:var(--pinkbg)}.t2{background:light-dark(#fff1c9,#3b3220)}.t3{background:var(--mintbg)}
+.seesaw{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;text-align:center}
+.seesaw .s{background:var(--bg);border-radius:20px;padding:14px;border:2px dashed var(--line)}
+.seesaw .vs{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:26px;color:var(--pink)}
+
+/* flow */
+.flowband{background:var(--mintbg)}
+.flow{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:f}
+.flow li{background:var(--card);border-radius:22px;padding:18px 16px;position:relative}
+.flow li::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mint);color:#fff;font-weight:700;margin-bottom:8px}
+.flow b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.flow span{font-size:15px;color:var(--soft)}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.qbox{background:var(--card);border-radius:24px;padding:20px 22px;border:2px solid var(--line)}
+.qbox h3{margin-bottom:.6em}
+.qbox ol{margin:0;padding-left:1.3em}
+.qbox li{margin:.45em 0}
+.draw{margin-top:28px;background:var(--pinkbg);border-radius:24px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.draw p{margin:0;font-size:19px;font-weight:700;font-family:"Zen Maru Gothic",sans-serif;min-height:2.6em;display:flex;align-items:center}
+.draw button{min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--pink);color:#fff;font:700 16px "M PLUS Rounded 1c",sans-serif;cursor:pointer;box-shadow:0 4px 0 light-dark(#e0708e,#c4506e)}
+.draw button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* infographics */
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.info figure{margin:0;background:var(--card);border-radius:24px;padding:14px;border:2px solid var(--line)}
+.info img{width:100%;border-radius:14px;display:block}
+.info figcaption{font-size:14px;color:var(--soft);padding:8px 4px 0}
+
+footer{text-align:center;color:var(--soft);font-size:14px}
+
+@media(max-width:820px){
+.hero .in,.books,.qs,.info{grid-template-columns:minmax(0,1fr)}
+.trio{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}.seesaw{grid-template-columns:minmax(0,1fr)}.draw{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.steam{animation:up 3s ease-in-out infinite}.steam:nth-of-type(2){animation-delay:1s}@keyframes up{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-6px);opacity:.4}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <span class="date">2026年12月19日（土）・3人の読書会</span>
+   <h1>今日の本紹介<span class="sub">2冊で、ちょっと軽くなる会</span></h1>
+   <p class="lead">30代の「重さ」を降ろす本と、内向型の「深さ」を外に出す本。真逆に見えて、言っていることはけっこう近い2冊を、お茶を片手に紹介しあいます。</p>
+   <div class="who">
+    <span><i style="background:#ff8fab"></i>おけちゃん</span>
+    <span><i style="background:#62c9b2"></i>はぴちゃん</span>
+    <span><i style="background:#ffc94a"></i>あかりん</span>
+   </div>
+   <div class="cta"><a class="btn" href="#books">2冊を見る</a><a class="btn m" href="#flow">今日の進め方</a></div>
+  </div>
+  <svg viewBox="0 0 520 400" role="img" aria-label="テーブルの上に2冊の本と3つのマグカップ">
+   <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e2"/><stop offset="1" stop-color="#fff1d6"/></linearGradient>
+    <linearGradient id="b1" x1="0" x2="1"><stop offset="0" stop-color="#ff7d9c"/><stop offset="1" stop-color="#ff9db5"/></linearGradient>
+    <linearGradient id="b2" x1="0" x2="1"><stop offset="0" stop-color="#4fbfa6"/><stop offset="1" stop-color="#7ad6c2"/></linearGradient>
+   </defs>
+   <rect x="40" y="20" width="440" height="230" rx="40" fill="url(#win)"/>
+   <circle cx="400" cy="80" r="34" fill="#ffc94a"/><circle cx="400" cy="80" r="48" fill="#ffc94a" opacity=".25"/>
+   <path d="M60 210 Q150 150 240 200 T470 190 L470 250 L60 250Z" fill="#ffc2d3" opacity=".7"/>
+   <path d="M60 230 Q180 190 300 225 T470 215 L470 250 L60 250Z" fill="#bfe9de"/>
+   <g fill="#ffc94a"><path d="M110 70 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path d="M300 50 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" opacity=".8"/></g>
+   <rect x="10" y="250" width="500" height="34" rx="12" fill="var(--table)"/>
+   <rect x="30" y="284" width="460" height="14" rx="6" fill="var(--tabled)"/>
+   <ellipse cx="200" cy="252" rx="120" ry="8" fill="#000" opacity=".1"/>
+   <!-- book 1 standing -->
+   <g transform="rotate(-6 170 170)">
+    <rect x="120" y="96" width="104" height="152" rx="10" fill="url(#b1)"/>
+    <rect x="120" y="96" width="16" height="152" rx="6" fill="#e8607f"/>
+    <rect x="146" y="118" width="64" height="8" rx="4" fill="#fff" opacity=".9"/>
+    <rect x="146" y="132" width="44" height="8" rx="4" fill="#fff" opacity=".7"/>
+    <text x="178" y="200" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="36" fill="#fff">38</text>
+   </g>
+   <!-- book 2 standing -->
+   <g transform="rotate(5 280 170)">
+    <rect x="232" y="106" width="100" height="144" rx="10" fill="url(#b2)"/>
+    <rect x="232" y="106" width="16" height="144" rx="6" fill="#3aa68e"/>
+    <circle cx="290" cy="170" r="24" fill="#fff" opacity=".9"/>
+    <path d="M290 158 c-8 -10 -22 0 -12 12 l12 12 12 -12 c10 -12 -4 -22 -12 -12z" fill="#ff8fab"/>
+    <rect x="258" y="210" width="60" height="8" rx="4" fill="#fff" opacity=".8"/>
+   </g>
+   <!-- mugs -->
+   <g><rect x="352" y="196" width="40" height="52" rx="10" fill="#ff8fab"/><path d="M392 208 q16 0 16 14 t-16 14" fill="none" stroke="#ff8fab" stroke-width="7"/><rect x="352" y="196" width="40" height="10" rx="5" fill="#fff" opacity=".35"/></g>
+   <g><rect x="414" y="204" width="36" height="44" rx="10" fill="#62c9b2"/><path d="M450 214 q14 0 14 12 t-14 12" fill="none" stroke="#62c9b2" stroke-width="6"/></g>
+   <g><rect x="56" y="204" width="38" height="44" rx="10" fill="#ffc94a"/><path d="M56 214 q-14 0 -14 12 t14 12" fill="none" stroke="#ffc94a" stroke-width="6"/></g>
+   <g fill="none" stroke="var(--soft)" stroke-width="3" stroke-linecap="round" opacity=".6">
+    <path class="steam" d="M366 186 q-6 -10 0 -20 t0 -20"/><path class="steam" d="M380 186 q-6 -10 0 -20 t0 -20"/><path class="steam" d="M75 194 q-6 -10 0 -20"/>
+   </g>
+   <text x="260" y="350" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="700" font-size="20" fill="var(--soft)">考えすぎより、ちいさく動く。</text>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="books">
+ <div class="in">
+  <h2>今日の2冊</h2>
+  <p class="lead">表紙をタップすると、NotebookLMで作ったそれぞれの読書会ガイドが開きます。</p>
+  <div class="books">
+   <article class="book">
+    <a href="38sai.html" aria-label="『人生は38歳までに差がつく！』の読書会ガイドを開く">
+    <svg viewBox="0 0 600 320" role="img" aria-label="分かれ道の看板と朝日のイラスト">
+     <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c6"/><stop offset="1" stop-color="#ffe6c9"/></linearGradient></defs>
+     <rect width="600" height="320" fill="url(#s1)"/>
+     <circle cx="470" cy="120" r="56" fill="#ffc94a"/><circle cx="470" cy="120" r="80" fill="#ffc94a" opacity=".25"/>
+     <path d="M0 230 Q160 170 320 220 T600 200 V320 H0Z" fill="#ff9db5"/>
+     <path d="M0 260 Q200 220 360 255 T600 245 V320 H0Z" fill="#ffd0dc"/>
+     <path d="M250 320 Q290 260 300 236 Q312 260 360 320Z" fill="#fff6f8"/>
+     <rect x="150" y="120" width="10" height="130" rx="4" fill="#a8644a"/>
+     <g transform="rotate(-8 155 140)"><rect x="160" y="116" width="178" height="44" rx="10" fill="#fff"/><text x="249" y="146" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="900" font-size="22" fill="#e8607f">10点で動く →</text></g>
+     <g transform="rotate(6 155 190)"><rect x="40" y="172" width="112" height="36" rx="10" fill="#fff" opacity=".85"/><text x="96" y="197" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="700" font-size="18" fill="#a07a8a">← 正解さがし</text></g>
+     <text x="40" y="66" font-family="Zen Maru Gothic" font-weight="900" font-size="40" fill="#fff">選択を、最善に。</text>
+    </svg></a>
+    <div class="tx">
+     <small>長倉顕太・イースト・プレス（2026）</small>
+     <h3>人生は38歳までに差がつく！</h3>
+     <p class="one">30代がしんどいのは、弱いからじゃない。刷り込まれた「7つの嘘」を背負っているだけ。</p>
+     <ul>
+      <li>最善の選択ではなく、選択を最善に</li>
+      <li>今期100点は1つだけ。残りは10点で流す</li>
+      <li>不安は調べても消えない。動いた時に消える</li>
+      <li>「目指す」より「向かう」</li>
+     </ul>
+     <a class="btn" href="38sai.html">ガイドを開く</a>
+    </div>
+   </article>
+   <article class="book">
+    <a href="naikougata.html" aria-label="『内向型のすごい覚醒論』の読書会ガイドを開く">
+    <svg viewBox="0 0 600 320" role="img" aria-label="ラベルを外して胸の光を放つ人のイラスト">
+     <defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeee2"/><stop offset="1" stop-color="#f1fbf7"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#ffe59a"/><stop offset="1" stop-color="#ffe59a" stop-opacity="0"/></radialGradient></defs>
+     <rect width="600" height="320" fill="url(#s2)"/>
+     <circle cx="420" cy="190" r="130" fill="url(#glow)"/>
+     <path d="M0 270 Q200 240 400 268 T600 260 V320 H0Z" fill="#9fdfcf"/>
+     <circle cx="420" cy="118" r="34" fill="#4fbfa6"/>
+     <path d="M366 270 Q366 168 420 168 Q474 168 474 270Z" fill="#4fbfa6"/>
+     <path d="M420 196 c-9 -12 -26 0 -14 14 l14 14 14 -14 c12 -14 -5 -26 -14 -14z" fill="#ffc94a"/>
+     <g fill="#ffc94a"><circle cx="350" cy="150" r="5"/><circle cx="496" cy="160" r="6"/><circle cx="470" cy="96" r="4"/></g>
+     <g transform="rotate(-18 260 210)"><rect x="200" y="190" width="130" height="44" rx="8" fill="#fff"/><circle cx="214" cy="212" r="6" fill="#bfeee2"/><text x="272" y="220" text-anchor="middle" font-family="Zen Maru Gothic" font-weight="700" font-size="18" fill="#9aa8a4" text-decoration="line-through">静かな人</text></g>
+     <path d="M330 206 q14 -6 24 -2" fill="none" stroke="#9aa8a4" stroke-width="3" stroke-dasharray="4 5"/>
+     <text x="40" y="66" font-family="Zen Maru Gothic" font-weight="900" font-size="40" fill="#2f8f7a">深さを、外へ。</text>
+    </svg></a>
+    <div class="tx">
+     <small>西村悠貴・クロスメディア・パブリッシング（2026）</small>
+     <h3>内向型のすごい覚醒論</h3>
+     <p class="one">「内向型＝静かな人」のラベルをはがして、二択の外の「中庸」で、内側の深さを外に出す。</p>
+     <ul>
+      <li>性弱説：意志より、環境・人・ルールで動く</li>
+      <li>中庸は足して2で割るぬるま湯じゃない</li>
+      <li>完璧は、動いた先にしか存在しない</li>
+      <li>発信は内向型にこそ向く。見ない勇気も</li>
+     </ul>
+     <a class="btn m" href="naikougata.html">ガイドを開く</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="link">
+ <div class="in">
+  <h2>2冊のつながり</h2>
+  <p class="lead">真ん中の重なりが、2冊がそろって言っていること。外側がそれぞれの持ち味です。</p>
+  <div class="venn">
+   <svg viewBox="0 0 800 380" role="img" aria-label="2冊の重なりを示す図">
+    <circle cx="290" cy="190" r="170" fill="#ff8fab" opacity=".28"/>
+    <circle cx="510" cy="190" r="170" fill="#62c9b2" opacity=".32"/>
+    <text class="vt" x="200" y="110" text-anchor="middle" font-size="24" fill="var(--ink)">38歳</text>
+    <text x="200" y="170" text-anchor="middle" font-size="19" fill="var(--ink)">10点主義</text>
+    <text x="200" y="205" text-anchor="middle" font-size="19" fill="var(--ink)">出会いがすべて</text>
+    <text x="200" y="240" text-anchor="middle" font-size="19" fill="var(--ink)">目指すより向かう</text>
+    <text class="vt" x="600" y="110" text-anchor="middle" font-size="24" fill="var(--ink)">内向型</text>
+    <text x="600" y="170" text-anchor="middle" font-size="19" fill="var(--ink)">中庸</text>
+    <text x="600" y="205" text-anchor="middle" font-size="19" fill="var(--ink)">深さを発信へ</text>
+    <text x="600" y="240" text-anchor="middle" font-size="19" fill="var(--ink)">性弱説</text>
+    <text class="vt" x="400" y="150" text-anchor="middle" font-size="20" fill="var(--ink)">小さく</text>
+    <text class="vt" x="400" y="180" text-anchor="middle" font-size="20" fill="var(--ink)">動いて</text>
+    <text class="vt" x="400" y="210" text-anchor="middle" font-size="20" fill="var(--ink)">から</text>
+    <text class="vt" x="400" y="240" text-anchor="middle" font-size="20" fill="var(--ink)">考える</text>
+   </svg>
+   <div class="trio">
+    <div class="t1"><b>38歳の持ち味</b><ul><li>100点は1つ、あとは10点</li><li>選んだ後の数年で最善にする</li><li>人間関係は広く・浅く・長く</li></ul></div>
+    <div class="t2"><b>2冊の共通点</b><ul><li>考えすぎより、まず動く</li><li>不安・完璧主義は動いて溶かす</li><li>意志より、環境と出会いが人を変える</li></ul></div>
+    <div class="t3"><b>内向型の持ち味</b><ul><li>二択の外の第三の答えを探す</li><li>敏感な脳はそのまま武器になる</li><li>発信は刺激の量を自分で選べる</li></ul></div>
+   </div>
+   <div class="seesaw" aria-label="2冊で意見が分かれるところ">
+    <div class="s"><b>長倉さん</b><br>自己評価は低いままでいい</div>
+    <div class="vs">VS</div>
+    <div class="s"><b>西村さん</b><br>「やった自分」を好きになろう</div>
+   </div>
+   <p style="text-align:center;margin:12px 0 0;color:var(--soft)">ここは真逆。今日いちばん盛り上がりそうなところです。</p>
+  </div>
+ </div>
+</section>
+
+<section class="band flowband" id="flow">
+ <div class="in">
+  <h2>今日の進め方</h2>
+  <p class="lead">時間はゆるっと。話がはずんだら、そのまま脱線して大丈夫。</p>
+  <ol class="flow">
+   <li><b>かんぱい</b><span>最近どう？から、ゆるっと始める</span></li>
+   <li><b>1冊目の紹介</b><span>38歳の本。7つの嘘のどれが刺さった？</span></li>
+   <li><b>2冊目の紹介</b><span>内向型の本。自分はどのタイプ？</span></li>
+   <li><b>ぶつけてみる</b><span>自己評価は低くていい？好きになる？</span></li>
+   <li><b>今日の一歩</b><span>明日やる小さなこと1つを宣言</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="q">
+ <div class="in">
+  <h2>話す問い</h2>
+  <div class="qs">
+   <div class="qbox"><h3>38歳の本から</h3><ol id="q1"></ol></div>
+   <div class="qbox"><h3>内向型の本から</h3><ol id="q2"></ol></div>
+  </div>
+  <div class="draw">
+   <p id="pick">ボタンを押すと、10個の問いから1つ選びます。</p>
+   <button id="drawBtn" type="button">問いを引く</button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="zukai">
+ <div class="in">
+  <h2>図解でひと目で</h2>
+  <p class="lead">NotebookLMが本文から描いた図解です。</p>
+  <div class="info">
+   <figure><img src="zukai_38sai.jpg" alt="『人生は38歳までに差がつく！』の図解：思考の重荷を降ろす3ステップ" loading="lazy"><figcaption>人生は38歳までに差がつく！／思考の重荷を降ろす3ステップ</figcaption></figure>
+   <figure><img src="zukai_naikougata.jpg" alt="『内向型のすごい覚醒論』の図解：内なる深さを外の価値に変える" loading="lazy"><figcaption>内向型のすごい覚醒論／内なる深さを外の価値に変える</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="in">要約は、手元の本の文字起こしから作りました。数字や言い回しは本でたしかめてね。</div></footer>
+
+<script>
+{
+const q1=["あなたの「やらないことリスト」の1位は？","今期100点を取りにいく1つはどれ？10点でいいのはどれ？","望んでいなかった選択が、後から最善になった経験はある？","「自己評価は低くていい」「人間関係は浅く長く」、賛成？反対？","自分の取扱説明書を3行で書くなら？"];
+const q2=["「〇〇なのに××できる人」で自己紹介するなら？","考えすぎ型・完璧主義型・傷つきたくない型、どれが一番強い？","「人生の目的は知ること」。まだ知らない、どんな「嬉しい」を知りたい？","「ありのままでいい」を否定する考え方、共感する？引っかかる？","今日ひとつ「外に出す」なら、何にする？"];
+const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('q1').innerHTML=li(q1);
+document.getElementById('q2').innerHTML=li(q2);
+const all=q1.concat(q2),pick=document.getElementById('pick');let last=-1;
+document.getElementById('drawBtn').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*all.length)}while(i===last&&all.length>1);last=i;pick.textContent=all[i]});
+}
+</script>
+
+</body>
+</html>
