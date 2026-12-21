@@ -57,11 +57,11 @@ a{color:#1c5fa8}
 <ol>
 <li><b class="t">メッセージに入れる文を作る</b>
 <input type="text" id="name" aria-label="リベの名前" placeholder="リベの名前（例：おけもん）" autocomplete="off">
-<fieldset class="pick" aria-label="参加する回"><label><input type="radio" name="k" value="午前" checked><span>午前</span></label><label><input type="radio" name="k" value="午後"><span>午後</span></label><label><input type="radio" name="k" value="両方"><span>両方</span></label></fieldset>
+<fieldset class="pick" aria-label="参加する回"><label><input type="radio" name="k" value="午前"><span>午前</span></label><label><input type="radio" name="k" value="午後"><span>午後</span></label><label><input type="radio" name="k" value="両方"><span>両方</span></label></fieldset>
 <button class="btn copy" id="copy" type="button">この文をコピーする</button>
 <p class="out" id="out" role="status">例：午前 おけもん</p></li>
 <li><b class="t">PayPayを開く</b>
-<a class="btn pp" href="https://qr.paypay.ne.jp/p2p01_ZSsPM9kfap5Mu2lZ">PayPayを開いて180円を送る</a>
+<a class="btn pp" href="https://qr.paypay.ne.jp/p2p01_ZSsPM9kfap5Mu2lZ">PayPayで180円を送る</a>
 <p class="s">パソコンで見ている方は、スマホのPayPayでこちらを読み取ってください。</p>
 <img class="qr" src="paypay-qr.png" width="586" height="586" alt="おけもんのPayPay受け取り用QRコード（180円）"></li>
 <li><b class="t">メッセージに貼り付けて、送る</b>
@@ -94,11 +94,13 @@ a{color:#1c5fa8}
 </main>
 <script>
 const n=document.getElementById('name'),o=document.getElementById('out'),c=document.getElementById('copy');
-const msg=()=>document.querySelector('[name=k]:checked').value+' '+n.value.trim();
-const show=()=>{o.textContent=n.value.trim()?'入れる文：'+msg():'例：午前 おけもん'};
+const kai=()=>(document.querySelector('[name=k]:checked')||{}).value;
+const msg=()=>kai()+' '+n.value.trim();
+const show=()=>{o.textContent=n.value.trim()&&kai()?'入れる文：'+msg():'例：午前 おけもん'};
 n.oninput=show;document.querySelectorAll('[name=k]').forEach(r=>r.onchange=show);
 c.onclick=async()=>{
   if(!n.value.trim()){o.textContent='先に、リベの名前を入れてください';n.focus();return}
+  if(!kai()){o.textContent='午前・午後・両方のどれかを選んでください';return}
   try{await navigator.clipboard.writeText(msg());o.textContent='コピーしました：'+msg()}
   catch(e){o.textContent='コピーできませんでした。この文を手で入れてください：'+msg()}
 };
