@@ -101,7 +101,8 @@ n.oninput=show;document.querySelectorAll('[name=k]').forEach(r=>r.onchange=show)
 c.onclick=async()=>{
   if(!n.value.trim()){o.textContent='先に、リベの名前を入れてください';n.focus();return}
   if(!kai()){o.textContent='午前・午後・両方のどれかを選んでください';return}
-  try{await navigator.clipboard.writeText(msg());o.textContent='コピーしました：'+msg()}
+  const old=()=>{const x=document.createElement('textarea');x.value=msg();x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(x);x.select();x.setSelectionRange(0,999);const ok=document.execCommand('copy');x.remove();return ok};
+  try{if(!old())await navigator.clipboard.writeText(msg());o.textContent='コピーしました：'+msg()}
   catch(e){o.textContent='コピーできませんでした。この文を手で入れてください：'+msg()}
 };
 </script>
