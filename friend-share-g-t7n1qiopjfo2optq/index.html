@@ -1,0 +1,162 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light"><title>AIと作る オフ会チャット｜貼るだけキット</title>
+<meta property="og:title" content="AIと作る オフ会チャット｜貼るだけキット"><meta property="og:description" content="Claude Codeに貼ると、チャット・カレンダー・概要欄・サムネ・告知の準備まで進みます">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffaf0;color:#33291f;font:17px/1.85 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict}
+main{max-width:760px;margin:auto;padding:0 20px 72px}header{background:#ffd95c;padding:44px 20px 40px}header>div{max-width:720px;margin:auto}
+h1{font-size:clamp(29px,7vw,46px);line-height:1.35;margin:0 0 14px;word-break:auto-phrase}header p{margin:0;font-size:18px}h2{font-size:25px;line-height:1.45;margin:56px 0 12px;word-break:auto-phrase}h3{font-size:18px;margin:0 0 4px}p{margin:0 0 14px;text-wrap:pretty}h1,h2,h3,header p{text-wrap:balance}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:#b8391f;color:#fff;font:700 19px/1.4 inherit;font-family:inherit;padding:19px 16px;cursor:pointer}.btn:hover{background:#992d17}.btn.sub{background:#1d6658}.btn.sub:hover{background:#14503f}.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:4px solid #2469c7;outline-offset:3px}
+header .btn{margin-top:24px}ol.go{list-style:none;padding:0;margin:0;counter-reset:n}ol.go li{counter-increment:n;position:relative;padding:18px 0 18px 58px;border-bottom:2px dashed #e8d6ae}ol.go li:before{content:counter(n);position:absolute;left:0;top:18px;width:40px;height:40px;border-radius:50%;background:#1d6658;color:#fff;font-weight:700;display:grid;place-items:center}
+ol.go p{margin:0}details{margin-top:14px;background:#fff;border:2px solid #ecdcb6;border-radius:14px}summary{cursor:pointer;padding:14px 18px;font-weight:700}pre{margin:0;padding:4px 18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif}
+.checks{padding:0;margin:0;list-style:none}.checks label{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #ecdcb6;cursor:pointer}.checks input{width:24px;height:24px;flex:none;margin:4px 0 0;accent-color:#1d6658}.checks b{display:block}.checks span span{font-size:16px;color:#5e5142}
+a{color:#17589f;overflow-wrap:anywhere}.links{padding-left:22px}
+</style></head><body><header><div><h1>オフ会チャットづくり、AIにおまかせキット</h1><p>この文をClaude Codeに貼ると、AIが質問しながら、チャット・カレンダー・概要欄・サムネ・告知の準備まで進めてくれます。</p><button class="btn" data-copy="kit">AIに貼る文をコピー</button></div></header><main>
+<h2>使い方は3つだけ</h2><ol class="go"><li><h3>コピーして、Claude Codeに貼る</h3><p>上のボタンでコピーして、そのまま送ります。</p></li><li><h3>AIの質問に答える</h3><p>どんな会か、日にち、場所、人数など。「前に開いた会と同じ感じで」でも大丈夫です。</p></li><li><h3>画面を見て「作成する」を押す</h3><p>AIは押す手前で止まります。告知も、送る前に見せてくれます。</p></li></ol>
+<details><summary>AIに貼る文の中身を見る</summary><pre id="kit">あなたは、リベシティのオフ会づくりを手伝うアシスタントです。
+下の「今回の会」をもとに、オフ会チャットの作成画面を「作成する」を押す直前まで整えて、サムネと告知文も用意してください。
+
+# 今回の会（わたしが書くところ。空いている所は、あなたから1回でまとめて質問してください）
+- どんな会？：
+- 日にち・曜日：
+- 開始〜終了：
+- 場所（公式オフィス名／お店／オンライン）：
+- 定員（わたしを含む人数）：
+- 参加費：
+- 持ち物：
+- 参加の承認：なし（そのまま参加OK）
+- 一緒に管理者にする人：
+- 告知したいチャット（地域チャットなど）：
+
+# 約束
+- 「作成する」「送信」「つぶやく」は、わたしが押します。あなたは直前で止まって、画面の内容を見せてください。
+- ログイン、パスワードの入力、オフィス予約の確定も、わたしがします。
+- 分からないことは想像で埋めずに聞いてください。
+- ブラウザを操作できない時は、画面の項目と同じ順番で「ここにこれを入れる」という一覧にして渡してください。
+- 画像を自分で付けられない時は、画像の保存場所と付ける場所を教えてください。わたしが付けます。
+
+# 手順1：始める前に確かめる
+1. 日にちと曜日が合っているか、カレンダーで確かめる。
+2. 公式オフィスで開く時は、オフィスの予約（https://office.libecity.com/reservations ）が開始から終了まで入っているか見る。予約がまだなら、先にわたしに伝える。
+3. 土日祝に東京・大阪のオフィスで開く会は、最大2時間まで。
+4. 前に似た会を開いていたら、そのチャットの概要・設定欄の下のほうにある「同じ内容で新しいチャットを作成」が使える（わたしが管理者のチャットだけ）。開催日時・募集状況・参加メンバーはコピーされないので入れ直し、本文の日にち・場所・リンクが前回のまま残っていないかも全部見直す。
+
+# 手順2：サムネを作る（ChatGPT用の指示文を書く）
+下の型の［ ］を今回の内容に入れ替えて、ChatGPTに貼る文を渡してください。
+----
+添付した画像は、わたしのアイコンです。このキャラクターの雰囲気を保って、オフ会のサムネイルを1枚作ってください。
+・横長16:9（1280×720）の一枚絵
+・太めの輪郭、明るく鮮やかな色、白いフチの大きな丸い文字
+・スマホで小さく見ても、題名・日時・場所が読める
+・入れる文字は次の3つだけ。一字も変えない
+　題名「［会の名前を短く］」
+　日時「［12/25(金) 9:30〜11:00］」
+　場所「［大阪(梅田)オフィス］」
+・場面：［会で楽しんでいる様子。例：机を囲んで、写真を貼ったボードを笑顔で見せ合っている］
+・みんなの動きと表情から、楽しさと安心感が伝わる絵にする
+----
+できた画像は、題名・日にち・曜日・時間・場所の文字に間違いがないか、1文字ずつ確かめてください。
+
+# 手順3：オフ会チャットの作成画面を埋める
+リベシティの「参加チャット」→「＋チャット作成」→「オフ会チャットを新規作成」を開き、上から順に入れます。
+
+1. アイコン：サムネか、わたしの好きな画像
+2. チャットルーム名：日にち・曜日で始めて、場所も入れる。60文字以内。
+   例：12/25(金) 2027年の目標を1枚に！ゆるっとビジョンボード会＠梅田
+3. オフ会・イベントの種類：
+   ・公式オフィスで開く → 「公式オフィスで開催するイベント」を選ぶ。予約が取れていたら「オフィスの予約を取りました」にチェックし、開くオフィスを選ぶ
+   ・お店やオンライン → 「通常のオフ会・イベント」を選び、場所を入れる
+4. 開催日時：日にち、開始、終了。題名・概要欄・サムネと同じ時間にする
+5. 「オフ会カレンダーに登録する」：オンにする
+   これでカレンダーにもチャットつきで載る。カレンダー側から別に登録しない（同じ会が2つ並んだり、「専用チャット：なし」になったりするため）
+6. 募集状況：「募集中」
+7. 定員：わたしと管理者も含めた人数。「定員に達した場合、自動で受付を終了する」にするか、わたしに聞く
+8. プロジェクター・大型モニター：使う時だけ「あり」
+9. タグ：会に合う物を選ぶ
+10. 詳細（公開）：手順4の文とサムネを入れる
+11. チャット参加者への限定公開情報：お店の名前、集合場所、オンラインのURLなど、参加した人だけに見せたいこと。公開の欄には書かない
+12. 参加メンバー：一緒に管理者にする人がいたら、名前とアイコンが本人と合っているか確かめる。ここで足せるのは、わたしとDMがつながっている人だけ
+13. 参加・閲覧設定：「参加・閲覧に管理者の承認が必要」は、最初からオンになっていることがある。承認なしの会ならオフにする
+14. 「チャット検索に表示する」：オン
+15. 通知設定：「すべてのフォロワーに通知する」を選ぶ。どちらも選ばれていないことがあるので必ず見る。開催地のフォロワーだけに送る選択肢が出た時は、それを選ぶ
+
+# 手順4：概要欄の文（詳細・公開）
+わたしの口調で書いてください。わたしの過去の募集文やつぶやきがあれば、先に読んで合わせます。短い文で、改行を多めに。絵文字は、わたしのいつもの使い方に合わせます。
+
+順番：
+1. 来てほしい人の心の声を2〜3個、「　」で
+2. 「そんな人のための会です」と受けて、何をする会か一言
+3. 当日やること（3〜4個）
+4. こんな方におすすめ（3〜4個）
+5. ■日時 ■場所 ■定員 ■参加費 ■持ち物
+6. ■参加方法
+   公式オフィスの会：「各自でオフィスを予約のうえ、このチャットにご参加ください」
+   承認なしの会は、次の2行も入れる：
+   このオフ会は承認制ではありません。定員まではそのままご参加いただけます
+   チャットへの参加で、オフ会のお申し込みも完了です。承認を待つ必要はありません
+7. 安心して来てもらうための一言（一人参加・初めての方歓迎、話したくないことは話さなくてOK など）
+
+自分や他の人のサービスの宣伝・勧誘は入れない（リベシティのルール）。
+
+# 手順5：「作成する」の前に見せる
+次の表を埋めて、入力した画面と一緒に見せてください。1つでも×があれば、直してから見せます。
+
+| 確かめること | ○× | 入っている内容 |
+|---|---|---|
+| 日にちと曜日が合っている | | |
+| 題名・開催日時・概要欄・サムネの時間が全部同じ | | |
+| 公式オフィスの会なら、種類が「公式オフィスで開催するイベント」 | | |
+| 選んだオフィスが、開く場所と同じ | | |
+| オフィスの予約が、開始から終了まで入っている | | |
+| 「オフ会カレンダーに登録する」がオン | | |
+| フォロワー通知を選んでいる | | |
+| 承認のあり・なしが、概要欄の説明と同じ | | |
+| 定員に、わたしと管理者も入っている | | |
+| 参加者だけに見せる情報が、公開の欄に入っていない | | |
+
+ここで止まって、わたしが「作成する」を押すのを待ってください。
+
+# 手順6：作成したあとに確かめる
+わたしが「作ったよ」と言ったら、
+1. チャットを開き直して、題名・日時・場所・画像を見る
+2. イベントカレンダーの同じ日を開いて、会が1つだけ載っていること、日時が合っていること、専用チャットが「なし」になっていないことを見る（反映に数分かかることがある）
+3. 違う所があれば、チャットの「概要・テンプレート編集」（アプリは「チャット内容を編集」）で直す案を出す
+
+# 手順7：告知の準備（送る手前まで）
+できたチャットのURLを入れて、2つ用意してください。
+
+① 告知したいチャット用
+・先に、そのチャットの概要欄と固定された案内を読み、告知してよい場所かを確かめる
+・あいさつ → 何の会か一言 → 来てほしい人の心の声 → 日時・場所・定員 → 参加方法 → チャットのURL
+・サムネを1枚付ける
+・@ALLは付けない。必要な時はわたしに聞く
+・入力欄に入れて、送信の手前で止まる。改行の時に Shift+Enter を押すと送信されることがあるので使わない
+
+② つぶやき用
+・200〜250文字くらい。1行目は思わず読みたくなる一言。説明は短く
+・最後にチャットのURL、画像はサムネ
+・下書きに保存して止まる
+
+最後に「作った物」「わたしが押すボタン」「まだ決まっていないこと」を、短くまとめて教えてください。</pre></details>
+<h2>ログインとオフィス予約は先に</h2><p>AIが使うブラウザで、リベシティにログインしておきます。公式オフィスで開く会は、オフィスの予約も先に取っておくとスムーズです。</p><p>AIがブラウザを動かせない時は、入れる内容を画面の順番どおりに書いてくれるので、写せば作れます。</p>
+<h2>サムネはChatGPTで</h2><p>会の内容に合わせた文は、Claude Codeが書いてくれます。先に自分で作りたい時は、この文の［ ］を変えて、アイコン画像と一緒にChatGPTへどうぞ。</p><button class="btn sub" data-copy="thumb">サムネの文をコピー</button><details><summary>サムネの文を見る</summary><pre id="thumb">添付した画像は、わたしのアイコンです。このキャラクターの雰囲気を保って、オフ会のサムネイルを1枚作ってください。
+・横長16:9（1280×720）の一枚絵
+・太めの輪郭、明るく鮮やかな色、白いフチの大きな丸い文字
+・スマホで小さく見ても、題名・日時・場所が読める
+・入れる文字は次の3つだけ。一字も変えない
+　題名「［会の名前を短く］」
+　日時「［12/25(金) 9:30〜11:00］」
+　場所「［大阪(梅田)オフィス］」
+・場面：［会で楽しんでいる様子。例：机を囲んで、写真を貼ったボードを笑顔で見せ合っている］
+・みんなの動きと表情から、楽しさと安心感が伝わる絵にする</pre></details>
+<h2>「作成する」を押す前の7つ</h2><ul class="checks">
+<li><label><input type="checkbox"><span><b>日にち・曜日・時間が全部同じ</b><span>題名、開催日時、概要欄、サムネの4か所です。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>オフィスの会は「公式オフィスで開催するイベント」</b><span>開くオフィスを選び、予約の時間も見ます。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>「オフ会カレンダーに登録する」がオン</b><span>ここでオンにすると、カレンダーにもチャットつきで載ります。カレンダー側からの登録はいりません。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>フォロワー通知を選んだ</b><span>いちばん下にあります。カレンダーの登録後に、通知の設定は変えられません。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>承認のあり・なしが、説明と同じ</b><span>「管理者の承認が必要」が最初からオンの時があります。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>定員に自分と管理者も入れた</b><span>定員は、管理者を含めた人数です。</span></span></label></li>
+<li><label><input type="checkbox"><span><b>参加者だけの情報は「限定公開情報」へ</b><span>お店の名前や集合場所、オンラインのURLなどです。</span></span></label></li></ul>
+<h2>できたら、カレンダーも見る</h2><p>イベントカレンダーの開催日に、会が1つだけ載っていて、専用チャットが付いていれば完成です。反映に数分かかることがあります。</p>
+<h2>困った時の公式ヘルプ</h2><ul class="links"><li><a href="https://faq.libecity.com/articles/cafba528cf3ca05736f3a8b55be98a998d7bb905/">チャットの作成・編集方法</a></li><li><a href="https://faq.libecity.com/articles/f6afa5261e59325cf3d144e71feb54732fff1b59/">チャットとカレンダーのつなぎ方</a></li></ul>
+</main><script>
+document.querySelectorAll('[data-copy]').forEach(b=>{const o=b.textContent;b.onclick=async()=>{const p=document.getElementById(b.dataset.copy),x=p.textContent;let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}if(!ok)p.closest('details').open=true;b.textContent=ok?'コピーできました！':'下の文を長押しでコピーしてください';setTimeout(()=>b.textContent=o,2500)}})
+</script></body></html>
