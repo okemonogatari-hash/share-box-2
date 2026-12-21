@@ -65,14 +65,14 @@ img{display:block; width:100%; height:auto}
   padding:10px 16px 10px 46px; font-weight:700; line-height:1.6; width:fit-content; max-width:100%;
   box-shadow:4px 4px 0 var(--sun);
 }
-.voice::before{content:"🗣️"; position:absolute; left:14px; top:9px}
+.voice::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5h16V16h-9l-4.500%204v-4H4zM8%208.700h8M8%2012h5%22/%3E%3C/svg%3E"); position:absolute; left:14px; top:9px}
 .voice:nth-child(2){margin-left:auto; box-shadow:4px 4px 0 var(--mint)}
 .me{
   position:relative; background:var(--mint-pale); border-radius:16px; padding:12px 16px 12px 52px;
   font-weight:700; line-height:1.7; margin:16px 0;
 }
 .me::before{
-  content:"🦫"; position:absolute; left:12px; top:9px; font-size:24px;
+  content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23e9b887%22%20d%3D%22M4%2014.5C4%209.5%207.5%207%2012%207s8%202.5%208%207.5c0%204-3.5%206-8%206s-8-2-8-6zM6.5%208.5C5%206.5%206.5%204.5%208.5%207.3M17.5%208.5c1.5-2%200-4-2-1.2M8.5%2012v.1M15.5%2012v.1M10.5%2015.5h3M12%2015.5v2%22/%3E%3C/svg%3E"); position:absolute; left:12px; top:9px; font-size:24px;
 }
 .dots{text-align:center; color:var(--mint); letter-spacing:.6em; font-weight:900; margin:22px 0}
 p{margin:0 0 1.15em}
@@ -107,7 +107,7 @@ mark{background:linear-gradient(transparent 60%, var(--sun) 60%); color:inherit;
 .action label{display:flex; gap:12px; align-items:flex-start; font-weight:900; font-size:18.5px; line-height:1.6; cursor:pointer}
 .action input{appearance:none; flex:none; width:30px; height:30px; margin-top:2px; border:3px solid var(--ink); border-radius:9px; background:#fff; display:grid; place-items:center}
 .action input:checked{background:var(--mint)}
-.action input:checked::after{content:"✓"; color:#fff; font-weight:900; font-size:20px; line-height:1}
+.action input:checked::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.500%2012.500l5%205%2010-11%22/%3E%3C/svg%3E"); color:#fff; font-weight:900; font-size:20px; line-height:1}
 .action .sub{color:var(--soft); font-size:14.5px; font-weight:700; margin:8px 0 0 42px; line-height:1.7}
 .done{margin:12px 0 0 42px; font-weight:900; color:var(--mint-deep)}
 .js-ready .done{display:none}
@@ -117,7 +117,7 @@ mark{background:linear-gradient(transparent 60%, var(--sun) 60%); color:inherit;
   margin-top:44px; border-radius:22px; padding:22px 18px; color:#fff;
   background:linear-gradient(135deg,#4BB893,#2E9E7C); position:relative; overflow:hidden;
 }
-.next::after{content:"✨"; position:absolute; right:14px; top:8px; font-size:44px; opacity:.5}
+.next::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204l1.8%205.2L17%2011l-5.2%201.8L10%2018l-1.8-5.2L3%2011l5.2-1.8zM18.5%203v4M16.5%205h4M18.500%2016v4M16.500%2018h4%22/%3E%3C/svg%3E"); position:absolute; right:14px; top:8px; font-size:44px; opacity:.5}
 .next .k{font-size:13px; font-weight:900; letter-spacing:.14em; background:rgba(255,255,255,.22); display:inline-block; padding:2px 12px; border-radius:999px}
 .next .t{font-size:clamp(20px,5.2vw,24px); font-weight:900; line-height:1.5; margin:10px 0 6px}
 .next p{margin:0; line-height:1.8; font-weight:700; opacity:.96}
@@ -166,7 +166,7 @@ a.lib .btn{display:block;text-align:center;margin-top:14px;background:var(--cora
 .book a.btn{display:block;text-align:center;text-decoration:none;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
 .quote{background:var(--paper);border-radius:16px;border-left:8px solid var(--orange);padding:12px 16px;font-weight:700;line-height:1.8;margin:14px 0 18px}
 ul.pop{list-style:none;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:18px;border:2px dashed var(--mint);display:grid;gap:6px;font-weight:700;line-height:1.7}
-ul.pop li::before{content:"💭 "}
+ul.pop li::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5h16V16h-9l-4.500%204v-4H4zM8%208.700h8M8%2012h5%22/%3E%3C/svg%3E")}
 ul.ask{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:8px}
 ul.ask li{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;width:fit-content;max-width:100%;box-shadow:4px 4px 0 var(--mint);line-height:1.6}
 .next a.go,.shelf a{color:inherit}
@@ -258,7 +258,7 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
 .tabi-sub a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:9px 13px;border:2.5px solid var(--line,#F0E2CC);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.5;word-break:auto-phrase}
 .tabi-sub span{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .tabi-sub small{font-size:12px;color:var(--mint-deep);font-weight:900}
-.tabi-end+.shelf .read .n::after{content:"💮";position:absolute;right:-9px;top:-10px;font-size:15px;line-height:1}
+.tabi-end+.shelf .read .n::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ffc2cb%22%20d%3D%22M12%203a3.500%203.500%200%200%201%203.400%203.200A3.500%203.500%200%200%201%2020.500%2011a3.500%203.500%200%200%201-2.200%205.200A3.500%203.500%200%200%201%2012%2019.500a3.500%203.500%200%200%201-6.300-3.300A3.500%203.500%200%200%201%203.500%2011a3.500%203.500%200%200%201%205.100-4.800A3.500%203.500%200%200%201%2012%203z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211.700%22%20r%3D%222.600%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E");position:absolute;right:-9px;top:-10px;font-size:15px;line-height:1}
 .tabi-end+.shelf .n{position:relative}
 .tabi-end+.shelf ol,.who{grid-template-columns:minmax(0,1fr)}
 .tabi-end+.shelf li span:last-child,.who li>span:last-child{min-width:0;overflow-wrap:anywhere}
@@ -267,14 +267,14 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
 @media(min-width:640px){.tabi-next .in{display:grid;grid-template-columns:48% 1fr;align-items:center}}
 @media(max-width:350px){.tabi-row a,.tabi-row .off{padding-left:10px;padding-right:10px;font-size:13px}}
 </style>
-</head>
-<body>
+<style>.lic{display:inline-block;flex:none;width:1.2em;height:1.2em;vertical-align:-.24em;margin:0 .08em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lic-map" viewBox="0 0 24 24"><path d="M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20"/></symbol><symbol id="lic-capy" viewBox="0 0 24 24"><path fill="#e9b887" d="M4 14.5C4 9.5 7.5 7 12 7s8 2.5 8 7.5c0 4-3.5 6-8 6s-8-2-8-6zM6.5 8.5C5 6.5 6.5 4.5 8.5 7.3M17.5 8.5c1.5-2 0-4-2-1.2M8.5 12v.1M15.5 12v.1M10.5 15.5h3M12 15.5v2"/></symbol><symbol id="lic-radio" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M6 8.5L17 3.5M13.5 12.5h4.5M13.5 16.5h4.5"/><circle cx="8.3" cy="14.5" r="2.7"/></symbol><symbol id="lic-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe59a"/><path d="M6.8 10l2.6-1.200M17.200 10l-2.600-1.200" /><path fill="#fff" d="M7 13h10c0 3-2.200 5-5 5s-5-2-5-5z"/></symbol><symbol id="lic-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe59a"/><path d="M7 10.500c.6-1.300 2-1.300 2.600 0M14.400 10.500c.6-1.300 2-1.300 2.600 0M8 14.500c2 2.400 6 2.400 8 0"/></symbol><symbol id="lic-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></symbol><symbol id="lic-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></symbol><symbol id="lic-tune" viewBox="0 0 24 24"><circle cx="8" cy="18" r="3"/><path d="M11 18V4c1 3 6 3 6 8"/></symbol><symbol id="lic-party" viewBox="0 0 24 24"><path d="M3.500 20.500l5-12 7 7zM14 4c1 2 0 3-1 4.500M20 10c-2-1-3 0-4.500 1M18 4.500v.1M20.500 15v.1M9 4v.1"/></symbol><symbol id="lic-books" viewBox="0 0 24 24"><path d="M4 4h4v16.5H4zM8 4h4v16.5H8zM13 5.5l4-1 4 15.5-4 1zM4 8h8"/></symbol><symbol id="lic-cup" viewBox="0 0 24 24"><path d="M4 9.500h12v6a4.500 4.500 0 0 1-4.500 4.500h-3A4.500 4.500 0 0 1 4 15.500zM16 11h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3"/></symbol><symbol id="lic-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path fill="#a9e0b4" d="M12 13C12 8.500 8.500 6.500 4 6.500 4 11 7 13 12 13zM12 11c0-4.500 3-6.500 8-6.500 0 4.500-3 6.500-8 6.500z"/></symbol><symbol id="lic-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"/></symbol><symbol id="lic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol><symbol id="lic-movie" viewBox="0 0 24 24"><rect x="2.500" y="8" width="13" height="11" rx="2"/><path d="M15.500 12l6-3v9l-6-3"/><circle cx="6.500" cy="5" r="2"/><circle cx="12" cy="5" r="2"/></symbol><symbol id="lic-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9v6l5-3z"/></symbol><symbol id="lic-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol><symbol id="lic-stamp" viewBox="0 0 24 24"><path fill="#ffc2cb" d="M12 3a3.500 3.500 0 0 1 3.400 3.200A3.500 3.500 0 0 1 20.500 11a3.500 3.500 0 0 1-2.200 5.200A3.500 3.500 0 0 1 12 19.500a3.500 3.500 0 0 1-6.300-3.300A3.500 3.500 0 0 1 3.500 11a3.500 3.500 0 0 1 5.100-4.800A3.500 3.500 0 0 1 12 3z"/><circle cx="12" cy="11.700" r="2.600" fill="#fff"/></symbol><symbol id="lic-rainbow" viewBox="0 0 24 24"><path d="M2.500 18a9.500 9.500 0 0 1 19 0" stroke="#f0647c"/><path d="M6 18a6 6 0 0 1 12 0" stroke="#f2b33d"/><path d="M9.500 18a2.500 2.500 0 0 1 5 0" stroke="#5bbf9f"/></symbol><symbol id="lic-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol><symbol id="lic-sunrise" viewBox="0 0 24 24"><path d="M2.500 19.500h19M12 4v3M4 9l2 1.800M20 9l-2 1.800"/><path fill="#ffe59a" d="M6.500 16a5.500 5.500 0 0 1 11 0z"/></symbol></svg>
 <main class="wrap">
 
-  <a class="home" href="../index.html">🗺️ 未来の地図（コラム一覧）</a>
+  <a class="home" href="../index.html"><svg class="lic" aria-hidden="true"><use href="#lic-map"/></svg> 未来の地図（コラム一覧）</a>
   <nav class="tabi-top" aria-label="前後の回">
-    <div class="tabi-row"><a class="pv" href="../029/" rel="prev" aria-label="前の回 #29 書けば叶う？ やりたいこと100リスト">← 前の回</a><span class="now"><b>30</b> / 30</span><span class="off nx">✨ いま最新</span></div>
-    <div class="tabi-road" aria-hidden="true"><i style="width:100.0%"></i><em style="left:100.0%">🦫</em></div>
+    <div class="tabi-row"><a class="pv" href="../029/" rel="prev" aria-label="前の回 #29 書けば叶う？ やりたいこと100リスト">← 前の回</a><span class="now"><b>30</b> / 31</span><a class="nx" href="../031/" rel="next" aria-label="次の回 #31 習慣が続くコツは、「なりたい自分」から">次の回 →</a></div>
+    <div class="tabi-road" aria-hidden="true"><i style="width:96.7%"></i><em style="left:96.7%"><svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></em></div>
   </nav>
 
   <div class="series">
@@ -288,24 +288,25 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
   <div class="hero"><img src="images/T.jpg" alt="ジャーナリングで過去の自分に会いに行こう。ノートの中の自分とハイタッチ" width="1400" height="933"></div>
 
   <div class="audio" id="listen">
-    <div class="ttl">📻 今日の声をラジオで <small>約6分・テロップつき</small></div>
-    <p class="note">元日の僕が、何を言ってたかというと……。今日の僕の声でお届けします🎤</p>
+    <div class="ttl"><svg class="lic" aria-hidden="true"><use href="#lic-radio"/></svg> 今日の声をラジオで <small>約6分・テロップつき</small></div>
+    <p class="note">元日の僕が、何を言ってたかというと……。今日の僕の声でお届け<span style="white-space:nowrap">します<svg class="lic" aria-hidden="true"><use href="#lic-mic"/></svg></span></p>
     <video id="au" controls playsinline preload="metadata" poster="video/poster.jpg" src="https://okemonogatari-hash.github.io/share-box-media-5/friend-share-g-yS5AcwmKIEj1A7Aj/030/video/column030_radio.mp4" width="1280" height="720"></video>
     <div class="speed" id="sp">速さ
       <button type="button" data-r="1" class="on">1.0</button><button type="button" data-r="1.25">1.25</button><button type="button" data-r="1.5">1.5</button><button type="button" data-r="2">2.0</button>
     </div>
-    <details class="oto"><summary>🎧 音だけで聴く<wbr>（画面を消しても<wbr>流れます）</summary><audio controls preload="none" src="https://okemonogatari-hash.github.io/share-box-media-5/friend-share-g-yS5AcwmKIEj1A7Aj/030/audio/column030_bgm.m4a"></audio></details>
-    <p class="note" style="margin:10px 0 0;font-size:12px">♪ BGM：Morning／しゃろう</p>
+    <details class="oto"><summary><svg class="lic" aria-hidden="true"><use href="#lic-phones"/></svg> 音だけで聴く<wbr>（画面を消しても<wbr>流れます）</summary><audio controls preload="none" src="https://okemonogatari-hash.github.io/share-box-media-5/friend-share-g-yS5AcwmKIEj1A7Aj/030/audio/column030_bgm.m4a"></audio></details>
+    <p class="note" style="margin:10px 0 0;font-size:12px"><svg class="lic" aria-hidden="true"><use href="#lic-tune"/></svg> BGM：Morning／しゃろう</p>
+    <a class="tabi-listen" href="../031/#listen"><img src="../031/images/T.jpg" alt="" width="84" height="56" loading="lazy"><div><small class="yet"><svg class="lic" aria-hidden="true"><use href="#lic-phones"/></svg> つぎの回を聴く（#31・約11分）</small><small class="fin"><svg class="lic" aria-hidden="true"><use href="#lic-party"/></svg> おつかれさま！ つぎは #31・約11分</small>習慣が続くコツは、「なりたい自分」から</div></a>
   </div>
 
 <div class="lead">
-<p>皆様、こんにちはー！ おけもんです🦫</p>
-<p>昨日、「１か月過ぎたあたりが怪しいんですよね」って言ってた僕ですが、ひとまず今日で30日目です🤣</p>
-<p>いつも読んだり、聴いたりしてくださって、ありがとうございます😊</p>
+<p>皆様、こんにちはー！ おけも<span style="white-space:nowrap">んです<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></p>
+<p>昨日、「１か月過ぎたあたりが怪しいんですよね」って言ってた僕ですが、ひとまず今日で30日<span style="white-space:nowrap">目です<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p>
+<p>いつも読んだり、聴いたりしてくださって、ありがとうござ<span style="white-space:nowrap">います<svg class="lic" aria-hidden="true"><use href="#lic-smile"/></svg></span></p>
 <p>昨日は、来年やりたいことを100個書いてみましょう、というお話でした。で、今日はちょっと反対のほうに行ってみようかなと思います。</p>
 </div>
 <div class="dots">・・・・・・</div>
-<h2><span class="e">🌅</span>元日の僕から、質問が来ました</h2>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-sunrise"/></svg></span>元日の僕から、質問が来ました</h2>
 <p>今年の１月１日。僕、歩きながら音声を録ってたんですね。それをNotebookLMに入れてまして。</p>
 <p>その中で僕、こんなことを言ってたらしいんですよ。</p>
   <figure>
@@ -314,7 +315,7 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
   </figure>
 <p><strong>「１年後の私は、どんな思いでこの音声を聞いてるんでしょうね？」</strong></p>
 <p>……えっ、僕、そんなん言うてたん？</p>
-<p>もう全く覚えてないんですけども🤣</p>
+<p>もう全く覚えてないんです<span style="white-space:nowrap">けども<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p>
 <p>１年経つには、ちょっと早かったですね。今日は12月20日。関西は雨で、非常に寒いです。</p>
 <p>で、どんな思いで聞いてるかっていうとね。</p>
 <p>なんかこう、何とも言えない、エモい気持ちになりますねぇ。</p>
@@ -324,7 +325,7 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
   </figure>
 <p>僕、ストレングスファインダーの「未来志向」が高くて、普段あんまり過去を振り返ることってないんですよ。</p>
 <p>そんな僕が、１月１日の僕に「で、どうなん？」って聞かれてるんですよね。笑</p>
-<h2><span class="e">☕️</span>あのな、こないだ行ってきたで</h2>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-cup"/></svg></span>あのな、こないだ行ってきたで</h2>
 <p>元日の僕、みんなの前でしゃべることがしたいって言ってまして。</p>
 <p>でも、セミナーは緊張するしなぁ、とか。</p>
 <p>あと、その前の１年で何が一番大きかったかっていうと、音声入力。パソコンとかAIに、こうやってしゃべれるようになったことやって。</p>
@@ -339,10 +340,10 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
 <p>ホテルで朝ごはんを食べてる時に、元日の僕が「これやりたい」って言ってたこと、すっかり忘れてるんですよね。</p>
 <p>今やったら、あの時の僕に返事できますね。</p>
 <p>「あのな、ホテルのモーニング、こないだ行ってきたで。分身のほうはな、今も作ってるで。ほんで今、こうやって皆さんに向かってしゃべってるで。今日で30日目やで」</p>
-<h2><span class="e">📓</span>昔のほうが、ええこと書いてるなぁ</h2>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-note"/></svg></span>昔のほうが、ええこと書いてるなぁ</h2>
 <p>以前、オフ会でお会いした方が、もう20年ぐらい日記を書いてはるそうなんですよ。</p>
 <p>その方が、昔のノートをパサッと開いて、そこに書いてあることを読みながら、その時の自分としゃべる。それを音声で収録して、発信してみようかなって。</p>
-<p>それ、めっちゃ面白そうじゃないですか？ 僕やったら、今みたいに「えっ、そんなん言うてたん？」ばっかりになりそうですけど🤣</p>
+<p>それ、めっちゃ面白そうじゃないですか？ 僕やったら、今みたいに「えっ、そんなん言うてたん？」ばっかりになりそうで<span style="white-space:nowrap">すけど<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p>
 <p>第２回で、ちょるさんとの出会いのお話を書かせてもらいました。</p>
 <p>僕が思う、人生をうまく生きてはる人って、自分のことを言葉にするのが上手なんですよね。</p>
 <p>「私はこう思う」「私はこうしたい」<br>「逆に、これはしたくない」</p>
@@ -353,48 +354,50 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
 <p>前はできてたのに、今はできなくなってること。あの頃は見えてたのに、今は見えなくなってること。そんな話も、昔の自分としてみたいなぁと思います。</p>
   <figure>
     <div class="pic"><img src="images/Z.jpg" alt="昔の１ページを開く。叶ってるやん！ 今の私からひと言。" width="1536" height="1024" loading="lazy"></div>
-    <figcaption>今日のお話を１枚で🌱</figcaption>
+    <figcaption>今日のお話を<span style="white-space:nowrap">１枚で<svg class="lic" aria-hidden="true"><use href="#lic-sprout"/></svg></span></figcaption>
   </figure>
 
-<h2><span class="e">✏️</span>１ページだけ、パサッと</h2>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-pencil"/></svg></span>１ページだけ、パサッと</h2>
 <div class="action"><span class="tag">今日のジャーナリング</span><p>昔のノートを開いて、目に留まった１行を読んでみてください。</p><p><strong>今のあなたから、あの頃のあなたに<br>ひと言返すなら、何て言いますか？</strong></p><p>「あのな、あれからな……」</p></div>
 
 <p>僕もね、日記はやったりやらなかったりです。最近はClaude CodeやCodexとのやりとりに、その日何をやったか、どう感じたかが結構残ってるんですよ。これ、僕にとってはすごい資産やなぁと思ってます。</p>
-<p>昔のノートがない方は、今日あったことを１行でも、３行でも。最後に「１年後の私、今どんな気持ちでこれ読んでる？」って書いときましょうか😊</p>
+<p>昔のノートがない方は、今日あったことを１行でも、３行でも。最後に「１年後の私、今どんな気持ちでこれ読んでる？」って書いときまし<span style="white-space:nowrap">ょうか<svg class="lic" aria-hidden="true"><use href="#lic-smile"/></svg></span></p>
 
-<h2><span class="e">🧭</span>もっと辿りたい人へ</h2>
-<h3 id="videos">🎥 声を残す、昔の自分としゃべる</h3>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-compass"/></svg></span>もっと辿りたい人へ</h2>
+<h3 id="videos"><svg class="lic" aria-hidden="true"><use href="#lic-movie"/></svg> 声を残す、昔の自分としゃべる</h3>
 <div class="guide"><ul>
 <li class="card vid"><a href="https://www.youtube.com/watch?v=bv8JIeYxLWw" target="_blank" rel="noopener noreferrer">
 <div class="ph"><img src="https://i.ytimg.com/vi/bv8JIeYxLWw/hqdefault.jpg" alt="" referrerpolicy="no-referrer" width="480" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">21:56</div></div>
-<div class="tx"><b>声で残す日記と、NotebookLMの使い方</b><div class="ch">📺 ハック大学（約18.6万回再生）</div><span>歩きながらしゃべった声を、あとでどうやって振り返るの？ という方はここから。僕なら、元日の録音に「この時の僕、何をやりたいって言ってた？」って聞いてみます。</span><div class="go">▶ 最初から見る</div></div></a><a style="display:block;padding:10px 12px;margin-top:5px;font-size:14px" href="https://www.youtube.com/watch?v=bv8JIeYxLWw&amp;t=498s" target="_blank" rel="noopener noreferrer">▶ 8:18から見る　週末に１週間を振り返る</a></li>
+<div class="tx"><b>声で残す日記と、NotebookLMの使い方</b><div class="ch"><svg class="lic" aria-hidden="true"><use href="#lic-tv"/></svg> ハック大学（約18.6万回再生）</div><span>歩きながらしゃべった声を、あとでどうやって振り返るの？ という方はここから。僕なら、元日の録音に「この時の僕、何をやりたいって言ってた？」って聞いてみます。</span><div class="go">▶ 最初から見る</div></div></a><a style="display:block;padding:10px 12px;margin-top:5px;font-size:14px" href="https://www.youtube.com/watch?v=bv8JIeYxLWw&amp;t=498s" target="_blank" rel="noopener noreferrer">▶ 8:18から見る　週末に１週間を振り返る</a></li>
 <li class="card vid"><a href="https://www.youtube.com/watch?v=XFGAQrEUaeU" target="_blank" rel="noopener noreferrer">
 <div class="ph"><img src="https://i.ytimg.com/vi/XFGAQrEUaeU/hqdefault.jpg" alt="" referrerpolicy="no-referrer" width="480" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">3:47</div></div>
-<div class="tx"><b>12歳の僕と、32歳の僕がしゃべったら</b><div class="ch">📺 Jeremiah McDonald（英語）（約3,535万回再生）</div><span>12歳の時に撮ったビデオに、20年後の本人が返事をします。昔のノートをパサッと開いてしゃべるって、こんな感じかも。２人の間の取り方にも注目です🤣</span><div class="go">▶ 最初から見る</div></div></a></li>
+<div class="tx"><b>12歳の僕と、32歳の僕がしゃべったら</b><div class="ch"><svg class="lic" aria-hidden="true"><use href="#lic-tv"/></svg> Jeremiah McDonald（英語）（約3,535万回再生）</div><span>12歳の時に撮ったビデオに、20年後の本人が返事をします。昔のノートをパサッと開いてしゃべるって、こんな感じかも。２人の間の取り方にも注<span style="white-space:nowrap">目です<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></span><div class="go">▶ 最初から見る</div></div></a></li>
 <li class="card vid"><a href="https://www.youtube.com/watch?v=uNiZACFr4H8" target="_blank" rel="noopener noreferrer">
 <div class="ph"><img src="https://i.ytimg.com/vi/uNiZACFr4H8/hqdefault.jpg" alt="" referrerpolicy="no-referrer" width="480" height="360" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">18:15</div></div>
-<div class="tx"><b>NotebookLMを使ったその先で、日記アプリを自作</b><div class="ch">📺 ハック大学（約2万回再生）</div><span>１本目の続きが気になる方へ。自分のために日記アプリまで作ったお話です。皆さんなら、どんな機能があったら、昔の日記を開いてみたくなりますか？</span><div class="go">▶ 最初から見る</div></div></a><a style="display:block;padding:10px 12px;margin-top:5px;font-size:14px" href="https://www.youtube.com/watch?v=uNiZACFr4H8&amp;t=518s" target="_blank" rel="noopener noreferrer">▶ 8:38から見る　日記アプリの活用例</a></li>
+<div class="tx"><b>NotebookLMを使ったその先で、日記アプリを自作</b><div class="ch"><svg class="lic" aria-hidden="true"><use href="#lic-tv"/></svg> ハック大学（約2万回再生）</div><span>１本目の続きが気になる方へ。自分のために日記アプリまで作ったお話です。皆さんなら、どんな機能があったら、昔の日記を開いてみたくなりますか？</span><div class="go">▶ 最初から見る</div></div></a><a style="display:block;padding:10px 12px;margin-top:5px;font-size:14px" href="https://www.youtube.com/watch?v=uNiZACFr4H8&amp;t=518s" target="_blank" rel="noopener noreferrer">▶ 8:38から見る　日記アプリの活用例</a></li>
 </ul></div>
-<h3>📓 あわせて読みたいコラムと資質</h3>
+<h3><svg class="lic" aria-hidden="true"><use href="#lic-note"/></svg> あわせて読みたいコラムと資質</h3>
 <div class="guide"><ul>
 <li class="card back"><a href="../002/"><div class="cv"><img src="../002/images/T.jpg" alt="" loading="lazy"></div><div class="tx"><b>第２回　ちょるさんとの出会い</b><span>自分の思いを言葉にするって、どういうこと？</span></div></a></li>
 <li class="card back"><a href="../029/"><div class="cv"><img src="../029/images/T.jpg" alt="" loading="lazy"></div><div class="tx"><b>第29回　やりたいこと100リスト</b><span>１年後に開く１ページを、AIコーチと一緒に。</span></div></a></li>
 <li><a href="https://okemonogatari-hash.github.io/okemon-strengths-home/trait-mirai.html"><b>ストレングスの家｜未来志向</b><span>先のことを思い描くのが楽しい「未来志向」。皆さんはどんな未来を思い描きますか？</span></a></li>
 </ul></div>
 
-<h2><span class="e">🌱</span>来年、何て返事するんでしょうね</h2>
-<p>昨日のやりたいこと100リストも、１年後に開いたら、今日の自分とおしゃべりできますよね。</p><p>僕はたぶん、また「そんなん書いてたん？」って言うてます🤣</p><p>皆さんもあったかくして、残りの日曜日、素敵な時間をお過ごしくださいね。今日も最後までありがとうございました。おけもんでした🦫</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-sprout"/></svg></span>来年、何て返事するんでしょうね</h2>
+<p>昨日のやりたいこと100リストも、１年後に開いたら、今日の自分とおしゃべりできますよね。</p><p>僕はたぶん、また「そんなん書いてたん？」って言う<span style="white-space:nowrap">てます<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p><p>皆さんもあったかくして、残りの日曜日、素敵な時間をお過ごしくださいね。今日も最後までありがとうございました。おけもん<span style="white-space:nowrap">でした<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></p>
 
-<div class="action"><span class="tag">スタンプで教えてね</span><div class="sub">昔の１ページを開いたよ📓<br>今日の１行を残したよ✏️</div></div>
+<div class="action"><span class="tag">スタンプで教えてね</span><div class="sub">昔の１ページを開<span style="white-space:nowrap">いたよ<svg class="lic" aria-hidden="true"><use href="#lic-note"/></svg></span><br>今日の１行を残<span style="white-space:nowrap">したよ<svg class="lic" aria-hidden="true"><use href="#lic-pencil"/></svg></span></div></div>
 
 <nav class="tabi-end" aria-label="つぎの旅">
-    <div class="tabi-stamp"><button type="button" aria-pressed="false">ハンコを押す💮</button><p aria-live="polite">読めたら・聴けたら、旅の足あとをひとつ</p></div>
-    <div class="next"><span class="k">つぎの回　#31</span><div class="t">テーマは明日のお楽しみ🌱</div></div>
-    <div class="tabi-sub"><a href="../029/" rel="prev"><small>← 前の回 #29</small><span>書けば叶う？ やりたいこと100リスト</span></a><a href="../001/"><small>🚩 #1 から</small><span>はじめから旅してみる</span></a></div>
+    <div class="tabi-stamp"><button type="button" aria-pressed="false">ハンコ<span style="white-space:nowrap">を押す<svg class="lic" aria-hidden="true"><use href="#lic-stamp"/></svg></span></button><p aria-live="polite">読めたら・聴けたら、旅の足あとをひとつ</p></div>
+    <a class="tabi-next" href="../031/" rel="next"><span class="k"><svg class="lic" aria-hidden="true"><use href="#lic-map"/></svg> つぎの立ち寄り地　階段の、一段目</span>
+      <div class="in"><img src="../031/images/T.jpg" alt="第31回のサムネイル" width="1400" height="933" loading="lazy">
+      <div class="b"><div class="t">#31 習慣が続くコツは、「なりたい自分」から</div><p class="d">三日坊主のプロが、習慣を語ります。ノートを開くだけでOK、１日空いても大<span style="white-space:nowrap">丈夫。<svg class="lic" aria-hidden="true"><use href="#lic-phones"/></svg></span>音声つき</p><span class="go">つぎの回へ進む →</span></div></div></a>
+    <div class="tabi-sub"><a href="../029/" rel="prev"><small>← 前の回 #29</small><span>書けば叶う？ やりたいこと100リスト</span></a><a href="../index.html#map"><small><svg class="lic" aria-hidden="true"><use href="#lic-map"/></svg> 未来の地図</small><span>ほかの<bdi class="tabi-k">立ち寄り地を</bdi>見る</span></a></div>
   </nav>
 
   <div class="shelf">
-    <h3>これまでのコラム（全30回）</h3>
+    <h3>これまでのコラム（全31回）</h3>
     <ol>
       <li><a href="../001/"><span class="n">1</span><span>なぜ書くと願いが叶うの？ 脳の「カーナビ」に<bdi class="tabi-k">目的地を</bdi><bdi class="tabi-k">入れよう</bdi></span></a></li>
       <li><a href="../002/"><span class="n">2</span><span>書くと、「なぜそこへ<bdi class="tabi-k">向かいたいのか</bdi>」が見えてくる</span></a></li>
@@ -426,12 +429,13 @@ details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;
       <li><a href="../028/"><span class="n">28</span><span>自己理解は、自己満足でいい</span></a></li>
       <li><a href="../029/"><span class="n">29</span><span>書けば叶う？ やりたいこと100リスト</span></a></li>
       <li class="now" aria-current="page"><span class="n">30</span><span><bdi class="tabi-k">ジャーナリング</bdi>で、過去の自分に会いに行こう</span></li>
+      <li><a href="../031/"><span class="n">31</span><span>習慣が続くコツは、「なりたい自分」から</span></a></li>
     </ol>
   </div>
 
-  <a class="homebtn" href="../index.html">📚 コラム一覧を見る</a>
+  <a class="homebtn" href="../index.html"><svg class="lic" aria-hidden="true"><use href="#lic-books"/></svg> コラム一覧を見る</a>
 
-  <div class="sign">今日も最後まで読んで（聴いて）いただき、ありがとうございました！<br>みなさんも、今日も素敵な1日に<bdi class="keep">なりますように🌈</bdi><br><b>おけもんでした🦫</b></div>
+  <div class="sign">今日も最後まで読んで（聴いて）いただき、ありがとうございました！<br>みなさんも、今日も素敵な1日に<bdi class="keep">なります<span style="white-space:nowrap">ように<svg class="lic" aria-hidden="true"><use href="#lic-rainbow"/></svg></span></bdi><br><b>おけもん<span style="white-space:nowrap">でした<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></b></div>
 
 </main>
 
@@ -442,7 +446,7 @@ document.documentElement.classList.add('js-ready');
 (function(){var a=document.getElementById('au'),b=document.querySelectorAll('#sp button');
 b.forEach(function(x){x.addEventListener('click',function(){a.playbackRate=parseFloat(x.dataset.r);b.forEach(function(y){y.classList.toggle('on',y===x)})})})})();
 </script>
-<!-- もくじ（2026-11-25 本人「ざっくりでもいいから目次と行き来できるインデックスほしい。noteとノウハウ図書館のイメージ」）。h2 から自動で作る。各回の </body> の直前に1回だけ入れる -->
+
 <style id="okemori-toc-css">
 html{scroll-behavior:smooth}
 main h2{scroll-margin-top:16px}
@@ -465,7 +469,7 @@ main h2{scroll-margin-top:16px}
   var hs=[].slice.call(main.querySelectorAll('h2'));
   if(hs.length<2) return;
   var nav=document.createElement('nav'); nav.className='toc'; nav.id='toc'; nav.setAttribute('aria-label','もくじ');
-  var tt=document.createElement('p'); tt.className='tt'; tt.textContent='📑 もくじ'; nav.appendChild(tt);
+  var tt=document.createElement('p'); tt.className='tt'; tt.innerHTML='<svg class=lic aria-hidden=true><use href=#lic-list></use></svg> もくじ'; nav.appendChild(tt);
   var ol=document.createElement('ol'); nav.appendChild(ol);
   hs.forEach(function(h,i){
     if(!h.id) h.id='s'+(i+1);
@@ -473,16 +477,14 @@ main h2{scroll-margin-top:16px}
     var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+h.id; a.textContent=t; li.appendChild(a); ol.appendChild(li);
   });
   hs[0].parentNode.insertBefore(nav,hs[0]);
-  var b=document.createElement('button'); b.type='button'; b.className='tocbtn'; b.textContent='📑 目次';
+  var b=document.createElement('button'); b.type='button'; b.className='tocbtn'; b.innerHTML='<svg class=lic aria-hidden=true><use href=#lic-list></use></svg> 目次';
   b.addEventListener('click',function(){nav.scrollIntoView({behavior:'smooth',block:'start'})});
   document.body.appendChild(b);
   function f(){var r=nav.getBoundingClientRect(); b.classList.toggle('on', r.bottom<0);}
   addEventListener('scroll',f,{passive:true}); f();
 })();
 </script>
-<!-- 音だけで聴く（2026-11-25 本人「おんせいのバックグラウンド再生ができないからそれも上手いことチューニングしておいてー」）。
-     iPhone の Safari は画面を消すと動画を止めるので、動画の上に「音だけ」へ切り替えるボタンを置き、続きの位置から <audio> で流す。
-     ロック画面の操作（Media Session）・速さの引き継ぎ・二重再生の防止つき。各回の </body> の直前に1回だけ入れる -->
+
 <style id="okemori-oto-css">
 .bgplay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 10px;border:2.5px solid var(--ink,#4A3426);background:var(--mint-pale,#E3F7EE);color:var(--ink,#4A3426);font:900 15.5px/1.4 inherit;font-family:inherit;padding:12px 14px;border-radius:16px;box-shadow:4px 4px 0 var(--mint,#6FCFAE);cursor:pointer;word-break:auto-phrase}
 .bgplay small{font-weight:700;font-size:12.5px;opacity:.8}
@@ -510,7 +512,7 @@ main h2{scroll-margin-top:16px}
   a.addEventListener('play',ms);
   if(a===v) return;   // 音だけの回（#2）はロック画面の操作だけ
   var b=document.createElement('button'); b.type='button'; b.className='bgplay';
-  b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>';
+  b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで聴く</span><small>（画面を消しても止まりません）</small>';
   v.parentNode.insertBefore(b,v);
   function toAudio(){
     var t=v.currentTime||0, r=v.playbackRate||1; v.pause(); if(d) d.open=true; a.preload='auto';
@@ -519,8 +521,8 @@ main h2{scroll-margin-top:16px}
     var p=a.play(); if(p&&p.then) p.then(seek,function(){});
   }
   b.addEventListener('click',toAudio);
-  a.addEventListener('play',function(){ if(!v.paused) v.pause(); b.classList.add('now'); b.innerHTML='<span class="keep">🎧 音だけで再生中</span><small>（画面を消しても流れます）</small>'; });
-  a.addEventListener('pause',function(){ b.classList.remove('now'); b.innerHTML='<span class="keep">🎧 音だけで聴く</span><small>（画面を消しても止まりません）</small>'; });
+  a.addEventListener('play',function(){ if(!v.paused) v.pause(); b.classList.add('now'); b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで再生中</span><small>（画面を消しても流れます）</small>'; });
+  a.addEventListener('pause',function(){ b.classList.remove('now'); b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで聴く</span><small>（画面を消しても止まりません）</small>'; });
   v.addEventListener('play',function(){ if(!a.paused){ if(a.currentTime>v.currentTime+2) v.currentTime=a.currentTime; a.pause(); } });
   v.addEventListener('ratechange',function(){ a.playbackRate=v.playbackRate; });
   // 動画の再生中に画面を消した時、音だけへ引き継ぐのを試す（端末によっては許されない。その時は何もしない）
@@ -537,7 +539,7 @@ main h2{scroll-margin-top:16px}
   var b=document.querySelector('.tabi-stamp button'),m=document.querySelector('.tabi-stamp p');
   function draw(){
     var g=stamps(),on=g.indexOf(N)>-1;
-    if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'💮 ハンコを押したよ！':'ハンコを押す💮';m.textContent=on?'「未来の地図」にもハンコがつきました🗺️':'読めたら・聴けたら、旅の足あとをひとつ'}
+    if(b){b.setAttribute('aria-pressed',on);b.innerHTML=on?'<svg class=lic aria-hidden=true><use href=#lic-stamp></use></svg> ハンコを押したよ！':'ハンコを押す<svg class=lic aria-hidden=true><use href=#lic-stamp></use></svg>';m.innerHTML=on?'「未来の地図」にもハンコがつきました<svg class=lic aria-hidden=true><use href=#lic-map></use></svg>':'読めたら・聴けたら、旅の足あとをひとつ'}
     document.querySelectorAll('.shelf li').forEach(function(li){var n=li.querySelector('.n');if(n)li.classList.toggle('read',g.indexOf(parseInt(n.textContent,10))>-1)});
   }
   if(b) b.addEventListener('click',function(){
