@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>はじめてのoVice</title>
-<meta property="og:image" content="https://okemonogatari-hash.github.io/share-box-2/friend-share-g-0dcf84034600beb0/ugoki.jpg"><meta property="og:title" content="はじめてのoVice"><meta property="og:description" content="実際の画面の動きと、マイク・カメラのよくある質問">
+<meta property="og:image" content="https://okemonogatari-hash.github.io/share-box-2/friend-share-g-0dcf84034600beb0/ugoki.jpg"><meta property="og:title" content="はじめてのoVice"><meta property="og:description" content="会場への入り方と画面の動き、マイク・カメラのよくある質問">
 <style>
 /* 上から：動画（歩く・座る）→ボタン動画→質問→記事。会場の芝生と木の床の色 */
 :root{color-scheme:light;--bg:#f6faec;--card:#fff;--ink:#2c3527;--sub:#5d6956;--green:#3d7a3f;--line:#d5e2bf;--red:#d9001b;--wood:#fff1cf}
@@ -24,9 +24,23 @@ ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
 li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;text-decoration:none}
 li b{display:block;text-decoration:underline;line-height:1.6}li span{color:var(--sub);font-size:15px;line-height:1.7;display:block;margin-top:3px}
 @media(max-width:560px){dl div{grid-template-columns:1fr}}
+figure{margin:12px 0 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:30px}
+ol li{counter-increment:s;min-width:0}ol h3{font-size:19px;line-height:1.6;margin:0 0 4px}ol h3::before{content:counter(s) ". ";color:var(--green)}ol p{margin:0}
+video.tall{aspect-ratio:1800/1270;background:#fff}
 </style></head><body><main>
-<header><h1>はじめてのoVice</h1><p>オンラインの会場に入ったあと、画面がどう動くのかを動画にしました。どちらも30秒以内、音は出ません。</p>
+<header><h1>はじめてのoVice</h1><p>オンラインの会場への入り方と、入ったあとの画面の動きを動画にしました。どれも30秒以内、音は出ません。</p>
 <p class="good">入った時、マイクはオフです。顔もいきなり映りません。そのまま聞くだけで大丈夫です。</p></header>
+<section><h2>まずは、会場に入るまで</h2><p>初めての時だけ、アカウントを作ります。Googleアカウントを使うのが簡単です。</p>
+<video class="tall" controls muted playsinline preload="metadata" poster="iriguchi.jpg" src="iriguchi.mp4" aria-label="リベシティのホームからGoogleでログインして会場に着くまでの画面"></video>
+<ol>
+<li><h3>会場のリンクを押す</h3><p>イベントの案内にあるリンクを押します。「ログイン」の画面が出たら、上の「新規登録」を押してください。</p><figure><img src="login.jpg" alt="ログイン画面の上にある「新規登録」を赤枠で囲んだ画面" width="1200" height="847"></figure></li>
+<li><h3>「Google でログイン」を押す</h3><p>一番下のボタンです。上の名前やパスワードは、何も入れなくて大丈夫です。</p><figure><img src="step1.jpg" alt="新規登録画面の一番下の「Google でログイン」を赤枠で囲んだ画面" width="1200" height="847"></figure></li>
+<li><h3>自分のGoogleアカウントを選ぶ</h3><p>そのあと利用規約などの確認が出たら、読んでチェックを入れ、「同意します」を押します。</p><figure><img src="step2.jpg" alt="Googleアカウントを選ぶ画面" width="1200" height="847"></figure></li>
+<li><h3>「ブラウザでの利用を継続」を押す</h3><p>アプリを入れなくても参加できます。マイクとカメラの確認が出たら「許可」を押してください。</p><figure><img src="step3.jpg" alt="「ブラウザでの利用を継続」を赤枠で囲んだ画面" width="1200" height="847"></figure></li>
+<li><h3>着いたら、名前を確認する</h3><p>最初はGoogleの名前がそのまま表示されます。下の歯車マークから、リベシティと同じ名前とアイコンに変えてください。</p></li>
+</ol>
+<p class="sub" style="margin-top:22px">2回目からは「ログイン」の画面で「Google でログイン」を押すだけです。リベシティのホームから入る時は、動画のように「oviceオンラインスペース」を押してください。</p></section>
 <section><h2>入ったら、歩いて席に座る</h2><p>丸いアイコンが自分です。行きたい場所をダブルクリックすると、そこへ移動します。</p>
 <video controls muted playsinline preload="metadata" poster="ugoki.jpg" src="https://okemonogatari-hash.github.io/share-box-media-4/friend-share-g-0dcf84034600beb0/ugoki.mp4" aria-label="アイコンを動かして大講義室②の席に座るまでの画面"></video>
 <p class="sub">スマホは、行きたい場所をタップして、矢印が出たら同じ場所をもう一度タップします。</p></section>
@@ -47,5 +61,6 @@ li b{display:block;text-decoration:underline;line-height:1.6}li span{color:var(-
 <li><a href="https://library.libecity.com/articles/01JJZZZRABSH6RXBDJQKP8K1ED"><b>オンラインスペース（ovice）の使い方と活用方法</b><span>リベシティ運営の記事。入り方から順番に知りたい方は、まずこれ。</span></a></li>
 <li><a href="https://library.libecity.com/articles/01JDS9BTK6JJ3SNYGPN0TSBFYT"><b>初心者必見 人見知りさんほどoviceへ行こう！</b><span>はじめてで、ちょっと緊張している方に。</span></a></li>
 <li><a href="https://library.libecity.com/articles/01HHE8ZVZ4SXG9XZGK2G54AYG2"><b>【保存版】oviceおすすめ活用法</b><span>慣れてきて、もっと楽しみたくなったら。</span></a></li>
+<li><a href="https://faq.libecity.com/articles/49dabad5e7595f468ecd940ca6beaa456138cc05"><b>アカウント登録＆初回入室の方法</b><span>リベシティ公式のよくある質問。入れない時はこちら。</span></a></li>
 <li><a href="https://faq.libecity.com/articles/0e89626f396648392a518933ff0065abbaa5aac8"><b>マイク・カメラの設定について</b><span>リベシティ公式のよくある質問。</span></a></li></ul></section>
 </main></body></html>
