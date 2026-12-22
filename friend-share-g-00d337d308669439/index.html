@@ -31,7 +31,7 @@ function fname(p){return p.n+(p.k==='okemon'?'':'さん')}
 function friend(p,t){return '<a class="friend" href="'+link(p,t?'c'+(p.t.indexOf(t)+1):'')+'"><img alt="" src="'+p.img+'">'+p.n+(t?'・'+(p.t.indexOf(t)+1)+'位':'')+'</a>'}
 const domains=[["回復志向", "公平性", "慎重さ", "信念", "責任感", "規律性", "アレンジ", "達成欲", "目標志向"], ["調和性", "共感性", "親密性", "ポジティブ", "運命思考", "個別化", "成長促進", "包含", "適応性"], ["学習欲", "分析思考", "内省", "収集心", "未来志向", "原点思考", "着想", "戦略性"], ["自我", "社交性", "コミュニケーション", "自己確信", "指令性", "活発性", "最上志向", "競争性"]]
 function topFive(p,team,t){
- if(!p.t.length)return '<div class="five tale"><strong>🎨 お絵描きの物語</strong><span>「かわいい絵がほしいな」</span><span>誰に贈るのかを聞くところから始まる、全10場面の絵本です。</span></div>'
+ if(!p.t.length)return '<div class="five tale"><strong>お絵描きの物語</strong><span>「かわいい絵がほしいな」</span><span>誰に贈るのかを聞くところから始まる、全10場面の絵本です。</span></div>'
  const line=(x,i)=>'<a class="rank d'+domains.findIndex(g=>g.includes(x))+(x===t?' chosen':'')+'" href="'+filter(team,x)+'"><b>'+(i+1)+'</b><span>'+x+'</span></a>'
  return '<div class="five" aria-label="'+fname(p)+'の上位5資質">'+p.t.slice(0,5).map(line).join('')+'</div>'
 }
@@ -44,7 +44,7 @@ function specialPage(item){
  if(item.scenes)return archivePage(item)
  const people=item.people.map(k=>D.a.find(p=>p.k===k)),[a,b]=people
  const common=[item.trait,...a.t.filter(t=>t!==item.trait&&b.t.includes(t))].map(t=>'<div class="common"><b>'+t+'</b>'+people.map(p=>friend(p,t)).join('')+'</div>').join('')
- const nav='<div class="path"><a href="'+base+'">← みんなの本棚</a><a href="'+base+'/map">🗺️ 才能マップ</a></div>'
+ const nav='<div class="path"><a href="'+base+'">← みんなの本棚</a><a href="'+base+'/map">才能マップ</a></div>'
  const face=p=>'<a href="'+link(p,'c'+(p.t.indexOf(item.trait)+1))+'"><img class="portrait" src="'+p.img+'" alt="'+fname(p)+'の回復志向を読む"></a>'
  const host=D.a.find(p=>p.k==='okemon')
  const hero=people.map(p=>'<a href="'+link(p,'c'+(p.t.indexOf(item.trait)+1))+'"><img src="'+p.img+'" alt=""><strong>'+fname(p)+'</strong><span>回復志向 '+(p.t.indexOf(item.trait)+1)+'位　→</span></a>').join('<b aria-hidden="true">×</b>')
@@ -52,7 +52,7 @@ function specialPage(item){
  .replace('{{clip1}}',playAt(1574,'会場の反応を聴く')).replace('{{clip2}}',playAt(1647,'べちばーさんの話を聴く'))
  .replace('{{host}}','<a href="'+link(host,'c5')+'"><img src="'+host.img+'" alt="おけもんの最上志向を読む"></a>')
  document.title=item.title+'｜AIブースのコンビ特集'
- root.innerHTML=nav+'<div class="feature recap duoStory"><div class="featureTop"><small>AI BOOTH　✦　コンビ特集 01</small><h1>'+item.title+'</h1><div class="duoHero">'+hero+'</div><b>'+item.lead+'</b></div>'+body+issueBanner(D.issues[1],1)+'</div>'+nav
+ root.innerHTML=nav+'<div class="feature recap duoStory"><div class="featureTop"><small>AI BOOTH　コンビ特集 01</small><h1>'+item.title+'</h1><div class="duoHero">'+hero+'</div><b>'+item.lead+'</b></div>'+body+issueBanner(D.issues[1],1)+'</div>'+nav
  scrollTo(0,0)
 }
 
@@ -63,7 +63,7 @@ function playAt(sec,label='ここから聴く'){
 function archivePage(item){
  const trip=item.id==='trip',num=D.issues.indexOf(item)+1
  const find=k=>D.a.find(p=>p.k===k)
- const nav='<div class="path"><a href="'+base+'">← みんなの本棚</a><a href="'+base+'/map">🗺️ 才能マップ</a></div>'
+ const nav='<div class="path"><a href="'+base+'">← みんなの本棚</a><a href="'+base+'/map">才能マップ</a></div>'
  const choices=item.answers.map(([q],i)=>'<button data-index="'+i+'" aria-pressed="false">'+q+'</button>').join('')
  const cards=item.scenes.map(([k,time,title,copy],i)=>{
  let p=find(k)
@@ -72,7 +72,7 @@ function archivePage(item){
  const lens=item.links.map(([k,t])=>'<a class="pill" href="'+link(find(k),'c'+(find(k).t.indexOf(t)+1))+'">'+fname(find(k))+'の'+t+'へ →</a>').join('')
  const next=D.issues.findIndex(x=>x.id===item.next)
  document.title=item.title+'｜AIブース座談会'
- root.innerHTML=nav+'<div class="feature recap '+item.id+'"><div class="featureTop"><small>AI BOOTH　✦　特集 0'+num+'　／　12月14日 座談会</small><div class="lineup">'+item.people.map(k=>'<a href="'+link(find(k))+'"><img alt="'+fname(find(k))+'" src="'+find(k).img+'"></a>').join('')+'</div><h1>'+item.title+'</h1><b>'+item.lead+'</b><br>'+playAt(item.start,'お題から聴く')+'</div><p>'+item.intro+'</p><div class="paper pick"><b class="eyebrow">あなたも座談会に参加してみよう</b><h3>'+item.question+'</h3><div class="choices">'+choices+'</div><div aria-live="polite" id="reply">どれを選んでも大丈夫。今の気分でどうぞ。</div></div><h2>'+(trip?'旅のしおり、４人分。':'４人の答えを聞いてみた。')+'</h2><p class="note">当日の発言を短くまとめました。時間を押すと、限定公開の本編が開きます。</p>'+cards+'<div class="paper highlight"><small>🎙️　ここは、声で聴いてほしい。</small><h2>'+item.turnTitle+'</h2><p>'+item.turn+'</p>'+playAt(item.at,'やりとりを聴く')+'<p>'+item.extra+'</p>'+playAt(item.extraAt,'もうひと場面')+'</div><div class="paper"><b class="eyebrow">図鑑をめくって、もう少しだけ。　／　編集メモ</b><p>'+item.lens+'</p><div class="pills">'+lens+'</div></div><div class="ending"><b>みんなにも聞いてみたいこと</b><p>'+item.prompt+'</p></div><p class="note">第２回「資質で見る、自分に合ったAIとの付き合い方」<br>2026.12.14　司会 おけもん　／　本編 55分27秒</p>'+issueBanner(D.issues[next],next)+'</div>'+nav
+ root.innerHTML=nav+'<div class="feature recap '+item.id+'"><div class="featureTop"><small>AI BOOTH　特集 0'+num+'　／　12月14日 座談会</small><div class="lineup">'+item.people.map(k=>'<a href="'+link(find(k))+'"><img alt="'+fname(find(k))+'" src="'+find(k).img+'"></a>').join('')+'</div><h1>'+item.title+'</h1><b>'+item.lead+'</b><br>'+playAt(item.start,'お題から聴く')+'</div><p>'+item.intro+'</p><div class="paper pick"><b class="eyebrow">あなたも座談会に参加してみよう</b><h3>'+item.question+'</h3><div class="choices">'+choices+'</div><div aria-live="polite" id="reply">どれを選んでも大丈夫。今の気分でどうぞ。</div></div><h2>'+(trip?'旅のしおり、４人分。':'４人の答えを聞いてみた。')+'</h2><p class="note">当日の発言を短くまとめました。時間を押すと、限定公開の本編が開きます。</p>'+cards+'<div class="paper highlight"><small>ここは、声で聴いてほしい。</small><h2>'+item.turnTitle+'</h2><p>'+item.turn+'</p>'+playAt(item.at,'やりとりを聴く')+'<p>'+item.extra+'</p>'+playAt(item.extraAt,'もうひと場面')+'</div><div class="paper"><b class="eyebrow">図鑑をめくって、もう少しだけ。　／　編集メモ</b><p>'+item.lens+'</p><div class="pills">'+lens+'</div></div><div class="ending"><b>みんなにも聞いてみたいこと</b><p>'+item.prompt+'</p></div><p class="note">第２回「資質で見る、自分に合ったAIとの付き合い方」<br>2026.12.14　司会 おけもん　／　本編 55分27秒</p>'+issueBanner(D.issues[next],next)+'</div>'+nav
  root.querySelectorAll('[data-index]').forEach(el=>el.onclick=()=>{root.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));root.querySelector('#reply').textContent=item.answers[Number(el.dataset.index)][1]})
  scrollTo(0,0)
 }
@@ -86,7 +86,7 @@ function aboutCard(p){
  +'<div class="aboutVoice"><h3>'+(me?'わたしの言葉':'ご本人の言葉')+'</h3>'+x.voice.map(v=>'<blockquote>'+safe(v.quote)+'<cite>'+safe(v.from)+'より</cite></blockquote>').join('')+'</div>'
  +'<div class="aboutTwo">'+list('こう頼むと動きやすいかも',x.ask)+list(me?'こんな話、ふってくれたら嬉しい':'こんな話、聞いてみたい',x.talk)+'</div>'
  +'<h3>好きなもの</h3><p class="aboutLike">'+x.like.map(v=>'<span>'+safe(v)+'</span>').join('')+'</p>'
- +'<p class="aboutBooth">🎪 '+safe(x.booth)+'</p>'
+ +'<p class="aboutBooth">'+safe(x.booth)+'</p>'
  +'<a class="read" href="'+safe(x.url)+'" target="_blank" rel="noopener">リベのプロフィールを見る ↗</a>'
  +'<p class="aboutNote">リベのプロフィールをもとに、おけもんがまとめました（2026年10月14日時点）。'+(me?'':'頼み方は想像です。ちがうところがあったら教えてね。')+'</p></section>'
 }
@@ -99,7 +99,7 @@ function home(team,t){
  let u=link(p,t?'c'+(p.t.indexOf(t)+1):'')
  return '<article class="tile"><a href="'+u+'"><img src="'+p.img+'" alt=""><h2>'+fname(p)+'</h2><p>'+p.h+'</p></a>'+topFive(p,team,t)+'<a class="read" href="'+u+'">'+(t?(p.t.indexOf(t)+1)+'位を読む':p.t.length?'図鑑をひらく':'絵本をひらく')+' →</a></article>'
  }).join('')
- root.innerHTML='<div class="frame"><div class="hero"><div><small>AI BOOTH　✦　16人の本棚</small><h1>みんなの<strong>強み図鑑</strong></h1><p>同じ「学習欲」でも、絵を描くときと、コードを書くとき。どんなふうに顔を出すかな？</p><a href="'+base+'/map">🗺️ チームの才能マップを開く →</a></div><div class="parade">'+[13,0,7].map(i=>'<img alt="" src="'+all[i].img+'">').join('')+'</div></div><div class="controls" id="pick"><b>顔を選ぶと、その人の一冊へ。</b><div class="filters"><select aria-label="部門">'+D.teams.map((n,i)=>'<option value="'+i+'" '+(team===i?'selected':'')+'>'+n+'</option>').join('')+'</select><select aria-label="上位10の資質"><option value="">資質から探す</option>'+traits.map(x=>'<option '+(x===t?'selected':'')+'>'+x+'</option>').join('')+'</select><a href="'+filter()+'">すべて表示</a></div><p class="desc">'+(t?'「'+t+'」が上位10にある人　':'')+list.length+'人　'+(t?'顔を押すと、その資質のページが開きます。':'カードには上位5資質を表示。資質名を押すと、その資質が上位10に入る仲間を探せます。')+'</p></div><div class="sgrid">'+(markup||'この組み合わせは見つかりませんでした。部門を「みんな」に戻してみてね。')+'</div><div class="bottom">チームのみんなで楽しむための本棚です。リンクの転送は控えてね。<br>資質の解説は非公式です。ゆなさんには、活動をヒントにした創作絵本を。</div></div>'
+ root.innerHTML='<div class="frame"><div class="hero"><div><small>AI BOOTH　16人の本棚</small><h1>みんなの<strong>強み図鑑</strong></h1><p>同じ「学習欲」でも、絵を描くときと、コードを書くとき。どんなふうに顔を出すかな？</p><a href="'+base+'/map">チームの才能マップを開く →</a></div><div class="parade">'+[13,0,7].map(i=>'<img alt="" src="'+all[i].img+'">').join('')+'</div></div><div class="controls" id="pick"><b>顔を選ぶと、その人の一冊へ。</b><div class="filters"><select aria-label="部門">'+D.teams.map((n,i)=>'<option value="'+i+'" '+(team===i?'selected':'')+'>'+n+'</option>').join('')+'</select><select aria-label="上位10の資質"><option value="">資質から探す</option>'+traits.map(x=>'<option '+(x===t?'selected':'')+'>'+x+'</option>').join('')+'</select><a href="'+filter()+'">すべて表示</a></div><p class="desc">'+(t?'「'+t+'」が上位10にある人　':'')+list.length+'人　'+(t?'顔を押すと、その資質のページが開きます。':'カードには上位5資質を表示。資質名を押すと、その資質が上位10に入る仲間を探せます。')+'</p></div><div class="sgrid">'+(markup||'この組み合わせは見つかりませんでした。部門を「みんな」に戻してみてね。')+'</div><div class="bottom">チームのみんなで楽しむための本棚です。リンクの転送は控えてね。<br>資質の解説は非公式です。ゆなさんには、活動をヒントにした創作絵本を。</div></div>'
  if(!team&&!t)root.querySelector('.hero').insertAdjacentHTML('afterend','<div class="issueList">'+D.issues.map(issueBanner).join('')+'</div>')
  let [a,b]=root.querySelectorAll('select');a.onchange=b.onchange=()=>location.hash=filter(a.value,b.value)
  document.title='AIブース｜みんなの強み図鑑'
@@ -115,6 +115,25 @@ async function mapView(ticket){
  const f=document.createElement('iframe');f.title='チームの才能マップ';f.style='position:fixed;inset:0;width:100%;height:100%;border:0;background:white';f.src=frameURL
  root.replaceChildren(f);document.title='AIブース｜チームの才能マップ'
 }
+// 2026-12-22 磨き直した図鑑（Z01の製本）は、本の姿をそのまま枠で開き、仲間・紹介・チームは下に続ける。
+function newBook(p,text,part,ticket){
+ const paths='<div class="path"><a href="'+base+'">16人の本棚</a><a href="'+base+'/map">チームの才能マップ</a></div>'
+ const peers=p.t.map(t=>[t,D.a.filter(x=>x!==p&&x.t.includes(t))]).filter(x=>x[1].length)
+ frameURL=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}))
+ sheet.textContent='.newbook{display:block;width:100%;border:0;min-height:90vh}.after{max-width:760px;margin:0 auto;padding:20px 16px 40px}.after h2{font-size:22px;line-height:1.5}.peer{padding:10px 0;border-top:1px dashed #e3cdb4}.peer b{display:block}'
+ root.innerHTML=paths+'<iframe class="newbook" title="'+fname(p)+'の強み図鑑"></iframe><div class="after">'+aboutCard(p)+'<div class="connections"><h2>同じ資質の仲間をのぞく</h2>'+peers.map(([t,a])=>'<div class="peer"><b>'+t+'</b><div class="friendbox">'+a.map(x=>friend(x,t)).join('')+'</div></div>').join('')+'<h2>チームのつながり</h2>'+p.teams.map(i=>'<a href="'+filter(i)+'">'+D.teams[i]+'</a><div class="friendbox">'+D.a.filter(q=>q!==p&&q.teams.includes(i)).map(q=>friend(q)).join('')+'</div>').join('')+'</div>'+D.issues.map((item,i)=>item.people.includes(p.k)?issueBanner(item,i):'').join('')+'</div>'+paths
+ document.title=fname(p)+'の強み図鑑'
+ const f=root.querySelector('iframe');scrollTo(0,0)
+ f.onload=()=>{
+  if(ticket!==seq)return
+  const d=f.contentDocument,fit=()=>{f.style.height=d.body.scrollHeight+'px'}
+  d.documentElement.style.overflow='hidden';fit();new ResizeObserver(fit).observe(d.body)
+  const go=e=>e&&scrollTo({top:scrollY+f.getBoundingClientRect().top+e.getBoundingClientRect().top-12})
+  d.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(d.querySelector(a.getAttribute('href')))}else if((a=e.target.closest('a[href]')))a.target='_blank'})
+  const n=/^c(\d+)$/.exec(part||'');go(n?d.querySelectorAll('.traits>*')[n[1]-1]:part==='pairs'?d.getElementById('scene'):null)
+ }
+ f.src=frameURL
+}
 async function show(){
  const ticket=++seq,[,id,part,trait]=location.hash.slice(1).split('/'),p=D.a.find(x=>x.k===id)
  sheet.textContent=''
@@ -125,11 +144,12 @@ async function show(){
  root.innerHTML='<div class="pending">本を開いています…</div>'
  let doc=new DOMParser().parseFromString(await load(p.file),'text/html')
  if(ticket!==seq)return
+ if(doc.getElementById('five'))return newBook(p,await load(p.file),part,ticket)
  let main=doc.querySelector('main')
  sheet.textContent=doc.querySelector('style').textContent
  document.title=doc.title
  main.querySelectorAll('a[href^="#"]').forEach(a=>a.href=link(p,a.hash.slice(1)))
- const paths='<div class="path"><a href="'+base+'">📚 16人の本棚</a><a href="'+base+'/map">🗺️ チームの才能マップ</a></div>'
+ const paths='<div class="path"><a href="'+base+'">16人の本棚</a><a href="'+base+'/map">チームの才能マップ</a></div>'
  root.innerHTML=paths;root.append(main)
  if(p.t.length){
  main.querySelectorAll('.cards article').forEach((card,i)=>{
@@ -137,7 +157,7 @@ async function show(){
  if(peers.length)card.querySelector('.top').insertAdjacentHTML('beforebegin','<div class="friends"><b>同じ「'+t+'」の仲間をのぞく</b><div class="friendbox">'+peers.map(x=>friend(x,t)).join('')+'</div></div>')
  })
  const pairs=main.querySelector('#pairs');pairs.querySelectorAll('.pair').forEach(x=>x.open=true)
- main.querySelector('section').insertAdjacentHTML('beforeend','<a class="bookjump" href="'+link(p,'pairs')+'">♡ '+fname(p)+'の資質の組み合わせを読む ↓</a>')
+ main.querySelector('section').insertAdjacentHTML('beforeend','<a class="bookjump" href="'+link(p,'pairs')+'">'+fname(p)+'の資質の組み合わせを読む ↓</a>')
  }
  main.querySelector('footer').insertAdjacentHTML('beforebegin','<div class="connections"><div class="eyebrow">チームのつながり</div>'+p.teams.map(i=>'<a href="'+filter(i)+'">'+D.teams[i]+'</a><div class="friendbox">'+D.a.filter(q=>q!==p&&q.teams.includes(i)).map(q=>friend(q)).join('')+'</div>').join('')+'</div>')
  root.insertAdjacentHTML('beforeend',paths)
