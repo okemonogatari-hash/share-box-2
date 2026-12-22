@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>はじめてのMuse</title>
+<meta property="og:title" content="はじめてのMuse"><meta property="og:description" content="スマホとパソコンへの入れ方から、最初の設定、頼み方まで。実際の画面の動画つき">
+<style>
+/* 上から：入口のボタン→スマホ→パソコン→設定→頼み方→お金→困った時。色はMuseの青と、朝の空 */
+:root{color-scheme:light;--bg:#f3f7fe;--card:#fff;--ink:#1c2a44;--sub:#55627c;--blue:#0a5bd3;--line:#cfdcf2;--red:#d9001b;--sun:#fff3cd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{max-width:800px;margin:auto;padding:36px 18px 56px;display:grid;gap:56px}main>*{min-width:0}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.3;margin:0 0 10px}
+h2{font-size:clamp(23px,5.4vw,29px);line-height:1.45;margin:0 0 8px;color:var(--blue);text-wrap:balance}
+h3{font-size:19px;line-height:1.6;margin:0 0 4px}
+p{margin:0 0 12px}.sub{color:var(--sub);font-size:15.5px}
+a{color:var(--blue);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 14px}
+.go a{display:block;background:var(--blue);color:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;font-weight:700;line-height:1.5}
+.go a span{display:block;font-weight:400;font-size:14px}
+.good{background:var(--sun);border-radius:14px;padding:16px 20px;margin:18px 0 0}
+video,figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+video{margin:16px 0;aspect-ratio:1800/1270}video.tall{aspect-ratio:1080/1620;max-width:420px;margin-inline:auto}
+figure{margin:12px 0 0}figure.half{max-width:340px}
+ol.steps{margin:20px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:30px}
+ol.steps>li{counter-increment:s;min-width:0}ol.steps h3::before{content:counter(s) ". ";color:var(--blue)}ol.steps p{margin:0}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0 0}
+.ask h3{font-size:17px;color:var(--sub)}.ask p{margin:0 0 10px;font-weight:700}
+button{font:inherit;font-size:15px;font-weight:700;color:var(--blue);background:#e6effd;border:0;border-radius:10px;padding:9px 18px;min-height:44px;cursor:pointer}
+dl{margin:16px 0 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:9.5em 1fr;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0;min-width:0}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:700;padding:15px 0;cursor:pointer}details p{margin:0 0 16px}
+ul.more{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+ul.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;line-height:1.6}
+ul.more b{text-decoration:underline}ul.more span{display:block;color:var(--sub);font-size:15px}
+@media(max-width:560px){dl div{grid-template-columns:1fr}.go{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>はじめてのMuse</h1>
+<p>Muse（ミューズ）は、InstagramやFacebookのMetaが作ったAIです。質問に答えるだけでなく、調べもの、表づくり、リマインドまで進めてくれます。無料で始められます。</p>
+<div class="go">
+<a href="https://apps.apple.com/jp/app/muse-from-meta/id6760173601">iPhoneに入れる<span>App Store</span></a>
+<a href="https://play.google.com/store/apps/details?id=com.facebook.aura">Androidに入れる<span>Google Play</span></a>
+<a href="https://muse.ai/">パソコンで開く<span>入れなくてもブラウザで使えます</span></a>
+<a href="https://ai.meta.com/muse/download/">Mac・Windowsのアプリ<span>慣れてからで大丈夫</span></a></div>
+<p class="sub">必要な物は、メールアドレスか携帯番号。18歳以上の方が対象です。動画はどれも30秒以内、音は出ません。</p></header>
+
+<section id="sumaho"><h2>スマホで始める</h2>
+<video class="tall" controls muted playsinline preload="metadata" poster="sp1.jpg" src="sumaho.mp4" aria-label="アプリを入れて、ログインして、話しかけるまでの画面"></video>
+<ol class="steps">
+<li><h3>「Muse from Meta」を入れる</h3><p>似た名前のアプリがあります。青い「m」のマークと、提供元の「Meta Platforms, Inc.」を確かめてください。</p></li>
+<li><h3>メールか携帯番号を入れて「次へ」</h3><p>InstagramやFacebookを使っている方は、同じアカウントで入れます。持っていない方は、ここで新しく作れます。</p><figure class="half"><img src="sp3.jpg" alt="メールか携帯番号を入れる欄を赤枠で囲んだ画面" width="720" height="1080" loading="lazy"></figure></li>
+<li><h3>画面の案内どおりに進む</h3><p>確認コードや年齢の確認が出ることがあります。注意点の画面も出るので、ここは読んでから進みましょう。</p></li>
+<li><h3>名前をつけて、話しかける</h3><p>最初に「なんて呼ぶ？」と聞かれます。好きな名前でどうぞ。あとから「名前を〇〇に変えて」と頼んでも変えられます。</p></li></ol></section>
+
+<section id="pasokon"><h2>パソコンで始める</h2><p>スマホと同じアカウントで入ると、同じ会話の続きができます。</p>
+<video controls muted playsinline preload="metadata" poster="pc1.jpg" src="pasokon.mp4" aria-label="muse.aiを開いてログインし、頼みごとをして表が届くまでの画面"></video>
+<p>動画で頼んだのは「雨の日に楽しめる場所を3つ調べて、表にして」。約40秒で届きました。</p>
+<figure><img src="pc5.jpg" alt="神戸駅近くの場所と料金が表になって届いた画面" width="1200" height="847" loading="lazy"></figure>
+<h3 style="margin-top:30px">アプリも入れたい方へ</h3>
+<p>パソコンの中のファイル整理なども頼みたくなったら、アプリの出番です。<a href="https://ai.meta.com/muse/download/">公式のダウンロードページ</a>は英語ですが、押す所はひとつだけです。</p>
+<figure><img src="app.jpg" alt="Download for macOS と Download for Windows を赤枠で囲んだ画面" width="1200" height="847" loading="lazy"></figure>
+<dl><div><dt>Mac</dt><dd>ダウンロードした「Muse」のファイルを開き、Museのマークを「アプリケーション」フォルダへ移します。次からはそこから開けます。</dd></div>
+<div><dt>Windows</dt><dd>ダウンロードしたファイルを開いて、画面の案内どおりに進めます。</dd></div>
+<div><dt>Macの「許可」</dt><dd>画面やファイルを見る許可を聞かれることがあります。使う予定がなければ、許可しないままでも会話はできます。</dd></div></dl></section>
+
+<section id="gamen"><h2>画面の見かた</h2><p>最初に使うのは「チャット」だけで十分です。スマホでは、このマークが画面の下に並びます。</p>
+<figure><img src="nav.jpg" alt="左側のマークの説明。チャット、検索、フィード、アイデア、目標、ライブラリ、設定" width="1120" height="940" loading="lazy"></figure></section>
+
+<section id="settei"><h2>最初に見ておく、設定3つ</h2><p>個人的な話を始める前に、ここだけ済ませておくと安心です。動画はパソコンの画面です。スマホは、左上のメニューを開くと下のほうに「設定」があります。</p>
+<video controls muted playsinline preload="metadata" poster="set0.jpg" src="settei.mp4" aria-label="設定を開いて、データコントロール、アクセス許可、コネクターを見る画面"></video>
+<ol class="steps">
+<li><h3>会話をAIの学習に使わせない</h3><p>「設定」→「データコントロール」→「AIモデルの改善に協力する」をオフ。最初はオンになっています。</p><figure><img src="set1.jpg" alt="AIモデルの改善に協力する、がオフの画面" width="1200" height="847" loading="lazy"></figure></li>
+<li><h3>動く前に聞いてもらう</h3><p>「設定」→「アクセス許可」。不安な方は、2つとも「常に確認」へ。最初のままでも、支払いやメール送信の前には聞いてくれます。</p><figure><img src="set2.jpg" alt="常に確認、を赤枠で囲んだ画面" width="1200" height="847" loading="lazy"></figure></li>
+<li><h3>つなぐアプリは、慣れてから1つだけ</h3><p>「コネクター」でGmailやGoogleカレンダーとつなげます。つながなくても、調べものや相談はできます。</p></li></ol>
+<div class="good"><b>「許可しますか？」と出たら</b><br>中身を読んで「1回だけ許可」。「常に許可」は、次から聞かれなくなるので選ばなくて大丈夫です。</div>
+<figure class="half" style="margin-inline:auto;margin-top:18px"><img src="sp6.jpg" alt="支払いの前に、許可する・許可しないを聞いてくる公式の見本画面" width="720" height="1080" loading="lazy"></figure></section>
+
+<section id="tanomi"><h2>最初の頼みごと、どれにする？</h2><p>コツは「何のために・何を・どんな形で」。気になる物をコピーして、チャットに貼ってください。</p>
+<div class="ask"><h3>まずはお試し</h3><p>わたしはMuseが初めてです。仕事と暮らしについて3つ質問して、わたしに合う使い方を3つ提案して。</p><button type="button">コピーする</button></div>
+<div class="ask"><h3>おでかけ</h3><p>今度の土曜日に〇〇駅の近くで、雨でも楽しめる場所を3つ調べて。料金と公式サイトのリンクをつけて、短い表にして。</p><button type="button">コピーする</button></div>
+<div class="ask"><h3>忘れもの防止</h3><p>毎週月曜の朝7時に「ゴミ出し」とリマインドして。</p><button type="button">コピーする</button></div>
+<div class="ask"><h3>ごはん</h3><p>冷蔵庫の写真を送るので、15分で作れる晩ごはんを2つ考えて。足りない物は買い物リストにして。</p><button type="button">コピーする</button></div>
+<div class="ask"><h3>書類や長い文章</h3><p>この資料を、初めて読む人にもわかるように3行でまとめて。締め切りと、わたしがやることも教えて。</p><button type="button">コピーする</button></div>
+<div class="ask"><h3>カレンダーをつないだら</h3><p>毎朝7時に、今日の予定と持ち物を短く教えて。予定の変更はしないで。</p><button type="button">コピーする</button></div>
+<p style="margin-top:18px">違うなと思ったら「もっと短く」「予算は3,000円まで」と続けて送れば直してくれます。料金や日時は、最後に公式サイトでも確かめてください。</p></section>
+
+<section id="okane"><h2>お金はかかる？</h2><p>無料のまま使えます。1週間に使える量が決まっていて、使い切っても、次に更新される日まで待てばまた使えます。残りは「設定」→「一般」で見られます。</p>
+<p>有料の「パワープラン」は、Webで月2,799円、iPhoneアプリで月3,499円でした（2026年10〜11月の確認）。金額は変わるので、申し込み画面で確かめてください。まずは無料で十分です。</p></section>
+
+<section id="komatta"><h2>困った時は</h2>
+<details><summary>招待コードがないと入れませんか？</summary><p>なくても使えます。もらった方は、登録から48時間以内に「設定」→「一般」で入れると、使える量のおまけがつきます。</p></details>
+<details><summary>「接続中」「ウォーミングアップ中」のまま動きません</summary><p>Muse側の不調のことがあります。画面を読み込み直すか、アプリを開き直して、だめなら少し時間を置いてください。</p></details>
+<details><summary>アプリやパソコンを閉じたら止まりますか？</summary><p>調べものなどは、閉じても続きます。ただし、Macの中のファイルやアプリを動かす時は、Macの電源とMuseのアプリをつけたままにします。</p></details>
+<details><summary>答えは信じて大丈夫？</summary><p>間違えることがあります。お金、日時、体のことは、公式サイトなど元の情報を確かめてください。</p></details>
+<details><summary>パスワードを教えても大丈夫？</summary><p>チャットには書かないでください。暗証番号やマイナンバーも同じです。</p></details>
+<details><summary>最初からやり直したい</summary><p>「設定」→「データコントロール」の一番下にリセットがあります。会話もファイルも全部消えて元に戻せないので、最後の手段です。</p></details></section>
+
+<section><h2>もっと知りたくなったら</h2><ul class="more">
+<li><a href="https://library.libecity.com/articles/01M5MD5P45HMZK0XDAAJHS0Y5Y"><b>動く“推し秘書”を作ろう</b><span>名前や見た目を好きに育てる楽しみ方（ノウハウ図書館）</span></a></li>
+<li><a href="https://library.libecity.com/articles/01MA5Z87DR0PWTNF3G7MWBQ5DK"><b>Museで映画みたいな音つき動画を作ろう</b><span>作例5本とコピペ文つき（ノウハウ図書館）</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=ZR2SYOth_HA"><b>Museの使い方入門</b><span>初心者向けに画面を見ながら23分（YouTube・mikimiki web スクール）</span></a></li>
+<li><a href="https://www.youtube.com/watch?v=go0mm2UMgoA"><b>Muse徹底解説</b><span>パソコンでの始め方から実演まで23分（YouTube・あかりのAIスクール）</span></a></li>
+<li><a href="https://www.meta.com/ja-jp/help/superintelligence/1331373868832401/"><b>Museの利用を始める方法</b><span>Metaの公式ヘルプ（日本語）</span></a></li></ul>
+<p class="sub" style="margin-top:22px">2026年12月22日の画面です。個人の情報は隠しています。スマホのログイン画面は、スマホの幅で開いたmuse.aiの画面なので、アプリでは少し違うことがあります。「公式の見本画面」はApp Storeに載っているMetaの画像です。Museは更新が早いので、ボタンの場所が変わることがあります。</p></section>
+</main>
+<script>
+document.querySelectorAll('.ask button').forEach(b=>b.addEventListener('click',async()=>{const p=b.previousElementSibling;
+try{await navigator.clipboard.writeText(p.textContent);b.textContent='コピーしました'}catch(e){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選びました。長押しでコピー'}
+setTimeout(()=>b.textContent='コピーする',2500)}));
+</script></body></html>
