@@ -310,7 +310,7 @@ const kuwashi=()=>{const w=B.wan[O.nichi],k=O.kazu,mi=Math.min(...k),ta=k.map((v
  ${sec('laugh','2027年のスープは、どんな味？',`<p class="midashi">${ne[0]}</p><p>${ne[1]}</p><p class="chu" style="margin-top:12px">2027年は丁未（ひのと・ひつじ）。あなたから見ると「${st}」の年で、立春の2月4日から始まります。</p>`)}
  ${sec('tere','湯気の中から来てくれた1枚',`<div class="kad"><img class="${fuda.g?'g':''}" src="${IMG('t'+fuda.n)}" alt="${t[0]}"><div><p class="midashi">${t[0]}（${fuda.g?'逆':'正'}位置）</p><p>${t[fuda.g?2:1]}</p><p><strong>${B.toi[toi][1]}</strong>　${t[3+toi]}</p></div></div>`)}
  <p class="chu">生まれた年・月・日の3つの柱で見る、四柱推命の入口です。占いは、今日を楽しくするスパイスにどうぞ。</p>
- <p class="owari"><a class="go" href="https://libecity.com/user_profile/B0kC6rmyEzVb89Vyh2f9Pk2Hjwe2" target="_blank" rel="noopener">本物のムームーさんに会いに行く</a></p></div>`;
+ <p class="owari"><a class="go" href="https://www.instagram.com/muumuu_uranai/" target="_blank" rel="noopener">本物のムームーさんに会いに行く</a></p></div>`;
  o.querySelectorAll('.iu').forEach(x=>x.prepend(kaoE(x.dataset.f)));o.scrollTop=0;o.classList.remove('off');const j=o.querySelector('.toji');j.onclick=()=>{o.classList.add('off');$('ku')&&$('ku').focus()};setTimeout(()=>j.focus({preventScroll:true}),60)};
 
 const ekaki=async()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),w=B.wan[O.nichi],t=B.taro[fuda.n],a=['heya','s4','w'+O.nichi,'t'+fuda.n,'kao'].map(pic);await Promise.all([...a.map(i=>i.decode()),document.fonts.load('900 60px MaruUI','あ')]);
