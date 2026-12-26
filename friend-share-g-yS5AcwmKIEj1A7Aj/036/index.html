@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>【ジャーナリングコラム #36】スタンスを決めよう｜おけもん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFF8EC; --paper:#FFFFFF; --ink:#4A3426; --soft:#8A6F5C;
+  --mint:#6FCFAE; --mint-pale:#E3F7EE; --mint-deep:#2E9E7C;
+  --coral:#FF6B7F; --orange:#FF9A3D; --sun:#FFD45C; --sun-pale:#FFF3C9;
+  --line:#F0E2CC;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  font-weight:500; font-size:17px; line-height:2; letter-spacing:.02em;
+  background-image:radial-gradient(circle at 12% 8%, #FFE9B8 0 90px, transparent 91px),
+                   radial-gradient(circle at 92% 3%, #CFF1E2 0 120px, transparent 121px);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:720px; margin:0 auto; padding:20px 16px 72px}
+/* 連載の帯 */
+.series{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0 14px}
+.badge{
+  background:var(--ink); color:#fff; font-weight:900; font-size:13px;
+  padding:5px 14px; border-radius:999px; letter-spacing:.08em;
+}
+.num{
+  background:linear-gradient(135deg,var(--orange),var(--coral)); color:#fff; font-weight:900;
+  font-size:13px; padding:5px 12px; border-radius:999px;
+}
+.date{color:var(--soft); font-size:13px; font-weight:700}
+h1{
+  font-size:clamp(27px,7.4vw,42px); line-height:1.35; font-weight:900; margin:0 0 16px;
+  letter-spacing:.01em;
+}
+h1 .hl{
+  background:linear-gradient(transparent 62%, var(--sun) 62%); padding:0 2px;
+}
+h1 .pop{color:var(--coral)}
+.hero{
+  border-radius:22px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 10px 0 var(--mint), 0 22px 40px rgba(74,52,38,.14);
+  margin:6px 0 30px; transform:rotate(-.6deg);
+}
+img{display:block; width:100%; height:auto}
+.lead{
+  background:var(--paper); border-radius:18px; padding:16px 18px; border:2px dashed var(--mint);
+  font-weight:700; line-height:1.85; margin-bottom:26px;
+}
+.lead b{color:var(--mint-deep)}
+/* 吹き出し */
+.voices{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:6px 0 18px}
+.voice{
+  position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:18px;
+  padding:10px 16px 10px 46px; font-weight:700; line-height:1.6; width:fit-content; max-width:100%;
+  box-shadow:4px 4px 0 var(--sun);
+}
+.voice::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5h16V16h-9l-4.500%204v-4H4zM8%208.700h8M8%2012h5%22/%3E%3C/svg%3E"); position:absolute; left:14px; top:9px}
+.voice:nth-child(2){margin-left:auto; box-shadow:4px 4px 0 var(--mint)}
+.me{
+  position:relative; background:var(--mint-pale); border-radius:16px; padding:12px 16px 12px 52px;
+  font-weight:700; line-height:1.7; margin:16px 0;
+}
+.me::before{
+  content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23e9b887%22%20d%3D%22M4%2014.5C4%209.5%207.5%207%2012%207s8%202.5%208%207.5c0%204-3.5%206-8%206s-8-2-8-6zM6.5%208.5C5%206.5%206.5%204.5%208.5%207.3M17.5%208.5c1.5-2%200-4-2-1.2M8.5%2012v.1M15.5%2012v.1M10.5%2015.5h3M12%2015.5v2%22/%3E%3C/svg%3E"); position:absolute; left:12px; top:9px; font-size:24px;
+}
+.dots{text-align:center; color:var(--mint); letter-spacing:.6em; font-weight:900; margin:22px 0}
+p{margin:0 0 1.15em}
+h2{
+  font-size:clamp(21px,5.6vw,27px); line-height:1.45; font-weight:900;
+  margin:54px 0 18px; padding:12px 16px; background:var(--paper); border-radius:16px;
+  border-left:10px solid var(--mint); box-shadow:0 4px 0 var(--line);
+}
+h2 .e{margin-right:.35em}
+figure{margin:24px 0 26px}
+figure .pic{
+  border-radius:20px; overflow:hidden; border:4px solid #fff;
+  box-shadow:0 8px 24px rgba(74,52,38,.13);
+}
+figcaption{font-size:13.5px; color:var(--soft); font-weight:700; text-align:center; margin-top:10px; line-height:1.6}
+.big{
+  font-size:clamp(20px,5.4vw,25px); font-weight:900; line-height:1.6; text-align:center;
+  margin:28px 0; padding:22px 14px; border-radius:20px;
+  background:linear-gradient(135deg,#FFF1D6,#FFE3E8);
+}
+.big em{font-style:normal; color:var(--coral)}
+mark{background:linear-gradient(transparent 60%, var(--sun) 60%); color:inherit; font-weight:700}
+/* 今日のアクション */
+.action{
+  margin:34px 0 10px; background:var(--paper); border:3px solid var(--ink); border-radius:22px;
+  padding:22px 18px 18px; position:relative; box-shadow:6px 6px 0 var(--mint);
+}
+.action .tag{
+  position:absolute; top:-16px; left:16px; background:var(--coral); color:#fff; font-weight:900;
+  padding:3px 16px; border-radius:999px; font-size:14px; border:3px solid var(--ink);
+}
+.action label{display:flex; gap:12px; align-items:flex-start; font-weight:900; font-size:18.5px; line-height:1.6; cursor:pointer}
+.action input{appearance:none; flex:none; width:30px; height:30px; margin-top:2px; border:3px solid var(--ink); border-radius:9px; background:#fff; display:grid; place-items:center}
+.action input:checked{background:var(--mint)}
+.action input:checked::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.500%2012.500l5%205%2010-11%22/%3E%3C/svg%3E"); color:#fff; font-weight:900; font-size:20px; line-height:1}
+.action .sub{color:var(--soft); font-size:14.5px; font-weight:700; margin:8px 0 0 42px; line-height:1.7}
+.done{margin:12px 0 0 42px; font-weight:900; color:var(--mint-deep)}
+.js-ready .done{display:none}
+.js-ready .action:has(input:checked) .done{display:block}
+/* 明日の予告 */
+.next{
+  margin-top:44px; border-radius:22px; padding:22px 18px; color:#fff;
+  background:linear-gradient(135deg,#4BB893,#2E9E7C); position:relative; overflow:hidden;
+}
+.next::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204l1.8%205.2L17%2011l-5.2%201.8L10%2018l-1.8-5.2L3%2011l5.2-1.8zM18.5%203v4M16.5%205h4M18.500%2016v4M16.500%2018h4%22/%3E%3C/svg%3E"); position:absolute; right:14px; top:8px; font-size:44px; opacity:.5}
+.next .k{font-size:13px; font-weight:900; letter-spacing:.14em; background:rgba(255,255,255,.22); display:inline-block; padding:2px 12px; border-radius:999px}
+.next .t{font-size:clamp(20px,5.2vw,24px); font-weight:900; line-height:1.5; margin:10px 0 6px}
+.next p{margin:0; line-height:1.8; font-weight:700; opacity:.96}
+/* 連載の並び */
+.shelf{margin-top:34px}
+.shelf h3{font-size:15px; font-weight:900; color:var(--soft); margin:0 0 10px; letter-spacing:.08em}
+.shelf ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.shelf li{display:flex; gap:12px; align-items:center; background:var(--paper); border-radius:14px; padding:10px 14px; font-weight:700; line-height:1.5; border:2px solid var(--line)}
+.shelf li.now{border-color:var(--coral)}
+.shelf li.soon{color:var(--soft); border-style:dashed}
+.shelf .n{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; background:var(--coral)}
+.shelf li.soon .n{background:#D9CBB6}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mint-deep);font-weight:900;font-size:14px;background:var(--paper);border:2px solid var(--mint);border-radius:999px;padding:3px 14px}
+.homebtn{display:block;text-align:center;text-decoration:none;margin:26px auto 0;max-width:340px;background:var(--ink);color:#fff;font-weight:900;padding:12px 18px;border-radius:999px;box-shadow:0 5px 0 var(--mint)}
+.sign{margin-top:40px; text-align:center; color:var(--soft); font-weight:700; font-size:14.5px; line-height:1.9}
+.sign b{color:var(--ink); font-size:17px}
+/* 音声 */
+.audio{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:16px 16px 14px;margin:0 0 26px;box-shadow:6px 6px 0 var(--sun)}
+.audio .ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:16.5px;line-height:1.5;margin-bottom:4px}
+.audio .ttl small{font-weight:700;color:var(--soft);font-size:13.5px}
+.audio .note{font-size:13.5px;color:var(--soft);font-weight:700;line-height:1.7;margin:0 0 10px}
+.audio audio{display:block;width:100%;height:44px}
+.audio{container-type:inline-size}
+.audio video{display:block;width:100%;height:calc(56.25cqw + 68px);object-fit:contain;object-position:top;border-radius:14px;background:#26231f;border:2px solid var(--ink)}
+.audio .oto{margin:12px 0 0}.audio .oto summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--soft);padding:6px 0}.audio .oto audio{margin-top:6px}
+.speed{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:700;color:var(--soft)}
+.speed button{font:inherit;font-weight:900;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 13px;cursor:pointer;min-height:34px}
+.speed button.on{background:var(--mint);border-color:var(--mint-deep);color:#fff}
+/* 図書館記事へのリンク */
+.libwrap{margin:22px 0 26px}
+.libwrap .pre{font-weight:900;margin:0 0 8px;line-height:1.7}
+a.lib{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--sun);line-height:1.6}
+a.lib .k{display:inline-block;background:var(--sun);color:var(--ink);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+a.lib .t{display:block;font-weight:900;font-size:17.5px;line-height:1.6;color:#1F6FB2;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a.lib .btn{display:block;text-align:center;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.book{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--mint);line-height:1.6}
+.book .k{display:inline-block;background:var(--sun);font-weight:900;font-size:12.5px;letter-spacing:.06em;padding:2px 12px;border-radius:999px;margin-bottom:12px}
+.book .row{display:flex;gap:14px;align-items:flex-start}
+.book .cv{position:relative;flex:none;width:36%;max-width:150px;aspect-ratio:376/600;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px rgba(74,52,38,.25);border:1px solid var(--line);background:var(--sun-pale)}
+.book .cv img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.book .cv .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font-weight:900;font-size:13px;line-height:1.5}
+.book .info{flex:1;min-width:0}
+.book .t{overflow-wrap:anywhere;font-weight:900;font-size:18px;line-height:1.5;margin:0}
+.book .by{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.6}
+.book .say{font-weight:700;font-size:14.5px;margin:10px 0 0;background:var(--mint-pale);border-radius:12px;padding:8px 10px;line-height:1.6}
+.book a.btn{display:block;text-align:center;text-decoration:none;margin-top:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;padding:11px 14px;border-radius:999px;box-shadow:0 4px 0 #D94A60}
+.quote{background:var(--paper);border-radius:16px;border-left:8px solid var(--orange);padding:12px 16px;font-weight:700;line-height:1.8;margin:14px 0 18px}
+ul.pop{list-style:none;margin:14px 0 18px;padding:14px 16px;background:var(--paper);border-radius:18px;border:2px dashed var(--mint);display:grid;gap:6px;font-weight:700;line-height:1.7}
+ul.pop li::before{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204.5h16V16h-9l-4.500%204v-4H4zM8%208.700h8M8%2012h5%22/%3E%3C/svg%3E")}
+ul.ask{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:8px}
+ul.ask li{background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:700;width:fit-content;max-width:100%;box-shadow:4px 4px 0 var(--mint);line-height:1.6}
+.next a.go,.shelf a{color:inherit}
+.next a.go{display:inline-block;margin-top:12px;background:#fff;color:var(--mint-deep);font-weight:900;text-decoration:none;padding:6px 18px;border-radius:999px}
+.shelf li a{text-decoration:none;display:flex;gap:12px;align-items:center;width:100%}
+/* おまけ（補足） */
+.omake{background:var(--paper);border-radius:22px;border:3px dashed var(--orange);padding:18px 16px 8px;margin:18px 0 26px}
+.omake .who{display:grid;gap:12px;margin:14px 0 16px;padding:0;list-style:none}
+.omake .who li{display:flex;gap:12px;align-items:flex-start;background:var(--sun-pale);border-radius:16px;padding:12px 14px;line-height:1.75;font-weight:500}
+.omake .who .ic{flex:none;font-size:26px;line-height:1.3}
+.omake .who{grid-template-columns:minmax(0,1fr)}
+.omake .who li{min-width:0}
+.omake .who li>span:last-child{min-width:0;flex:1}
+main>p a{color:var(--mint-deep);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.omake .who b{display:block;font-weight:900;font-size:17px}
+a.lib .t{font-size:16.5px}
+.omake .src{font-size:12.5px;color:var(--soft);line-height:1.9;margin-top:4px}
+.omake .src a{color:var(--mint-deep);font-weight:700}
+.omake .who b{margin-bottom:4px}
+h1,h2,.lead,.omake p,.who span,.lib .t,.book .say,figcaption,main>p,.me,.voice,ul.ask li,.next .t,.next p,.shelf li,.sign,.action span,.book .by span{word-break:auto-phrase}
+
+/* もっと辿りたい人へ（#7〜） */
+.guide{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:18px 16px 8px;margin:10px 0 30px;box-shadow:6px 6px 0 var(--mint)}
+.guide .gintro{margin:0 0 6px;font-weight:700;color:var(--soft);font-size:14.5px;line-height:1.8}
+.guide h3{font-size:16.5px;font-weight:900;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.guide ul{list-style:none;margin:0;padding:0}
+.guide li{border-top:1.5px dashed var(--line)}
+.guide li:first-child{border-top:0}
+.guide a{display:block;padding:11px 2px;text-decoration:none;color:var(--ink)}
+.guide a b{display:block;font-weight:900;font-size:15.5px;line-height:1.55;color:var(--mint-deep);word-break:auto-phrase}
+.guide a span{display:block;font-size:13.5px;font-weight:700;color:var(--soft);line-height:1.7;margin-top:2px;word-break:auto-phrase}
+.guide a small{display:inline-block;font-size:11.5px;font-weight:900;color:#fff;background:var(--coral);border-radius:999px;padding:0 9px;margin-left:4px;vertical-align:2px}
+.guide a:hover b{text-decoration:underline}
+/* 道しるべのカード（2026-12-01 本人「動画のりんくとか本はサムネとかもっとわかりやすい表示」）。.guide a span は灰色の block なので、中の部品は div を使う */
+.guide li.card{border-top:0;margin:0 0 14px}
+.guide li.card>a{padding:0;background:#fff;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--line)}
+.guide .ph{position:relative;background:#26231f;border-bottom:2.5px solid var(--ink)}
+.guide .ph img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.guide .ph .play{position:absolute;left:8px;bottom:8px;width:42px;height:30px;border-radius:9px;background:#e62117;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.guide .ph .play::after{content:"";position:absolute;left:16px;top:8px;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.guide .ph .len{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.82);color:#fff;font-size:12.5px;font-weight:900;line-height:1.6;border-radius:6px;padding:0 7px}
+.guide .tx{padding:11px 14px 13px;min-width:0}
+.guide .tx .ch{font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.6;margin-top:3px}
+.guide .tx .go{display:inline-block;margin-top:9px;background:var(--coral);color:#fff;font-size:13.5px;font-weight:900;line-height:1.5;border-radius:999px;padding:4px 14px}
+.guide li.bk>a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}
+.guide li.bk .cv{padding:12px 0 12px 12px;width:auto}
+.guide li.bk .cv img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 10px rgba(74,52,38,.3)}
+.guide li.back>a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center}
+.guide li.back .cv{padding:10px 0 10px 10px;width:auto}
+.guide li.back .cv img{display:block;width:100%;height:auto;border-radius:10px}
+@media(min-width:640px){.guide li.vid>a{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}.guide li.vid .ph{border-bottom:0}.guide li.vid .ph img{height:100%}}
+details.pt{margin:4px 0 22px;border:2.5px dashed var(--line);border-radius:18px;background:#fff;padding:0 16px}details.pt summary{cursor:pointer;list-style:none;text-align:center;font-weight:800;font-size:15px;color:var(--soft);padding:12px 0}details.pt summary::-webkit-details-marker{display:none}details.pt summary::after{content:" ▾"}details.pt[open] summary::after{content:" ▴"}details.pt .ask{margin:0 0 14px}
+</style>
+<style>.keep{white-space:nowrap}.bgplay{flex-wrap:wrap}.bgplay small{white-space:normal}</style>
+<style id="okemori-nav-css">
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.tabi-k{white-space:nowrap}
+.tabi-top{margin:14px 0 20px}
+.tabi-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.tabi-row a,.tabi-row .off{display:flex;align-items:center;min-height:44px;padding:4px 13px;border-radius:999px;font-weight:900;font-size:14px;line-height:1.3;white-space:nowrap;text-decoration:none;width:fit-content}
+.tabi-row a{background:#fff;border:2.5px solid var(--ink);color:var(--ink)}
+.tabi-row .nx{justify-self:end}.tabi-row a.nx{background:var(--mint-deep);border-color:var(--mint-deep);color:#fff}
+.tabi-row .off{color:var(--soft,#8A6F5C);padding:4px 2px;font-size:12.5px}
+.tabi-row .now{font-weight:900;font-size:14px;color:var(--ink);white-space:nowrap}.tabi-row .now b{font-size:20px;color:var(--coral)}
+.tabi-road{position:relative;height:26px;margin:8px 14px 0}
+.tabi-road::before,.tabi-road i{content:"";position:absolute;left:0;top:15px;height:7px;border-radius:9px}
+.tabi-road::before{right:0;background:var(--line,#F0E2CC)}.tabi-road i{background:var(--mint)}
+.tabi-road em{position:absolute;top:0;font-style:normal;font-size:20px;line-height:26px;transform:translateX(-50%) scaleX(-1)}
+.tabi-listen{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:9px 12px;min-height:44px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none}
+.tabi-listen img{flex:none;width:84px;height:56px;object-fit:cover;border-radius:9px}
+.tabi-listen div{min-width:0;font-weight:900;font-size:14.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-listen small{display:block;font-size:12.5px;color:var(--mint-deep);font-weight:900}
+.tabi-listen .fin{display:none}
+.tabi-listen.on{background:var(--sun-pale,#FFF3C9);border-color:var(--coral);box-shadow:4px 4px 0 var(--coral)}
+.tabi-listen.on .yet{display:none}.tabi-listen.on .fin{display:block;color:#C8324A}
+.tabi-end{margin:38px 0 34px}
+.tabi-stamp{display:none;text-align:center;margin:0 0 18px}.js-ready .tabi-stamp{display:block}
+.tabi-stamp button{min-height:48px;font:inherit;font-weight:900;font-size:16px;color:#C8324A;background:#fff;border:3px solid var(--coral);border-radius:999px;padding:6px 24px;cursor:pointer}
+.tabi-stamp button[aria-pressed=true]{background:#C8324A;border-color:#C8324A;color:#fff}
+.tabi-stamp p{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft,#8A6F5C);line-height:1.7}
+.tabi-next{display:block;overflow:hidden;border:3px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--mint)}
+.tabi-next .k{display:block;padding:9px 16px;background:var(--mint-deep);color:#fff;font-weight:900;font-size:14.5px;line-height:1.6}
+.tabi-next img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tabi-next .b{padding:13px 16px 17px}
+.tabi-next .t{font-weight:900;font-size:clamp(19px,5.2vw,23px);line-height:1.5;word-break:auto-phrase}
+.tabi-next .d{margin:6px 0 0;font-weight:700;font-size:14px;line-height:1.75;color:var(--soft,#8A6F5C);word-break:auto-phrase}
+.tabi-next .go{display:block;margin-top:13px;padding:11px 14px;border-radius:999px;background:#C8324A;color:#fff;text-align:center;font-weight:900;font-size:16px;line-height:1.5}
+.tabi-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.tabi-sub a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:9px 13px;border:2.5px solid var(--line,#F0E2CC);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.5;word-break:auto-phrase}
+.tabi-sub span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tabi-sub small{font-size:12px;color:var(--mint-deep);font-weight:900}
+.tabi-end+.shelf .read .n::after{content:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%234a3428%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20fill%3D%22%23ffc2cb%22%20d%3D%22M12%203a3.500%203.500%200%200%201%203.400%203.200A3.500%203.500%200%200%201%2020.500%2011a3.500%203.500%200%200%201-2.200%205.200A3.500%203.500%200%200%201%2012%2019.500a3.500%203.500%200%200%201-6.300-3.300A3.500%203.500%200%200%201%203.500%2011a3.500%203.500%200%200%201%205.100-4.800A3.500%203.500%200%200%201%2012%203z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211.700%22%20r%3D%222.600%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E");position:absolute;right:-9px;top:-10px;font-size:15px;line-height:1}
+.tabi-end+.shelf .n{position:relative}
+.tabi-end+.shelf ol,.who{grid-template-columns:minmax(0,1fr)}
+.tabi-end+.shelf li span:last-child,.who li>span:last-child{min-width:0;overflow-wrap:anywhere}
+#listen{scroll-margin-top:14px}
+.tabi-top a:focus-visible,.tabi-listen:focus-visible,.tabi-end a:focus-visible,.tabi-end button:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(min-width:640px){.tabi-next .in{display:grid;grid-template-columns:48% 1fr;align-items:center}}
+@media(max-width:350px){.tabi-row a,.tabi-row .off{padding-left:10px;padding-right:10px;font-size:13px}}
+</style>
+<style>.lic{display:inline-block;flex:none;width:1.2em;height:1.2em;vertical-align:-.24em;margin:0 .08em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lic-map" viewBox="0 0 24 24"><path d="M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20"/></symbol><symbol id="lic-spark" viewBox="0 0 24 24"><path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18.5 3v4M16.5 5h4M18.500 16v4M16.500 18h4"/></symbol><symbol id="lic-capy" viewBox="0 0 24 24"><path fill="#e9b887" d="M4 14.5C4 9.5 7.5 7 12 7s8 2.5 8 7.5c0 4-3.5 6-8 6s-8-2-8-6zM6.5 8.5C5 6.5 6.5 4.5 8.5 7.3M17.5 8.5c1.5-2 0-4-2-1.2M8.5 12v.1M15.5 12v.1M10.5 15.5h3M12 15.5v2"/></symbol><symbol id="lic-radio" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="12" rx="2"/><path d="M6 8.5L17 3.5M13.5 12.5h4.5M13.5 16.5h4.5"/><circle cx="8.3" cy="14.5" r="2.7"/></symbol><symbol id="lic-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe59a"/><path d="M6.8 10l2.6-1.200M17.200 10l-2.600-1.200" /><path fill="#fff" d="M7 13h10c0 3-2.200 5-5 5s-5-2-5-5z"/></symbol><symbol id="lic-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ffe59a"/><path d="M7 10.500c.6-1.300 2-1.300 2.600 0M14.400 10.500c.6-1.300 2-1.300 2.600 0M8 14.500c2 2.400 6 2.400 8 0"/></symbol><symbol id="lic-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></symbol><symbol id="lic-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></symbol><symbol id="lic-tune" viewBox="0 0 24 24"><circle cx="8" cy="18" r="3"/><path d="M11 18V4c1 3 6 3 6 8"/></symbol><symbol id="lic-books" viewBox="0 0 24 24"><path d="M4 4h4v16.5H4zM8 4h4v16.5H8zM13 5.5l4-1 4 15.5-4 1zM4 8h8"/></symbol><symbol id="lic-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path fill="#a9e0b4" d="M12 13C12 8.500 8.500 6.500 4 6.500 4 11 7 13 12 13zM12 11c0-4.500 3-6.500 8-6.500 0 4.500-3 6.500-8 6.500z"/></symbol><symbol id="lic-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19zM14 6.5l3.5 3.5"/></symbol><symbol id="lic-clip" viewBox="0 0 24 24"><path d="M19 11l-7.500 7.500a4.500 4.500 0 0 1-6.400-6.400L13.500 3.800a3 3 0 0 1 4.200 4.200l-8 8a1.500 1.500 0 0 1-2.100-2.100L14.500 7"/></symbol><symbol id="lic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol><symbol id="lic-movie" viewBox="0 0 24 24"><rect x="2.500" y="8" width="13" height="11" rx="2"/><path d="M15.500 12l6-3v9l-6-3"/><circle cx="6.500" cy="5" r="2"/><circle cx="12" cy="5" r="2"/></symbol><symbol id="lic-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9v6l5-3z"/></symbol><symbol id="lic-book" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.500 6 4.500 3 5v13.500c3-.5 6.500-.5 9 1.500 2.500-2 6-2 9-1.500V5c-3-.5-6.500-.5-9 1.500zM12 6.500V20"/></symbol><symbol id="lic-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/></symbol><symbol id="lic-stamp" viewBox="0 0 24 24"><path fill="#ffc2cb" d="M12 3a3.500 3.500 0 0 1 3.400 3.200A3.500 3.500 0 0 1 20.500 11a3.500 3.500 0 0 1-2.200 5.200A3.500 3.500 0 0 1 12 19.500a3.500 3.500 0 0 1-6.300-3.300A3.500 3.500 0 0 1 3.500 11a3.500 3.500 0 0 1 5.100-4.800A3.500 3.500 0 0 1 12 3z"/><circle cx="12" cy="11.700" r="2.600" fill="#fff"/></symbol><symbol id="lic-flag" viewBox="0 0 24 24"><path d="M5.5 21.5V3M5.5 4h13l-3.5 4.5 3.5 4.5h-13"/></symbol><symbol id="lic-rainbow" viewBox="0 0 24 24"><path d="M2.500 18a9.500 9.500 0 0 1 19 0" stroke="#f0647c"/><path d="M6 18a6 6 0 0 1 12 0" stroke="#f2b33d"/><path d="M9.500 18a2.500 2.500 0 0 1 5 0" stroke="#5bbf9f"/></symbol><symbol id="lic-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.1M4.500 12v.1M4.500 18v.1"/></symbol><symbol id="lic-sunrise" viewBox="0 0 24 24"><path d="M2.500 19.500h19M12 4v3M4 9l2 1.800M20 9l-2 1.800"/><path fill="#ffe59a" d="M6.500 16a5.500 5.500 0 0 1 11 0z"/></symbol><symbol id="lic-pals" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.200" fill="#ffe59a"/><circle cx="16" cy="8" r="3.200" fill="#ffc2cb"/><path d="M2.500 20c0-4.500 2.300-6.500 5.500-6.500 2 0 3.200.8 4 2 .8-1.200 2-2 4-2 3.200 0 5.500 2 5.500 6.500z"/></symbol><symbol id="lic-thumb" viewBox="0 0 24 24"><path fill="#ffe59a" d="M8 11l4-8c2 0 3 1.500 2.500 3.500L14 9.500h5a2 2 0 0 1 2 2.400l-1.300 6.500a2.500 2.500 0 0 1-2.400 2H8z"/><path d="M3.500 11H8v9.500H3.500z"/></symbol><symbol id="lic-heart" viewBox="0 0 24 24"><path fill="#ff9fae" d="M12 20.500C6 16.500 3 13 3 9a4.700 4.700 0 0 1 9-2 4.700 4.700 0 0 1 9 2c0 4-3 7.500-9 11.500z"/></symbol><symbol id="lic-gift" viewBox="0 0 24 24"><path fill="#ffe59a" d="M4 11h16v9.500H4z"/><path fill="#ff9fae" d="M3 7.500h18V11H3z"/><path d="M12 7.500v13M12 7.500C8 7.500 6.500 3 9 3s3 4.500 3 4.500S12.500 3 15 3s1 4.500-3 4.500z"/></symbol><symbol id="lic-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/><path stroke="#f0647c" d="M6.500 5c2.800 4 2.800 10 0 14M17.500 5c-2.800 4-2.800 10 0 14"/></symbol><symbol id="lic-halfmoon" viewBox="0 0 24 24"><path fill="#ffe59a" d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="9"/></symbol><symbol id="lic-memo" viewBox="0 0 24 24"><path fill="#fff" d="M4 3.500h12V20.500H4z"/><path d="M7 8h6M7 12h4"/><path fill="#ffe59a" d="M10.500 17.500l.8-3L18.500 7.300l2.200 2.200-7.200 7.200z"/></symbol></svg>
+<main class="wrap">
+
+  <a class="home" href="../index.html"><svg class="lic" aria-hidden="true"><use href="#lic-map"/></svg> 未来の地図（コラム一覧）</a>
+  <nav class="tabi-top" aria-label="前後の回">
+    <div class="tabi-row"><a class="pv" href="../035/" rel="prev" aria-label="前の回 #35 全ては、ベストのタイミング">← 前の回</a><span class="now"><b>36</b> / 36</span><span class="off nx"><svg class="lic" aria-hidden="true"><use href="#lic-spark"/></svg> いま最新</span></div>
+    <div class="tabi-road" aria-hidden="true"><i style="width:100.0%"></i><em style="left:100.0%"><svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></em></div>
+  </nav>
+
+  <div class="series">
+    <span class="badge">ジャーナリングコラム</span>
+    <span class="num">#36</span>
+    <span class="date">2026.12.26 ／ 読むのに6分・聴くのは約9分</span>
+  </div>
+
+  <h1>スタンスを<br><span class="hl"><span class="pop">決めよう</span></span></h1>
+
+  <div class="hero"><img src="images/T.jpg" alt="スタンスを決めよう。ミントのパーカーを着たカピバラが、バッターボックスでバットを高くかまえ、キリッと前を見ている。となりでインコが羽を広げて応援している" width="1400" height="933"></div>
+
+  <div class="audio" id="listen">
+    <div class="ttl"><svg class="lic" aria-hidden="true"><use href="#lic-radio"/></svg> 今日の声をラジオで <small>約9分・テロップつき</small></div>
+    <p class="note">やりたいこと100リストを考え中の、いい気分でお喋りし<span style="white-space:nowrap">てます<svg class="lic" aria-hidden="true"><use href="#lic-memo"/></svg></span> 「どっちやねん！」と思ったことがある方、ぜひ聴いてみてく<span style="white-space:nowrap">ださい<svg class="lic" aria-hidden="true"><use href="#lic-mic"/></svg></span></p>
+    <video id="au" controls playsinline preload="metadata" poster="video/poster.jpg" src="https://okemonogatari-hash.github.io/share-box-media-5/friend-share-g-yS5AcwmKIEj1A7Aj/036/video/column036_radio.mp4" width="1280" height="720"></video>
+    <div class="speed" id="sp">速さ
+      <button type="button" data-r="1" class="on">1.0</button><button type="button" data-r="1.25">1.25</button><button type="button" data-r="1.5">1.5</button><button type="button" data-r="2">2.0</button>
+    </div>
+    <details class="oto"><summary><svg class="lic" aria-hidden="true"><use href="#lic-phones"/></svg> 音だけで聴く<wbr>（画面を消しても<wbr>流れます）</summary><audio controls preload="none" src="https://okemonogatari-hash.github.io/share-box-media-5/friend-share-g-yS5AcwmKIEj1A7Aj/036/audio/column036_bgm.m4a"></audio></details>
+    <p class="note" style="margin:10px 0 0;font-size:12px"><svg class="lic" aria-hidden="true"><use href="#lic-tune"/></svg> BGM：Morning／しゃろう</p>
+  </div>
+
+<div class="lead">
+<p>皆様、こんにちはー！ おけも<span style="white-space:nowrap">んです<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></p>
+<p>12月26日、土曜日。クリスマスも終わって、いよいよ年末が近づいてきましたね。寒いですが、いかがお過ごしでしょうか。</p>
+<p>今日のテーマは、<strong>「スタンスを<bdi class="keep">決めよう」</bdi></strong>です。</p>
+</div>
+<div class="dots">・・・・・・</div>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-memo"/></svg></span>来年のやりたいこと、<bdi class="keep">100個考え中</bdi></h2>
+<p>3日前から始めた「喜びの3日間チャレンジ」も、今日が最後の日です。</p>
+<p>いまはAIと一緒に、来年やりたいことを100個考えています。前のコラムでもお話しした、100リストですね。</p>
+<p>これが、やっぱりいいんですよ。オフ会で会った人に「僕、今こんなこと考えてるんですよね」と話したら、「私もやりたいです！」「これもやりたいです！」と、どんどん出てきまして。</p>
+<p>AIも喜ぶし、僕も喜ぶ。なんでもできそうな、ちょっとした無敵感が漂っている今日この頃です。</p>
+<p>まあ、どこかでまた鼻っ柱をへし折られる時が来るんかもしれま<span style="white-space:nowrap">せんが<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span> とりあえず今日は、非常にいい気分でお送りしております。</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-compass"/></svg></span>「これ、どっちやねん！」って<bdi class="keep">思うこと、ないですか？</bdi></h2>
+<p>スタンスと聞いて、どんなものが思い浮かびますか？ バッティングフォームの、オープンスタンスとかクローズドスタンスとか。そっちを思い浮かべた方もいるかもしれま<span style="white-space:nowrap">せんね<svg class="lic" aria-hidden="true"><use href="#lic-ball"/></svg></span></p>
+<p>僕が思うスタンスは、<strong>自分の立ち位置を決めること</strong>。「〇〇派」とか、価値観と言い換えてもいいと思います。（言葉の語源は、AIが調べて下のおまけに貼ってくれ<span style="white-space:nowrap">ました<svg class="lic" aria-hidden="true"><use href="#lic-clip"/></svg></span>）</p>
+<p>読書をしたり、いろんな人の話を聞いたりしていると、「これ、<bdi class="keep">どっちやねん！」と</bdi>思うことってないですか？</p>
+<p>「いろんな人にたくさん会った方がいい」という人もいれば、「やる時は一人でこもって、周りに合わせずやるのが大事」という人もいます。</p>
+<p>「あえて借金をして、自分にプレッシャーをかけた方がいい」という人もいれば、リベみたいに「借金なんかするんじゃねえ！」という考え方もありますよね。</p>
+  <figure>
+    <div class="pic"><img src="images/S1.jpg" alt="分かれ道に立つカピバラ。あちこちを向いた、たくさんの矢印の看板を見上げて目を回している。インコも両方の羽で反対の方向を指している" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>で、どっちやねん！</figcaption>
+  </figure>
+<p>成功論って、その人が成功したあとに、後付けで語られていたりもします。</p>
+<p>だから、何が正しいかよりも、<strong>「自分は、どうやって<bdi class="keep">生きていくんだろう」</bdi></strong>。そのポジションを取る、というイメージなんです。</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-halfmoon"/></svg></span>やりたいことか、<bdi class="keep">儲かることか</bdi></h2>
+<p>たとえば、やりたいことで生きるのか、儲かることで生きるのか。</p>
+<p>やりたいことだけだと、もしかしたら生活に困るかもしれない。儲かることだけだと、心が渇いてしまうかもしれない。どっちが正解、という話でもないですよね。</p>
+<p>世の中に「いい・悪い」はないし、100かゼロかでもない。そこにどんな意味を見出して、どんな色をつけて、どう体験していくか。そこで大事になるのが、自分で決めることなんだと思います。</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-pencil"/></svg></span>おかんに言われたら、<bdi class="keep">やる気なくす</bdi></h2>
+<p>僕はコーチングで、いろんな人の成長を一緒に見させていただく機会が多いんですけど、つくづく思うんです。</p>
+<div class="big">人って、<wbr><em><bdi class="keep">自分で決めたことしか</bdi><wbr><bdi class="keep">やらない</bdi></em></div>
+<p>「これ、いいな」と思って周りの人を誘っても、なかなか動かない。良かれと思ってアドバイスしたら、逆に変な目で見られる。そんなこと、ないですかね？</p>
+<p>逆もありますよね。自分で宿題をやろうと思ってたのに、おかんに言われたとたん、やる気をなくすや<span style="white-space:nowrap">つです<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p>
+  <figure>
+    <div class="pic"><img src="images/S2.jpg" alt="机で宿題をしようと鉛筆を持ったカピバラが、エプロン姿のインコに声をかけられて、机にぐでーっと溶けている" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>今やろうと思ってた<span style="white-space:nowrap">のに〜<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></figcaption>
+  </figure>
+<p>人って、自分で「こうしよう」と思わないと動かない生き物。だからこそ、「自分はこう生きていこう」と決めるのが大事なんやろうなと。<strong>決めれば、叶う。</strong>僕がいつも言っているやつですね。</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-rainbow"/></svg></span>僕は「正しい」より、<bdi class="keep">「楽しい」派</bdi></h2>
+<p>僕の場合は、<strong>「正しいよりも、楽しい。<bdi class="keep">ワクワクで生きる」</bdi></strong>と決めています。</p>
+<p>もうちょっと広い視点で言うと、自分のワクワクを追いかけて生きることが、世のため人のためになって、お金も回って、人も愛も巡っていく。そういう世界で生きる、と決めているんです。</p>
+<p>周りから見たら、おかしいかもしれません。でも、これがほんまにあるかどうかは、僕にとっては正直、あんまりどうでもよくて。その方が、日々ご機嫌で楽しく生きられるから信じている。自己満足だと思ってく<span style="white-space:nowrap">ださい<svg class="lic" aria-hidden="true"><use href="#lic-smile"/></svg></span></p>
+<p>ここで大事なのは、<strong>「自分はこう思う」と「人もこうした方がいい」は、<bdi class="keep">違う</bdi></strong>ということ。ややこしくなるのって、だいたい、他の人の考え方を否定したり、周りに強制したりする時なんですよね。</p>
+<p>「なんで周りはやらないんやろう」じゃなくて、「自分はこうしたいから、こうしてる」。それでいいんやと思います。</p>
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-pals"/></svg></span>どっちも欲しい、で<bdi class="keep">いいんです</bdi></h2>
+<p>ポジションを取るからといって、他の考え方を捨てなくても大丈夫です。</p>
+<p>僕も、やりたいことをしてワクワク生きていきたい。でも、お金も欲しいですし、モテた<span style="white-space:nowrap">いです<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p>
+<p>だったら、「ワクワクしながらお金を稼げることって、何かな？」と、中間地点を探してもいいんですよね。</p>
+<p>自分の中に「こう生きよう」という芯があると、すごく生きやすくなります。自分で決めたことだから、納得感もあるんです。</p>
+<p>「ワクワクして生きる」くらい、ふわっとしていてもいい。「YouTubeで収益化を目指すぞ！」くらい、具体的でもいい。やっていて楽しい方で、決めてもらえたらなと思います。</p>
+  <figure>
+    <div class="pic"><img src="images/Z.jpg" alt="スタンスを決めよう。1「どっちやねん！」でOK、2 自分はどう生きたい？、3 人には押しつけない。今日のアクションは、来年の私は〇〇派、と書く" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>今日のお話を<span style="white-space:nowrap">１枚で<svg class="lic" aria-hidden="true"><use href="#lic-sprout"/></svg></span></figcaption>
+  </figure>
+
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-pencil"/></svg></span>来年の私は、<bdi class="keep">〇〇派！</bdi></h2>
+<div class="action"><span class="tag">今日のジャーナリング</span><p>来年1年を、どんなスタンスで生きてみたいですか？<br><bdi class="keep">ひとことで</bdi><bdi class="keep">書いてみてください</bdi>。</p><p><strong>「来年の私は、<bdi class="keep">＿＿＿派で生きる」</bdi></strong></p><p>たとえば僕なら、<bdi class="keep">「正しいより、</bdi><bdi class="keep">楽しい派」</bdi><span style="white-space:nowrap">です<svg class="lic" aria-hidden="true"><use href="#lic-smile"/></svg></span></p><p>何も浮かばない日は、思いのまま<bdi class="keep">ブワーッと</bdi>書き殴るだけでもOK。本を読んだり、映画を見に行ったりして、いろんな価値観に触れてみるのも<bdi class="keep">いいと思います</bdi>。</p></div>
+
+<div class="omake"><p><b><svg class="lic" aria-hidden="true"><use href="#lic-clip"/></svg> おまけ</b></p><p><strong>「スタンス」って、もともとどういう意味？</strong></p><p>たどっていくと、ラテン語の「立つ」に行き着くそうです。英語の stance は、1500年代には「立っている場所」。ゴルフなどの「足の位置」の意味が出てきて、いまの「物事への立場」という意味で使われた記録は1956年から。</p><p>まさに、<bdi class="keep">「自分は、どこに立つ？」</bdi>ですね。</p><p><strong>「自分で決める」と、幸せの関係</strong></p><p>日本の2万人のデータを調べた研究では、進学や就職などを自分で決めてきた度合いが、所得や学歴よりも、幸福感に強く関わっていたそうです。（いちばん強かったのは健康、その次が人間関係です）</p><p class="src">語源は Online Etymology Dictionary「stance」、研究は西村和雄さん・八木匡さん「幸福感と自己決定」（経済産業研究所・2018年、2020年改訂）から、要約しました。</p></div>
+
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-compass"/></svg></span>もっと辿りたい人へ</h2>
+<h3><svg class="lic" aria-hidden="true"><use href="#lic-books"/></svg> 自分の「立ち位置」を<bdi class="keep">考えたい日の本</bdi></h3>
+<div class="guide"><ul>
+<li class="card bk"><a href="https://www.diamond.co.jp/book/9784478115220.html" target="_blank" rel="noopener noreferrer">
+<div class="cv"><img src="images/jibunnoiken.jpg" alt="『自分の意見で生きていこう』の表紙" width="600" height="868" loading="lazy"></div>
+<div class="tx"><b>自分の意見で<wbr><bdi class="keep">生きていこう</bdi></b><div class="ch"><bdi class="keep">ちきりん</bdi><wbr><bdi class="keep">（ダイヤモンド社）</bdi></div><span>就職や働き方のような「正解のない問題」に、自分の答えを出すための本です。「これ、どっちやねん！」と<bdi class="keep">なった日に</bdi>。</span><div class="go"><svg class="lic" aria-hidden="true"><use href="#lic-book"/></svg> 本のページを見る</div></div></a></li>
+</ul></div>
+<h3 id="videos"><svg class="lic" aria-hidden="true"><use href="#lic-movie"/></svg> この本の、<bdi class="keep">解説動画</bdi></h3>
+<div class="guide"><ul>
+<li class="card vid"><a href="https://www.youtube.com/watch?v=sDq3WvZ7KbE" target="_blank" rel="noopener noreferrer">
+<div class="ph"><img src="images/yt_sDq3WvZ7KbE.jpg" alt="" width="1280" height="720" loading="lazy"><div class="play" aria-hidden="true"></div><div class="len">17:45</div></div>
+<div class="tx"><b>「意見できる人」と<wbr><bdi class="keep">「反応で終わる人」の違い</bdi></b><div class="ch"><svg class="lic" aria-hidden="true"><use href="#lic-tv"/></svg> サラタメさん<wbr><bdi class="keep">（約13万回再生）</bdi></div><span>正解のある問題は、調べる。正解のない問題は、自分の頭で考える。本の中身を、転職などの<bdi class="keep">例で話してくれます</bdi>。</span><div class="go">▶ 最初から見る</div></div></a></li>
+</ul></div>
+<h3><svg class="lic" aria-hidden="true"><use href="#lic-note"/></svg> あわせて読みたいコラムと資質</h3>
+<div class="guide"><ul>
+<li class="card back"><a href="../029/"><div class="cv"><img src="../029/images/T.jpg" alt="" loading="lazy"></div><div class="tx"><b>第29回　書けば叶う？ やりたいこと100リスト</b><span>今日お話しした100リストの書き方はこちら。一緒に書いてくれるAIコーチもいます。</span></div></a></li>
+<li class="card back"><a href="../004/"><div class="cv"><img src="../004/images/T.jpg" alt="" loading="lazy"></div><div class="tx"><b>第4回　決めれば、叶う。</b><span>「決めるのって、ちょっと怖い」という方へ。今日のごはんを選ぶところから始めるお話です。</span></div></a></li>
+<li class="card back"><a href="../015/"><div class="cv"><img src="../015/images/T.jpg" alt="" loading="lazy"></div><div class="tx"><b>第15回　物事に、いいも悪いもない</b><span>「どっちが正解？」で頭がいっぱいになった日に。</span></div></a></li>
+<li><a href="https://okemonogatari-hash.github.io/okemon-strengths-home/trait-shinnen.html"><b>ストレングスの家｜信念</b><span>「これだけは大事にしたい」という軸を持つ資質です。譲れないものがある方は、<bdi class="keep">のぞいてみてください</bdi>。</span></a></li>
+</ul></div>
+
+<h2><span class="e"><svg class="lic" aria-hidden="true"><use href="#lic-sunrise"/></svg></span>来年の今頃、<bdi class="keep">どんな景色かな</bdi></h2>
+<p>今年中に作る100リストに、来年の今頃、どんなふうにチェックがついているのか。それが今から楽しみなんです。</p><p>今日のオフ会にも、100リストをやったことがある方がお二人ほどいらっしゃって、「後から見ると、叶うんですよね」と話してくれました。</p><p>僕がずっと「行きたい行きたい」と言っているアマン東京も、「行きましたよ」という方がいらっしゃって。言ってると、叶えた人に会うねんな、と。これも、僕の夢が叶う途中の一歩なのかもしれません。</p>
+  <figure>
+    <div class="pic"><img src="images/S3.jpg" alt="朝日がのぼる丘の上で、チェックのついた長い長いリストを広げて、うれしそうに笑うカピバラとインコ" width="1536" height="1024" loading="lazy"></div>
+    <figcaption>来年の今頃、見れ<span style="white-space:nowrap">るかな<svg class="lic" aria-hidden="true"><use href="#lic-sunrise"/></svg></span></figcaption>
+  </figure>
+<p>ちなみに僕の100リストには、<strong>「来年も、このコラムを<bdi class="keep">毎日続けていく」</bdi></strong>も入っています。叶っていたら、来年の今頃は400回目くらい。その景色が見れるのかどうか、乞うご期<span style="white-space:nowrap">待です<svg class="lic" aria-hidden="true"><use href="#lic-laugh"/></svg></span></p><p>年末年始、お忙しい方もいると思いますが、僕みたいな暇な人間もいますので（笑） お時間のある方は、自分のスタンス、ゆるっと考えてみてくださいね。</p><p>インフルエンザも流行っているみたいです。体調には気をつけて、<bdi class="keep">素敵な年末を</bdi>お迎えください。</p><p>今日も最後までお付き合いいただき、ありがとうございました。<bdi class="keep">おけもん<span style="white-space:nowrap">でした<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></bdi></p>
+
+<div class="action"><span class="tag">スタンプで教えてね</span><div class="sub">「やりたいことで生きる派<span style="white-space:nowrap">！」は<svg class="lic" aria-hidden="true"><use href="#lic-heart"/></svg></span><br>「まずは儲けてみたい派<span style="white-space:nowrap">！」は<svg class="lic" aria-hidden="true"><use href="#lic-thumb"/></svg></span><br>「どっちも欲しい派<span style="white-space:nowrap">！」は<svg class="lic" aria-hidden="true"><use href="#lic-smile"/></svg></span></div></div>
+
+<nav class="tabi-end" aria-label="つぎの旅">
+    <div class="tabi-stamp"><button type="button" aria-pressed="false">ハンコ<span style="white-space:nowrap">を押す<svg class="lic" aria-hidden="true"><use href="#lic-stamp"/></svg></span></button><p aria-live="polite">読めたら・聴けたら、旅の足あとをひとつ</p></div>
+    <div class="next"><span class="k">つぎの回　#37</span><div class="t">明日のお話は、<bdi class="keep">明日のお<span style="white-space:nowrap">楽しみ<svg class="lic" aria-hidden="true"><use href="#lic-gift"/></svg></span></bdi></div></div>
+    <div class="tabi-sub"><a href="../035/" rel="prev"><small>← 前の回 #35</small><span>全ては、ベストのタイミング</span></a><a href="../001/"><small><svg class="lic" aria-hidden="true"><use href="#lic-flag"/></svg> #1 から</small><span>はじめから旅してみる</span></a></div>
+  </nav>
+
+  <div class="shelf">
+    <h3>これまでのコラム（全36回）</h3>
+    <ol>
+      <li><a href="../001/"><span class="n">1</span><span>なぜ書くと願いが叶うの？ 脳の「カーナビ」に<bdi class="tabi-k">目的地を</bdi><bdi class="tabi-k">入れよう</bdi></span></a></li>
+      <li><a href="../002/"><span class="n">2</span><span>書くと、「なぜそこへ<bdi class="tabi-k">向かいたいのか</bdi>」が見えてくる</span></a></li>
+      <li><a href="../003/"><span class="n">3</span><span>「書いたら引き寄せるって<bdi class="tabi-k">ほんとだなぁ</bdi>」と思った日</span></a></li>
+      <li><a href="../004/"><span class="n">4</span><span>決めれば、叶う。</span></a></li>
+      <li><a href="../005/"><span class="n">5</span><span>書いた目標は、変わっても<bdi class="tabi-k">大丈夫</bdi>。</span></a></li>
+      <li><a href="../006/"><span class="n">6</span><span>書けば、あなたの才能が見つかる。</span></a></li>
+      <li><a href="../007/"><span class="n">7</span><span>私が、自分の才能に気づいた日</span></a></li>
+      <li><a href="../008/"><span class="n">8</span><span>自分を褒められへん日は、人のいいところを伝えてみよう</span></a></li>
+      <li><a href="../009/"><span class="n">9</span><span>強みは尊敬、弱みは<bdi class="tabi-k">愛されポイント</bdi></span></a></li>
+      <li><a href="../010/"><span class="n">10</span><span>0か100かじゃなく、「<bdi class="tabi-k">かもしれない</bdi>」で考えよう</span></a></li>
+      <li><a href="../011/"><span class="n">11</span><span>5分間、思うがままに書いてみよう</span></a></li>
+      <li><a href="../012/"><span class="n">12</span><span>自分を決めつけている<bdi class="tabi-k">思い込み</bdi>って何だろう？</span></a></li>
+      <li><a href="../013/"><span class="n">13</span><span>人生が加速する直感の見分け方</span></a></li>
+      <li><a href="../014/"><span class="n">14</span><span>移動すると、心に羽が生える</span></a></li>
+      <li><a href="../015/"><span class="n">15</span><span>物事に、いいも悪いもない</span></a></li>
+      <li><a href="../016/"><span class="n">16</span><span>アウトプットは、3割で共有しよう</span></a></li>
+      <li><a href="../017/"><span class="n">17</span><span>シェアすると、毎日がエンタメになる</span></a></li>
+      <li><a href="../018/"><span class="n">18</span><span>事実と推測を、分けて書き出そう</span></a></li>
+      <li><a href="../019/"><span class="n">19</span><span>大切な友達なら、なんて声をかける？</span></a></li>
+      <li><a href="../020/"><span class="n">20</span><span>夢が叶う、ビジョンボードの作り方</span></a></li>
+      <li><a href="../021/"><span class="n">21</span><span>おせっかいって、才能？それとも迷惑？</span></a></li>
+      <li><a href="../022/"><span class="n">22</span><span>頑張ることを、やめましょう</span></a></li>
+      <li><a href="../023/"><span class="n">23</span><span>人生は、流れるプール</span></a></li>
+      <li><a href="../024/"><span class="n">24</span><span>未来の自分を、体験しよう</span></a></li>
+      <li><a href="../025/"><span class="n">25</span><span><bdi class="tabi-k">ジャーナリング</bdi>は、頭の中のお部屋の片づけ</span></a></li>
+      <li><a href="../026/"><span class="n">26</span><span>人の目が気になって動けないあなたへ</span></a></li>
+      <li><a href="../027/"><span class="n">27</span><span>自分だけの、ご機嫌習慣をつくろう</span></a></li>
+      <li><a href="../028/"><span class="n">28</span><span>自己理解は、自己満足でいい</span></a></li>
+      <li><a href="../029/"><span class="n">29</span><span>書けば叶う？ やりたいこと100リスト</span></a></li>
+      <li><a href="../030/"><span class="n">30</span><span><bdi class="tabi-k">ジャーナリング</bdi>で、過去の自分に会いに行こう</span></a></li>
+      <li><a href="../031/"><span class="n">31</span><span>習慣が続くコツは、「なりたい自分」から</span></a></li>
+      <li><a href="../032/"><span class="n">32</span><span>99回ダメでも、100回目に扉がひらくかも</span></a></li>
+      <li><a href="../033/"><span class="n">33</span><span>ターニングポイントは、あとから気づく</span></a></li>
+      <li><a href="../034/"><span class="n">34</span><span>3日間だけ、幸せになったごっこ</span></a></li>
+      <li><a href="../035/"><span class="n">35</span><span>全ては、ベストのタイミング</span></a></li>
+      <li class="now" aria-current="page"><span class="n">36</span><span>スタンスを決めよう</span></li>
+    </ol>
+  </div>
+
+  <a class="homebtn" href="../index.html"><svg class="lic" aria-hidden="true"><use href="#lic-books"/></svg> コラム一覧を見る</a>
+
+  <div class="sign">今日も最後まで読んで（聴いて）いただき、ありがとうございました！<br>みなさんも、今日も素敵な1日に<bdi class="keep">なります<span style="white-space:nowrap">ように<svg class="lic" aria-hidden="true"><use href="#lic-rainbow"/></svg></span></bdi><br><b>おけもん<span style="white-space:nowrap">でした<svg class="lic" aria-hidden="true"><use href="#lic-capy"/></svg></span></b></div>
+
+</main>
+
+
+
+<script>
+document.documentElement.classList.add('js-ready');
+(function(){var a=document.getElementById('au'),b=document.querySelectorAll('#sp button');
+b.forEach(function(x){x.addEventListener('click',function(){a.playbackRate=parseFloat(x.dataset.r);b.forEach(function(y){y.classList.toggle('on',y===x)})})})})();
+</script>
+
+<style id="okemori-toc-css">
+html{scroll-behavior:smooth}
+main h2{scroll-margin-top:16px}
+.toc{background:#fff;border:2.5px solid var(--ink,#4A3426);border-radius:20px;padding:14px 16px 10px;margin:22px 0 26px;box-shadow:5px 5px 0 var(--mint,#6FCFAE)}
+.toc .tt{font-weight:900;font-size:15px;letter-spacing:.08em;margin:0 0 6px;color:var(--ink,#4A3426)}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-top:1.5px dashed var(--line,#F0E2CC)}
+.toc li:first-child{border-top:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:9px 2px;text-decoration:none;color:var(--ink,#4A3426);font-weight:700;font-size:15px;line-height:1.6;word-break:auto-phrase}
+.toc a::before{content:counter(t);flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--mint-pale,#E3F7EE);color:var(--mint-deep,#2E9E7C);font-weight:900;font-size:12.5px}
+.toc a:active,.toc a:hover{color:var(--mint-deep,#2E9E7C)}
+.tocbtn{position:fixed;right:14px;bottom:18px;z-index:50;border:2.5px solid var(--ink,#4A3426);background:#fff;color:var(--ink,#4A3426);font:900 14px/1 inherit;font-family:inherit;padding:11px 15px;border-radius:999px;box-shadow:3px 3px 0 var(--mint,#6FCFAE);transition:.25s}
+.js-ready .tocbtn{opacity:0;transform:translateY(12px);pointer-events:none}
+.js-ready .tocbtn.on{opacity:1;transform:none;pointer-events:auto}
+</style>
+<script id="okemori-toc">
+(function(){
+  document.documentElement.classList.add('js-ready');
+  var main=document.querySelector('main')||document.body;
+  var hs=[].slice.call(main.querySelectorAll('h2'));
+  if(hs.length<2) return;
+  var nav=document.createElement('nav'); nav.className='toc'; nav.id='toc'; nav.setAttribute('aria-label','もくじ');
+  var tt=document.createElement('p'); tt.className='tt'; tt.innerHTML='<svg class=lic aria-hidden=true><use href=#lic-list></use></svg> もくじ'; nav.appendChild(tt);
+  var ol=document.createElement('ol'); nav.appendChild(ol);
+  hs.forEach(function(h,i){
+    if(!h.id) h.id='s'+(i+1);
+    var e=h.querySelector('.e'); var t=(e?e.textContent.trim()+' '+h.textContent.replace(e.textContent,''):h.textContent).replace(/\s+/g,' ').trim();
+    var li=document.createElement('li'), a=document.createElement('a'); a.href='#'+h.id; a.textContent=t; li.appendChild(a); ol.appendChild(li);
+  });
+  hs[0].parentNode.insertBefore(nav,hs[0]);
+  var b=document.createElement('button'); b.type='button'; b.className='tocbtn'; b.innerHTML='<svg class=lic aria-hidden=true><use href=#lic-list></use></svg> 目次';
+  b.addEventListener('click',function(){nav.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.body.appendChild(b);
+  function f(){var r=nav.getBoundingClientRect(); b.classList.toggle('on', r.bottom<0);}
+  addEventListener('scroll',f,{passive:true}); f();
+})();
+</script>
+
+<style id="okemori-oto-css">
+.bgplay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 10px;border:2.5px solid var(--ink,#4A3426);background:var(--mint-pale,#E3F7EE);color:var(--ink,#4A3426);font:900 15.5px/1.4 inherit;font-family:inherit;padding:12px 14px;border-radius:16px;box-shadow:4px 4px 0 var(--mint,#6FCFAE);cursor:pointer;word-break:auto-phrase}
+.bgplay small{font-weight:700;font-size:12.5px;opacity:.8}
+.bgplay.now{background:var(--mint-deep,#2E9E7C);color:#fff}
+</style>
+<script id="okemori-oto">
+(function(){
+  var v=document.getElementById('au'); if(!v) return;
+  var d=document.querySelector('details.oto');
+  var a=v.tagName==='AUDIO'?v:(d&&d.querySelector('audio'));
+  if(!a) return;
+  var title=(document.title||'').replace(/｜.*$/,'');
+  var art=(document.querySelector('.hero img')||{}).src||(v.getAttribute('poster')||'');
+  function ms(){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'おけもん',album:'ジャーナリングコラム',artwork:art?[{src:new URL(art,location.href).href,sizes:'1600x900',type:'image/jpeg'}]:[]});
+      var h=navigator.mediaSession.setActionHandler.bind(navigator.mediaSession);
+      h('play',function(){a.play()}); h('pause',function(){a.pause()});
+      h('seekbackward',function(e){a.currentTime=Math.max(0,a.currentTime-((e&&e.seekOffset)||10))});
+      h('seekforward',function(e){a.currentTime=Math.min(a.duration||1e9,a.currentTime+((e&&e.seekOffset)||10))});
+      try{h('seekto',function(e){a.currentTime=e.seekTime})}catch(_){}
+    }catch(_){}
+  }
+  a.addEventListener('play',ms);
+  if(a===v) return;   // 音だけの回（#2）はロック画面の操作だけ
+  var b=document.createElement('button'); b.type='button'; b.className='bgplay';
+  b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで聴く</span><small>（画面を消しても止まりません）</small>';
+  v.parentNode.insertBefore(b,v);
+  function toAudio(){
+    var t=v.currentTime||0, r=v.playbackRate||1; v.pause(); if(d) d.open=true; a.preload='auto';
+    function seek(){ if(t>0.5 && Math.abs(a.currentTime-t)>1) a.currentTime=t; a.playbackRate=r; }
+    if(a.readyState>=1) seek(); else a.addEventListener('loadedmetadata',seek,{once:true});
+    var p=a.play(); if(p&&p.then) p.then(seek,function(){});
+  }
+  b.addEventListener('click',toAudio);
+  a.addEventListener('play',function(){ if(!v.paused) v.pause(); b.classList.add('now'); b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで再生中</span><small>（画面を消しても流れます）</small>'; });
+  a.addEventListener('pause',function(){ b.classList.remove('now'); b.innerHTML='<span class="keep"><svg class=lic aria-hidden=true><use href=#lic-phones></use></svg> 音だけで聴く</span><small>（画面を消しても止まりません）</small>'; });
+  v.addEventListener('play',function(){ if(!a.paused){ if(a.currentTime>v.currentTime+2) v.currentTime=a.currentTime; a.pause(); } });
+  v.addEventListener('ratechange',function(){ a.playbackRate=v.playbackRate; });
+  // 動画の再生中に画面を消した時、音だけへ引き継ぐのを試す（端末によっては許されない。その時は何もしない）
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && !v.paused) toAudio(); });
+})();
+</script>
+<script id="okemori-nav">
+(function(){
+  var N=36,K='okeColumnStamps',R='okeColumnRate';
+  function get(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(_){return d}}
+  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}
+  function stamps(){var v=get(K,[]);return Array.isArray(v)?v:[]}
+  document.documentElement.classList.add('js-ready');
+  var b=document.querySelector('.tabi-stamp button'),m=document.querySelector('.tabi-stamp p');
+  function draw(){
+    var g=stamps(),on=g.indexOf(N)>-1;
+    if(b){b.setAttribute('aria-pressed',on);b.innerHTML=on?'<svg class=lic aria-hidden=true><use href=#lic-stamp></use></svg> ハンコを押したよ！':'ハンコを押す<svg class=lic aria-hidden=true><use href=#lic-stamp></use></svg>';m.innerHTML=on?'「未来の地図」にもハンコがつきました<svg class=lic aria-hidden=true><use href=#lic-map></use></svg>':'読めたら・聴けたら、旅の足あとをひとつ'}
+    document.querySelectorAll('.shelf li').forEach(function(li){var n=li.querySelector('.n');if(n)li.classList.toggle('read',g.indexOf(parseInt(n.textContent,10))>-1)});
+  }
+  if(b) b.addEventListener('click',function(){
+    var g=stamps(),i=g.indexOf(N); if(i>-1) g.splice(i,1); else g.push(N);
+    if(put(K,g)) draw(); else m.textContent='この端末では、ハンコを残せない設定になっています';
+  });
+  draw(); addEventListener('pageshow',draw);
+  // 聴き終わったら、次の回への道を目立たせる（勝手に再生・移動はしない）
+  var l=document.querySelector('.tabi-listen');
+  var ms=[].slice.call(document.querySelectorAll('#listen audio,#listen video'));
+  ms.forEach(function(x){
+    x.addEventListener('ended',function(){if(l)l.classList.add('on')});
+    x.addEventListener('play',function(){if(l)l.classList.remove('on')});
+  });
+  // 選んだ速さを次の回へ引き継ぐ（前から付いている速さのボタンを、代わりに押す）
+  var sp=[].slice.call(document.querySelectorAll('#sp button'));
+  sp.forEach(function(x){x.addEventListener('click',function(ev){if(ev.isTrusted)put(R,x.dataset.r)})});
+  var r=get(R,null),t=sp.filter(function(x){return x.dataset.r===r})[0];
+  if(t&&r!=='1'){
+    t.click();
+    ms.forEach(function(x){x.addEventListener('loadedmetadata',function(){x.playbackRate=parseFloat(document.querySelector('#sp button.on').dataset.r)},{once:true})});
+  }
+})();
+</script>
+</body>
+</html>
